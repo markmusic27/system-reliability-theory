@@ -1,0 +1,862 @@
+[
+  {
+    "id": "chapter-01",
+    "nn": "01",
+    "number": 1,
+    "title": "The arm is gone. How much of the shift is lost?",
+    "topic": "Reliability and availability",
+    "minutes": 45,
+    "date": "2026-12-26",
+    "sourceTitle": "Introduction",
+    "lab": "Shift replay",
+    "range": [
+      1,
+      29
+    ],
+    "sections": {
+      "1.1": {
+        "title": "What is Reliability?",
+        "page": 1
+      },
+      "1.2": {
+        "title": "The Importance of Reliability",
+        "page": 3
+      },
+      "1.3": {
+        "title": "Basic Reliability Concepts",
+        "page": 6
+      },
+      "1.4": {
+        "title": "Reliability Metrics",
+        "page": 11
+      },
+      "1.5": {
+        "title": "Approaches to Reliability Analysis",
+        "page": 12
+      },
+      "1.6": {
+        "title": "Reliability Engineering",
+        "page": 15
+      },
+      "1.7": {
+        "title": "Objectives, Scope, and Delimitations of the Book",
+        "page": 17
+      },
+      "1.8": {
+        "title": "Trends and Challenges",
+        "page": 19
+      },
+      "1.9": {
+        "title": "Standards and Guidelines",
+        "page": 20
+      },
+      "1.10": {
+        "title": "History of System Reliability",
+        "page": 20
+      },
+      "1.11": {
+        "title": "Problems",
+        "page": 26
+      }
+    }
+  },
+  {
+    "id": "chapter-02",
+    "nn": "02",
+    "number": 2,
+    "title": "How much slack is enough?",
+    "topic": "Functions and boundaries",
+    "minutes": 50,
+    "date": "2026-12-26",
+    "sourceTitle": "The Study Object and its Functions",
+    "lab": "Cable routing bench",
+    "range": [
+      31,
+      53
+    ],
+    "sections": {
+      "2.1": {
+        "title": "Introduction",
+        "page": 31
+      },
+      "2.2": {
+        "title": "System and System Elements",
+        "page": 31
+      },
+      "2.3": {
+        "title": "Boundary Conditions",
+        "page": 33
+      },
+      "2.4": {
+        "title": "Operating Context",
+        "page": 35
+      },
+      "2.5": {
+        "title": "Functions and Performance Requirements",
+        "page": 35
+      },
+      "2.6": {
+        "title": "System Analysis",
+        "page": 41
+      },
+      "2.7": {
+        "title": "Simple, Complicated, and Complex Systems",
+        "page": 42
+      },
+      "2.8": {
+        "title": "System Structure Modeling",
+        "page": 44
+      },
+      "2.9": {
+        "title": "Problems",
+        "page": 51
+      }
+    }
+  },
+  {
+    "id": "chapter-03",
+    "nn": "03",
+    "number": 3,
+    "title": "Did the encoder die?",
+    "topic": "Failures and faults",
+    "minutes": 45,
+    "date": "2026-12-27",
+    "sourceTitle": "Failures and Faults",
+    "lab": "Incident reconstruction",
+    "range": [
+      55,
+      77
+    ],
+    "sections": {
+      "3.1": {
+        "title": "Introduction",
+        "page": 55
+      },
+      "3.2": {
+        "title": "Failures",
+        "page": 57
+      },
+      "3.3": {
+        "title": "Faults",
+        "page": 60
+      },
+      "3.4": {
+        "title": "Failure Modes",
+        "page": 60
+      },
+      "3.5": {
+        "title": "Failure Causes and Effects",
+        "page": 62
+      },
+      "3.6": {
+        "title": "Classification of Failures and Failure Modes",
+        "page": 64
+      },
+      "3.7": {
+        "title": "Failure/Fault Analysis",
+        "page": 72
+      },
+      "3.8": {
+        "title": "Problems",
+        "page": 76
+      }
+    }
+  },
+  {
+    "id": "chapter-04",
+    "nn": "04",
+    "number": 4,
+    "title": "Two cameras, one blind spot",
+    "topic": "Fault trees and FMEA",
+    "minutes": 60,
+    "date": "2026-12-27",
+    "sourceTitle": "Qualitative System Reliability Analysis",
+    "lab": "Fault tree workbench",
+    "range": [
+      79,
+      140
+    ],
+    "sections": {
+      "4.1": {
+        "title": "Introduction",
+        "page": 79
+      },
+      "4.2": {
+        "title": "FMEA/FMECA",
+        "page": 80
+      },
+      "4.3": {
+        "title": "Fault Tree Analysis",
+        "page": 88
+      },
+      "4.4": {
+        "title": "Event Tree Analysis",
+        "page": 103
+      },
+      "4.5": {
+        "title": "Fault Trees versus Reliability Block Diagrams",
+        "page": 109
+      },
+      "4.6": {
+        "title": "Structure Function",
+        "page": 111
+      },
+      "4.7": {
+        "title": "System Structure Analysis",
+        "page": 114
+      },
+      "4.8": {
+        "title": "Bayesian Networks",
+        "page": 127
+      },
+      "4.9": {
+        "title": "Problems",
+        "page": 131
+      }
+    }
+  },
+  {
+    "id": "chapter-05",
+    "nn": "05",
+    "number": 5,
+    "title": "Should every new arm run for 48 hours?",
+    "topic": "Lifetime distributions",
+    "minutes": 60,
+    "date": "2026-12-28",
+    "sourceTitle": "Probability Distributions in Reliability Analysis",
+    "lab": "Incoming inspection",
+    "range": [
+      141,
+      219
+    ],
+    "sections": {
+      "5.1": {
+        "title": "Introduction",
+        "page": 141
+      },
+      "5.2": {
+        "title": "A Dataset",
+        "page": 143
+      },
+      "5.3": {
+        "title": "General Characteristics of Time-to-Failure Distributions",
+        "page": 145
+      },
+      "5.4": {
+        "title": "Some Time-to-Failure Distributions",
+        "page": 161
+      },
+      "5.5": {
+        "title": "Extreme Value Distributions",
+        "page": 188
+      },
+      "5.6": {
+        "title": "Time-to-Failure Models With Covariates",
+        "page": 193
+      },
+      "5.7": {
+        "title": "Additional Continuous Distributions",
+        "page": 198
+      },
+      "5.8": {
+        "title": "Discrete Distributions",
+        "page": 200
+      },
+      "5.9": {
+        "title": "Classes of Time-to-Failure Distributions",
+        "page": 205
+      },
+      "5.10": {
+        "title": "Summary of Time-to-Failure Distributions",
+        "page": 210
+      },
+      "5.11": {
+        "title": "Problems",
+        "page": 210
+      }
+    }
+  },
+  {
+    "id": "chapter-06",
+    "nn": "06",
+    "number": 6,
+    "title": "What does a spare actually buy?",
+    "topic": "System reliability",
+    "minutes": 60,
+    "date": "2026-12-29",
+    "sourceTitle": "System Reliability Analysis",
+    "lab": "Failover bench",
+    "range": [
+      221,
+      297
+    ],
+    "sections": {
+      "6.1": {
+        "title": "Introduction",
+        "page": 221
+      },
+      "6.2": {
+        "title": "System Reliability",
+        "page": 222
+      },
+      "6.3": {
+        "title": "Nonrepairable Systems",
+        "page": 228
+      },
+      "6.4": {
+        "title": "Standby Redundancy",
+        "page": 237
+      },
+      "6.5": {
+        "title": "Single Repairable Items",
+        "page": 242
+      },
+      "6.6": {
+        "title": "Availability of Repairable Systems",
+        "page": 252
+      },
+      "6.7": {
+        "title": "Quantitative Fault Tree Analysis",
+        "page": 262
+      },
+      "6.8": {
+        "title": "Event Tree Analysis",
+        "page": 275
+      },
+      "6.9": {
+        "title": "Bayesian Networks",
+        "page": 277
+      },
+      "6.10": {
+        "title": "Monte Carlo Simulation",
+        "page": 284
+      },
+      "6.11": {
+        "title": "Problems",
+        "page": 291
+      }
+    }
+  },
+  {
+    "id": "chapter-07",
+    "nn": "07",
+    "number": 7,
+    "title": "Which part deserves the redesign?",
+    "topic": "Importance measures",
+    "minutes": 50,
+    "date": "2026-12-30",
+    "sourceTitle": "Reliability Importance Metrics",
+    "lab": "Redesign auction",
+    "range": [
+      299,
+      336
+    ],
+    "sections": {
+      "7.1": {
+        "title": "Introduction",
+        "page": 299
+      },
+      "7.2": {
+        "title": "Critical Components",
+        "page": 302
+      },
+      "7.3": {
+        "title": "Birnbaum’s Metric for Structural Importance",
+        "page": 304
+      },
+      "7.4": {
+        "title": "Birnbaum’s Metric of Reliability Importance",
+        "page": 305
+      },
+      "7.5": {
+        "title": "Improvement Potential",
+        "page": 313
+      },
+      "7.6": {
+        "title": "Criticality Importance",
+        "page": 315
+      },
+      "7.7": {
+        "title": "Fussell–Vesely’s Metric",
+        "page": 317
+      },
+      "7.8": {
+        "title": "Differential Importance Metric",
+        "page": 323
+      },
+      "7.9": {
+        "title": "Importance Metrics for Safety Features",
+        "page": 326
+      },
+      "7.10": {
+        "title": "Barlow–Proschan’s Metric",
+        "page": 331
+      },
+      "7.11": {
+        "title": "Problems",
+        "page": 333
+      }
+    }
+  },
+  {
+    "id": "chapter-08",
+    "nn": "08",
+    "number": 8,
+    "title": "Why did both backups die at once?",
+    "topic": "Dependent failures",
+    "minutes": 50,
+    "date": "2026-12-30",
+    "sourceTitle": "Dependent Failures",
+    "lab": "Shared fault injection",
+    "range": [
+      337,
+      370
+    ],
+    "sections": {
+      "8.1": {
+        "title": "Introduction",
+        "page": 337
+      },
+      "8.2": {
+        "title": "Types of Dependence",
+        "page": 340
+      },
+      "8.3": {
+        "title": "Cascading Failures",
+        "page": 340
+      },
+      "8.4": {
+        "title": "Common-Cause Failures",
+        "page": 342
+      },
+      "8.5": {
+        "title": "CCF Models and Analysis",
+        "page": 346
+      },
+      "8.6": {
+        "title": "Basic Parameter Model",
+        "page": 349
+      },
+      "8.7": {
+        "title": "Beta-Factor Model",
+        "page": 352
+      },
+      "8.8": {
+        "title": "Multi-parameter Models",
+        "page": 360
+      },
+      "8.9": {
+        "title": "Problems",
+        "page": 366
+      }
+    }
+  },
+  {
+    "id": "chapter-09",
+    "nn": "09",
+    "number": 9,
+    "title": "A ten-minute fix, if the part exists",
+    "topic": "Maintenance strategy",
+    "minutes": 45,
+    "date": "2026-12-31",
+    "sourceTitle": "Maintenance and Maintenance Strategies",
+    "lab": "Pit crew replay",
+    "range": [
+      371,
+      400
+    ],
+    "sections": {
+      "9.1": {
+        "title": "Introduction",
+        "page": 371
+      },
+      "9.2": {
+        "title": "Maintainability",
+        "page": 372
+      },
+      "9.3": {
+        "title": "Maintenance Categories",
+        "page": 374
+      },
+      "9.4": {
+        "title": "Maintenance Downtime",
+        "page": 378
+      },
+      "9.5": {
+        "title": "Reliability Centered Maintenance",
+        "page": 382
+      },
+      "9.6": {
+        "title": "Total Productive Maintenance",
+        "page": 396
+      },
+      "9.7": {
+        "title": "Problems",
+        "page": 398
+      }
+    }
+  },
+  {
+    "id": "chapter-10",
+    "nn": "10",
+    "number": 10,
+    "title": "Is this arm getting worse?",
+    "topic": "Counting processes",
+    "minutes": 60,
+    "date": "2027-01-01",
+    "sourceTitle": "Counting Processes",
+    "lab": "Repair history",
+    "range": [
+      401,
+      472
+    ],
+    "sections": {
+      "10.1": {
+        "title": "Introduction",
+        "page": 401
+      },
+      "10.2": {
+        "title": "Homogeneous Poisson Processes",
+        "page": 410
+      },
+      "10.3": {
+        "title": "Renewal Processes",
+        "page": 417
+      },
+      "10.4": {
+        "title": "Nonhomogeneous Poisson Processes",
+        "page": 447
+      },
+      "10.5": {
+        "title": "Imperfect Repair Processes",
+        "page": 455
+      },
+      "10.6": {
+        "title": "Model Selection",
+        "page": 464
+      },
+      "10.7": {
+        "title": "Problems",
+        "page": 466
+      }
+    }
+  },
+  {
+    "id": "chapter-11",
+    "nn": "11",
+    "number": 11,
+    "title": "One more technician or one more spare?",
+    "topic": "Markov analysis",
+    "minutes": 65,
+    "date": "2027-01-02",
+    "sourceTitle": "Markov Analysis",
+    "lab": "Fleet state explorer",
+    "range": [
+      473,
+      544
+    ],
+    "sections": {
+      "11.1": {
+        "title": "Introduction",
+        "page": 473
+      },
+      "11.2": {
+        "title": "Markov Processes",
+        "page": 476
+      },
+      "11.3": {
+        "title": "Asymptotic Solution",
+        "page": 487
+      },
+      "11.4": {
+        "title": "Parallel and Series Structures",
+        "page": 495
+      },
+      "11.5": {
+        "title": "Mean Time to First System Failure",
+        "page": 501
+      },
+      "11.6": {
+        "title": "Systems with Dependent Components",
+        "page": 507
+      },
+      "11.7": {
+        "title": "Standby Systems",
+        "page": 512
+      },
+      "11.8": {
+        "title": "Markov Analysis in Fault Tree Analysis",
+        "page": 519
+      },
+      "11.9": {
+        "title": "Time-Dependent Solution",
+        "page": 521
+      },
+      "11.10": {
+        "title": "Semi-Markov Processes",
+        "page": 524
+      },
+      "11.11": {
+        "title": "Multiphase Markov Processes",
+        "page": 526
+      },
+      "11.12": {
+        "title": "Piecewise Deterministic Markov Processes",
+        "page": 528
+      },
+      "11.13": {
+        "title": "Simulation of a Markov Process",
+        "page": 532
+      },
+      "11.14": {
+        "title": "Problems",
+        "page": 536
+      }
+    }
+  },
+  {
+    "id": "chapter-12",
+    "nn": "12",
+    "number": 12,
+    "title": "How early is an alarm useful?",
+    "topic": "Preventive maintenance",
+    "minutes": 55,
+    "date": "2027-01-03",
+    "sourceTitle": "Preventive Maintenance",
+    "lab": "Maintenance policy replay",
+    "range": [
+      545,
+      603
+    ],
+    "sections": {
+      "12.1": {
+        "title": "Introduction",
+        "page": 545
+      },
+      "12.2": {
+        "title": "Terminology and Cost Function",
+        "page": 546
+      },
+      "12.3": {
+        "title": "Time-Based Preventive Maintenance",
+        "page": 548
+      },
+      "12.4": {
+        "title": "Degradation Models",
+        "page": 564
+      },
+      "12.5": {
+        "title": "Condition-Based Maintenance",
+        "page": 574
+      },
+      "12.6": {
+        "title": "Maintenance of Multi-Item Systems",
+        "page": 587
+      },
+      "12.7": {
+        "title": "Problems",
+        "page": 595
+      }
+    }
+  },
+  {
+    "id": "chapter-13",
+    "nn": "13",
+    "number": 13,
+    "title": "The stop circuit nobody used",
+    "topic": "Protective systems",
+    "minutes": 50,
+    "date": "2027-01-03",
+    "sourceTitle": "Reliability of Safety Systems",
+    "lab": "Hidden fault timeline",
+    "range": [
+      605,
+      654
+    ],
+    "sections": {
+      "13.1": {
+        "title": "Introduction",
+        "page": 605
+      },
+      "13.2": {
+        "title": "Safety-Instrumented Systems",
+        "page": 606
+      },
+      "13.3": {
+        "title": "Probability of Failure on Demand",
+        "page": 611
+      },
+      "13.4": {
+        "title": "Safety Unavailability",
+        "page": 622
+      },
+      "13.5": {
+        "title": "Common Cause Failures",
+        "page": 627
+      },
+      "13.6": {
+        "title": "CCFs Between Groups and Subsystems",
+        "page": 631
+      },
+      "13.7": {
+        "title": "IEC 61508",
+        "page": 632
+      },
+      "13.8": {
+        "title": "The PDS Method",
+        "page": 638
+      },
+      "13.9": {
+        "title": "Markov Approach",
+        "page": 639
+      },
+      "13.10": {
+        "title": "Problems",
+        "page": 644
+      }
+    }
+  },
+  {
+    "id": "chapter-14",
+    "nn": "14",
+    "number": 14,
+    "title": "Where did the healthy arms go?",
+    "topic": "Survival analysis",
+    "minutes": 65,
+    "date": "2027-01-04",
+    "sourceTitle": "Reliability Data Analysis",
+    "lab": "Survival curve editor",
+    "range": [
+      655,
+      737
+    ],
+    "sections": {
+      "14.1": {
+        "title": "Introduction",
+        "page": 655
+      },
+      "14.2": {
+        "title": "Some Basic Concepts",
+        "page": 656
+      },
+      "14.3": {
+        "title": "Exploratory Data Analysis",
+        "page": 663
+      },
+      "14.4": {
+        "title": "Parameter Estimation",
+        "page": 674
+      },
+      "14.5": {
+        "title": "The Kaplan–Meier Estimate",
+        "page": 696
+      },
+      "14.6": {
+        "title": "Cumulative Failure Rate Plots",
+        "page": 701
+      },
+      "14.7": {
+        "title": "Total-Time-on-Test Plotting",
+        "page": 708
+      },
+      "14.8": {
+        "title": "Survival Analysis with Covariates",
+        "page": 723
+      },
+      "14.9": {
+        "title": "Problems",
+        "page": 730
+      }
+    }
+  },
+  {
+    "id": "chapter-15",
+    "nn": "15",
+    "number": 15,
+    "title": "Would you approve the new batch?",
+    "topic": "Bayesian reliability",
+    "minutes": 50,
+    "date": "2027-01-05",
+    "sourceTitle": "Bayesian Reliability Analysis",
+    "lab": "Supplier evidence",
+    "range": [
+      739,
+      766
+    ],
+    "sections": {
+      "15.1": {
+        "title": "Introduction",
+        "page": 739
+      },
+      "15.2": {
+        "title": "Bayesian Data Analysis",
+        "page": 742
+      },
+      "15.3": {
+        "title": "Selection of Prior Distribution",
+        "page": 749
+      },
+      "15.4": {
+        "title": "Bayesian Estimation",
+        "page": 758
+      },
+      "15.5": {
+        "title": "Predictive Distribution",
+        "page": 761
+      },
+      "15.6": {
+        "title": "Models with Multiple Parameters",
+        "page": 762
+      },
+      "15.7": {
+        "title": "Bayesian Analysis with R",
+        "page": 762
+      },
+      "15.8": {
+        "title": "Problems",
+        "page": 764
+      }
+    }
+  },
+  {
+    "id": "chapter-16",
+    "nn": "16",
+    "number": 16,
+    "title": "Can you defend the fleet report?",
+    "topic": "Data quality and fleet decisions",
+    "minutes": 65,
+    "date": "2027-01-05",
+    "sourceTitle": "Reliability Data: Sources and Quality",
+    "lab": "Incident audit",
+    "range": [
+      767,
+      788
+    ],
+    "sections": {
+      "16.1": {
+        "title": "Introduction",
+        "page": 767
+      },
+      "16.2": {
+        "title": "Generic Reliability Databases",
+        "page": 769
+      },
+      "16.3": {
+        "title": "Reliability Prediction",
+        "page": 775
+      },
+      "16.4": {
+        "title": "Common Cause Failure Data",
+        "page": 778
+      },
+      "16.5": {
+        "title": "Data Analysis and Data Quality",
+        "page": 780
+      },
+      "16.6": {
+        "title": "Data Dossier",
+        "page": 785
+      }
+    }
+  }
+]

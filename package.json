@@ -1,0 +1,36 @@
+{
+  "name": "reliability-course",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1 --port 3247",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1 --port 3247",
+    "lint": "eslint src scripts test",
+    "typecheck": "tsc --noEmit",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/*.test.mjs",
+    "verify:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-content.mjs"
+  },
+  "dependencies": {
+    "next": "16.3.3",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "geist": "1.7.2",
+    "katex": "0.16.47",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "remark-math": "6.0.0",
+    "rehype-katex": "7.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.18.0",
+    "@types/react": "19.1.10",
+    "@types/react-dom": "19.1.7",
+    "typescript": "5.9.2",
+    "eslint": "9.34.0",
+    "eslint-config-next": "16.3.3"
+  }
+}

@@ -1,0 +1,19 @@
+# Local-only briefing material, private source mapping and work in progress
+/PROJECT.md
+/HANDOFF.md
+/chapters.json
+/examples/
+/verify.mjs
+*.pdf
+.env*
+.data/
+.tmp/
+.DS_Store
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.vercel/
