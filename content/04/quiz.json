@@ -1,0 +1,538 @@
+{
+  "lectureId": "chapter-04",
+  "questions": [
+    {
+      "id": "c04-vague-top",
+      "concept": "Defining the TOP event",
+      "difficulty": "foundation",
+      "prompt": "A fault tree for Station 8 will guide a redesign of its camera wiring. Which TOP event gives the team the best starting point?",
+      "explanation": "A useful TOP event says what is lost, where and under which operating condition. \"Fails\" leaves everyone to pick a different loss. A cracked cable is one possible cause and would steer the tree before it starts. Low monthly output mixes camera trouble with staffing, garments and labels.",
+      "sourceRefs": [
+        "SRT3 §4.3",
+        "/chapter/04#work-backward"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The camera system at Station 8 fails"
+        },
+        {
+          "id": "b",
+          "text": "The wrist cable at Station 8 cracks in use"
+        },
+        {
+          "id": "c",
+          "text": "No usable view reaches the Station 8 host during a take"
+        },
+        {
+          "id": "d",
+          "text": "Station 8 produces less accepted data than planned"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c04-harmless-rows",
+      "concept": "Limits of FMEA",
+      "difficulty": "foundation",
+      "prompt": "An FMEA lists 14 camera and cable faults. Each is marked minor because the other view covers it. The lead concludes that the redundant design needs no more analysis. What is missing?",
+      "explanation": "Each row assumes everything else is healthy, so the table cannot show pairs of faults or one event that removes both views. A fault tree searches for exactly those. Better scores or more rows of the same type would leave the gap open.",
+      "sourceRefs": [
+        "SRT3 §4.2",
+        "/chapter/04#one-part-at-a-time"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Combinations of faults and causes shared by both views"
+        },
+        {
+          "id": "b",
+          "text": "A finer 1 to 10 scale for the severity of each fault"
+        },
+        {
+          "id": "c",
+          "text": "More rows, splitting every cable into its conductors"
+        },
+        {
+          "id": "d",
+          "text": "A separate table that repeats the analysis per station"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c04-running-take",
+      "concept": "Removing a single point of failure",
+      "difficulty": "exam",
+      "prompt": "Two cameras share one hub, and the task accepts either view. The requirement is that no single hub outage may interrupt a take in progress. Each option costs the same. Which one meets the requirement?",
+      "explanation": "With separate hubs and supplies, losing one hub leaves a complete path through the other. A spare hub on the shelf rescues the next take, after someone fits it. A third camera and a tougher hub leave {hub} as an order-one cut, though the tougher hub may fail less often.",
+      "sourceRefs": [
+        "SRT3 §4.7",
+        "/chapter/04#success-paths"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a third camera to a free port on the existing hub"
+        },
+        {
+          "id": "b",
+          "text": "Keep a tested spare hub on a shelf beside the station"
+        },
+        {
+          "id": "c",
+          "text": "Replace the hub with a tougher one rated for vibration"
+        },
+        {
+          "id": "d",
+          "text": "Move one camera to a second hub with its own supply"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c04-and-refuted",
+      "concept": "Testing a gate",
+      "difficulty": "challenge",
+      "prompt": "A tree says that loss of view requires hub down OR (A down AND B down). On the bench, the hub and path B are verified healthy before and during the test. Path A alone is disabled, and the host reports no usable view. What should you conclude?",
+      "explanation": "The AND gate predicted a usable view and the test contradicted it. The task software may demand both views, or the switchover may have failed. Either belongs in the tree. The hub was verified healthy, so it cannot rescue the old tree. One clean contradiction is enough to reject a claim that the outcome cannot happen.",
+      "sourceRefs": [
+        "SRT3 §4.3",
+        "/chapter/04#work-backward"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The tree holds, since the hub must have failed during the test"
+        },
+        {
+          "id": "b",
+          "text": "The tree is wrong for this setup, so look for a missing dependence"
+        },
+        {
+          "id": "c",
+          "text": "The tree holds, since one trial cannot contradict an AND gate"
+        },
+        {
+          "id": "d",
+          "text": "The tree is wrong, so path A should be moved to its own hub"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c04-borrowed-alarm",
+      "concept": "Conditional branches",
+      "difficulty": "exam",
+      "prompt": "A stale-frame alarm was tested by unplugging one camera, and it fired in 38 of 40 trials. You are drawing an event tree that starts with a hub outage. The hub also carries the alarm's network traffic. What should you use for \"alarm fires\"?",
+      "explanation": "Branch probabilities depend on the initiating event and the path so far. A hub outage can disable the alarm itself, so 95% describes a different story. Certain detection would be right only if the loss of both streams were shown to trigger an alarm that still works. Zero is plausible too, and a hub test would settle it.",
+      "sourceRefs": [
+        "SRT3 §4.4",
+        "/chapter/04#work-forward"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0.95, since the alarm has a measured success rate"
+        },
+        {
+          "id": "b",
+          "text": "1.00, since losing both cameras is easier to detect"
+        },
+        {
+          "id": "c",
+          "text": "A value from hub outage tests, since conditions differ"
+        },
+        {
+          "id": "d",
+          "text": "0.90, since it is prudent to round the estimate down"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c04-good-supply",
+      "concept": "Evidence in a network",
+      "difficulty": "challenge",
+      "prompt": "In a Bayesian network, one power supply is the only shared influence on cameras A and B. You find camera A down. A trusted log then shows that the supply was healthy throughout. How should A's failure now affect your belief that B is down?",
+      "explanation": "Learning that A is down first raises suspicion of the supply, and with it suspicion of B. Knowing the supply's state blocks that route. B returns to its own failure chance given a healthy supply. If the cameras also shared a clip or a firmware push, the graph would need another arrow and A would still carry information.",
+      "sourceRefs": [
+        "SRT3 §4.8",
+        "/chapter/04#shared-influences"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "No effect beyond B's usual chance given a healthy supply"
+        },
+        {
+          "id": "b",
+          "text": "B is more likely down, since both hang from one supply"
+        },
+        {
+          "id": "c",
+          "text": "B is less likely down, since A already explains the fault"
+        },
+        {
+          "id": "d",
+          "text": "B is certainly working, since the supply is healthy"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c04-repeated-supply",
+      "concept": "Minimal cut sets",
+      "difficulty": "exam",
+      "prompt": "Both views are lost when (cable $a$ breaks OR supply $s$ drops) AND (cable $b$ breaks OR the same supply $s$ drops OR switch $t$ fails). Which are **minimal** cut sets? Select all that apply.",
+      "explanation": "Expanding and absorbing leaves $\\{s\\}$, $\\{a,b\\}$ and $\\{a,t\\}$. The supply alone is enough, so $\\{s,t\\}$ contains a member it does not need. Cable $b$ and switch $t$ both sit on the second path, so losing them together leaves the first path working. Naming the supply twice, once per path, would hide the order-one cut.",
+      "sourceRefs": [
+        "SRT3 §4.3",
+        "/chapter/04#work-backward"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\{s\\}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\{a,t\\}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\{s,t\\}$"
+        },
+        {
+          "id": "d",
+          "text": "$\\{b,t\\}$"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "c04-two-of-three",
+      "concept": "Voting structures",
+      "difficulty": "exam",
+      "prompt": "A pose estimator needs any two of three views. Views 1 and 2 run through one hub. View 3 has its own connection. Select every correct statement.",
+      "explanation": "Losing the hub removes views 1 and 2 and leaves only one, so the hub is an order-one cut. Losing view 3 alone leaves two. Views 1 and 3 together leave only view 2, and neither loss alone is enough, so $\\{1,3\\}$ is minimal. Hub plus view 3 contains the hub cut, so it is not minimal.",
+      "sourceRefs": [
+        "SRT3 §4.6",
+        "/chapter/04#bigger-structures"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The hub is a single point of failure"
+        },
+        {
+          "id": "b",
+          "text": "The estimator survives the loss of view 3 alone"
+        },
+        {
+          "id": "c",
+          "text": "$\\{\\text{hub},3\\}$ is a minimal cut set"
+        },
+        {
+          "id": "d",
+          "text": "$\\{1,3\\}$ is a minimal cut set"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c04-rpn-meeting",
+      "concept": "Reading priority numbers",
+      "difficulty": "challenge",
+      "prompt": "A cable flicker scores S = 3, O = 8, D = 4, so its priority number is 96. A wrist mount that can release a camera over the table scores S = 9, O = 2, D = 3, for 54. Select every sound response.",
+      "explanation": "Severity 9 deserves review before the product is consulted. The scores are ordered labels, so their products have no ratio meaning, and a lower product does not establish a smaller expected loss. Detection only helps if the signal comes before the harm, which is worth checking.",
+      "sourceRefs": [
+        "SRT3 §4.2",
+        "/chapter/04#one-part-at-a-time"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Review the mount now because its severity is 9"
+        },
+        {
+          "id": "b",
+          "text": "Report that the flicker carries 1.8 times the risk"
+        },
+        {
+          "id": "c",
+          "text": "Ask whether the mount fault is detected before release"
+        },
+        {
+          "id": "d",
+          "text": "Conclude that the mount has the lower expected loss"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c04-cause-count",
+      "concept": "Expanding gates",
+      "difficulty": "foundation",
+      "prompt": "Loss of view occurs if the hub fails, OR the host fails, OR (path A fails AND path B fails). Path A has 3 separate single causes and path B has 2. No cause is shared. How many minimal cut sets are there?",
+      "explanation": "Each cause of A pairs with each cause of B, giving 3 × 2 = 6 cuts of order two. The hub and host add 2 of order one, for 8. A shared cause would collapse some pairs into a smaller cut.",
+      "sourceRefs": [
+        "SRT3 §4.3",
+        "/chapter/04#work-backward"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 8,
+      "answerLabel": "cut sets",
+      "tolerance": 0
+    },
+    {
+      "id": "c04-sixteen-states",
+      "concept": "Structure functions",
+      "difficulty": "exam",
+      "prompt": "Two complete chains each contain one camera and one hub. The chains share nothing, and either one can deliver the view. Of the 16 combinations of working and failed parts, how many deliver a view?",
+      "explanation": "A chain works in 1 of its 4 states and fails in 3. Both chains fail in 3 × 3 = 9 combinations, so 16 − 9 = 7 deliver a view. This counts states only. Turning it into a probability needs the chance of each state.",
+      "sourceRefs": [
+        "SRT3 §4.6",
+        "/chapter/04#success-paths"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 7,
+      "answerLabel": "states",
+      "tolerance": 0
+    },
+    {
+      "id": "c04-recovery-path",
+      "concept": "Event tree probability",
+      "difficulty": "exam",
+      "prompt": "A camera dies mid-take. The alarm fires with probability 0.85. If it stays silent, the operator notices with probability 0.20. Once either one raises the problem, the backup validates in time with probability 0.70. What is the chance that the take is recovered? Enter a percentage from 0 to 100.",
+      "explanation": "Two branches recover the take. The first is 0.85 × 0.70 = 0.595. The second is 0.15 × 0.20 × 0.70 = 0.021. They sum to 61.6%. Leaving out the operator gives 59.5%.",
+      "sourceRefs": [
+        "SRT3 §4.4",
+        "/chapter/04#work-forward"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 61.6,
+      "answerLabel": "percent",
+      "tolerance": 0.1
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c04-policy-change",
+      "scenario": "The policy that wants depth",
+      "setup": "Station 2 has one hub and two camera paths, A and B. Until today either view was enough. The new policy computes depth and needs both views at once. A status light shows whether the hub has power and has no role in delivering video.",
+      "concept": "Structure follows the task",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §4.7",
+        "/chapter/04#success-paths"
+      ],
+      "parts": [
+        {
+          "id": "c04-policy-singles",
+          "concept": "Single points of failure",
+          "difficulty": "foundation",
+          "prompt": "Under the new policy, which items are single points of failure for delivering the required views? Select all that apply.",
+          "explanation": "Both views must arrive through the hub, so losing any of the three stops the function. The parts are the same as yesterday and the requirement changed. A dead status light may delay a repair and never interrupts the video.",
+          "sourceRefs": [
+            "SRT3 §4.7",
+            "/chapter/04#success-paths"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The hub"
+            },
+            {
+              "id": "b",
+              "text": "Camera path A"
+            },
+            {
+              "id": "c",
+              "text": "The status light"
+            },
+            {
+              "id": "d",
+              "text": "Camera path B"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        },
+        {
+          "id": "c04-policy-third",
+          "concept": "Partial redundancy",
+          "difficulty": "exam",
+          "prompt": "A third camera is added on the same hub, and the policy is retrained to accept **any two** of the three views. What does this achieve?",
+          "explanation": "Any one camera can now be lost, so the cameras stop being order-one cuts and pairs of them take that role. Every view still needs the hub. Three cameras help only because the policy accepts any two. If it insisted on A and B, the third would add nothing.",
+          "sourceRefs": [
+            "SRT3 §4.6",
+            "/chapter/04#bigger-structures"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "No single camera or hub loss can stop the job any longer"
+            },
+            {
+              "id": "b",
+              "text": "Nothing changes, since the policy still needs two views"
+            },
+            {
+              "id": "c",
+              "text": "A single camera loss is tolerated, while the hub remains a single point"
+            },
+            {
+              "id": "d",
+              "text": "Any two camera losses are tolerated, while the hub remains a single point"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c04-bracket",
+      "scenario": "The bracket nobody drew",
+      "setup": "A task accepts either of two views. Each camera has its own cable, hub and power supply. Both cameras are bolted to one bracket, and if the bracket shifts, both lose registration. The submitted tree reads (cable A breaks AND cable B breaks) and omits everything else. For this question, consider only the two cables and the bracket.",
+      "concept": "Omitted shared causes",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §4.3",
+        "/chapter/04#work-backward"
+      ],
+      "parts": [
+        {
+          "id": "c04-bracket-order",
+          "concept": "Cut set order",
+          "difficulty": "foundation",
+          "prompt": "In the corrected tree, what is the order of the smallest minimal cut set?",
+          "explanation": "The bracket alone removes both usable views, so $\\{\\text{bracket}\\}$ is a cut of order 1. The submitted tree shows only the pair of cables and suggests that two faults are always needed.",
+          "sourceRefs": [
+            "SRT3 §4.3",
+            "/chapter/04#work-backward"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 1,
+          "answerLabel": "events",
+          "tolerance": 0
+        },
+        {
+          "id": "c04-bracket-test",
+          "concept": "Falsifying a tree",
+          "difficulty": "challenge",
+          "prompt": "Which bench test could best expose the error in the submitted tree?",
+          "explanation": "The submitted tree predicts that no view is lost while both cables are sound. Loading the bracket with sound cables tests that prediction where it is weakest. Disabling cables one at a time, or both together, gives the results that the flawed tree already predicts. Repeating the normal take may never load the bracket.",
+          "sourceRefs": [
+            "SRT3 §4.3",
+            "/chapter/04#work-backward"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Disable cable A, then cable B, and confirm one view always remains"
+            },
+            {
+              "id": "b",
+              "text": "Disable both cables together and confirm that no view remains"
+            },
+            {
+              "id": "c",
+              "text": "Run 50 normal takes with both cables sound and count lost views"
+            },
+            {
+              "id": "d",
+              "text": "Apply an approved load to the bracket with both cables sound"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c04-cross-connect",
+      "scenario": "Two ways to spend on spares",
+      "setup": "A view needs one working camera, one working cable and one working hub. You have two of each. **Plan S** builds two separate chains of three parts. **Plan P** uses the same six parts and lets any camera, cable and hub work together, using a selector that is assumed perfect.",
+      "concept": "Placing redundancy",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §4.7",
+        "/chapter/04#bigger-structures"
+      ],
+      "parts": [
+        {
+          "id": "c04-cross-pairs",
+          "concept": "Counting cuts",
+          "difficulty": "exam",
+          "prompt": "How many minimal cut sets does Plan S have?",
+          "explanation": "Plan S fails when each chain has lost a part. Choose one of three parts from each chain, giving 3 × 3 = 9 cuts of order two. Plan P has three, the camera pair, the cable pair and the hub pair.",
+          "sourceRefs": [
+            "SRT3 §4.7",
+            "/chapter/04#bigger-structures"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 9,
+          "answerLabel": "cut sets",
+          "tolerance": 0
+        },
+        {
+          "id": "c04-cross-selector",
+          "concept": "Assumptions behind redundancy",
+          "difficulty": "challenge",
+          "prompt": "Field data now shows that the selector in Plan P sometimes locks up and blocks every connection. How does this change the comparison?",
+          "explanation": "A selector that can block everything is an order-one cut in Plan P, while Plan S still needs two faults. Plan P keeps its advantage against pairs such as camera 1 with hub 2. Which plan is better now depends on how often the selector locks compared with those pairs. The perfect-selector assumption had settled the matter for Plan P.",
+          "sourceRefs": [
+            "SRT3 §4.7",
+            "/chapter/04#bigger-structures"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Plan P gains a single point of failure, so the choice now needs failure rates"
+            },
+            {
+              "id": "b",
+              "text": "Plan P is still at least as good, since sharing parts beats copying chains"
+            },
+            {
+              "id": "c",
+              "text": "Plan S gains a single point of failure, since its chains lack a selector"
+            },
+            {
+              "id": "d",
+              "text": "Plan P now matches Plan S, since each has exactly nine minimal cut sets"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    }
+  ]
+}

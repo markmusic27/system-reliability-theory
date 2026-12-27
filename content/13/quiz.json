@@ -1,0 +1,520 @@
+{
+  "lectureId": "chapter-13",
+  "questions": [
+    {
+      "id": "c13-quiet-weeks",
+      "concept": "Demands and denominators",
+      "difficulty": "foundation",
+      "prompt": "Rig 4 has run for six weeks with no overspeed event. During that time its protective stop passed three full proof tests. The weekly report wants one sentence on how the stop performs when needed. Which sentence is supported?",
+      "explanation": "There were zero demands, so a success fraction has nothing to divide by. The proof tests are real evidence and deserve their own line with their count and scope. Counting quiet days treats days as trials, which would make sense only if each day had challenged the stop.",
+      "sourceRefs": [
+        "SRT3 §13.2",
+        "/chapter/13#green-tile"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "It worked on 100% of demands, because no request was ever refused"
+        },
+        {
+          "id": "b",
+          "text": "Demand performance is unobserved, and three proof tests passed"
+        },
+        {
+          "id": "c",
+          "text": "It works at least 97% of the time, because 42 days passed cleanly"
+        },
+        {
+          "id": "d",
+          "text": "Its demand performance is 0%, because it never stopped the arm"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c13-stuck-relay",
+      "concept": "Fault classes",
+      "difficulty": "foundation",
+      "prompt": "A relay sticks so that the stop could no longer remove drive power. A self-check reports the fault within two seconds and the rig is halted and isolated before anyone is exposed. How should this fault be classed?",
+      "explanation": "Class follows what the fault does to the protective function and how it is revealed. This one disables the stop, so it is dangerous, and the self-check reveals it at once. The good outcome came from the response. It would be a safe fault if the relay had failed toward removing power.",
+      "sourceRefs": [
+        "SRT3 §13.2",
+        "/chapter/13#green-tile"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Dangerous undetected, because the relay gave no sign before it stuck"
+        },
+        {
+          "id": "b",
+          "text": "Safe detected, because the rig was halted before anyone was exposed"
+        },
+        {
+          "id": "c",
+          "text": "Safe undetected, because no overspeed occurred while it was stuck"
+        },
+        {
+          "id": "d",
+          "text": "Dangerous detected, because the function was lost and a check saw it"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c13-hot-bearing",
+      "concept": "Demand and fault dependence",
+      "difficulty": "exam",
+      "prompt": "A stop has a calculated average PFD of 0.4%. A teardown shows that an overheating bearing can cause a joint to overspeed and also blind the speed sensor. Someone proposes using 0.4% for overspeeds caused by hot bearings. What is the best response?",
+      "explanation": "The average applies to a demand that arrives independently of the stop state. Here the same cause creates the demand and disables the sensor, so the relevant probability is conditional and may be close to one. Keeping 0.4% is tempting because the demand rate really is absent from the PFD formula, yet using that average still assumes independence. A shorter interval does little when fault and demand arrive together.",
+      "sourceRefs": [
+        "SRT3 §13.3",
+        "/chapter/13#hidden-hours"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Estimate stop failure given a hot bearing, since those demands seek out a blind sensor"
+        },
+        {
+          "id": "b",
+          "text": "Keep 0.4%, since the demand rate does not appear in the formula for PFD"
+        },
+        {
+          "id": "c",
+          "text": "Use 0.8%, since two effects from one bearing double the average risk"
+        },
+        {
+          "id": "d",
+          "text": "Keep 0.4% after halving the test interval, since hidden time then falls"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c13-same-morning",
+      "concept": "Averaging redundant channels",
+      "difficulty": "challenge",
+      "prompt": "Two independent stop channels each have $\\lambda\\tau=0.02$, so each has an average PFD near 0.01. Either can stop the arm, and both are fully tested on the same morning. A report multiplies the averages and claims $1.0\\times10^{-4}$ for the pair. What should the reviewer write?",
+      "explanation": "Probabilities multiply at each instant, and the average is taken afterward. That gives $(0.02)^2/3=1.33\\times10^{-4}$. Multiplying the averages gives $(0.02)^2/4$ and misses the fact that both risks are highest just before the shared test. The value $0.8\\times10^{-4}$ would fit tests staggered by half an interval.",
+      "sourceRefs": [
+        "SRT3 §13.3",
+        "/chapter/13#shared-eyes"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Accept $1.0\\times10^{-4}$, because independent probabilities multiply"
+        },
+        {
+          "id": "b",
+          "text": "Use $2.0\\times10^{-2}$, because either channel can develop a fault"
+        },
+        {
+          "id": "c",
+          "text": "Use $1.3\\times10^{-4}$, because both channels peak at the same time"
+        },
+        {
+          "id": "d",
+          "text": "Use $0.8\\times10^{-4}$, because one visit clears both hidden faults"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c13-light-gate",
+      "concept": "Demand mode and SIL claims",
+      "difficulty": "exam",
+      "prompt": "Operators break a light gate about 30 times per shift, and it is proof tested every quarter. A slide lists its average PFD as 0.004 and concludes “SIL 2 achieved”. What is the strongest first objection?",
+      "explanation": "A dead gate meets a demand within minutes, so a quarterly average PFD describes the wrong risk. The high-demand measure is dangerous failures per hour. Even the right number would cover only random hardware faults, while a SIL claim also needs evidence on design, software, installation and validation. More frequent tests would leave the gate in frequent use.",
+      "sourceRefs": [
+        "SRT3 §13.7",
+        "/chapter/13#claim-boundary"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The gate belongs in SIL 3, because 0.004 sits below the upper limit for SIL 2"
+        },
+        {
+          "id": "b",
+          "text": "Frequent demands call for a dangerous failure rate per hour and wider evidence"
+        },
+        {
+          "id": "c",
+          "text": "The gate needs monthly tests before the low-demand table can be applied to it"
+        },
+        {
+          "id": "d",
+          "text": "The PFD must first be multiplied by station uptime to describe operating time"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c13-pitted-contacts",
+      "concept": "Wear carried across tests",
+      "difficulty": "challenge",
+      "prompt": "A policy replaces only contactors that fail their quarterly test. Teardowns confirm that the test finds every dead contactor. Over two years, the share found dead per quarter rises from 1% to 3%, while passed units show growing contact damage. Which model change fits this evidence?",
+      "explanation": "The basic sawtooth assumes each interval begins as good as new. These units pass and begin the next interval worn, so the state after a test has to carry memory. A Markov model with good, worn and dead states can do that. Lower coverage would be the right change if dead units were slipping through, which the teardowns rule out.",
+      "sourceRefs": [
+        "SRT3 §13.9",
+        "/chapter/13#claim-boundary"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a worn state, because passed units start the next interval already damaged"
+        },
+        {
+          "id": "b",
+          "text": "Lower the test coverage, because more dead contactors are escaping each test"
+        },
+        {
+          "id": "c",
+          "text": "Add a common cause fraction, because several contactors share one test sheet"
+        },
+        {
+          "id": "d",
+          "text": "Switch to a per-hour measure, because tests now act as frequent demands"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c13-signal-only",
+      "concept": "Proof-test coverage",
+      "difficulty": "exam",
+      "prompt": "A monthly test injects a simulated overspeed value at the logic input and checks that the logic output drops. Select every dangerous fault this test would leave hidden.",
+      "explanation": "The test covers only the span from logic input to logic output, so it does reveal an output that is stuck on. It never challenges the encoder or shows that power leaves the drives. A limit copied wrongly into both places makes the test agree with the mistake. An end-to-end test plus an independent check of the requirement would close these gaps.",
+      "sourceRefs": [
+        "SRT3 §13.2",
+        "/chapter/13#proof-test"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The contactor after the logic output has welded closed"
+        },
+        {
+          "id": "b",
+          "text": "The encoder coupling has slipped on the moving joint"
+        },
+        {
+          "id": "c",
+          "text": "The logic output is stuck on and ignores its input"
+        },
+        {
+          "id": "d",
+          "text": "The speed limit is wrong in both the logic and the test sheet"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c13-two-of-three",
+      "concept": "Voting tradeoffs",
+      "difficulty": "exam",
+      "prompt": "A stop now trips when either of two speed channels asks. The team moves to three channels of the same type, with any two needed to trip. All use the same test interval. For independent faults assume small, equal rates. Select every supported statement.",
+      "explanation": "For independent faults the average goes from $(\\lambda\\tau)^2/3$ to $(\\lambda\\tau)^2$, since three different pairs can now defeat the vote. In return, a lone false signal is outvoted. Shared causes ignore the vote count, so a frozen common message still blinds every channel and a shared false signal still trips the arm.",
+      "sourceRefs": [
+        "SRT3 §13.5",
+        "/chapter/13#shared-eyes"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Hidden-fault PFD from independent faults rises about threefold"
+        },
+        {
+          "id": "b",
+          "text": "One channel giving a lone false signal no longer stops the arm"
+        },
+        {
+          "id": "c",
+          "text": "A frozen speed message read by all three no longer defeats the stop"
+        },
+        {
+          "id": "d",
+          "text": "A false signal shared by two channels can still stop the arm"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c13-new-arm-check",
+      "concept": "Restart after exchange",
+      "difficulty": "challenge",
+      "prompt": "A quick mount lets a technician exchange an arm in nine minutes. The new arm carries a heavier camera and moves normally at restart. Select everything that belongs in the case for returning the rig to service.",
+      "explanation": "The exchange may have changed wiring, configuration and moving mass, so the protective function has to be shown to work as installed. Normal motion demonstrates only motion. A week of uptime would run the arm before that evidence exists, and it would probably contain no demand on the stop.",
+      "sourceRefs": [
+        "SRT3 §13.7",
+        "/chapter/13#claim-boundary"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The exchange was done isolated, under an approved procedure"
+        },
+        {
+          "id": "b",
+          "text": "The stop was proven from speed sensing to removal of power"
+        },
+        {
+          "id": "c",
+          "text": "The stopping distance was checked with the heavier camera"
+        },
+        {
+          "id": "d",
+          "text": "The new arm ran for a week to build an uptime record first"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "c13-hidden-share",
+      "concept": "Average PFD",
+      "difficulty": "foundation",
+      "prompt": "A single stop channel has a constant dangerous undetected rate of $1.5\\times10^{-5}$ per hour. A perfect proof test with immediate restoration happens every 1,000 hours. What is its average probability of failure on demand? Enter a percentage from 0 to 100.",
+      "explanation": "The average is $\\lambda\\tau/2=0.015/2=0.0075$, or 0.75%. The 1.5% figure is close to the risk just before a test. The average is half that because the hidden risk climbs almost linearly from zero.",
+      "sourceRefs": [
+        "SRT3 §13.3",
+        "/chapter/13#hidden-hours"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.75,
+      "answerLabel": "percent",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c13-partial-routine",
+      "concept": "Partial proof tests",
+      "difficulty": "exam",
+      "prompt": "A stop channel has a dangerous undetected rate of $1.0\\times10^{-5}$ per hour. A partial test every 500 hours catches 70% of these faults by rate. The rest wait for a full test every 4,000 hours. What is the approximate average PFD? Enter a percentage from 0 to 100.",
+      "explanation": "The parts are $0.7\\lambda(250)=0.00175$ and $0.3\\lambda(2000)=0.00600$, which total 0.00775 or 0.775%. Assuming the partial test finds everything would give 0.25%. The faults it misses supply more than three quarters of the risk.",
+      "sourceRefs": [
+        "SRT3 §13.4",
+        "/chapter/13#proof-test"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.775,
+      "answerLabel": "percent",
+      "tolerance": 0.015
+    },
+    {
+      "id": "c13-fleet-exposure",
+      "concept": "Unprotected demands",
+      "difficulty": "foundation",
+      "prompt": "A fleet has 80 rigs. Each sees 0.25 overspeed demands per year on average, independent of the state of its stop. Each stop is unavailable 1.5% of the time. How many unprotected demands should the fleet expect per year?",
+      "explanation": "The fleet sees $80\\times0.25=20$ demands per year, and 1.5% of them meet an unavailable stop. That is 0.30 per year, or about one every 3.3 years. Judging the 1.5% alone hides the effect of fleet size and demand rate.",
+      "sourceRefs": [
+        "SRT3 §13.4",
+        "/chapter/13#proof-test"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.3,
+      "answerLabel": "demands per year",
+      "tolerance": 0.005
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c13-twin-stops",
+      "scenario": "Two channels and one message",
+      "setup": "Two redundant stop channels each have $\\lambda\\tau=0.02$ for dangerous undetected faults, and either can stop the arm. Five percent of those faults are thought to disable both channels together. The first estimate assumes perfect, simultaneous proof tests for all faults.",
+      "concept": "Common causes",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §13.5",
+        "/chapter/13#shared-eyes"
+      ],
+      "parts": [
+        {
+          "id": "c13-twin-pfd",
+          "concept": "Beta-factor estimate",
+          "difficulty": "exam",
+          "prompt": "Using the small-risk beta-factor approximation, what is the average PFD of the pair? Enter a percentage from 0 to 100.",
+          "explanation": "The independent part is $[(0.95)(0.02)]^2/3=0.00012$ and the shared part is $0.05(0.02)/2=0.00050$. The total is 0.00062, or 0.062%. Leaving out the shared part gives about 0.013%, which is nearly five times too optimistic.",
+          "sourceRefs": [
+            "SRT3 §13.5",
+            "/chapter/13#shared-eyes"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.062,
+          "answerLabel": "percent",
+          "tolerance": 0.0015
+        },
+        {
+          "id": "c13-twin-fix",
+          "concept": "Attacking the shared cause",
+          "difficulty": "challenge",
+          "prompt": "New evidence arrives. Every shared fault is a frozen speed message that both channels read. The routine test injects its own fresh signal after that point, so it never sees the freeze. Which change goes after the dominant risk?",
+          "explanation": "The freeze reaches both channels and escapes the test, so extra tests, extra voters and staggered dates all leave it in place. A separate measurement breaks the shared path, and an end-to-end test shows that it works. Doubling the test frequency would have been a strong choice if the test could reveal the shared fault.",
+          "sourceRefs": [
+            "SRT3 §13.5",
+            "/chapter/13#shared-eyes"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Run the same routine twice as often on both channels"
+            },
+            {
+              "id": "b",
+              "text": "Add a third channel that reads the present speed message"
+            },
+            {
+              "id": "c",
+              "text": "Test the two channels on dates half an interval apart"
+            },
+            {
+              "id": "d",
+              "text": "Give one channel its own speed sensor and test it end to end"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c13-day-46",
+      "scenario": "The fault on day 46",
+      "setup": "A stop is proof tested on days 0, 40, 80 and 120. A perfect test finds any fault and restores the stop at once. Reconstructed data place one dangerous undetected fault on day 46. Overspeed demands occurred on days 30 and 95, and nothing else would have revealed the fault.",
+      "concept": "Hidden duration",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §13.3",
+        "/chapter/13#hidden-hours"
+      ],
+      "parts": [
+        {
+          "id": "c13-day-46-hidden",
+          "concept": "Reading a fault timeline",
+          "difficulty": "foundation",
+          "prompt": "For how many days was the stop dead without anyone knowing?",
+          "explanation": "The fault stayed hidden from day 46 until the test on day 80, which is 34 days. The day 30 demand came before the fault and the day 95 demand came after restoration, so both met a working stop. That good fortune says little about how risky the hidden stretch was.",
+          "sourceRefs": [
+            "SRT3 §13.3",
+            "/chapter/13#hidden-hours"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 34,
+          "answerLabel": "days",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c13-day-46-policy",
+          "concept": "Policy from one history",
+          "difficulty": "exam",
+          "prompt": "A manager notes that tests every 60 days would have caught this fault on day 60, only 14 days after it began. The manager proposes moving to 60-day tests. Fault times are otherwise unpredictable, with a constant rate. What should you say?",
+          "explanation": "One fault date can favor a worse schedule by luck. Over faults that strike at unpredictable times, the average PFD is about $\\lambda\\tau/2$, so moving from 40 to 60 days raises it by half. The manager is right that day 60 would have caught this one. A known pattern in fault dates could reopen the question.",
+          "sourceRefs": [
+            "SRT3 §13.3",
+            "/chapter/13#hidden-hours"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Accept, because the shorter hidden time was shown on a real fault"
+            },
+            {
+              "id": "b",
+              "text": "Accept, because both demands would still have met a working stop"
+            },
+            {
+              "id": "c",
+              "text": "Reject, because average hidden time grows as the interval grows"
+            },
+            {
+              "id": "d",
+              "text": "Reject, because a 60-day schedule would have missed this fault"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c13-sensor-on-order",
+      "scenario": "The sensor that is on order",
+      "setup": "Self-checks on a stop reveal dangerous sensor faults at once. Such faults arrive at $1.0\\times10^{-4}$ per hour, and restoration takes 20 hours on average. The same stop has a separate PFD of 0.3% from hidden faults.",
+      "concept": "Known unavailability",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §13.4",
+        "/chapter/13#proof-test"
+      ],
+      "parts": [
+        {
+          "id": "c13-sensor-known",
+          "concept": "Detected-fault downtime",
+          "difficulty": "foundation",
+          "prompt": "What unavailability do the detected sensor faults contribute? Enter a percentage from 0 to 100.",
+          "explanation": "Rate times mean restoration time is $10^{-4}\\times20=0.002$, or 0.2%. The test interval plays no part, since detection is immediate. Halving the restoration time would halve this contribution.",
+          "sourceRefs": [
+            "SRT3 §13.4",
+            "/chapter/13#proof-test"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.2,
+          "answerLabel": "percent",
+          "tolerance": 0.005
+        },
+        {
+          "id": "c13-sensor-run-on",
+          "concept": "Operating with a known fault",
+          "difficulty": "exam",
+          "prompt": "The supply situation changes. Rig 5’s self-check has just reported a dead sensor, and the replacement is three days away. The shift lead wants to keep recording because “the PFD is only 0.3%”. No substitute control has been approved. What should happen?",
+          "explanation": "The 0.3% averages over times when nobody knows whether a fault is present. Rig 5 is known to have lost the function, so its present unavailability is 100%. Isolation removes the hazard while the part travels. Low speed with an operator nearby could become an option after a qualified review approves it as a substitute control, and an improvised version has no such support.",
+          "sourceRefs": [
+            "SRT3 §13.4",
+            "/chapter/13#proof-test"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep recording, because three days barely move the yearly average"
+            },
+            {
+              "id": "b",
+              "text": "Isolate the rig, because its stop is known to be unavailable now"
+            },
+            {
+              "id": "c",
+              "text": "Keep recording at low speed with an operator beside the power switch"
+            },
+            {
+              "id": "d",
+              "text": "Keep recording, provided the stop is given a proof test every morning"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        }
+      ]
+    }
+  ]
+}

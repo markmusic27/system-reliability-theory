@@ -1,0 +1,538 @@
+{
+  "lectureId": "chapter-08",
+  "questions": [
+    {
+      "id": "c08-a-given-b",
+      "concept": "Conditional failure probability",
+      "difficulty": "foundation",
+      "prompt": "In the shift log, Camera A is dark in 3% of shifts, Camera B in 3%, and both in 0.9%. You arrive and find Camera B dark. Before checking, what probability should you give to Camera A being dark?",
+      "explanation": "Conditioning on B restricts attention to the 3% of shifts where B is dark. A is dark in 0.9/3 = 30% of those. The 3% answer would be right if the cameras were independent, and the jump to 30% is the evidence that they are linked. The 0.9% figure is the chance before you saw anything.",
+      "sourceRefs": [
+        "SRT3 §8.1",
+        "/chapter/08#shared-shock"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "0.09%, because the two 3% records multiply"
+        },
+        {
+          "id": "b",
+          "text": "0.9%, because that is how often both are dark"
+        },
+        {
+          "id": "c",
+          "text": "3%, because each camera has its own record"
+        },
+        {
+          "id": "d",
+          "text": "30%, because 0.9% of shifts sit inside B's 3%"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c08-rollout",
+      "concept": "Discriminating tests",
+      "difficulty": "exam",
+      "prompt": "Two cameras run on separate power supplies. Both freeze within a minute of a firmware rollout, on a warm afternoon. You can make one change on this rig before the next session. Which one best tests the update path?",
+      "explanation": "If the release is guilty, the rolled-back camera should survive the conditions that freeze its twin. If heat or something else shared is guilty, both should freeze again. Closer timestamps can strengthen the case for a shared cause without saying which one. Changing both cameras together removes the comparison.",
+      "sourceRefs": [
+        "SRT3 §8.4",
+        "/chapter/08#coupling"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare both freeze timestamps at millisecond resolution"
+        },
+        {
+          "id": "b",
+          "text": "Move both cameras to a third, freshly tested supply"
+        },
+        {
+          "id": "c",
+          "text": "Roll back one camera and leave its twin on the new release"
+        },
+        {
+          "id": "d",
+          "text": "Replace both cameras with units from another vendor lot"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c08-two-drivers",
+      "concept": "Cascading failures",
+      "difficulty": "exam",
+      "prompt": "Two motor drivers share a payload. Driver 1 fails at 10:02. Driver 2's current jumps at once to 140% of its rating, and it trips at 10:09. The input supply stays flat throughout. Which change best targets this sequence?",
+      "explanation": "The second failure followed the overload created by the first. Cutting the load keeps the survivor inside its rating. Separate supplies would be the right fix for a shared sag, and the flat supply trace argues against that. Different lots address a hidden common defect, which this trace does not suggest.",
+      "sourceRefs": [
+        "SRT3 §8.3",
+        "/chapter/08#three-stories"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Feed the two drivers from separate input supplies"
+        },
+        {
+          "id": "b",
+          "text": "Shed payload automatically when one driver is lost"
+        },
+        {
+          "id": "c",
+          "text": "Buy the two drivers from different vendor lots"
+        },
+        {
+          "id": "d",
+          "text": "Replace both drivers at the same service interval"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c08-lot-m",
+      "concept": "Confounded shared causes",
+      "difficulty": "exam",
+      "prompt": "Cameras from lot M failed in 13 of 80 camera-weeks and lot N in 6 of 75. Split by task, lot M failed 12 of 60 on the rack and 1 of 20 on the counter. Lot N failed 3 of 15 on the rack and 3 of 60 on the counter. What does this record support?",
+      "explanation": "Both lots fail at 20% on the rack and 5% on the counter. Lot M looks worse overall because it spent most of its time on the rack. The overall comparison would be fair if both lots had the same task mix. Counts this small still leave room for a modest lot effect, so random assignment on matched tasks is a sensible next step.",
+      "sourceRefs": [
+        "SRT3 §8.4",
+        "/chapter/08#coupling"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Lot M carries a defect, since its overall rate is about double"
+        },
+        {
+          "id": "b",
+          "text": "The rack task explains the gap, since the lots match within each task"
+        },
+        {
+          "id": "c",
+          "text": "Lot N carries a defect, since it fails even on the easy counter task"
+        },
+        {
+          "id": "d",
+          "text": "Nothing can be said, since each lot was used on both tasks"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c08-third-or-cut",
+      "concept": "Redundancy with a shared fraction",
+      "difficulty": "challenge",
+      "prompt": "Each camera is dark in 3% of shifts, and a beta-factor model puts the shared fraction at 0.20. The model uses $\\beta Q$ plus the independent coincidence term. One view is enough. For equal money you can add a third identical camera with the same coupling, or redesign the pair so the shared fraction falls to 0.10 while each camera's total stays at 3%. Which buys more?",
+      "explanation": "The pair loses all views with probability 0.2 × 0.03 + (0.8 × 0.03)² = 0.0066. A third camera leaves the shared 0.0060 untouched, so the total stays near 0.60%. Halving the fraction gives 0.003 + 0.027² = 0.0037. The 0.09% to 0.003% figures assume independent cameras, where a third copy would indeed be excellent.",
+      "sourceRefs": [
+        "SRT3 §8.7",
+        "/chapter/08#beta-budget"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Cutting the shared fraction, which takes loss of all views from about 0.66% to 0.37%"
+        },
+        {
+          "id": "b",
+          "text": "A third camera, which takes loss of all views from about 0.09% to 0.003%"
+        },
+        {
+          "id": "c",
+          "text": "A third camera, since three copies always beat two copies with a lower shared fraction"
+        },
+        {
+          "id": "d",
+          "text": "Either one, since both changes act on the same small coincidence term"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c08-both-views",
+      "concept": "Dependence in a series task",
+      "difficulty": "challenge",
+      "prompt": "A task needs both camera views. Each camera is dark in 4% of shifts. New evidence shows that they are often dark in the same shift, although each camera's 4% record is unchanged. How should the estimated chance of completing the task move from the independence estimate?",
+      "explanation": "Independence predicts completion in 0.96² = 92.2% of shifts. If both are dark together in 2% of shifts, completion is 1 − (0.04 + 0.04 − 0.02) = 94%. With fixed individual records, overlap helps when any one failure already stops the job. The usual warning about shared causes applies when one view would have been enough.",
+      "sourceRefs": [
+        "SRT3 §8.1",
+        "/chapter/08#shared-shock"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Down, because a shared cause always makes a system less reliable"
+        },
+        {
+          "id": "b",
+          "text": "Unchanged, because each camera's own record has not moved"
+        },
+        {
+          "id": "c",
+          "text": "Up, because overlapping failures spoil fewer distinct shifts"
+        },
+        {
+          "id": "d",
+          "text": "Down, because each camera now has a second way to fail"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c08-still-shared",
+      "concept": "Coupling factors",
+      "difficulty": "foundation",
+      "prompt": "A team gave two backup cameras separate power supplies and now calls them independent. Select every remaining fact that could let one cause take out both.",
+      "explanation": "A bad file, a dead hub or a repeated installation mistake can each reach both cameras. The scratched housing belongs to Camera A alone. It may raise A's own failure probability without coupling it to B.",
+      "sourceRefs": [
+        "SRT3 §8.4",
+        "/chapter/08#coupling"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Both load the same calibration file at startup"
+        },
+        {
+          "id": "b",
+          "text": "Both streams pass through one USB hub"
+        },
+        {
+          "id": "c",
+          "text": "Camera A's housing was scratched when it was dropped last month"
+        },
+        {
+          "id": "d",
+          "text": "One person re-terminated both connectors with the same procedure"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c08-no-double-count",
+      "concept": "Explicit and implicit modeling",
+      "difficulty": "exam",
+      "prompt": "The shared power supply is already an explicit event in the fault tree. You now add a beta allowance for causes you cannot name. Select every step that keeps the model consistent.",
+      "explanation": "The allowance should cover only what the tree leaves out, so supply trips must be removed from its data. The supply must appear as one shared event. Including the trips in beta charges the pair twice for the same cause. Two independent supply events would describe two separate supplies and erase the very dependence you found.",
+      "sourceRefs": [
+        "SRT3 §8.5",
+        "/chapter/08#beta-budget"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove supply-related double failures before estimating beta"
+        },
+        {
+          "id": "b",
+          "text": "Set beta from all logged double failures, including supply trips"
+        },
+        {
+          "id": "c",
+          "text": "Draw the supply as one event that feeds both camera branches"
+        },
+        {
+          "id": "d",
+          "text": "Give each camera branch its own independent supply event"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c08-lower-beta",
+      "concept": "What the beta allocation holds fixed",
+      "difficulty": "challenge",
+      "prompt": "In a spreadsheet for a redundant pair, you lower beta from 0.30 to 0.10 and leave each camera's total failure rate fixed. Select every consequence inside the model.",
+      "explanation": "Beta divides a fixed total, so the individual share grows from 70% to 90% as the shared share shrinks. Double losses in a short shift fall. Each camera still fails at the same total rate. If the actual redesign cures a cause at its source, that total should fall too, and you have to re-estimate it yourself.",
+      "sourceRefs": [
+        "SRT3 §8.7",
+        "/chapter/08#beta-budget"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The modeled rate of individual failures goes up"
+        },
+        {
+          "id": "b",
+          "text": "Losing both cameras in a short shift becomes less likely"
+        },
+        {
+          "id": "c",
+          "text": "Each camera is expected to fail less often"
+        },
+        {
+          "id": "d",
+          "text": "Expected failures counted per camera stay the same"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c08-shock-pair",
+      "concept": "Common shock model",
+      "difficulty": "foundation",
+      "prompt": "A voltage sag happens in 2% of shifts and always takes out both cameras. In shifts without a sag, each camera fails independently with probability 0.05. In what percentage of shifts are both cameras lost?",
+      "explanation": "Both are lost with probability 0.02 + 0.98 × 0.05² = 0.02245, or 2.245%. The sag supplies nearly all of it. The residual term is weighted by 0.98 because the 5% applies only to shifts without a sag.",
+      "sourceRefs": [
+        "SRT3 §8.1",
+        "/chapter/08#shared-shock"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2.245,
+      "answerLabel": "percent",
+      "tolerance": 0.01
+    },
+    {
+      "id": "c08-beta-count",
+      "concept": "Estimating beta",
+      "difficulty": "exam",
+      "prompt": "A log for one redundant pair shows 46 incidents that took out a single camera and 4 shared-cause incidents that took out both. From the point of view of a failed camera, what fraction of camera failures were shared? Enter a percentage from 0 to 100.",
+      "explanation": "The log contains 46 + 2 × 4 = 54 camera failures, and 8 of them happened in shared incidents. Beta is 8/54 = 14.8%. Dividing 4 by 50 incidents gives 8%, the share of incidents that were shared. That is a useful number under a different definition.",
+      "sourceRefs": [
+        "SRT3 §8.7",
+        "/chapter/08#beta-budget"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 14.81,
+      "answerLabel": "percent",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c08-coincidences",
+      "concept": "Expected coincidences",
+      "difficulty": "exam",
+      "prompt": "Twelve stations each run 250 shifts with a redundant camera pair. Every camera is dark in 1.5% of shifts. If all failures were independent, how many shifts across the fleet would you expect to have both cameras of a pair dark?",
+      "explanation": "There are 12 × 250 = 3,000 pair-shifts, and each has a double loss with probability 0.015² = 0.000225. The expectation is 0.675. One double blackout in this record would be unremarkable. Six would point strongly to a shared cause.",
+      "sourceRefs": [
+        "SRT3 §8.2",
+        "/chapter/08#three-stories"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.675,
+      "answerLabel": "shifts",
+      "tolerance": 0.005
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c08-multiplicity",
+      "scenario": "Two thousand checks of a trio",
+      "setup": "A rig carries three identical cameras. In 2,000 checks of the whole group, 66 found exactly one camera down, 12 found exactly two down and 2 found all three down. The rest found none.",
+      "concept": "Fault multiplicity",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §8.6",
+        "/chapter/08#partial-hits"
+      ],
+      "parts": [
+        {
+          "id": "c08-two-of-three",
+          "concept": "Counting multiplicity",
+          "difficulty": "foundation",
+          "prompt": "The current task needs at least two views. In what percentage of checks was the camera group unable to support it?",
+          "explanation": "The task is lost when two or three cameras are down, so 12 + 2 = 14 checks out of 2,000, or 0.7%. Counting only the triple failures gives 0.1%, which would be right if one view were enough.",
+          "sourceRefs": [
+            "SRT3 §8.6",
+            "/chapter/08#partial-hits"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.7,
+          "answerLabel": "percent",
+          "tolerance": 0.005
+        },
+        {
+          "id": "c08-beta-trio",
+          "concept": "Limits of a single-parameter model",
+          "difficulty": "challenge",
+          "prompt": "The task changes and now needs only one view. An analyst fits a beta-factor model in which 30 of the 96 individual camera failures count as shared, so each check has a 0.5% chance of a shared event that takes out all three. How does this treat the risk of losing every view?",
+          "explanation": "All three were down in 2 of 2,000 checks, or 0.1%. The model says at least 0.5%, five times as much, because it assumes every shared event hits all three cameras. For a task that needs two views, the same model would fall short of the observed 0.7%. Its bias depends on the voting rule.",
+          "sourceRefs": [
+            "SRT3 §8.8",
+            "/chapter/08#partial-hits"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "It matches the record, because beta was estimated from this same log"
+            },
+            {
+              "id": "b",
+              "text": "It understates the risk, because beta ignores partial failures"
+            },
+            {
+              "id": "c",
+              "text": "It overstates the risk, because doubles are counted as triples"
+            },
+            {
+              "id": "d",
+              "text": "It cannot be judged, because beta applies only to pairs"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c08-regulators",
+      "scenario": "The survivor carries the load",
+      "setup": "Two regulators share a load, and the station runs if at least one works. The chance that one of them fails first during a shift is 0.02. Once one has failed, the other is overloaded and fails before the shift ends with probability 0.40.",
+      "concept": "Cascade and common cause",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §8.3",
+        "/chapter/08#three-stories"
+      ],
+      "parts": [
+        {
+          "id": "c08-cascade-both",
+          "concept": "Cascade probability",
+          "difficulty": "foundation",
+          "prompt": "What is the probability of losing both regulators in a shift through this sequence? Enter a percentage from 0 to 100.",
+          "explanation": "Multiply the first failure by the conditional second failure, 0.02 × 0.40 = 0.008, or 0.8%. Squaring a single regulator's failure probability would assume that the survivor never notices the extra load.",
+          "sourceRefs": [
+            "SRT3 §8.3",
+            "/chapter/08#three-stories"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.8,
+          "answerLabel": "percent",
+          "tolerance": 0.005
+        },
+        {
+          "id": "c08-fan-left",
+          "concept": "What remains after a fix",
+          "difficulty": "challenge",
+          "prompt": "A new load-shedding rule cuts the overload failure probability from 0.40 to 0.05. A review then finds that one cooling fan serves both regulators, and its failure takes out both with probability 0.003 per shift. Where should the next improvement go?",
+          "explanation": "After load shedding, the cascade contributes 0.02 × 0.05 = 0.001 per shift and the fan 0.003. Before the fix the cascade contributed 0.008, so the overload would have been the right target then. A third regulator on the same fan leaves the largest remaining path untouched.",
+          "sourceRefs": [
+            "SRT3 §8.4",
+            "/chapter/08#three-stories"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The overload, because first failures are far more common than fan failures"
+            },
+            {
+              "id": "b",
+              "text": "The regulators' own quality, because every cascade begins with one of them"
+            },
+            {
+              "id": "c",
+              "text": "A third regulator cooled by the same fan, because redundancy is now thin"
+            },
+            {
+              "id": "d",
+              "text": "The fan, because it now contributes about three times as much as the cascade"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c08-slow-pair",
+      "scenario": "Monday and Thursday",
+      "setup": "Two backup cameras use connectors stored in the same humid cabinet. Corrosion takes out Camera A on Monday. The station keeps running on Camera B and nobody notices. Corrosion takes out Camera B on Thursday and the station stops. Either view is enough for the task.",
+      "concept": "Shared causes without simultaneity",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §8.4",
+        "/chapter/08#three-stories"
+      ],
+      "parts": [
+        {
+          "id": "c08-slow-ccf",
+          "concept": "Classifying the outage",
+          "difficulty": "exam",
+          "prompt": "How should this outage be classified in the fault tree review?",
+          "explanation": "Humidity attacked both connectors, and both cameras were in a failed state at the same time on Thursday. The failures did not need to begin together. The three-day gap would support independence if the causes were unrelated. Nothing suggests that A's failure put extra stress on B, which a cascade requires.",
+          "sourceRefs": [
+            "SRT3 §8.4",
+            "/chapter/08#three-stories"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Two independent failures, because they happened three days apart"
+            },
+            {
+              "id": "b",
+              "text": "A common-cause failure, because a shared cause left both down on Thursday"
+            },
+            {
+              "id": "c",
+              "text": "A cascade, because Camera B failed after Camera A had failed"
+            },
+            {
+              "id": "d",
+              "text": "A single failure of Camera B, because Camera A caused no outage"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        },
+        {
+          "id": "c08-slow-defense",
+          "concept": "Breaking the chain",
+          "difficulty": "exam",
+          "prompt": "Select every change that would have given this station a real chance of avoiding Thursday's stop.",
+          "explanation": "An alarm on Monday starts a repair while B still works. A sealed, different connector removes the coupling between the two paths. A third connector from the same cabinet carries the same weakness and can corrode in the same week. A yearly inspection is far too slow for a chain that took three days.",
+          "sourceRefs": [
+            "SRT3 §8.4",
+            "/chapter/08#coupling"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "An alarm on the first dark view, with same-day repair"
+            },
+            {
+              "id": "b",
+              "text": "A sealed connector of a different design on Camera B"
+            },
+            {
+              "id": "c",
+              "text": "A third camera using a connector from the same cabinet"
+            },
+            {
+              "id": "d",
+              "text": "A yearly inspection of both connectors on the same day"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    }
+  ]
+}

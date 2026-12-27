@@ -1,0 +1,522 @@
+{
+  "lectureId": "chapter-16",
+  "questions": [
+    {
+      "id": "c16-split-session",
+      "concept": "Linking records",
+      "difficulty": "foundation",
+      "prompt": "A 90-minute session on Rig 03 is planned for 13:00. The host restarts at 13:40 and a new file with a new ID starts at 13:46 on the same arm and task. The dashboard now shows two completed sessions. How should the audit record this?",
+      "explanation": "The plan, station, arm and task tie both files to one session, and the clock shows six minutes with no capture. Two sessions would inflate throughput. Discarding the first file throws away 40 minutes that may be usable. Closing the gap by relabeling timestamps hides real downtime.",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#count-events"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Two sessions, since each file has its own ID and closes normally"
+        },
+        {
+          "id": "b",
+          "text": "One session of two files, with a six-minute interruption"
+        },
+        {
+          "id": "c",
+          "text": "One session starting at 13:46, since the first file was cut short"
+        },
+        {
+          "id": "d",
+          "text": "One session with no interruption, since both files are complete"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c16-returns-sheet",
+      "concept": "Manufacturer data",
+      "difficulty": "exam",
+      "prompt": "A supplier reports 6 motor returns from 3,000 shipped over two years, all under a one-year warranty. You need a stop rate for motors running 50 hours a week. Which request would most improve the number?",
+      "explanation": "Returns count customers who sent something back while covered. A rate for your duty needs the operating hours behind the count and the failures that never came back. A wider shipping total still lacks hours, and a tighter interval around 0.2% would describe the wrong quantity. Torque ratings describe capability.",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#borrowed-numbers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A 90% confidence interval around the 0.2% return fraction"
+        },
+        {
+          "id": "b",
+          "text": "The shipping total for the previous five years of the same motor"
+        },
+        {
+          "id": "c",
+          "text": "The rated torque and the temperature limit for each motor sold"
+        },
+        {
+          "id": "d",
+          "text": "Hours run by a tracked group, with every failure it had"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c16-driver-forecast",
+      "concept": "Prediction and field data",
+      "difficulty": "exam",
+      "prompt": "A parts stress prediction gives 6 failures per million hours for a motor driver. Your field log shows 45 driver replacements per million hours. Bench checks find that 38 of those 45 followed a snagged connector that shorted the output. What is the best reading?",
+      "explanation": "The prediction covers failures that begin inside the part under stated stress. Removing the 38 snag failures leaves about 7, close to 6. The field total remains the right input for spares and downtime, and the snag is where a fix belongs. Raising the quality factor would bury a cable problem inside a driver number.",
+      "sourceRefs": [
+        "SRT3 §16.3",
+        "/chapter/16#borrowed-numbers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The two agree on internal failures, and the snags need their own entry"
+        },
+        {
+          "id": "b",
+          "text": "The prediction is wrong, so its quality factor should be raised to match"
+        },
+        {
+          "id": "c",
+          "text": "The field log is wrong, so snag damage should be dropped from all planning"
+        },
+        {
+          "id": "d",
+          "text": "The two should be averaged, since each has its own source of error"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c16-young-cables",
+      "concept": "Average rates and age",
+      "difficulty": "challenge",
+      "prompt": "Every harness in the fleet has under 300 flexing hours. The log shows 0.4 failures per thousand hours. Section cuts already show fatigue cracks growing in the conductors. A planner multiplies 0.4 by next year's hours, when most harnesses will pass 1,200 hours. What should you say?",
+      "explanation": "Growing cracks point to a hazard that rises with age, and the log only covers young harnesses. A constant fitted there is likely to understate risk at 1,200 hours. More hours at the same young age would narrow the interval around the wrong target. Planned replacement at a justified age could keep the fleet inside the observed range.",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#pooled-average"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The forecast holds, since a rate per hour already adjusts for exposure"
+        },
+        {
+          "id": "b",
+          "text": "The forecast is likely high, since early defects have been removed"
+        },
+        {
+          "id": "c",
+          "text": "The forecast is likely low, since the hazard should rise with age"
+        },
+        {
+          "id": "d",
+          "text": "The forecast holds once more young harnesses tighten the interval"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c16-beta-from-afar",
+      "concept": "Common-cause data",
+      "difficulty": "exam",
+      "prompt": "Two wrist cameras on each rig share a USB hub and get firmware updates at the same moment. A colleague models their shared failures with $\\beta=2\\%$, taken from a plant whose paired sensors have separate power and staggered updates. What is the best next step?",
+      "explanation": "The shared fraction depends on what the channels actually have in common. The plant had two defenses your rigs lack, so its 2% is likely optimistic here. Scoring your own separation and update practice gives a defensible starting value. Setting it to zero needs evidence of independence, and more single-camera hours say nothing about simultaneous losses.",
+      "sourceRefs": [
+        "SRT3 §16.4",
+        "/chapter/16#borrowed-numbers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep 2%, since a measured value is better than a judgment"
+        },
+        {
+          "id": "b",
+          "text": "Use zero until the log contains a simultaneous camera loss"
+        },
+        {
+          "id": "c",
+          "text": "Collect more single-camera failures to refine the 2% figure"
+        },
+        {
+          "id": "d",
+          "text": "Reassess it against the shared hub and simultaneous updates"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c16-two-sources",
+      "concept": "Choosing a source",
+      "difficulty": "foundation",
+      "prompt": "You need a rate for one failure mode, a connector working loose. Source A has 70 events on an older connector with a different latch. Source B has 5 events on your exact connector under your duty, with hours recorded. What belongs in the dossier?",
+      "explanation": "The latch is what holds the connector, so a changed latch undercuts Source A for this mode. Source B matches the item, mode and duty, and its small count shows up honestly as a wide interval. Pooling would let 70 less relevant events set the answer. If the mode were contact corrosion on an unchanged plating, Source A could deserve more weight.",
+      "sourceRefs": [
+        "SRT3 §16.6",
+        "/chapter/16#dossier"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Source A as the main value, since 70 events give a tighter interval"
+        },
+        {
+          "id": "b",
+          "text": "Source B as the main value, with a wide interval and A as a sensitivity case"
+        },
+        {
+          "id": "c",
+          "text": "The two pooled, since 75 events use all of the available evidence"
+        },
+        {
+          "id": "d",
+          "text": "Neither source, since they disagree about what the connector is"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c16-needed-fields",
+      "concept": "Building a rate",
+      "difficulty": "foundation",
+      "prompt": "You want encoder dropouts per thousand powered hours, split by manufacturing lot. Select every record the calculation needs.",
+      "explanation": "The numerator needs a rule for distinct events, and the denominator needs powered hours from every arm in the lot, healthy ones included. Lot labels at the serial level connect the two. The price of an encoder matters for a purchase decision later and has no place in the rate.",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#exposure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Lot and powered hours for arms that never had a dropout"
+        },
+        {
+          "id": "b",
+          "text": "A rule for when repeated messages count as one dropout"
+        },
+        {
+          "id": "c",
+          "text": "The purchase price of a replacement encoder in each lot"
+        },
+        {
+          "id": "d",
+          "text": "The serial number of the arm behind each dropout"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c16-two-floors",
+      "concept": "Pooling unlike groups",
+      "difficulty": "exam",
+      "prompt": "Floor 1 has 3 cable failures in 1,500 hours. Floor 2 has 27 in 1,500 hours with heavier cameras and a deeper reach. Someone reports a fleet rate of 10 per thousand hours with a 90% interval of roughly 7 to 14. Select every sound conclusion.",
+      "explanation": "The floors run at 2 and 18 per thousand hours, so 10 describes neither. The narrow interval reflects 30 events under an assumed common rate and leaves out the difference between floors. A new floor could resemble either, so its forecast needs that spread. Payload and reach are recorded candidates for explaining the gap, though the comparison alone does not prove which one matters.",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#pooled-average"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The pooled interval covers the difference between the two floors"
+        },
+        {
+          "id": "b",
+          "text": "A third floor with an unknown task needs a wider range than 7 to 14"
+        },
+        {
+          "id": "c",
+          "text": "The rate should be modeled or reported by payload and reach"
+        },
+        {
+          "id": "d",
+          "text": "Heavier cameras are now proven to cause the higher rate"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "c16-good-validity",
+      "concept": "Auditing a dossier entry",
+      "difficulty": "challenge",
+      "prompt": "A dossier entry reads \"Wrist encoder, 0.9 failures per 1,000 h, source is our maintenance log, good validity.\" Select every missing item that could change how the number should be used.",
+      "explanation": "Critical and drifting failures have different consequences, so the mode decides which model the rate can feed. A redesigned encoder may no longer match the population. Glitches cleared by a restart would raise the true count of interruptions. Rounding to 0.90 changes the look of the entry and adds no evidence.",
+      "sourceRefs": [
+        "SRT3 §16.6",
+        "/chapter/16#dossier"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether it counts loss of signal, drift out of tolerance or both"
+        },
+        {
+          "id": "b",
+          "text": "Whether dropouts cleared by a restart were left out of the log"
+        },
+        {
+          "id": "c",
+          "text": "Whether the value should be shown as 0.90 to match other entries"
+        },
+        {
+          "id": "d",
+          "text": "Whether the encoder was redesigned after those hours were logged"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c16-switch-fault",
+      "concept": "Fleet availability",
+      "difficulty": "foundation",
+      "prompt": "One network switch fault stops three stations for 14, 14 and 20 minutes. The third needed recalibration. Five stations were each scheduled for 480 minutes and had no other loss. What was availability across all five? Enter a percentage from 0 to 100.",
+      "explanation": "Station-minutes add across stations, so the loss is $14+14+20=48$ of $5\\times480=2{,}400$. Availability is $1-48/2400=98.0\\%$. Charging 20 minutes once because there was one fault would give 99.2% and erase two stations' losses.",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#count-events"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 98,
+      "answerLabel": "percent",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c16-reaching-rate",
+      "concept": "Events over exposure",
+      "difficulty": "exam",
+      "prompt": "Four stations each run fifteen 8-hour shifts. Their arms are powered for 75% of scheduled time. The log holds nine dropout tickets, and two of them repeat incidents that already have a ticket. What is the dropout rate per 1,000 powered hours?",
+      "explanation": "There are $9-2=7$ distinct incidents. Powered exposure is $4\\times15\\times8\\times0.75=360$ hours. The rate is $7/360\\times1000=19.4$. Using scheduled hours gives 14.6, a valid number with a different unit, and keeping the duplicates gives 25.",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#exposure"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 19.444,
+      "answerLabel": "per 1,000 powered h",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c16-board-forecast",
+      "concept": "Parts stress and parts count",
+      "difficulty": "exam",
+      "prompt": "A joint board stops if either of its two motor drivers or its encoder chip fails. Each driver has a base rate of 1.5 per million hours, a quality factor of 2 and an environment factor of 3. The encoder chip is already predicted at 4 per million hours for this use. With independent constant rates, what is the predicted board rate per million hours?",
+      "explanation": "Each driver comes to $1.5\\times2\\times3=9$. All three parts are needed, so their rates add to $9+9+4=22$ per million hours. The factors apply once to each driver. The encoder chip figure already includes its adjustment.",
+      "sourceRefs": [
+        "SRT3 §16.3",
+        "/chapter/16#borrowed-numbers"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 22,
+      "answerLabel": "per million h",
+      "tolerance": 0.05
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c16-power-dip",
+      "scenario": "Two dark stations at 11:02",
+      "setup": "Rigs 08 and 09 stop at 11:02 and both tickets say \"motor failure.\" Rig 08 passes its reference motion at 11:10. Rig 09 needs a new camera registration and passes at 11:32. The tickets carry no measurements. A request for two motors is already open.",
+      "concept": "Counting a shared incident",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#count-events"
+      ],
+      "parts": [
+        {
+          "id": "c16-dip-minutes",
+          "concept": "Station-minutes",
+          "difficulty": "foundation",
+          "prompt": "How many station-minutes were lost across the two rigs?",
+          "explanation": "Rig 08 lost 8 minutes and Rig 09 lost 30, so the total is 38. A shared cause would reduce the incident count to one and would leave these minutes unchanged. Using the 30-minute span once ignores the first station's loss.",
+          "sourceRefs": [
+            "SRT3 §16.5",
+            "/chapter/16#count-events"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 38,
+          "answerLabel": "station-minutes",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c16-dip-evidence",
+          "concept": "Evidence for a shared cause",
+          "difficulty": "challenge",
+          "prompt": "Before spending on motors, you ask for more records. Select every finding that would favor investigating the shared supply first.",
+          "explanation": "A sag just before both stops gives a common cause the right timing, and motors that pass under load weaken the competing story. Two tickets using the same words may come from two people seeing the same symptom. Matching purchase dates could hint at a shared lot, which is a motor explanation and points away from the supply.",
+          "sourceRefs": [
+            "SRT3 §16.4",
+            "/chapter/16#borrowed-numbers"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Supply voltage to both controllers sagged just before they stopped"
+            },
+            {
+              "id": "b",
+              "text": "Both motors meet specification in a loaded bench test"
+            },
+            {
+              "id": "c",
+              "text": "Both operators independently chose the words \"motor failure\""
+            },
+            {
+              "id": "d",
+              "text": "Both motors were bought on the same day from one supplier"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c16-warehouse-rate",
+      "scenario": "A rate from someone else's floor",
+      "setup": "A warehouse fleet reports 12 connector failures in 60,000 powered hours at 100 wrist reversals per hour. Your rigs have 3 failures in 2,000 powered hours at 500 reversals per hour. The connector and the failure definition are the same. Failure analysis blames bending at the wrist.",
+      "concept": "Exposure clocks and transfer",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §16.5",
+        "/chapter/16#exposure"
+      ],
+      "parts": [
+        {
+          "id": "c16-reversal-rate",
+          "concept": "Choosing the exposure clock",
+          "difficulty": "exam",
+          "prompt": "What is your rigs' failure rate per million wrist reversals?",
+          "explanation": "Your exposure is $2{,}000\\times500=1{,}000{,}000$ reversals, so the rate is 3 per million. Per powered hour it is 1.5 per thousand, a number that would shift whenever the task speeds up or slows down.",
+          "sourceRefs": [
+            "SRT3 §16.5",
+            "/chapter/16#exposure"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 3,
+          "answerLabel": "per million reversals",
+          "tolerance": 0.01
+        },
+        {
+          "id": "c16-reversal-verdict",
+          "concept": "Interpreting a borrowed rate",
+          "difficulty": "challenge",
+          "prompt": "Per powered hour, your rate is 7.5 times the warehouse rate. Per wrist reversal, it is 1.5 times. What should the report say about your connectors?",
+          "explanation": "Bending is the blamed mechanism, so reversals are the relevant clock, and most of the gap disappears on it. With three events, a leftover factor of 1.5 is well within counting noise. The hourly ratio is real and still useful for planning spares. It reflects a busier wrist, and it gives no sign of a worse batch.",
+          "sourceRefs": [
+            "SRT3 §16.5",
+            "/chapter/16#pooled-average"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Our batch looks defective, since it fails 7.5 times as often per hour"
+            },
+            {
+              "id": "b",
+              "text": "Our rate is proven to be 1.5 times worse, so the duty must differ further"
+            },
+            {
+              "id": "c",
+              "text": "More bending explains most of the gap, and three events cannot settle the rest"
+            },
+            {
+              "id": "d",
+              "text": "The warehouse data are unusable, since the hourly rates disagree so strongly"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c16-one-project",
+      "scenario": "One project before the delivery",
+      "setup": "You can fund one project for the next window. Project R reroutes cables and prevents 60% of an expected 10 cable stops lasting 20 minutes each. Project S reserves an arm that cuts a 480-minute joint outage to 30 minutes. At most one joint outage can occur. The projects cost the same, S does nothing for cable stops, and you rank by expected station-minutes saved.",
+      "concept": "Sensitivity of a decision",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §16.6",
+        "/chapter/16#last-shift"
+      ],
+      "parts": [
+        {
+          "id": "c16-project-flip",
+          "concept": "Break-even probability",
+          "difficulty": "exam",
+          "prompt": "At what probability of a joint outage do the two projects save the same expected time? Enter a percentage from 0 to 100.",
+          "explanation": "Project R saves $0.60\\times10\\times20=120$ minutes. Project S saves $480-30=450$ minutes when an outage happens. They tie at $120/450=26.7\\%$. Dividing by 480 forgets the 30 minutes that S still loses.",
+          "sourceRefs": [
+            "SRT3 §16.6",
+            "/chapter/16#last-shift"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 26.667,
+          "answerLabel": "percent",
+          "tolerance": 0.15
+        },
+        {
+          "id": "c16-project-choice",
+          "concept": "Deciding under a range",
+          "difficulty": "challenge",
+          "prompt": "The last window had one joint outage. Records now show that the failed joint came from a batch whose other units have all been removed. Reviewers put next window's outage chance between 5% and 15%, so S would save between 22.5 and 67.5 minutes in expectation. What should you recommend?",
+          "explanation": "R saves $0.60\\times10\\times20=120$ minutes, more than S at either end of the range, so the exact probability is no longer needed. Last window's outage came from a population that has left the floor. Splitting the difference between history and review would bring back that retired evidence. S would win if the aim were to cap the worst single outage, a different objective from the one stated.",
+          "sourceRefs": [
+            "SRT3 §16.6",
+            "/chapter/16#last-shift"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Fund R, since the ranking holds across the whole reviewed range"
+            },
+            {
+              "id": "b",
+              "text": "Fund S, since one outage last window outweighs a judged range"
+            },
+            {
+              "id": "c",
+              "text": "Fund S, since a 450-minute saving is larger than 120 minutes"
+            },
+            {
+              "id": "d",
+              "text": "Fund neither, since a range from 5% to 15% is too wide to rank"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    }
+  ]
+}

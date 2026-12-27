@@ -1,0 +1,522 @@
+{
+  "lectureId": "chapter-11",
+  "questions": [
+    {
+      "id": "c11-next-event",
+      "concept": "Choosing a state",
+      "difficulty": "foundation",
+      "prompt": "A model labels a floor “one arm down”. Sometimes that arm is on the bench and usually returns within 6 hours. Sometimes it waits 9 days for a part. What should change first?",
+      "explanation": "The two situations have the same count and very different futures, so the count alone cannot predict the next event. Averaging hides exactly that difference. A longer simulation of a poor state estimates the wrong model more precisely.",
+      "sourceRefs": [
+        "SRT3 §11.1",
+        "/chapter/11#smallest-state"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Average the two return times into one repair rate"
+        },
+        {
+          "id": "b",
+          "text": "Split the state by repair stage and give each its own exits"
+        },
+        {
+          "id": "c",
+          "text": "Add a second technician to the state with one arm down"
+        },
+        {
+          "id": "d",
+          "text": "Lengthen the simulation until the average return time settles"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c11-third-pair",
+      "concept": "When capacity can work",
+      "difficulty": "foundation",
+      "prompt": "Two stations share one cold spare, for three identical arms in total. Two technicians each repair one arm at a time. In which situation could a third technician raise the total repair rate?",
+      "explanation": "Two technicians already cover one or two repair jobs. A third has a job only when three arms are down. If jobs could be shared by several people, the repair rate would follow a different rule.",
+      "sourceRefs": [
+        "SRT3 §11.2",
+        "/chapter/11#smallest-state"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Whenever at least one arm is under repair"
+        },
+        {
+          "id": "b",
+          "text": "Whenever exactly two arms are down"
+        },
+        {
+          "id": "c",
+          "text": "Only when all three arms are down"
+        },
+        {
+          "id": "d",
+          "text": "Only when both stations are running"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c11-fresh-monday",
+      "concept": "Finite horizon",
+      "difficulty": "exam",
+      "prompt": "A station’s long-run readiness is 88%, and its probabilities take about 40 hours to settle. Every Monday it starts with a verified healthy arm and works one 10-hour shift. Which estimate should plan Monday’s output?",
+      "explanation": "The shift ends well before the start is forgotten. A healthy start makes the shift average higher than 88%. Survival without failure answers a stricter question, and the hour-10 value is lower than the average over the shift in this simple up/down model.",
+      "sourceRefs": [
+        "SRT3 §11.9",
+        "/chapter/11#before-equilibrium"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The 88% long-run value, because failures and repairs are both included"
+        },
+        {
+          "id": "b",
+          "text": "The probability of finishing Monday without any failure"
+        },
+        {
+          "id": "c",
+          "text": "The readiness exactly at hour 10, applied to the whole shift"
+        },
+        {
+          "id": "d",
+          "text": "The expected ready fraction over 10 hours, starting healthy"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c11-shared-ceiling",
+      "concept": "Common shocks",
+      "difficulty": "challenge",
+      "prompt": "Either of two recorders can preserve a run. A shared power event kills both, once every 5,000 hours on average. Mean time to losing both is 4,700 hours. Which upgrade could plausibly push that mean to 9,000 hours?",
+      "explanation": "While the shared event stays, the mean cannot exceed 5,000 hours however good the recorders or repairs become. Isolation attacks that ceiling. It still has to be checked for other shared paths such as firmware.",
+      "sourceRefs": [
+        "SRT3 §11.6",
+        "/chapter/11#first-outage"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Cut individual recorder repair from 6 hours to 1"
+        },
+        {
+          "id": "b",
+          "text": "Halve each recorder’s independent failure rate"
+        },
+        {
+          "id": "c",
+          "text": "Put the recorders on isolated power supplies"
+        },
+        {
+          "id": "d",
+          "text": "Restart both recorders after each completed run"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c11-curing",
+      "concept": "Elapsed time",
+      "difficulty": "exam",
+      "prompt": "A bonded joint must cure for exactly 12 hours. It has been curing for 11. A model with one exponential repair stage of mean 12 hours is asked for the expected time left. What does it say, and what is missing?",
+      "explanation": "An exponential stay forgets its age, so its expected remainder is always 12 hours. Carrying the elapsed time gives 1 hour. Although about 63% of exponential stays end before the mean, that fact does not describe a job still open at hour 11.",
+      "sourceRefs": [
+        "SRT3 §11.12",
+        "/chapter/11#memory-and-calendars"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "12 hours, because the model has no elapsed cure clock"
+        },
+        {
+          "id": "b",
+          "text": "1 hour, because the model subtracts time already spent"
+        },
+        {
+          "id": "c",
+          "text": "6 hours, because the model averages early and late jobs"
+        },
+        {
+          "id": "d",
+          "text": "0 hours, because most exponential repairs end before their mean"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c11-warm-up",
+      "concept": "Simulation question",
+      "difficulty": "exam",
+      "prompt": "A new floor opens with every arm healthy. A simulation of its first 14 days discards the first 10 days as warm-up. The team wants the expected number of lost station-hours during those 14 days. What should they do?",
+      "explanation": "Launch losses include the healthy start and the way a repair queue builds. Removing that transient changes the question. The other three procedures aim at long-run behavior, which a two-week launch may never reach.",
+      "sourceRefs": [
+        "SRT3 §11.13",
+        "/chapter/11#memory-and-calendars"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep all 14 days and repeat the launch with many random histories"
+        },
+        {
+          "id": "b",
+          "text": "Discard 10 days and scale the remaining loss up to 14 days"
+        },
+        {
+          "id": "c",
+          "text": "Run one history for several years and report its daily average"
+        },
+        {
+          "id": "d",
+          "text": "Start every history from the long-run state probabilities"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c11-steady-truths",
+      "concept": "Meaning of steady state",
+      "difficulty": "exam",
+      "prompt": "An irreducible floor model with constant rates has reached its steady state. Select every statement that must hold.",
+      "explanation": "Probabilities settle while individual arms keep failing and returning. Balanced flow, the frequency–duration identity and independence from the start all follow. They would need care if some failed state were absorbing.",
+      "sourceRefs": [
+        "SRT3 §11.3",
+        "/chapter/11#long-run-balance"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Arms have stopped moving between working and failed"
+        },
+        {
+          "id": "b",
+          "text": "The rate of entering each state equals the rate of leaving it"
+        },
+        {
+          "id": "c",
+          "text": "A state’s share equals its visit frequency times mean stay"
+        },
+        {
+          "id": "d",
+          "text": "The long-run shares are the same for any starting state"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c11-merge",
+      "concept": "Lumping states",
+      "difficulty": "exam",
+      "prompt": "Arms A and B normally follow the same rates. You want to merge “only A down” with “only B down”. Select every fact that would force you to keep them separate.",
+      "explanation": "States can be merged when their future rates match. A different failure or repair rate breaks that symmetry. A label or shared receipt alone changes no rate. A shared purchase could motivate a common-cause model, which would still treat the arms symmetrically.",
+      "sourceRefs": [
+        "SRT3 §11.2",
+        "/chapter/11#smallest-state"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A carries a heavier tool and fails more often than B"
+        },
+        {
+          "id": "b",
+          "text": "A and B have different serial numbers on their labels"
+        },
+        {
+          "id": "c",
+          "text": "B takes three times as long to repair as A"
+        },
+        {
+          "id": "d",
+          "text": "A and B were purchased on the same delivery order"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c11-no-return",
+      "concept": "Nonreturning units",
+      "difficulty": "challenge",
+      "prompt": "One station has been dark since day 6. Its failed arms cannot be repaired, the shelf is empty and a replacement is due on day 18. Select every action that can shorten this outage.",
+      "explanation": "Only an arrival of a usable arm can end the outage. Extra labor has no repairable job. Changing a rate in the model changes the forecast while the actual shelf stays empty.",
+      "sourceRefs": [
+        "SRT3 §11.13",
+        "/chapter/11#memory-and-calendars"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Hire a second technician for the repair bench"
+        },
+        {
+          "id": "b",
+          "text": "Borrow a validated compatible arm on day 8"
+        },
+        {
+          "id": "c",
+          "text": "Halve the mean repair time entered in the model"
+        },
+        {
+          "id": "d",
+          "text": "Move the replacement delivery to day 12"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c11-race",
+      "concept": "Competing events",
+      "difficulty": "foundation",
+      "prompt": "One arm is under repair and another is active. The repair finishes at rate 0.09 per hour. The active arm fails at rate 0.03 per hour. Both times are independent and exponential. What percentage of the time does the repair finish first?",
+      "explanation": "The repair’s share of the total rate is $0.09/(0.09+0.03)=0.75$. The next event of either kind arrives after 8.33 hours on average.",
+      "sourceRefs": [
+        "SRT3 §11.2",
+        "/chapter/11#smallest-state"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 75,
+      "answerLabel": "percent",
+      "tolerance": 0.01
+    },
+    {
+      "id": "c11-visits",
+      "concept": "Frequency and duration",
+      "difficulty": "exam",
+      "prompt": "In the long run a fleet spends 6% of its time below full capacity. Each such episode lasts 4 hours on average. How many episodes should you expect per 1,000 hours?",
+      "explanation": "Below-capacity time is $0.06\\times1{,}000=60$ hours. Dividing by 4 hours per episode gives 15. The same 6% could also be one 60-hour episode, which is why the percentage alone is thin.",
+      "sourceRefs": [
+        "SRT3 §11.3",
+        "/chapter/11#long-run-balance"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 15,
+      "answerLabel": "episodes",
+      "tolerance": 0.01
+    },
+    {
+      "id": "c11-two-lives",
+      "concept": "Time to first outage",
+      "difficulty": "challenge",
+      "prompt": "One station has one cold spare and one technician. Active arms fail at 0.01 per hour, repairs finish at 0.04 per hour, and swaps always work instantly. Starting with both arms healthy, what is the mean time until no arm works?",
+      "explanation": "The mean is $2/\\lambda+\\mu/\\lambda^2=200+0.04/0.0001=600$ hours. Without repairs it would be two lives in a row, or 200 hours. Restarting after the outage would call for an availability calculation instead.",
+      "sourceRefs": [
+        "SRT3 §11.7",
+        "/chapter/11#first-outage"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 600,
+      "answerLabel": "hours",
+      "tolerance": 0.1
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c11-two-clients",
+      "scenario": "Two clients, one floor",
+      "setup": "Two stations share one spare. The long-run probabilities of having 0, 1, 2 and 3 arms down are 0.50, 0.30, 0.15 and 0.05. Swaps are instant.",
+      "concept": "Choosing the service measure",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §11.4",
+        "/chapter/11#long-run-balance"
+      ],
+      "parts": [
+        {
+          "id": "c11-solo",
+          "concept": "Average station readiness",
+          "difficulty": "exam",
+          "prompt": "The first client buys solo station-hours. What percentage of scheduled station-hours is ready in the long run?",
+          "explanation": "With 0 or 1 arm down, both stations run. With 2 down, one runs. With 3 down, none do. The average is $0.80+0.15\\times0.5=0.875$.",
+          "sourceRefs": [
+            "SRT3 §11.3",
+            "/chapter/11#long-run-balance"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 87.5,
+          "answerLabel": "percent",
+          "tolerance": 0.01
+        },
+        {
+          "id": "c11-paired",
+          "concept": "Full-capacity service",
+          "difficulty": "exam",
+          "prompt": "The second client’s demonstrations need both stations at once. Two upgrades cost the same. A gives 93% average station readiness and both stations ready 84% of the time. B gives 91% and 88%. Which should this client’s work favor?",
+          "explanation": "Paired work happens only when both stations run, so 88% beats 84%. A wins for solo work. The ranking changed because the service changed, with the same floor and the same upgrades.",
+          "sourceRefs": [
+            "SRT3 §11.3",
+            "/chapter/11#long-run-balance"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "A, because it produces more ready station-hours overall"
+            },
+            {
+              "id": "b",
+              "text": "A, because average readiness already includes paired time"
+            },
+            {
+              "id": "c",
+              "text": "B, because both stations are ready for more of the time"
+            },
+            {
+              "id": "d",
+              "text": "B, because a higher average would mean fewer repairs"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c11-refusal",
+      "scenario": "The spare that sometimes refuses",
+      "setup": "An active arm fails at 0.01 per hour. A cold spare is on the shelf. At each failure, activation is rejected with probability 0.20 and the station goes dark at once. Otherwise the spare takes over instantly.",
+      "concept": "Imperfect switching",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §11.7",
+        "/chapter/11#first-outage"
+      ],
+      "parts": [
+        {
+          "id": "c11-direct",
+          "concept": "A direct path to outage",
+          "difficulty": "exam",
+          "prompt": "From the state with both arms healthy, how many direct jumps to “dark” are expected per 1,000 hours spent in that state?",
+          "explanation": "The direct rate is $0.20\\times0.01=0.002$ per hour, or 2 per 1,000 hours in the healthy state. Hours spent in other states do not count toward this exposure.",
+          "sourceRefs": [
+            "SRT3 §11.7",
+            "/chapter/11#first-outage"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 2,
+          "answerLabel": "jumps",
+          "tolerance": 0.001
+        },
+        {
+          "id": "c11-which-lever",
+          "concept": "Which lever reaches the path",
+          "difficulty": "challenge",
+          "prompt": "The bench cuts mean repair time in half and changes nothing else. Select every correct statement.",
+          "explanation": "Faster repair helps after a successful handover, when the bench races the active spare. The direct path fires at the first failure, before the bench has a job. Activation logs, including compatibility and calibration failures, measure that probability.",
+          "sourceRefs": [
+            "SRT3 §11.7",
+            "/chapter/11#first-outage"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The chance that activation is rejected stays at 20%"
+            },
+            {
+              "id": "b",
+              "text": "A repair is more likely to finish before the active spare fails"
+            },
+            {
+              "id": "c",
+              "text": "The direct rate from both healthy to dark falls by half"
+            },
+            {
+              "id": "d",
+              "text": "Logged activation attempts are the evidence needed for the 20%"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c11-scrap",
+      "scenario": "Fifteen days to the truck",
+      "setup": "Two stations and one validated spare start healthy. Failed arms are scrap. Failures occur at the start of days 3, 7 and 12. Swaps are instant. Two new arms arrive together at the start of day 15 and none fail afterward. The replay ends at the start of day 20.",
+      "concept": "Dated failures and deliveries",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §11.13",
+        "/chapter/11#memory-and-calendars"
+      ],
+      "parts": [
+        {
+          "id": "c11-lost-days",
+          "concept": "Lost station-days",
+          "difficulty": "exam",
+          "prompt": "How many station-days are lost in the replay?",
+          "explanation": "The spare covers day 3. One station is dark from day 7 to 15, costing 8 days. The second is also dark from day 12 to 15, costing 3. The delivery restores both, for a total of 11.",
+          "sourceRefs": [
+            "SRT3 §11.13",
+            "/chapter/11#memory-and-calendars"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 11,
+          "answerLabel": "station-days",
+          "tolerance": 0.001
+        },
+        {
+          "id": "c11-split-truck",
+          "concept": "Changing one date",
+          "difficulty": "challenge",
+          "prompt": "A supplier offers to send one of the two arms on day 10 and the other on day 15. The failure dates stay fixed. What does this change?",
+          "explanation": "One station is now dark from day 7 to 10. The day 12 failure darkens one station until day 15. The loss is $3+3=6$, a saving of 5. In a real floor the early arm would also age, so the later failure dates might change.",
+          "sourceRefs": [
+            "SRT3 §11.13",
+            "/chapter/11#memory-and-calendars"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Nothing, because two arms still arrive by day 15"
+            },
+            {
+              "id": "b",
+              "text": "It saves 3 station-days, since the day 12 failure is covered"
+            },
+            {
+              "id": "c",
+              "text": "It saves 5 station-days, leaving 6 lost"
+            },
+            {
+              "id": "d",
+              "text": "It saves 8 station-days, leaving 3 lost"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    }
+  ]
+}

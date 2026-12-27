@@ -1,0 +1,519 @@
+{
+  "lectureId": "chapter-06",
+  "questions": [
+    {
+      "id": "c06-green-tag",
+      "concept": "Spare readiness",
+      "difficulty": "foundation",
+      "prompt": "An arm finishes 92% of missions. Its shelf spare powers on in 95% of tests, but the host rejects the spare's firmware every time. Nobody can reflash it during a mission. What mission success should the planner use today?",
+      "explanation": "Readiness covers every condition needed for use, so it is zero until the firmware is accepted. The 99.6% figure, $1-0.08\\times0.05$, would be right for a compatible spare with a perfect instant transfer. Multiplying 0.92 by 0.95 treats the spare as a required part.",
+      "sourceRefs": [
+        "SRT3 §6.4",
+        "/chapter/06#standby-branches"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "About 99.6%, because both units must fail to lose the mission"
+        },
+        {
+          "id": "b",
+          "text": "About 92%, because the spare cannot be used when it is called"
+        },
+        {
+          "id": "c",
+          "text": "About 95%, because the spare powers on that often"
+        },
+        {
+          "id": "d",
+          "text": "About 87.4%, because both units must work"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c06-weaker-factor",
+      "concept": "Where to improve a standby",
+      "difficulty": "exam",
+      "prompt": "A station's main camera finishes 95% of missions. The spare is ready 90% of the time it is called, and transfer works 60% of the time when the spare is ready. Four upgrades cost the same. Which adds the most mission success? The mission tolerates pauses up to 5 min.",
+      "explanation": "Today success is $0.95+0.05\\times0.9\\times0.6=0.977$. Better transfer gives 0.986. Better readiness gives 0.980 and the better main gives 0.9816. The faster swap changes nothing because 4 min already fits the pause limit. If transfer were already near 100%, readiness or the main unit would move up the list.",
+      "sourceRefs": [
+        "SRT3 §6.4",
+        "/chapter/06#standby-branches"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise readiness from 90% to 100%"
+        },
+        {
+          "id": "b",
+          "text": "Raise main success from 95% to 96%"
+        },
+        {
+          "id": "c",
+          "text": "Cut the swap from 4 min to 2 min, with the same odds"
+        },
+        {
+          "id": "d",
+          "text": "Raise transfer success from 60% to 80%"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c06-live-feed",
+      "concept": "Continuity and recovery",
+      "difficulty": "foundation",
+      "prompt": "A 30 min take is discarded if the wrist view disappears for even a second. Camera failures cause most losses. Which purchase can save a take that is already running?",
+      "explanation": "Only a channel that is already live leaves no gap. Faster swaps and deeper stock restore the station for later takes, which may be worth more overall. They cannot repair a hole in this one. If the task could absorb a 3 min pause, the second technician would become a real candidate.",
+      "sourceRefs": [
+        "SRT3 §6.4",
+        "/chapter/06#take-or-shift"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A second wrist camera that records in parallel for the whole take"
+        },
+        {
+          "id": "b",
+          "text": "A tested camera on the shelf, with a 6 min swap"
+        },
+        {
+          "id": "c",
+          "text": "A second technician, who cuts that swap to 3 min"
+        },
+        {
+          "id": "d",
+          "text": "Three extra shelf cameras, so stock never runs out"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c06-same-ninety-six",
+      "concept": "Availability and outage length",
+      "difficulty": "exam",
+      "prompt": "Two rigs each have 96% long-run availability. Rig P averages 48 h up and 2 h down. Rig Q averages 4.8 h up and 12 min down. Uptimes are roughly exponential. A task needs 4 h without a break and restarts from zero after any failure. Which rig fits?",
+      "explanation": "From a working start, P completes 4 h with probability $e^{-4/48}=92\\%$. Q manages $e^{-4/4.8}=43\\%$. Availability gives both the same ready time and hides how often work is interrupted. For 5 min tasks that restart cheaply, the two rigs would be close to equal.",
+      "sourceRefs": [
+        "SRT3 §6.5",
+        "/chapter/06#long-run-ready"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Either rig, because equal availability gives equal output"
+        },
+        {
+          "id": "b",
+          "text": "Rig Q, because a 12 min outage barely dents a shift"
+        },
+        {
+          "id": "c",
+          "text": "Rig P, because it breaks a 4 h run far less often"
+        },
+        {
+          "id": "d",
+          "text": "Rig Q, because its repairs show better maintainability"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c06-three-views",
+      "concept": "Cut sets and priorities",
+      "difficulty": "foundation",
+      "prompt": "Any one of three camera views is enough. All three pass through one hub. The hub is unavailable 2% of the time and each camera 4%, independently. Which change most reduces the time with no view?",
+      "explanation": "The hub alone contributes 2%. Losing all three cameras contributes $0.04^3=0.0064\\%$. Halving the hub removes about one percentage point, while perfect cameras would remove less than a hundredth of one. Counting failures favors the cameras and ignores that two others cover each loss. A second independent hub path would reopen the comparison.",
+      "sourceRefs": [
+        "SRT3 §6.7",
+        "/chapter/06#cut-sets"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a fourth camera on the hub"
+        },
+        {
+          "id": "b",
+          "text": "Halve the unavailability of the hub"
+        },
+        {
+          "id": "c",
+          "text": "Halve the unavailability of every camera"
+        },
+        {
+          "id": "d",
+          "text": "Replace the camera that has failed most often"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c06-majority-vote",
+      "concept": "Mission length and redundancy",
+      "difficulty": "challenge",
+      "prompt": "A 2-out-of-3 camera set has a mean time to failure of 83 h. One such camera has 100 h. Hazards are constant and failures independent. The set is inspected and restored to three working cameras before every 10 h mission. A manager proposes using one camera because its mean life is longer. What is best for the mission?",
+      "explanation": "One camera survives 10 h with probability $e^{-0.1}=90.5\\%$. The set survives with probability $3e^{-0.2}-2e^{-0.3}=97.5\\%$. The mean is pulled down by long unattended runs, which this policy never makes. For missions beyond about 69 h without restoration, one camera would win. Three units do produce more repair work, which is a separate cost.",
+      "sourceRefs": [
+        "SRT3 §6.3",
+        "/chapter/06#success-paths"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Use one camera, because 100 h exceeds 83 h"
+        },
+        {
+          "id": "b",
+          "text": "Use one camera, because three units fail three times as often"
+        },
+        {
+          "id": "c",
+          "text": "Either design, because both means far exceed 10 h"
+        },
+        {
+          "id": "d",
+          "text": "Keep the set, because it survives 10 h more often"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c06-crew-of-one",
+      "concept": "Independence in repair",
+      "difficulty": "exam",
+      "prompt": "A station works if either of two arms works. A planner squares one arm's unavailability to get the station's. Select every fact that undermines that calculation.",
+      "explanation": "The square needs the two arms to fail and be repaired independently. A shared technician links their downtimes. Load transfer raises the survivor's hazard at the worst moment. A shared update can disable both together. Separate power and hosts remove possible links, so that fact supports the calculation.",
+      "sourceRefs": [
+        "SRT3 §6.6",
+        "/chapter/06#long-run-ready"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "One technician repairs both arms, so a second failure waits"
+        },
+        {
+          "id": "b",
+          "text": "The arms run on separate power supplies and separate hosts"
+        },
+        {
+          "id": "c",
+          "text": "When one arm is down, the other takes a double workload"
+        },
+        {
+          "id": "d",
+          "text": "Both arms get the same firmware update on the same night"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c06-build-simulator",
+      "concept": "Choosing simulation",
+      "difficulty": "exam",
+      "prompt": "Building a next-event simulation takes a week. Select every question that calls for one more than for a one-line calculation.",
+      "explanation": "Dates, queues, working hours, ages and allocation rules make what happens next depend on the state of the whole fleet. A simulator can follow that history. The branch question is a product and a sum. Long-run readiness of one arm in independent cycles is $\\text{MUT}/(\\text{MUT}+\\text{MDT})$ for any duration shapes with finite means.",
+      "sourceRefs": [
+        "SRT3 §6.10",
+        "/chapter/06#trials"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Mission success from three independent branch probabilities"
+        },
+        {
+          "id": "b",
+          "text": "Station minutes lost when parts arrive on dated deliveries and one technician works days only"
+        },
+        {
+          "id": "c",
+          "text": "Long-run readiness of one arm with known mean uptime and mean downtime"
+        },
+        {
+          "id": "d",
+          "text": "Fleet output when aging arms compete for one spare under a priority rule"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c06-zero-losses",
+      "concept": "Reading a simulation",
+      "difficulty": "challenge",
+      "prompt": "A simulation runs 2,000 independent shifts and records no double outage. The team wants to report the risk as zero. Select every statement the run supports.",
+      "explanation": "Solving $(1-q)^{2000}=0.05$ gives an upper limit near 0.15%, provided the model is right. More trials lower that limit. They cannot add a failure path the model leaves out. A chance of 0.05% per shift would show no event in 2,000 shifts about 37% of the time, so zero observed does not mean impossible.",
+      "sourceRefs": [
+        "SRT3 §6.10",
+        "/chapter/06#trials"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The modeled chance per shift is probably below about 0.15%"
+        },
+        {
+          "id": "b",
+          "text": "A real double outage cannot happen in the next 2,000 shifts"
+        },
+        {
+          "id": "c",
+          "text": "If the model omits a shared power fault, more trials will still miss it"
+        },
+        {
+          "id": "d",
+          "text": "A run of 20,000 shifts could resolve a smaller modeled probability"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c06-rescue-sum",
+      "concept": "Adding success branches",
+      "difficulty": "foundation",
+      "prompt": "A main unit finishes a mission with probability 0.92. If it fails, the spare is ready with probability 0.75. If the spare is ready, transfer works with probability 0.80. Switching is instant, and \"ready\" includes lasting the rest of the mission. What is mission success? Enter a percentage from 0 to 100.",
+      "explanation": "The spare rescues $0.75\\times0.80=60\\%$ of the 8% of missions where the main fails. Success is $0.92+0.08\\times0.60=96.8\\%$. A plain parallel formula with 0.75 gives 98% and forgets that the transfer can fail.",
+      "sourceRefs": [
+        "SRT3 §6.4",
+        "/chapter/06#standby-branches"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 96.8,
+      "answerLabel": "percent",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c06-swap-minutes",
+      "concept": "Expected ready time",
+      "difficulty": "exam",
+      "prompt": "A rig fails at minute 300 of a 480 min shift. A swap takes 15 min and works with probability 0.6. If it fails, the rig stays down for the rest of the shift. How many ready minutes should you expect for the whole shift?",
+      "explanation": "The first 300 min are already banked. A working swap adds $480-315=165$ min. The expected total is $300+0.6\\times165=399$ min. Using 180 min forgets the swap time and gives 408.",
+      "sourceRefs": [
+        "SRT3 §6.5",
+        "/chapter/06#take-or-shift"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 399,
+      "answerLabel": "minutes",
+      "tolerance": 0.5
+    },
+    {
+      "id": "c06-fleet-outages",
+      "concept": "Outage frequency",
+      "difficulty": "foundation",
+      "prompt": "Twelve independent stations have each run long enough to settle into a steady pattern, with mean uptime 240 h and mean downtime 10 h. How many outages should the fleet expect in the next 500 calendar hours?",
+      "explanation": "One cycle takes $240+10=250$ h, so each station expects about two outages in 500 h. Twelve stations expect 24. The spread around that number matters when you set the stock level. Readiness of 96% alone would not reveal the count.",
+      "sourceRefs": [
+        "SRT3 §6.5",
+        "/chapter/06#long-run-ready"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 24,
+      "answerLabel": "outages",
+      "tolerance": 0.1
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c06-forty-minutes",
+      "scenario": "One failure at minute 210",
+      "setup": "A shift lasts 480 min. Takes last 40 min and run back to back from minute 0. The camera fails at minute 210, during the sixth take. A shelf swap takes 14 min and always works. At first, any pause ends the take in progress, and a new take starts as soon as the rig is ready.",
+      "concept": "Continuity and recovery",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §6.5",
+        "/chapter/06#take-or-shift"
+      ],
+      "parts": [
+        {
+          "id": "c06-forty-count",
+          "concept": "Takes after a swap",
+          "difficulty": "exam",
+          "prompt": "How many complete takes does the shift produce?",
+          "explanation": "Five takes finish by minute 200. The sixth is lost. The rig is ready at minute 224, leaving 256 min. Six more takes fit, because $256/40=6.4$. The total is 11. A failure-free shift gives 12, so this swap limits the loss to one take.",
+          "sourceRefs": [
+            "SRT3 §6.5",
+            "/chapter/06#take-or-shift"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 11,
+          "answerLabel": "takes",
+          "tolerance": 0
+        },
+        {
+          "id": "c06-forty-pause",
+          "concept": "Interruption budget",
+          "difficulty": "exam",
+          "prompt": "New recording software lets a take absorb one pause of up to 10 min. Everything else stays the same. Which further change would let the spare save the take that was running?",
+          "explanation": "An 8 min swap fits inside the 10 min budget, so this take can resume. The present 14 min swap misses it. A second spare protects against a second failure, and faster repair refills the shelf sooner. A longer mean life makes failures rarer and leaves this one just as costly.",
+          "sourceRefs": [
+            "SRT3 §6.4",
+            "/chapter/06#take-or-shift"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Put a second identical spare on the shelf"
+            },
+            {
+              "id": "b",
+              "text": "Repair the failed camera in one day, down from three"
+            },
+            {
+              "id": "c",
+              "text": "Rehearse until the whole swap takes 8 min"
+            },
+            {
+              "id": "d",
+              "text": "Raise the main camera's mean life by 20%"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c06-bracket",
+      "scenario": "The bracket nobody drew",
+      "setup": "A station loses its view if its controller is down (0.4% of the time) or if both cameras are down at once (6% each). The three items are independent. An inspection then finds that both cameras hang from one bracket. The bracket slips and blinds both views 1% of the time, independently of the other faults.",
+      "concept": "Cut sets",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §6.7",
+        "/chapter/06#cut-sets"
+      ],
+      "parts": [
+        {
+          "id": "c06-bracket-before",
+          "concept": "Combining cut sets",
+          "difficulty": "exam",
+          "prompt": "Ignore the bracket and use the original tree. What percentage of the time does the station have no view? Enter a percentage from 0 to 100.",
+          "explanation": "The camera pair contributes $0.06^2=0.36\\%$ and the controller 0.4%. Their sum is 0.76%. The exact value is $1-0.996\\times0.9964=0.759\\%$, so the approximation is ample. Adding 6% for each camera would describe a task that needs both views.",
+          "sourceRefs": [
+            "SRT3 §6.7",
+            "/chapter/06#cut-sets"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.76,
+          "answerLabel": "percent",
+          "tolerance": 0.01
+        },
+        {
+          "id": "c06-bracket-fix",
+          "concept": "A newly found single cut",
+          "difficulty": "exam",
+          "prompt": "Now include the bracket. Which single change removes the most time without a view?",
+          "explanation": "Separate brackets remove about 0.9 percentage points, even if each new bracket still slips 1% of the time, because one slip now costs one view. A third camera on the old bracket removes about 0.34 points. Halving the controller removes 0.2, and halving one camera removes 0.18. The third camera would beat those last two and still leaves the largest cut in place.",
+          "sourceRefs": [
+            "SRT3 §6.7",
+            "/chapter/06#cut-sets"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Give each camera its own independent bracket"
+            },
+            {
+              "id": "b",
+              "text": "Hang a third camera, equally reliable, on the shared bracket"
+            },
+            {
+              "id": "c",
+              "text": "Cut the controller's unavailability in half"
+            },
+            {
+              "id": "d",
+              "text": "Cut one camera's unavailability in half"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "c06-second-arm",
+      "scenario": "Two arms, then one technician",
+      "setup": "A station needs either of two arms. In long-run operation each arm is down 8% of the time. The first model assumes the arms fail independently and each has its own repair crew. Repairs do not affect the other arm.",
+      "concept": "Availability of a repairable pair",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §6.6",
+        "/chapter/06#long-run-ready"
+      ],
+      "parts": [
+        {
+          "id": "c06-pair-down",
+          "concept": "Repairable parallel pair",
+          "difficulty": "foundation",
+          "prompt": "Under the first model, what percentage of the time is the station down? Enter a percentage from 0 to 100.",
+          "explanation": "The station is down only when both arms are down, so $0.08^2=0.0064$, or 0.64%. The 8% figure belongs to one arm. A figure near 16% would describe a station that needs both.",
+          "sourceRefs": [
+            "SRT3 §6.6",
+            "/chapter/06#long-run-ready"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.64,
+          "answerLabel": "percent",
+          "tolerance": 0.005
+        },
+        {
+          "id": "c06-pair-queue",
+          "concept": "When the crew is shared",
+          "difficulty": "challenge",
+          "prompt": "The budget now covers one technician for both arms. Failure rates and hands-on repair times stay the same, and an arm waits if the technician is busy. How should the team treat the first model's station downtime?",
+          "explanation": "If the second arm fails during a repair, it now waits. Periods with both arms down last longer, so the independent model is optimistic. The size of the change depends on the failure and repair rates, and a state model or simulation can supply it. Keeping the old figure would be sensible only if joint failures never competed for the technician.",
+          "sourceRefs": [
+            "SRT3 §6.6",
+            "/chapter/06#long-run-ready"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Keep it, because the hands-on repair time is unchanged"
+            },
+            {
+              "id": "b",
+              "text": "Double it exactly, because half the crews remain"
+            },
+            {
+              "id": "c",
+              "text": "Read it as too high, because one person coordinates better"
+            },
+            {
+              "id": "d",
+              "text": "Read it as too low, and model the queue explicitly"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    }
+  ]
+}

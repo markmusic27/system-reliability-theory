@@ -1,0 +1,518 @@
+{
+  "lectureId": "chapter-10",
+  "questions": [
+    {
+      "id": "c10-weekly-count",
+      "concept": "Rate and exposure",
+      "difficulty": "foundation",
+      "prompt": "An arm averaged 2 incidents a week while it ran 40 h a week. The station then moved to 60 h a week and the arm averaged 3. The task and payload are unchanged. What does this suggest about the arm?",
+      "explanation": "Both periods give one incident per 20 operating hours. The weekly count grew because exposure grew by half. A rise on the operating-hour axis would point toward deterioration, and a few weeks of counts would still leave that uncertain.",
+      "sourceRefs": [
+        "SRT3 §10.1",
+        "/chapter/10#event-log"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "It is wearing out, because incidents rose by half"
+        },
+        {
+          "id": "b",
+          "text": "It is improving, because more use brought fewer incidents per week"
+        },
+        {
+          "id": "c",
+          "text": "Its age has been reset, because the new schedule began a new record"
+        },
+        {
+          "id": "d",
+          "text": "Its rate per hour looks unchanged, at one incident per 20 h"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c10-burst",
+      "concept": "Defining an event",
+      "difficulty": "foundation",
+      "prompt": "At 14:02 an arm's bus logs 412 errors in 9 s. A technician reseats one connector and the arm passes acceptance. Thirty operating hours later a separate connector works loose, logs 6 errors and is reseated. You are estimating how often technicians are called. How many events enter $N(t)$?",
+      "explanation": "The question is about service visits, and there were two. Counting messages would let one loose connector dominate the rate and would break the assumption that events do not pile up at one instant. Message counts could still be useful for diagnosing each fault.",
+      "sourceRefs": [
+        "SRT3 §10.1",
+        "/chapter/10#event-log"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "418, because every message records a failure of the bus"
+        },
+        {
+          "id": "b",
+          "text": "2, because two distinct faults each needed one service visit"
+        },
+        {
+          "id": "c",
+          "text": "1, because both incidents involved the same bus and arm"
+        },
+        {
+          "id": "d",
+          "text": "412, because only the first burst shows a serious fault"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c10-moved-arm",
+      "concept": "Following the serial",
+      "difficulty": "exam",
+      "prompt": "Arm 31 has three incidents at Rig 3 and is then moved to Rig 8 with the same task. Rig 3's incident chart goes flat and Rig 8's turns upward. You want to know whether Arm 31 is deteriorating. Which plot do you make?",
+      "explanation": "Deterioration belongs to the arm, so its events and its age travel with the serial. Restarting the clock treats a move as a renewal and hides the earlier three incidents. Rig-level charts would help if you suspected the station, such as a bad shelf edge at Rig 8.",
+      "sourceRefs": [
+        "SRT3 §10.1",
+        "/chapter/10#event-log"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Arm 31's incidents against its own operating hours, across both rigs"
+        },
+        {
+          "id": "b",
+          "text": "Rig 8's incidents against calendar days, starting on the day of the move"
+        },
+        {
+          "id": "c",
+          "text": "Both rigs' incidents pooled against the fleet's operating hours"
+        },
+        {
+          "id": "d",
+          "text": "Arm 31's incidents against operating hours, restarted at zero at Rig 8"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c10-small-fix",
+      "concept": "Minimal repair",
+      "difficulty": "exam",
+      "prompt": "An arm with 2,400 operating hours and a rising incident rate stops because one cooling fan failed. The fan is replaced with a similar used fan and nothing else is touched. Which is the best starting assumption for the arm's incident rate just after the repair?",
+      "explanation": "One small part among many was exchanged for one of similar age, so the arm resumes with nearly the same risk. That is minimal repair. Returning to new would fit an exchange of the entire arm. A large drop would need evidence that the fan drove most of the rising rate.",
+      "sourceRefs": [
+        "SRT3 §10.4",
+        "/chapter/10#what-resets"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "It returns to the rate of a new arm, because the fault is gone"
+        },
+        {
+          "id": "b",
+          "text": "It falls to half its earlier value, because one of its parts was serviced"
+        },
+        {
+          "id": "c",
+          "text": "It is about what it was just before the fan failed"
+        },
+        {
+          "id": "d",
+          "text": "It becomes constant from now on, because the repair broke the trend"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c10-same-mean",
+      "concept": "Variability and stock",
+      "difficulty": "challenge",
+      "prompt": "Two harness designs both last 500 h on average. Design T has a standard deviation of 100 h. Design W has 500 h. Each position starts with a new harness and must survive 3,000 h between deliveries, with every failure replaced from stock. You want 95% confidence of never running out. Which statement holds?",
+      "explanation": "The mean life sets the average count near six for both. The spread sets how bad a bad month can be. With normal and exponential lives, T needs 6 spares while W needs 10. Equal stock would be right if you only wanted to cover the average.",
+      "sourceRefs": [
+        "SRT3 §10.3",
+        "/chapter/10#renewal-counts"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Both need the same stock, because both average six failures"
+        },
+        {
+          "id": "b",
+          "text": "Design T needs more, because its failures arrive close together"
+        },
+        {
+          "id": "c",
+          "text": "Neither can be stocked for, because failure times are random"
+        },
+        {
+          "id": "d",
+          "text": "Design W needs more, because its failure count varies more"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c10-quick-return",
+      "concept": "Dependence without trend",
+      "difficulty": "challenge",
+      "prompt": "Over 3,000 h on one task, an arm's staircase of incidents is close to a straight line. Looking closer, almost every incident is followed by a second one within 3 h, then about 250 clean hours. What should you do first?",
+      "explanation": "A straight line rules out an obvious trend and says nothing about dependence. The pairs suggest that the first visit often leaves the fault in place, so diagnosis and acceptance deserve attention. A constant-rate fit would get the average right and hide the repeat visits.",
+      "sourceRefs": [
+        "SRT3 §10.6",
+        "/chapter/10#between-new-and-old"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Fit a constant-rate model, because the straight line shows no trend"
+        },
+        {
+          "id": "b",
+          "text": "Investigate why the first repair fails, because the gaps are not independent"
+        },
+        {
+          "id": "c",
+          "text": "Retire the arm, because incidents in close pairs show advanced wear"
+        },
+        {
+          "id": "d",
+          "text": "Fit a power law, because short gaps show that the rate is rising"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c10-harness-swap",
+      "concept": "What a replacement resets",
+      "difficulty": "foundation",
+      "prompt": "At 1,100 operating hours an arm gets a new wrist harness, complete with a new camera-side plug. The arm-side port, encoder and joints stay. Select every quantity that starts again from zero.",
+      "explanation": "The harness and its plug are new, so their own clocks restart. The encoder and the arm-side port were never replaced. The port has in fact gained another mating cycle. Treating the visit as a fresh start for the whole arm would hide wear in both.",
+      "sourceRefs": [
+        "SRT3 §10.3",
+        "/chapter/10#what-resets"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Wrist reversals accumulated by the installed harness"
+        },
+        {
+          "id": "b",
+          "text": "Operating hours accumulated by the wrist encoder"
+        },
+        {
+          "id": "c",
+          "text": "Mating cycles accumulated by the camera-side plug"
+        },
+        {
+          "id": "d",
+          "text": "Mating cycles accumulated by the arm-side port"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c10-model-challenge",
+      "concept": "Challenging minimal repair",
+      "difficulty": "exam",
+      "prompt": "You model one arm with a rising Poisson rate and minimal repair at every incident. The task never changes. Select every observation that would count against this model.",
+      "explanation": "Minimal repair leaves the rate unchanged, so neither a long calm after a replacement nor a burst right after a visit fits. Higher counts later in life are exactly what a rising rate predicts. Differences of one or two are ordinary Poisson scatter for small counts.",
+      "sourceRefs": [
+        "SRT3 §10.5",
+        "/chapter/10#between-new-and-old"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Incidents become much rarer for 300 h after each harness replacement"
+        },
+        {
+          "id": "b",
+          "text": "Incident counts in later 200 h windows are higher than in early ones"
+        },
+        {
+          "id": "c",
+          "text": "Second incidents cluster within an hour of a completed repair"
+        },
+        {
+          "id": "d",
+          "text": "Counts in equal windows at similar ages differ by one or two"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c10-fair-compare",
+      "concept": "Comparing two rates",
+      "difficulty": "exam",
+      "prompt": "Someone claims a new cable route reduced the incident rate. Their evidence is 8 tickets in the month before and 5 in the month after. Select everything you need before judging the claim.",
+      "explanation": "Exposure turns counts into rates. A changed merging rule could create the drop on paper, and a gentler task could create it in reality. Price matters later, when choosing whether to adopt a route that works. Even with all three, 8 against 5 leaves plenty of room for chance.",
+      "sourceRefs": [
+        "SRT3 §10.2",
+        "/chapter/10#constant-rate"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Operating hours or wrist reversals in each month"
+        },
+        {
+          "id": "b",
+          "text": "The rule used to merge repeat tickets in each month"
+        },
+        {
+          "id": "c",
+          "text": "Which tasks and payloads the arms ran in each month"
+        },
+        {
+          "id": "d",
+          "text": "The purchase price of the old and new cable routes"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "c10-zero-limit",
+      "concept": "Zero-event confidence limit",
+      "difficulty": "exam",
+      "prompt": "A new clamp logs zero failures in 400 independent operating hours. Assuming a constant rate, find the largest rate for which a clean run would still have at least a 5% chance. Give it in failures per 1,000 h.",
+      "explanation": "Solve $e^{-400\\lambda}=0.05$, so $\\lambda=\\ln(20)/400=0.00749$ per hour, or 7.49 per 1,000 h. The point estimate is zero, but this short clean run cannot exclude a rate that high at 95% confidence.",
+      "sourceRefs": [
+        "SRT3 §10.2",
+        "/chapter/10#constant-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 7.49,
+      "answerLabel": "failures per 1,000 h",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c10-split-stream",
+      "concept": "Merging and splitting streams",
+      "difficulty": "foundation",
+      "prompt": "Six independent arms each have incidents at a constant 4 per 1,000 operating hours. Each incident independently has a 15% chance of needing an arm swap. If every arm runs 500 h, how many swaps do you expect across the fleet?",
+      "explanation": "The fleet runs 6 × 500 = 3,000 arm-hours and expects 3,000 × 0.004 = 12 incidents. Fifteen percent of them gives 1.8 swaps. Swaps form a Poisson stream of their own, so seeing 0 or 4 would not be strange.",
+      "sourceRefs": [
+        "SRT3 §10.2",
+        "/chapter/10#constant-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.8,
+      "answerLabel": "swaps",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c10-power-window",
+      "concept": "Rising-rate forecast",
+      "difficulty": "foundation",
+      "prompt": "An arm under minimal repair has expected cumulative incidents $W(t)=(t/500)^2$, with $t$ in operating hours. How many incidents do you expect between 1,000 h and 1,500 h?",
+      "explanation": "Subtract the cumulative means to get $3^2-2^2=5$. The first 500 h expected only 1. Using the lifetime average of 9 incidents in 1,500 h would forecast 3 for this window and miss the rising rate.",
+      "sourceRefs": [
+        "SRT3 §10.4",
+        "/chapter/10#rising-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 5,
+      "answerLabel": "incidents",
+      "tolerance": 0.02
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c10-rack-move",
+      "scenario": "The rack looks three times worse",
+      "setup": "Arm 40 ran a counter task for 400 h at 1,200 wrist reversals per hour and had 2 harness incidents. It then ran a rack task for 200 h at 3,600 reversals per hour and had 3. Incidents are defined the same way throughout.",
+      "concept": "Choosing the clock",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §10.1",
+        "/chapter/10#event-log"
+      ],
+      "parts": [
+        {
+          "id": "c10-rack-rate",
+          "concept": "Rate per unit of use",
+          "difficulty": "foundation",
+          "prompt": "For the rack task, how many incidents occurred per 100,000 wrist reversals?",
+          "explanation": "The rack task made 200 × 3,600 = 720,000 reversals, so the rate is 3/7.2 = 0.417 per 100,000. Dividing by hours would give 15 per 1,000 h, which answers a question about a different clock.",
+          "sourceRefs": [
+            "SRT3 §10.1",
+            "/chapter/10#event-log"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.417,
+          "answerLabel": "per 100,000 reversals",
+          "tolerance": 0.005
+        },
+        {
+          "id": "c10-rack-read",
+          "concept": "Interpreting two clocks",
+          "difficulty": "exam",
+          "prompt": "Per operating hour, the rack rate is three times the counter rate. Per reversal, the two rates are equal. Flexing is the suspected mechanism. Which reading is best supported?",
+          "explanation": "More reversals in each hour account for the whole increase, which fits the suspected mechanism. The rack still produces incidents faster in each shift, so it needs more frequent service. A clock earns its place by matching the damage. Wear would become the better story if the rate per reversal also climbed.",
+          "sourceRefs": [
+            "SRT3 §10.1",
+            "/chapter/10#event-log"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The harness wore out during the counter task, so the rack inherited old damage"
+            },
+            {
+              "id": "b",
+              "text": "The rack task is safe, because its rate per reversal is no higher"
+            },
+            {
+              "id": "c",
+              "text": "Constant damage per reversal can explain the rise, though five events prove little"
+            },
+            {
+              "id": "d",
+              "text": "Operating hours is the right clock, because it shows the larger difference"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c10-half-younger",
+      "scenario": "Good enough to go back out",
+      "setup": "With no repair benefit, a harness has expected cumulative incidents $W(t)=(t/600)^2$, with $t$ in operating hours. It has just had an incident at 450 h. Between repairs the count behaves as a Poisson process whose rate depends on the harness's effective age.",
+      "concept": "Virtual age",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §10.5",
+        "/chapter/10#between-new-and-old"
+      ],
+      "parts": [
+        {
+          "id": "c10-younger-patch",
+          "concept": "Risk after minimal repair",
+          "difficulty": "exam",
+          "prompt": "After a minimal repair at 450 h, what is the probability of at least one incident in the next 90 h? Enter a percentage from 0 to 100.",
+          "explanation": "The effective age stays at 450 h. The expected count over the next 90 h is $(540^2-450^2)/600^2=0.2475$, so the probability is $1-e^{-0.2475}=21.9\\%$. A new harness would give only $1-e^{-0.0225}=2.2\\%$.",
+          "sourceRefs": [
+            "SRT3 §10.4",
+            "/chapter/10#what-resets"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 21.9,
+          "answerLabel": "percent",
+          "tolerance": 0.2
+        },
+        {
+          "id": "c10-younger-rule",
+          "concept": "Accepting an imperfect repair",
+          "difficulty": "challenge",
+          "prompt": "The next job lasts 90 h, and policy now requires less than a 15% chance of an incident during it. A clamp-and-liner repair is shown to halve the harness's effective age from 450 h to 225 h. A minimal repair leaves it at 450 h. Which repairs meet the policy?",
+          "explanation": "From an effective age of 225 h, the expected count is $(315^2-225^2)/600^2=0.135$ and the risk is 12.6%. Replacement gives 2.2%. Minimal repair gives 21.9% and misses the limit. Replacement alone would be the answer if the repair's age reduction could not be demonstrated.",
+          "sourceRefs": [
+            "SRT3 §10.5",
+            "/chapter/10#between-new-and-old"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The clamp-and-liner repair and full replacement"
+            },
+            {
+              "id": "b",
+              "text": "Full replacement only, because any used harness carries its old risk"
+            },
+            {
+              "id": "c",
+              "text": "Minimal repair, clamp-and-liner repair and full replacement"
+            },
+            {
+              "id": "d",
+              "text": "None of them, because the harness has already failed once"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "c10-late-cluster",
+      "scenario": "Three tickets at the end",
+      "setup": "Arm 08 was watched for exactly 900 operating hours on one task. Incidents were logged at 420, 610, 700, 790, 850 and 880 h. For $n$ incidents with mean time $\\bar S$ in a window of length $t_0$, the trend statistic is $U=\\dfrac{\\bar S-t_0/2}{t_0/\\sqrt{12n}}$. It is roughly standard normal under a constant rate, and large positive values suggest deterioration.",
+      "concept": "Testing for a trend",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §10.4",
+        "/chapter/10#rising-rate"
+      ],
+      "parts": [
+        {
+          "id": "c10-late-u",
+          "concept": "Laplace statistic",
+          "difficulty": "exam",
+          "prompt": "Using all six logged incidents, what is $U$?",
+          "explanation": "The mean time is 4,250/6 = 708.3 h, which is 258.3 h past the midpoint. The standard error is $900/\\sqrt{72}=106.1$ h, so $U=2.44$. A steady rate would rarely push the incidents this late, provided the six are separate events.",
+          "sourceRefs": [
+            "SRT3 §10.4",
+            "/chapter/10#rising-rate"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 2.44,
+          "answerLabel": "standard errors",
+          "tolerance": 0.03
+        },
+        {
+          "id": "c10-late-merge",
+          "concept": "Event definition and trend",
+          "difficulty": "challenge",
+          "prompt": "The repair notes now show that the tickets at 850 h and 880 h were return visits for the connector that was never seated properly at 790 h. Merging them into the 790 h incident leaves four events and $U\\approx1.39$. What is the best next step?",
+          "explanation": "Much of the late pile-up came from one repair that never worked, so the acceptance check is the clearest target. The evidence for aging is now weak, though four events cannot show that the arm is steady either. Merging is legitimate here because the notes establish a shared fault. It would be suspect if tickets were dropped only to lower $U$.",
+          "sourceRefs": [
+            "SRT3 §10.4",
+            "/chapter/10#rising-rate"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Retire the arm, because the first calculation already established deterioration"
+            },
+            {
+              "id": "b",
+              "text": "Declare the arm steady, because the statistic no longer passes the usual cutoff"
+            },
+            {
+              "id": "c",
+              "text": "Keep all six events, because removing tickets after a test is never acceptable"
+            },
+            {
+              "id": "d",
+              "text": "Fix the connector acceptance check and keep watching the arm for a trend"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    }
+  ]
+}

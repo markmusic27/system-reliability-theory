@@ -1,0 +1,519 @@
+{
+  "lectureId": "chapter-07",
+  "questions": [
+    {
+      "id": "c07-dark-spare",
+      "concept": "Critical components",
+      "difficulty": "foundation",
+      "prompt": "A task accepts either camera view, and both views pass through one hub. The hub is healthy, Camera A is already dark and Camera B is streaming. Which parts are critical at this moment?",
+      "explanation": "Criticality asks whether a part's state decides the outcome, given the others. With A dark, the view depends on both the hub and B. The hub-only answer would be right if A were healthy. A itself changes nothing here, since the view exists with or without it while B and the hub work.",
+      "sourceRefs": [
+        "SRT3 §7.2",
+        "/chapter/07#critical-moment"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the hub, because it alone sits in series with both views"
+        },
+        {
+          "id": "b",
+          "text": "The hub and Camera B, because losing either one now ends the view"
+        },
+        {
+          "id": "c",
+          "text": "Camera A, because it is the part that has actually failed"
+        },
+        {
+          "id": "d",
+          "text": "Camera A and Camera B, because together they form a cut set"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c07-three-in-line",
+      "concept": "Series sensitivity",
+      "difficulty": "exam",
+      "prompt": "A grasp needs the arm link (0.99), the gripper (0.92) and the depth camera (0.96), all independent. One equal-cost bid can add 0.01 to any single reliability. Which bid raises grasp success the most?",
+      "explanation": "In series, the gain is 0.01 times the product of the other reliabilities. The gripper gives 0.99 × 0.96 = 0.950, the camera 0.911 and the link 0.883. All three have equal structural importance, which is why the single-point argument is tempting. Probabilities break the tie.",
+      "sourceRefs": [
+        "SRT3 §7.4",
+        "/chapter/07#marginal-value"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The arm link, because everything downstream depends on it"
+        },
+        {
+          "id": "b",
+          "text": "The camera, because its middle reliability leaves balanced room"
+        },
+        {
+          "id": "c",
+          "text": "Any of them, because each is a single point of failure"
+        },
+        {
+          "id": "d",
+          "text": "The gripper, because the other two are most likely to be working"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c07-strong-or-weak",
+      "concept": "Comparing unequal steps",
+      "difficulty": "challenge",
+      "prompt": "Either of two independent cameras is enough. A works with probability 0.97 and B with 0.85. Two bids cost the same. Bid 1 adds 0.01 to A. Bid 2 halves B's failure probability. Which should you fund for mission success?",
+      "explanation": "The slope for A is 0.15 and for B is 0.03, so Bid 1 would win if both bids moved reliability by the same amount. Bid 2 moves B by 0.075. Its gain is 0.03 × 0.075 = 0.00225, against 0.15 × 0.01 = 0.0015. A slope has to be multiplied by the actual step.",
+      "sourceRefs": [
+        "SRT3 §7.4",
+        "/chapter/07#marginal-value"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Bid 2, because the pair's failure probability drops by 0.00225 against 0.0015"
+        },
+        {
+          "id": "b",
+          "text": "Bid 1, because system reliability is five times as sensitive to A as to B"
+        },
+        {
+          "id": "c",
+          "text": "Either bid, because both of them act on the same two-camera cut set"
+        },
+        {
+          "id": "d",
+          "text": "Neither bid, because the pair already covers any single camera failure"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c07-first-look",
+      "concept": "Ordering a repair checklist",
+      "difficulty": "exam",
+      "prompt": "A station has lost its view and there are no clues yet. Exactly one of three causes is present. The power module has probability 55% and takes 20 min to check, the hub 30% and 5 min, the camera pair 15% and 2 min. Each check is conclusive and you stop when you find the cause. Which check comes first to minimize expected search time?",
+      "explanation": "Rank by probability per minute. The camera pair gives 7.5% per minute, the hub 6% and the power module 2.75%. Starting with the most likely cause would be right if every check took equal time. A clue such as a dead status light would change the probabilities and the order.",
+      "sourceRefs": [
+        "SRT3 §7.6",
+        "/chapter/07#who-broke-it"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Power module, because it is the most likely cause"
+        },
+        {
+          "id": "b",
+          "text": "Hub, because it is fairly likely and fairly quick"
+        },
+        {
+          "id": "c",
+          "text": "Any of them, because all three may need checking"
+        },
+        {
+          "id": "d",
+          "text": "Camera pair, because it finds the most per minute"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c07-protect-improve",
+      "concept": "Risk achievement and risk reduction",
+      "difficulty": "challenge",
+      "prompt": "Baseline mission failure is 2%. Part P has risk achievement worth 9.0 and risk reduction worth 1.02. Part R has 1.1 and 1.6. You will take one part offline for service during a shift, and separately fund one redesign. Which plan fits the numbers?",
+      "explanation": "With P out, failure rises to 18%. With R out it is only 2.2%, so R is the one to service. A perfect P would bring failure to just 1.96%, while a perfect R would bring it to 1.25%, so the redesign money also goes to R. Redesigning P is tempting because it is crucial, but it is already very reliable. P needs protection.",
+      "sourceRefs": [
+        "SRT3 §7.9",
+        "/chapter/07#pull-a-part"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Service P during the shift and redesign R"
+        },
+        {
+          "id": "b",
+          "text": "Service R during the shift and redesign P"
+        },
+        {
+          "id": "c",
+          "text": "Service R during the shift and redesign R"
+        },
+        {
+          "id": "d",
+          "text": "Service P during the shift and redesign P"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c07-test-week",
+      "concept": "Where better data matters",
+      "difficulty": "exam",
+      "prompt": "Mission reliability has slope 0.90 with respect to the hub and 0.01 with respect to a backup camera. The hub's reliability is known to within ±0.02 and the camera's to within ±0.10. You have one week of testing to sharpen the mission estimate. Where should it go?",
+      "explanation": "Multiply slope by uncertainty. The hub can shift the mission estimate by about ±0.018 and the camera by ±0.001. The camera would deserve the week if the slopes were similar. Rough inputs are good enough to find out where precision is worth buying.",
+      "sourceRefs": [
+        "SRT3 §7.4",
+        "/chapter/07#marginal-value"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The camera, because its reliability is the less certain of the two"
+        },
+        {
+          "id": "b",
+          "text": "The hub, because its uncertainty moves the mission estimate far more"
+        },
+        {
+          "id": "c",
+          "text": "Split evenly, because both inputs enter the same calculation"
+        },
+        {
+          "id": "d",
+          "text": "Neither, because importance rankings need exact inputs to be useful"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c07-what-moves-a",
+      "concept": "What sensitivity depends on",
+      "difficulty": "foundation",
+      "prompt": "A controller feeds two cameras and either view is enough. Select every change that alters the Birnbaum importance of Camera A.",
+      "explanation": "Camera A's sensitivity is the chance that the controller works and Camera B is down. It changes with B, with the controller and with the function that defines success. A's own reliability is absent from that expression. Improving A does shrink its improvement potential, which is a different measure.",
+      "sourceRefs": [
+        "SRT3 §7.4",
+        "/chapter/07#marginal-value"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Camera A is replaced with a more reliable unit"
+        },
+        {
+          "id": "b",
+          "text": "Camera B becomes less reliable"
+        },
+        {
+          "id": "c",
+          "text": "The controller becomes more reliable"
+        },
+        {
+          "id": "d",
+          "text": "The task starts to require both views"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c07-field-ledger",
+      "concept": "Recoverable station minutes",
+      "difficulty": "exam",
+      "prompt": "You are ranking a modular joint by expected station minutes recovered per unit of cost. A validated spare arm already covers joint failures while the broken arm is on the bench. Select every item that belongs in the station-minutes total.",
+      "explanation": "Installation stops, new faults and prevented stops all change how long the station is down. Bench hours after the exchange belong to the original arm's clock. They refill the spare pool sooner and deserve their own line, but this station was already running.",
+      "sourceRefs": [
+        "SRT3 §7.5",
+        "/chapter/07#station-minutes"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Station minutes lost while the module is being installed"
+        },
+        {
+          "id": "b",
+          "text": "New stops caused by the module's extra connector"
+        },
+        {
+          "id": "c",
+          "text": "Bench hours saved after the spare arm has taken over"
+        },
+        {
+          "id": "d",
+          "text": "The fraction of joint stops that the module prevents"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c07-overlap-shares",
+      "concept": "Reading criticality shares",
+      "difficulty": "challenge",
+      "prompt": "For a controller in series with a redundant camera pair, criticality importance comes out as 60% for the controller and 39% for each camera. Select every statement these figures support.",
+      "explanation": "When both cameras are down and the controller is up, each camera is failed and critical, so that outage is counted under both. The overlap explains a total above 100%. It also means the camera shares cannot be added. Perfecting one camera already removes that 39%, and perfecting the second adds nothing. Criticality does equal the fractional drop in failure probability when a single part becomes perfect.",
+      "sourceRefs": [
+        "SRT3 §7.6",
+        "/chapter/07#who-broke-it"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The total of 138% shows that the calculation contains an error"
+        },
+        {
+          "id": "b",
+          "text": "In some outages, repairing either camera alone would restore the view"
+        },
+        {
+          "id": "c",
+          "text": "Perfecting both cameras would remove 78% of mission failures"
+        },
+        {
+          "id": "d",
+          "text": "A perfect controller would remove about 60% of mission failures"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c07-hub-point",
+      "concept": "Birnbaum gain",
+      "difficulty": "foundation",
+      "prompt": "A hub feeds two independent cameras with reliabilities 0.88 and 0.80. Either view is enough. The hub is upgraded from 0.97 to 0.98. By how many percentage points does mission reliability rise?",
+      "explanation": "The hub's sensitivity is the chance that at least one camera works, 1 − 0.12 × 0.20 = 0.976. Multiplying by the step of one point gives 0.976 percentage points. Nearly the whole upgrade reaches the mission because the hub has no backup.",
+      "sourceRefs": [
+        "SRT3 §7.4",
+        "/chapter/07#marginal-value"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.976,
+      "answerLabel": "percentage points",
+      "tolerance": 0.003
+    },
+    {
+      "id": "c07-perfect-part",
+      "concept": "Criticality importance",
+      "difficulty": "foundation",
+      "prompt": "A mission fails 5.0% of the time. If the cable never failed and everything else stayed the same, it would fail 3.5% of the time. What is the criticality importance of the cable? Enter a percentage from 0 to 100.",
+      "explanation": "The improvement potential is 5.0 − 3.5 = 1.5 percentage points. Dividing by the baseline failure probability gives 1.5/5.0 = 30%. Reporting 1.5 gives the absolute gain, which answers how much reliability is on offer.",
+      "sourceRefs": [
+        "SRT3 §7.6",
+        "/chapter/07#who-broke-it"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 30,
+      "answerLabel": "percent",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c07-break-even",
+      "concept": "Gain per unit of cost",
+      "difficulty": "exam",
+      "prompt": "A controller upgrade costs 1,200 dollars and raises mission reliability by 0.012. A camera upgrade raises it by 0.0015. Below what camera price does the camera give more reliability per dollar?",
+      "explanation": "The controller returns 0.012/1,200 = 0.00001 per dollar. The camera matches that at 0.0015/0.00001 = 150 dollars. A cheaper camera bid wins on efficiency. The controller still delivers eight times the total gain, which matters if the budget allows only one project.",
+      "sourceRefs": [
+        "SRT3 §7.5",
+        "/chapter/07#price-the-bid"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 150,
+      "answerLabel": "dollars",
+      "tolerance": 0.5
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c07-reroute",
+      "scenario": "The reroute meets a spare",
+      "setup": "For the next planning window you expect 10 cable stops of 24 station-minutes each. A reroute costs 2 budget units and prevents 70% of them. You also expect 2 joint failures, each stopping a station for 480 minutes. A modular joint costs 8 units and cuts each of those stops to 60 minutes. Neither change adds new faults.",
+      "concept": "Changing the constraint",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §7.5",
+        "/chapter/07#station-minutes"
+      ],
+      "parts": [
+        {
+          "id": "c07-reroute-rate",
+          "concept": "Minutes per unit of cost",
+          "difficulty": "foundation",
+          "prompt": "How many station-minutes does the reroute recover per budget unit?",
+          "explanation": "The reroute recovers 10 × 24 × 0.70 = 168 minutes for 2 units, or 84 per unit. Using all 240 cable minutes would assume it prevents every stop.",
+          "sourceRefs": [
+            "SRT3 §7.5",
+            "/chapter/07#station-minutes"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 84,
+          "answerLabel": "minutes per unit",
+          "tolerance": 0.5
+        },
+        {
+          "id": "c07-reroute-spare",
+          "concept": "A changed constraint",
+          "difficulty": "exam",
+          "prompt": "Before you buy, a compatible spare arm is validated. It is always available and restores a station 12 minutes after any joint failure, with or without the module. The reroute still recovers 84 minutes per unit. Which purchase now has the better case on station minutes?",
+          "explanation": "Two joint failures now cost at most 2 × 12 = 24 station-minutes, so the module can recover no more than 3 per unit. The 105 per unit figure was right before the spare existed. Faster bench repair is real and refills the spare pool, but it belongs in another column. The spare was validated for joint failures, and nothing says it shortens a cable stop.",
+          "sourceRefs": [
+            "SRT3 §7.5",
+            "/chapter/07#station-minutes"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The module, because it recovers 840 minutes or 105 per unit"
+            },
+            {
+              "id": "b",
+              "text": "The reroute, because joint failures now cost only 24 minutes in all"
+            },
+            {
+              "id": "c",
+              "text": "The module, because joint repair on the bench is still much faster"
+            },
+            {
+              "id": "d",
+              "text": "Neither, because the spare arm also covers the cable stops"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "c07-cuts",
+      "scenario": "Three ways to lose the arm",
+      "setup": "A fault tree has three minimal cut sets, {S}, {A, B} and {A, D}. Failure probabilities per mission are S 0.004, A 0.05, B 0.02 and D 0.04. Events are independent, and you may add the cut set probabilities to approximate system failure.",
+      "concept": "Cut sets and priorities",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §7.7",
+        "/chapter/07#who-broke-it"
+      ],
+      "parts": [
+        {
+          "id": "c07-cuts-fv",
+          "concept": "Fussell–Vesely importance",
+          "difficulty": "exam",
+          "prompt": "Using the additive approximation, what is the Fussell–Vesely importance of A? Enter a percentage from 0 to 100.",
+          "explanation": "The cut sets have probabilities 0.004, 0.001 and 0.002, a total of 0.007. A appears in the last two, which sum to 0.003. The share is 0.003/0.007 = 42.9%. Counting how many cut sets contain A would give two of three and ignore how likely each one is.",
+          "sourceRefs": [
+            "SRT3 §7.7",
+            "/chapter/07#who-broke-it"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 42.86,
+          "answerLabel": "percent",
+          "tolerance": 0.2
+        },
+        {
+          "id": "c07-cuts-halve",
+          "concept": "Realistic steps and price",
+          "difficulty": "challenge",
+          "prompt": "Engineering can halve any one failure probability. Halving S costs 3 units, A costs 2, B costs 1 and D costs 2. Leftover money has equally good uses elsewhere. Which purchase removes the most system failure probability per unit spent?",
+          "explanation": "Halving A removes 0.0015 for 2 units, or 0.00075 per unit. S removes 0.0020 for 3 units, or 0.00067. B and D each give 0.0005 per unit. S would win on total reduction, and it would also win per unit if both cost the same.",
+          "sourceRefs": [
+            "SRT3 §7.5",
+            "/chapter/07#price-the-bid"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "S, because it is a single point of failure"
+            },
+            {
+              "id": "b",
+              "text": "S, because halving it removes 0.002, the largest reduction"
+            },
+            {
+              "id": "c",
+              "text": "B, because it is the cheapest change on offer"
+            },
+            {
+              "id": "d",
+              "text": "A, because halving it weakens both double cut sets at once"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c07-horizon",
+      "scenario": "Four hours or forever",
+      "setup": "A wrist module stops if its driver, encoder or harness fails. Constant failure rates per hour are 0.003 for the driver, 0.001 for the encoder and 0.006 for the harness. Failures are independent.",
+      "concept": "Importance over a horizon",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §7.10",
+        "/chapter/07#who-broke-it"
+      ],
+      "parts": [
+        {
+          "id": "c07-horizon-share",
+          "concept": "Lifetime share of failures",
+          "difficulty": "exam",
+          "prompt": "The module runs until its first stop. What is the probability that the harness causes it? Enter a percentage from 0 to 100.",
+          "explanation": "In a series system with constant rates, each part's share of first failures is its rate over the total, 0.006/0.010 = 60%. The mission length drops out because all three rates stay in proportion.",
+          "sourceRefs": [
+            "SRT3 §7.10",
+            "/chapter/07#who-broke-it"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 60,
+          "answerLabel": "percent",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c07-horizon-pair",
+          "concept": "Mission length and redundancy",
+          "difficulty": "challenge",
+          "prompt": "A second harness with the same rate is added so that either one is enough. Both are checked and restored before every four-hour mission. Which part is now most likely to stop a mission?",
+          "explanation": "Over four hours the driver fails with probability about 1.2%. Both harnesses fail with probability $(1-e^{-0.024})^2$, about 0.06%. The harness pair would be the largest single contributor, near 45%, if the module ran unattended until its first stop. Restoring redundancy before each mission is what changes the ranking.",
+          "sourceRefs": [
+            "SRT3 §7.10",
+            "/chapter/07#who-broke-it"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The driver, because both harnesses rarely fail within four hours"
+            },
+            {
+              "id": "b",
+              "text": "The harness pair, because its two paths have the highest rates"
+            },
+            {
+              "id": "c",
+              "text": "The encoder, because it is now the only part with a low rate"
+            },
+            {
+              "id": "d",
+              "text": "The harness pair, because redundancy adds one more part to fail"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    }
+  ]
+}

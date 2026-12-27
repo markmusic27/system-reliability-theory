@@ -1,0 +1,536 @@
+{
+  "lectureId": "chapter-15",
+  "questions": [
+    {
+      "id": "c15-same-sticker",
+      "concept": "Evidence and uncertainty",
+      "difficulty": "foundation",
+      "prompt": "Lot F passes 9 of 10 missions. Lot G passes 90 of 100 under the same duty. Both analyses start from the same flat prior on mission success. Which lot has the stronger support for a success chance above 0.8?",
+      "explanation": "The two raw fractions match, but the longer record rules out more low values. The posterior is Beta(10,2) for F and Beta(91,11) for G. About 68% of F's posterior and more than 99% of G's lies above 0.8. Nine passes is good news with a wide interval around it.",
+      "sourceRefs": [
+        "SRT3 §15.2",
+        "/chapter/15#evidence-with-weight"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Lot F, because it had only one failure in total"
+        },
+        {
+          "id": "b",
+          "text": "Lot G, because its posterior is concentrated more tightly"
+        },
+        {
+          "id": "c",
+          "text": "Both equally, because their observed fractions match"
+        },
+        {
+          "id": "d",
+          "text": "Neither, because a flat prior prevents any comparison"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c15-likelihood-slice",
+      "concept": "Likelihood and posterior",
+      "difficulty": "exam",
+      "prompt": "A plot of the likelihood for three passes in four trials has 26% of its area above $p=0.8$ after someone rescales the area to one. When does that 26% equal the posterior probability that $p>0.8$?",
+      "explanation": "Rescaling the likelihood alone gives the posterior exactly when the prior density is constant in $p$. Another prior reweights the curve before normalization. More trials change the likelihood itself, and choosing the maximum discards the distribution.",
+      "sourceRefs": [
+        "SRT3 §15.2",
+        "/chapter/15#evidence-with-weight"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "When the analyst used a prior that is flat in $p$"
+        },
+        {
+          "id": "b",
+          "text": "When the number of trials was fixed before testing"
+        },
+        {
+          "id": "c",
+          "text": "When the best-fitting value of $p$ is below 0.8"
+        },
+        {
+          "id": "d",
+          "text": "When the four trials came from different suppliers"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c15-gearbox-transfer",
+      "concept": "Justifying transfer",
+      "difficulty": "exam",
+      "prompt": "An older motor has 300 missions. Its successor keeps the same motor windings and changes the gearbox. You are choosing how heavily to use the old record for a motor-stop model. Which finding best supports giving the old missions more weight?",
+      "explanation": "Transfer depends on whether the mechanisms and exposure that produced the old results still apply. Failure analysis tied to unchanged windings under matching duty speaks to that. A long record can be long and irrelevant, while a data sheet or an unusually good new score leaves the gearbox question open. Gearbox-related stops would still need their own evidence.",
+      "sourceRefs": [
+        "SRT3 §15.3",
+        "/chapter/15#borrow-from-revision-b"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The new supplier quotes the same rated torque on its data sheet"
+        },
+        {
+          "id": "b",
+          "text": "The old record includes several times more missions than the new one"
+        },
+        {
+          "id": "c",
+          "text": "The first five new missions happened to have no failures at all"
+        },
+        {
+          "id": "d",
+          "text": "The old stops trace to windings, with matching load and temperature"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c15-order-for-tail",
+      "concept": "Loss and prediction",
+      "difficulty": "challenge",
+      "prompt": "Being one spare short costs nine times as much as holding one unused spare. You have a posterior for the failure chance and a predictive distribution for next week's failure count. Which stock level minimizes expected linear shortage and surplus cost?",
+      "explanation": "The next spare is worth adding until cumulative demand probability reaches $9/(9+1)=0.9$. The count distribution already includes parameter uncertainty and mission-to-mission chance. Multiplying an upper parameter limit by the number of missions leaves out the second part, and the mean ignores the asymmetric cost.",
+      "sourceRefs": [
+        "SRT3 §15.4",
+        "/chapter/15#price-the-bad-lot"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The predictive mean number of failures, rounded to a whole spare"
+        },
+        {
+          "id": "b",
+          "text": "The 90% upper limit on failure chance times the mission count"
+        },
+        {
+          "id": "c",
+          "text": "The smallest count with at least 90% cumulative predictive probability"
+        },
+        {
+          "id": "d",
+          "text": "The single most likely count, because it occurs more often than others"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c15-minute-factory",
+      "concept": "Choosing a data model",
+      "difficulty": "exam",
+      "prompt": "A supplier reports three motor stops over 200 powered hours. An analyst enters 11,997 successful minutes and three failed minutes as mission trials. You need the chance of finishing a six-hour run. Which repair is most defensible if stops appear at a steady rate?",
+      "explanation": "A count over continuous exposure fits a Poisson likelihood, and a Gamma prior gives a convenient update. The six-hour question then averages the no-stop probability over the posterior. Counting by the second changes the invented sample size again. One long binary trial needs actual six-hour outcomes.",
+      "sourceRefs": [
+        "SRT3 §15.3",
+        "/chapter/15#hours-need-a-rate"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Model the stop count over powered hours with a Gamma prior on the rate"
+        },
+        {
+          "id": "b",
+          "text": "Count each second as a trial so that every stop has an exact position"
+        },
+        {
+          "id": "c",
+          "text": "Treat the 200 hours as one failed mission and update a Beta prior"
+        },
+        {
+          "id": "d",
+          "text": "Keep the minute trials and raise the prior weight to offset their number"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c15-one-tired-arm",
+      "concept": "What repeated trials represent",
+      "difficulty": "exam",
+      "prompt": "One motor completes 60 consecutive missions with two stops. You plan to install 20 motors from the same new supplier. Which extra evidence would most reduce uncertainty about variation across the installed motors?",
+      "explanation": "All 60 results come from one unit. They can narrow uncertainty about that motor under this duty while leaving unit-to-unit variation unobserved. Testing several motors with recorded lot and serial makes the variation estimable. More missions on the first motor narrow the wrong part of the uncertainty.",
+      "sourceRefs": [
+        "SRT3 §15.6",
+        "/chapter/15#price-the-bad-lot"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Sixty more missions on the motor that has already been tested"
+        },
+        {
+          "id": "b",
+          "text": "A tighter prior on success, centered at the current pass fraction"
+        },
+        {
+          "id": "c",
+          "text": "A longer simulation run from the current single-motor posterior"
+        },
+        {
+          "id": "d",
+          "text": "A few comparable missions on each of several motors from known lots"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c15-flip-weight",
+      "concept": "Prior sensitivity",
+      "difficulty": "challenge",
+      "prompt": "Revision A passed 27 of 30 missions. Revision B passed 7 of 10. Start with a flat prior, discount every Revision A mission by weight $w$, and approve when the posterior mean for B is at least 0.80. Select every defensible statement.",
+      "explanation": "The mean is $(8+27w)/(12+30w)$. It is 0.667 at $w=0$, about 0.796 at $w=0.5$ and 0.833 at $w=1$. The threshold is crossed at $w=0.533$. That makes transfer the disputed input. A higher score from full pooling says nothing about whether pooling is physically justified.",
+      "sourceRefs": [
+        "SRT3 §15.3",
+        "/chapter/15#borrow-from-revision-b"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "B fails the approval rule if Revision A is ignored"
+        },
+        {
+          "id": "b",
+          "text": "B passes the approval rule at a weight of one half"
+        },
+        {
+          "id": "c",
+          "text": "The decision changes somewhere between half and full weight"
+        },
+        {
+          "id": "d",
+          "text": "Full weight is justified because it gives the higher mean"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c15-interval-sentences",
+      "concept": "Reading a credible interval",
+      "difficulty": "exam",
+      "prompt": "Under a stated model and prior, the equal-tail 90% credible interval for mission success is 0.62 to 0.94. Select every sentence supported by that result.",
+      "explanation": "Equal tails put 5% posterior probability below 0.62 and 90% between the limits. Both statements depend on the model and prior. The success fraction in a future batch has added sampling variation. Coverage over repeated experiments at a fixed true value is a separate property that must be checked.",
+      "sourceRefs": [
+        "SRT3 §15.4",
+        "/chapter/15#the-next-missions"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Given the model and prior, success lies in the interval with probability 0.90"
+        },
+        {
+          "id": "b",
+          "text": "The success fraction in the next ten missions has a 90% chance to lie inside"
+        },
+        {
+          "id": "c",
+          "text": "Repeating the experiment at any true success chance gives exactly 90% coverage"
+        },
+        {
+          "id": "d",
+          "text": "Given the model and prior, success is below 0.62 with probability 0.05"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "id": "c15-chains-look-fine",
+      "concept": "Checking a computed posterior",
+      "difficulty": "exam",
+      "prompt": "You fit supplier, lot and motor effects using Markov chain Monte Carlo. Four chains agree and the software gives no warning. Before using the forecast, which further checks address a weakness that chain agreement cannot rule out? Select all that apply.",
+      "explanation": "Chain agreement checks whether sampling is behaving. Replicated data can reveal a model that misses the observed pattern, and reasonable alternative priors can reveal a fragile decision. Conjugacy is a convenience for hand calculation. Drawing more samples from the same posterior mostly reduces simulation error.",
+      "sourceRefs": [
+        "SRT3 §15.7",
+        "/chapter/15#price-the-bad-lot"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Swap every prior for a conjugate one so that the posterior is valid"
+        },
+        {
+          "id": "b",
+          "text": "Simulate test records from the fit and compare them with the real ones"
+        },
+        {
+          "id": "c",
+          "text": "Repeat the decision under other priors that experts consider plausible"
+        },
+        {
+          "id": "d",
+          "text": "Run the same chains much longer to discover missing lot information"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "c15-camera-pilot",
+      "concept": "Beta-binomial update",
+      "difficulty": "foundation",
+      "prompt": "Success chance has a Beta(3,1) prior. A comparable pilot adds 11 passes and 5 failures. What is the posterior mean success chance? Enter a decimal.",
+      "explanation": "Add passes to the first parameter and failures to the second, giving Beta(14,6). Its mean is $14/20=0.70$. The raw pilot fraction is $11/16$, and the prior pulls it slightly upward.",
+      "sourceRefs": [
+        "SRT3 §15.3",
+        "/chapter/15#prior-as-missions"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.7,
+      "answerLabel": "probability",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c15-hours-update",
+      "concept": "Gamma-Poisson update",
+      "difficulty": "foundation",
+      "prompt": "A stop rate has a Gamma prior with shape 2 and exposure parameter 500 h. Under steady matching duty you observe 4 stops in 700 h. What is the posterior mean rate, in stops per 1,000 hours?",
+      "explanation": "The posterior has shape $2+4=6$ and exposure $500+700=1200$ h. Its mean is $6/1200=0.005$ per hour, or 5 per thousand hours. Using only the new data would give about 5.7.",
+      "sourceRefs": [
+        "SRT3 §15.3",
+        "/chapter/15#hours-need-a-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 5,
+      "answerLabel": "stops per 1,000 h",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c15-two-clean-runs",
+      "concept": "Predictive probability",
+      "difficulty": "challenge",
+      "prompt": "A mission success chance has posterior Beta(6,2). The next two missions are conditionally independent given that chance. What is the predictive probability that both pass? Enter a decimal to three places.",
+      "explanation": "The first passes with probability $6/8$. After that pass, the second passes with probability $7/9$. Their product is $42/72\\approx0.583$. Squaring 0.75 gives 0.563 and omits what the first result reveals about the shared unknown.",
+      "sourceRefs": [
+        "SRT3 §15.5",
+        "/chapter/15#the-next-missions"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.5833333333333334,
+      "answerLabel": "probability",
+      "tolerance": 0.002
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c15-crimp-lot",
+      "scenario": "The connector that came apart",
+      "setup": "A lot has a 20% prior chance of a crimp defect. In a defective lot, each properly tested connector fails the pull check with probability 0.50. In a sound lot the probability is 0.10. Given the lot condition, properly run checks are independent.",
+      "concept": "Updating a lot diagnosis",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §15.2",
+        "/chapter/15#price-the-bad-lot"
+      ],
+      "parts": [
+        {
+          "id": "c15-one-pull",
+          "concept": "Bayes for two causes",
+          "difficulty": "foundation",
+          "prompt": "One connector is tested correctly and fails. What is the posterior probability that the lot has the crimp defect? Enter a decimal to three places.",
+          "explanation": "The defective-lot path contributes $0.20\\times0.50=0.10$. The sound-lot path contributes $0.80\\times0.10=0.08$. The posterior is $0.10/0.18\\approx0.556$. The 0.50 failure chance describes a test given a defective lot, which reverses the question.",
+          "sourceRefs": [
+            "SRT3 §15.1",
+            "/chapter/15#price-the-bad-lot"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.5555555555555556,
+          "answerLabel": "probability",
+          "tolerance": 0.002
+        },
+        {
+          "id": "c15-shared-fixture",
+          "concept": "Conditional independence",
+          "difficulty": "challenge",
+          "prompt": "A second connector also fails, but an inspection finds that one misaligned fixture loaded both connectors off-axis. Its effect on a sound connector is unknown. What should you do with the two failures?",
+          "explanation": "The stated failure probabilities apply to properly run checks, and the shared fixture breaks conditional independence too. Correcting the fixture and collecting valid results restores a usable likelihood. Multiplying two suspect results overstates the evidence. Declaring the lot sound or defective would add a conclusion the test cannot support.",
+          "sourceRefs": [
+            "SRT3 §15.2",
+            "/chapter/15#price-the-bad-lot"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Multiply their likelihoods, because both connectors came from one lot"
+            },
+            {
+              "id": "b",
+              "text": "Repeat the checks on other connectors after correcting the fixture"
+            },
+            {
+              "id": "c",
+              "text": "Clear the lot, because the fixture explains all of the failures"
+            },
+            {
+              "id": "d",
+              "text": "Count the first failure at full weight and discard only the second"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "c15-payload-switch",
+      "scenario": "A note arrives after the spreadsheet",
+      "setup": "An old revision has 36 passes and 4 failures. The new revision has 5 passes and 3 failures on the target duty. The release rule requires a posterior mean success chance of at least 0.70. All analyses start from a flat prior.",
+      "concept": "Discounted prior evidence",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §15.3",
+        "/chapter/15#borrow-from-revision-b"
+      ],
+      "parts": [
+        {
+          "id": "c15-quarter-weight",
+          "concept": "Discounted prior",
+          "difficulty": "exam",
+          "prompt": "The analyst counts each old result as one quarter of a new result. What is the posterior mean success chance for the new revision? Enter a decimal.",
+          "explanation": "The discounted old record adds 9 passes and 1 failure to Beta(1,1), giving Beta(10,2). Adding the new data gives Beta(15,5), with mean $15/20=0.75$. The rule is met under this transfer assumption.",
+          "sourceRefs": [
+            "SRT3 §15.3",
+            "/chapter/15#borrow-from-revision-b"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.75,
+          "answerLabel": "probability",
+          "tolerance": 0.001
+        },
+        {
+          "id": "c15-light-payload",
+          "concept": "Decision under changed evidence",
+          "difficulty": "challenge",
+          "prompt": "A test log now shows that every old mission used an empty gripper. The target duty carries a heavy camera, and nobody can link the two duties. New-revision data alone give a posterior mean of 0.60. Which action follows best?",
+          "explanation": "The transfer case has collapsed, and the relevant analysis falls below 0.70. More target-duty testing can resolve a posterior based on only eight new missions. Keeping the quarter weight ignores the new fact. Lowering the bar after seeing the result changes the promise without a service reason.",
+          "sourceRefs": [
+            "SRT3 §15.3",
+            "/chapter/15#borrow-from-revision-b"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Release now, because the quarter-weight result was calculated first"
+            },
+            {
+              "id": "b",
+              "text": "Pool all old missions, because a larger sample offsets the lighter load"
+            },
+            {
+              "id": "c",
+              "text": "Lower the threshold to 0.60 so that the available evidence can pass"
+            },
+            {
+              "id": "d",
+              "text": "Hold release and buy more missions with the target camera payload"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c15-saturday-shelf",
+      "scenario": "How many spares by Saturday?",
+      "setup": "Four new motors each face one mission. The predictive probabilities for 0, 1, 2, 3 and 4 failures are 0.28, 0.32, 0.24, 0.12 and 0.04. Each failure needs one spare. A missing spare costs four units and an unused spare costs one unit.",
+      "concept": "Stocking against a predictive distribution",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §15.4",
+        "/chapter/15#price-the-bad-lot"
+      ],
+      "parts": [
+        {
+          "id": "c15-shelf-count",
+          "concept": "Asymmetric stocking loss",
+          "difficulty": "exam",
+          "prompt": "Which number of spares minimizes expected shortage and surplus cost?",
+          "explanation": "The target cumulative probability is $4/(4+1)=0.80$. One spare covers demand with probability 0.60. Two reach 0.84, so two is the smallest adequate count. The mean demand is 1.32, but rounding it to one ignores the costly shortage. Three buys extra protection at more expected surplus than it saves.",
+          "sourceRefs": [
+            "SRT3 §15.4",
+            "/chapter/15#price-the-bad-lot"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "One spare"
+            },
+            {
+              "id": "b",
+              "text": "Three spares"
+            },
+            {
+              "id": "c",
+              "text": "Two spares"
+            },
+            {
+              "id": "d",
+              "text": "Four spares"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        },
+        {
+          "id": "c15-shared-lot-tail",
+          "concept": "Common-lot demand",
+          "difficulty": "challenge",
+          "prompt": "You learn that all four motors come from one lot. The forecast was built from motors spread across many lots and treated their failures as unrelated within a lot. The average failure chance per motor is still considered correct, and a lot defect remains plausible. Select every sound response.",
+          "explanation": "A hidden lot condition can leave each motor's average success unchanged while making several failures arrive together. A lot-level model captures that dependence. Expected demand still adds across motors, so it need not rise. A spare from the same lot may fail for the same reason and deserves less credit as protection.",
+          "sourceRefs": [
+            "SRT3 §15.6",
+            "/chapter/15#price-the-bad-lot"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Model a shared lot condition before trusting the upper tail"
+            },
+            {
+              "id": "b",
+              "text": "Raise expected failures, because dependence always raises the mean"
+            },
+            {
+              "id": "c",
+              "text": "Check whether the spare motors come from that same lot"
+            },
+            {
+              "id": "d",
+              "text": "Keep the old stock level, because the average is unchanged"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    }
+  ]
+}

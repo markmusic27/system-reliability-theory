@@ -1,0 +1,521 @@
+{
+  "lectureId": "chapter-12",
+  "questions": [
+    {
+      "id": "c12-cheap-swap",
+      "concept": "When age matters",
+      "difficulty": "foundation",
+      "prompt": "A motor driver costs 20 station-minutes to swap on schedule and 300 when it fails. Its hazard has been constant out to 3,000 h in a large, well-kept record. A planner proposes swapping every driver at 1,000 h. What does the evidence predict?",
+      "explanation": "With a constant hazard, a new driver is as likely to fail in the next hour as the old one. Failures per running hour stay the same and planned swaps are added on top. The 300 to 20 cost ratio would matter if the hazard rose with age.",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#clock-and-age"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower total loss, because planned swaps are 15 times cheaper"
+        },
+        {
+          "id": "b",
+          "text": "Higher total loss, because failures continue and swaps are added"
+        },
+        {
+          "id": "c",
+          "text": "The same total loss, because swaps and failures balance out"
+        },
+        {
+          "id": "d",
+          "text": "Lower total loss, because each swap resets the driver’s age"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c12-courier-window",
+      "concept": "Lead time against warning",
+      "difficulty": "exam",
+      "prompt": "A gearbox alarm already catches 90% of coming failures and gives about 30 running hours of warning. Rigs run around the clock. The replacement comes by courier in 48 h and takes 2 h to fit. Which change of similar cost should prevent the most outages?",
+      "explanation": "Today almost every caught failure still beats the courier, so catching more of them changes little. A stocked gearbox cuts the response from 50 h to 2 h, which fits inside the warning. Better recall would be the right purchase if the part were already on site.",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#warning-window"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Raise the share of failures caught from 90% to 98%"
+        },
+        {
+          "id": "b",
+          "text": "Halve the number of alarms that turn out to be false"
+        },
+        {
+          "id": "c",
+          "text": "Train a second technician so fitting takes 1 h"
+        },
+        {
+          "id": "d",
+          "text": "Keep one tested gearbox on the shelf at the site"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c12-remote-floor",
+      "concept": "Fixed dates or ages",
+      "difficulty": "exam",
+      "prompt": "Forty identical rigs at a remote site wear harnesses at the same known rate. A harness costs little. Each technician visit costs far more, and a visit can replace all forty. Unplanned failures between visits are rare. Which plan fits best?",
+      "explanation": "Fixed dates let one expensive trip serve forty rigs, and the wasted life in a cheap harness is a small price. Tracking each age would be better if parts were costly and visits nearly free. Running to failure would need a separate trip for each break.",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#clock-and-age"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace each harness when it reaches its own best age"
+        },
+        {
+          "id": "b",
+          "text": "Replace each harness only after it has failed"
+        },
+        {
+          "id": "c",
+          "text": "Replace all harnesses together on fixed dates"
+        },
+        {
+          "id": "d",
+          "text": "Replace whichever harness is oldest once a week"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c12-full-crate",
+      "concept": "Matched measurements",
+      "difficulty": "challenge",
+      "prompt": "On the first morning of a crate-lifting task, 11 of 12 rigs trip an alarm set on raw shoulder current. The empty-arm benchmark, repeated at the usual temperature that morning, matches last week’s on all 12 rigs. What is the best next step?",
+      "explanation": "Eleven rigs changing together on the day the load changed points to the load. The matched benchmark supports that. Raising the raw limit would silence today’s alarms and could hide a dragging joint. The benchmark needs a fresh check because heavier work may wear joints faster.",
+      "sourceRefs": [
+        "SRT3 §12.4",
+        "/chapter/12#read-the-signal"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Alarm on the benchmark excess and recheck it more often for now"
+        },
+        {
+          "id": "b",
+          "text": "Raise the raw-current limit until the healthy rigs stop alarming"
+        },
+        {
+          "id": "c",
+          "text": "Pull the eleven arms, since many alarms together are strong evidence"
+        },
+        {
+          "id": "d",
+          "text": "Keep the raw limit and ask for two alarms in a row before acting"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c12-foresight",
+      "concept": "Value of better information",
+      "difficulty": "challenge",
+      "prompt": "The best age-based plan for a harness loses 26 station-minutes per 100 h. Swapping each one just before it breaks would lose 10. A monitoring package for that harness costs the equivalent of 19 minutes per 100 h. Its vendor promises near-perfect warnings. What should you conclude?",
+      "explanation": "Even perfect warnings save at most $26-10=16$ minutes per 100 h, and the package costs 19. Comparing 19 with the full 26 forgets that planned swaps remain. A package that also protected other parts, or cost less than 16, would reopen the decision.",
+      "sourceRefs": [
+        "SRT3 §12.5",
+        "/chapter/12#draw-the-line"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy it, because 19 is less than the 26 now being lost"
+        },
+        {
+          "id": "b",
+          "text": "Trial it, because the saving depends on its false-alarm rate"
+        },
+        {
+          "id": "c",
+          "text": "Decline it for this use, because it costs more than it could save"
+        },
+        {
+          "id": "d",
+          "text": "Decline it for this use, because the age plan is already ideal"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c12-quiet-month",
+      "concept": "Outcomes hidden by action",
+      "difficulty": "exam",
+      "prompt": "An alarm went live a month ago. It rang 14 times, all 14 arms were swapped within the hour, and no arm failed in service. A colleague reports 14 failures prevented. What would best test that claim?",
+      "explanation": "Swapping an arm hides what it would have done. Inspecting the removed joints gives direct evidence about whether they were damaged. A longer quiet period would look the same whether the alarm finds bad joints or pulls healthy ones on a fleet that rarely fails.",
+      "sourceRefs": [
+        "SRT3 §12.5",
+        "/chapter/12#score-the-alarm"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Inspect the 14 removed joints against a wear standard set beforehand"
+        },
+        {
+          "id": "b",
+          "text": "Wait another month and see whether failures stay at zero"
+        },
+        {
+          "id": "c",
+          "text": "Check that the alarm score was high on all 14 swapped arms"
+        },
+        {
+          "id": "d",
+          "text": "Retrain with the 14 arms labeled as failures and compare the fit"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c12-usable-inputs",
+      "concept": "Inputs at decision time",
+      "difficulty": "foundation",
+      "prompt": "Every evening at 20:00 a model decides whether to swap an arm before the night run. Select every input that is legitimate for that decision.",
+      "explanation": "The 19:30 benchmark and the hours since the last swap exist when the decision is made. The seizure fault code and the ticket diagnosis arrive only after the failure. They would make a backtest look excellent and be missing on the night you need them.",
+      "sourceRefs": [
+        "SRT3 §12.4",
+        "/chapter/12#score-the-alarm"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Excess current from a matched benchmark at 19:30"
+        },
+        {
+          "id": "b",
+          "text": "The fault code the controller raises when the joint seizes"
+        },
+        {
+          "id": "c",
+          "text": "The mechanic’s diagnosis written on the failure ticket"
+        },
+        {
+          "id": "d",
+          "text": "Running hours since the joint was last replaced"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "id": "c12-clock-conditions",
+      "concept": "Conditions for scheduled swaps",
+      "difficulty": "exam",
+      "prompt": "Select every finding that strengthens the case for swapping a wrist cable at a fixed age.",
+      "explanation": "A rising hazard gives age something to prevent, costly failures make prevention worth paying for, and a swap that restores the cable delivers the benefit. A failure rate that is high at every age calls for a better cable or route, since a fresh cable would face the same rate.",
+      "sourceRefs": [
+        "SRT3 §12.1",
+        "/chapter/12#clock-and-age"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Among cables still working, risk per hour climbs steadily with age"
+        },
+        {
+          "id": "b",
+          "text": "A failure loses eight times the station time of a planned swap"
+        },
+        {
+          "id": "c",
+          "text": "Bench checks show swapped cables perform like new ones"
+        },
+        {
+          "id": "d",
+          "text": "The failure rate is high and equally high at every age"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "c12-open-stop",
+      "concept": "Using an unplanned stop",
+      "difficulty": "challenge",
+      "prompt": "A broken harness has stopped a station for the next 40 min. Any single job below would normally need its own stop. A second technician is free. Select every job worth pulling into this stop.",
+      "explanation": "The camera mount and the encoder cable are nearly due and fit inside time already lost. The constant-hazard motor gains nothing from an early swap and would extend the stop by 50 min. The new belt would lose almost all its life for no reduction in risk worth having.",
+      "sourceRefs": [
+        "SRT3 §12.6",
+        "/chapter/12#whole-station"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A camera mount due in 4 days, 12 min on the other side of the arm"
+        },
+        {
+          "id": "b",
+          "text": "An encoder cable due in 6 days, 8 min under the open cover"
+        },
+        {
+          "id": "c",
+          "text": "A motor with constant hazard and no symptoms, 90 min to swap"
+        },
+        {
+          "id": "d",
+          "text": "A belt fitted yesterday with a 6-month planned life, 10 min to swap"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "id": "c12-check-spacing",
+      "concept": "Inspection spacing",
+      "difficulty": "exam",
+      "prompt": "A fault becomes visible 18 running hours before failure. Fitting the stocked part takes 4 h. Perfect checks run every 20 h, and faults are equally likely to appear at any point between checks. What percentage of failures can be prevented?",
+      "explanation": "The check must fall within the first $18-4=14$ hours after the fault appears. With checks 20 h apart that happens $14/20=70\\%$ of the time. Using $18/20$ forgets the time needed to act.",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#warning-window"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 70,
+      "answerLabel": "percent",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c12-cycle-loss",
+      "concept": "Loss per operating hour",
+      "difficulty": "exam",
+      "prompt": "Under an age plan, 15% of cycles end in a failure that costs 200 station-minutes. The other 85% end in a planned swap costing 25. A cycle averages 140 running hours. How many station-minutes are lost per 100 running hours?",
+      "explanation": "The loss per cycle is $0.15\\times200+0.85\\times25=51.25$ minutes. Dividing by 140 h and multiplying by 100 gives 36.6. The mean cycle is the right divisor, since failed cycles end before the planned age.",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#clock-and-age"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 36.61,
+      "answerLabel": "minutes per 100 h",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c12-latest-start",
+      "concept": "Trend and response time",
+      "difficulty": "foundation",
+      "prompt": "A joint’s benchmark excess is 6% and climbs a steady 0.4 points per running hour. The joint fails at 20%. The response takes 10 h. If the trend holds exactly, how many hours from now is the latest safe start of the response?",
+      "explanation": "The joint reaches 20% after $(20-6)/0.4=35$ hours. Starting by hour 25 leaves the 10 h needed. A real plan would start earlier, because the climb varies and the reading is noisy.",
+      "sourceRefs": [
+        "SRT3 §12.4",
+        "/chapter/12#read-the-signal"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 25,
+      "answerLabel": "hours",
+      "tolerance": 0.1
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c12-two-alarms",
+      "scenario": "The noisy alarm and the late one",
+      "setup": "Two alarms were replayed on the same 100 held-out arm-runs, 10 of which ended in failure. A failure without a timely warning costs 300 station-minutes. A timely swap costs 40. A false alarm causes a needless swap, also 40.\n\n| | Alarm P | Alarm Q |\n|---|---:|---:|\n| Flags | 6 | 24 |\n| True flags | 5 | 9 |\n| True flags in time | 3 | 8 |",
+      "concept": "Precision and useful warning",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §12.5",
+        "/chapter/12#score-the-alarm"
+      ],
+      "parts": [
+        {
+          "id": "c12-q-total",
+          "concept": "Scoring an alarm in minutes",
+          "difficulty": "exam",
+          "prompt": "What is the total loss under alarm Q, in station-minutes?",
+          "explanation": "Eight timely swaps cost $8\\times40=320$. The other two failures cost $2\\times300=600$. The $24-9=15$ false alarms cost $15\\times40=600$. The total is 1,520. One of the nine true flags came too late, so it counts as a failure.",
+          "sourceRefs": [
+            "SRT3 §12.2",
+            "/chapter/12#score-the-alarm"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 1520,
+          "answerLabel": "station-minutes",
+          "tolerance": 0.5
+        },
+        {
+          "id": "c12-scarce-spares",
+          "concept": "A cost change that flips the choice",
+          "difficulty": "challenge",
+          "prompt": "Spare arms become scarce, and each false alarm now costs 150 station-minutes. Timely swaps still cost 40 and failures 300. Which alarm should run?",
+          "explanation": "Alarm P now loses $3\\times40+7\\times300+1\\times150=2{,}370$. Alarm Q loses $320+600+15\\times150=3{,}170$. At the original 40 minutes Q wins, 1,520 to 2,260. The choice flips once a false alarm costs more than about 93 minutes.",
+          "sourceRefs": [
+            "SRT3 §12.5",
+            "/chapter/12#score-the-alarm"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Alarm Q, because it still gives more timely warnings"
+            },
+            {
+              "id": "b",
+              "text": "Alarm Q, because failures still cost more than false alarms"
+            },
+            {
+              "id": "c",
+              "text": "Neither, because running to failure now loses less than both"
+            },
+            {
+              "id": "d",
+              "text": "Alarm P, because Q’s 15 false alarms now outweigh its extra saves"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c12-night-clock",
+      "scenario": "Twelve hours from ten at night",
+      "setup": "At 22:00 an alarm rings on a joint that will seize after 12 more running hours. The rig runs all night unless someone stops it. The first qualified technician arrives at 07:00. Fitting a replacement takes 2 h, and the joint stops running when fitting begins. The swap must begin and finish before the joint would have seized.",
+      "concept": "Warning against response",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#warning-window"
+      ],
+      "parts": [
+        {
+          "id": "c12-morning-margin",
+          "concept": "Counting the whole response",
+          "difficulty": "foundation",
+          "prompt": "A tested spare is on the shelf. The technician starts at 07:00. How many hours of margin remain when the fitting is finished?",
+          "explanation": "The deadline is 10:00 and fitting ends at 09:00, leaving 1 h. The 9 h wait for a technician is part of the response. Counting only the 2 h fit would suggest a comfortable 10 h.",
+          "sourceRefs": [
+            "SRT3 §12.3",
+            "/chapter/12#warning-window"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 1,
+          "answerLabel": "hours",
+          "tolerance": 0.01
+        },
+        {
+          "id": "c12-empty-shelf",
+          "concept": "Making an infeasible plan work",
+          "difficulty": "challenge",
+          "prompt": "The shelf turns out to be empty. A replacement ordered when the alarm rings arrives 24 h later, and a technician will be there to receive and fit it. Select every single change that would prevent a seizure in service.",
+          "explanation": "The original plan needs 26 h and the running deadline is 12 h away. An alarm 16 h earlier gives 28 h, which is enough. Parking the joint stops the running clock, at the price of lost production. A 30 min fit still needs 24.5 h, and fewer false alarms leave this true alarm just as late.",
+          "sourceRefs": [
+            "SRT3 §12.5",
+            "/chapter/12#warning-window"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "A lower alarm line that rings 16 running hours earlier"
+            },
+            {
+              "id": "b",
+              "text": "A new mounting plate that cuts fitting to 30 min"
+            },
+            {
+              "id": "c",
+              "text": "Parking the rig at 23:00 until the new part is fitted"
+            },
+            {
+              "id": "d",
+              "text": "A better model that halves the number of false alarms"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c12-matched-past",
+      "scenario": "What happened to joints like this one",
+      "setup": "A joint shows 15% excess current. In 200 comparable past joints that reached 15% and kept running, 1 failed within 2 h, 70 failed within 24 h, and the mean time to failure was 34 h. A planned swap costs 30 station-minutes and a failure costs 240.",
+      "concept": "Using a remaining-life distribution",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §12.4",
+        "/chapter/12#read-the-signal"
+      ],
+      "parts": [
+        {
+          "id": "c12-race-risk",
+          "concept": "Risk over the response time",
+          "difficulty": "foundation",
+          "prompt": "The shelf is empty and a new arm takes 24 h to arrive and fit. The joint keeps running meanwhile. What is the estimated percentage chance that it fails first?",
+          "explanation": "Seventy of 200 comparable joints failed within 24 h, so the estimate is 35%. The 34 h mean is longer than the wait and still hides that risk.",
+          "sourceRefs": [
+            "SRT3 §12.4",
+            "/chapter/12#read-the-signal"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 35,
+          "answerLabel": "percent",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c12-use-the-spare",
+          "concept": "Pricing the spare",
+          "difficulty": "challenge",
+          "prompt": "One spare can be fitted in 2 h. Using it now leaves another station exposed, which you value at 50 station-minutes. The alternative is to run on and swap when a 24 h delivery arrives. Which choice has the lower expected loss?",
+          "explanation": "Using the spare costs about $30+0.005\\times210+50=81$ minutes. Waiting costs $30+0.35\\times210=103.5$. The mean life of 34 h exceeds 24 h, yet the 35% chance of losing the race is expensive. If the other station’s exposure were worth more than about 72 minutes, waiting would win.",
+          "sourceRefs": [
+            "SRT3 §12.5",
+            "/chapter/12#draw-the-line"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Wait for delivery, because the mean life exceeds 24 h"
+            },
+            {
+              "id": "b",
+              "text": "Use the spare, at about 81 minutes against 104"
+            },
+            {
+              "id": "c",
+              "text": "Wait for delivery, because the spare adds 50 minutes of exposure"
+            },
+            {
+              "id": "d",
+              "text": "Use the spare, at about 31 minutes against 104"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        }
+      ]
+    }
+  ]
+}

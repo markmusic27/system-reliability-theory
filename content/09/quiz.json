@@ -1,0 +1,519 @@
+{
+  "lectureId": "chapter-09",
+  "questions": [
+    {
+      "id": "c09-overlap",
+      "concept": "Overlapping steps",
+      "difficulty": "exam",
+      "prompt": "A station outage runs detection 4 min, queue 30 min, hands-on work 12 min and acceptance 6 min. While the technician is still queued at another rig, the operator always fetches the harness kit, which takes 10 min. Each proposal below costs the same. Which one shortens this outage most?",
+      "explanation": "The fetch already happens inside the queue, so removing it saves nothing. Cutting the queue to 15 min still leaves room for the 10 min fetch and saves the full 15 min. The tool saves 6 min and the script saves 3. The kit would be a strong choice if the fetch only started once the technician arrived.",
+      "sourceRefs": [
+        "SRT3 §9.4",
+        "/chapter/09#outage-ledger"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the harness kit at the rig so the 10 min fetch disappears"
+        },
+        {
+          "id": "b",
+          "text": "Add technician cover so the queue falls from 30 min to 15 min"
+        },
+        {
+          "id": "c",
+          "text": "Buy a tool that cuts hands-on work from 12 min to 6 min"
+        },
+        {
+          "id": "d",
+          "text": "Script the acceptance check so it falls from 6 min to 3 min"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c09-swap-level",
+      "concept": "Choosing the replaceable unit",
+      "difficulty": "exam",
+      "prompt": "Encoder and cable faults look identical on the rig, and telling them apart takes 50 min. Replacing either part then takes 8 min. A stocked wrist module containing both swaps in 12 min. Every route needs the same 6 min acceptance. Stations are losing takes and the bench has spare capacity. What should technicians replace on the floor?",
+      "explanation": "The module restores service in 12 + 6 = 18 min. Diagnosing first takes 50 + 8 + 6 = 64 min. The failed module can be diagnosed on the bench while the station runs. Part-level replacement would make more sense if a test separated the two faults in a couple of minutes, or if modules were scarce.",
+      "sourceRefs": [
+        "SRT3 §9.2",
+        "/chapter/09#serviceable-design"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The cable first, because its 8 min swap is the shortest single task"
+        },
+        {
+          "id": "b",
+          "text": "Whichever part the 50 min test identifies, because it wastes no good parts"
+        },
+        {
+          "id": "c",
+          "text": "The whole arm, because a larger unit always removes more uncertainty"
+        },
+        {
+          "id": "d",
+          "text": "The wrist module, because it skips the diagnosis the station cannot afford"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c09-uneven-use",
+      "concept": "Clock and use based tasks",
+      "difficulty": "foundation",
+      "prompt": "Harness wear tracks wrist reversals. Rig 2 makes 12,000 reversals a day and Rig 6 makes 2,000. Both get a new harness every 30 days. Rig 2 keeps failing before its date, and the harnesses removed from Rig 6 look new. Which change fits this evidence?",
+      "explanation": "In 30 days the rigs accumulate 360,000 and 60,000 reversals, so one date cannot suit both. A use-based trigger follows the damage. A 15-day rule may protect Rig 2 while doubling the waste on Rig 6. A shared calendar would be reasonable if the harness aged mainly with time.",
+      "sourceRefs": [
+        "SRT3 §9.3",
+        "/chapter/09#maintenance-choices"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace each harness after a set number of reversals on its own rig"
+        },
+        {
+          "id": "b",
+          "text": "Shorten the shared interval to 15 days so Rig 2 is protected"
+        },
+        {
+          "id": "c",
+          "text": "Lengthen the shared interval to 60 days so Rig 6 wastes less"
+        },
+        {
+          "id": "d",
+          "text": "Replace both harnesses only after failure, since the dates are wrong"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c09-sudden-supply",
+      "concept": "Choosing to run to failure",
+      "difficulty": "exam",
+      "prompt": "A host power supply fails at a rate that stays flat with age. Repeated measurements show no warning before failure. When it fails, the station stops safely and the operator sees it at once. A tested spare is on the shelf and restores service in 7 min. Which plan is best supported?",
+      "explanation": "A flat rate means a new unit is no safer than the old one, so scheduled replacement gains nothing. With no detectable warning, inspection has nothing to find, and the failure is already evident. A tolerable consequence and a ready spare complete the case. A safety consequence or a wear-out age would reopen it.",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#choosing-tasks"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace the supply every six months to stay ahead of failures"
+        },
+        {
+          "id": "b",
+          "text": "Inspect the supply weekly to catch the start of a failure"
+        },
+        {
+          "id": "c",
+          "text": "Run it to failure and keep the tested spare within reach"
+        },
+        {
+          "id": "d",
+          "text": "Run a monthly hidden-fault test to find a dead supply"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c09-hidden-third",
+      "concept": "Equipment effectiveness",
+      "difficulty": "foundation",
+      "prompt": "Over a week of planned production, a station scores 96% on availability, 74% on performance and 97% on quality. Operators mention nudging a cable off a shelf edge many times a day. Which project attacks the largest loss?",
+      "explanation": "Performance is the weak factor. Short stops and cautious motion live there, and the operators have named a likely cause. A spare arm and faster recalibration both work on availability, which has only 4 points left to give. The rerouting should still be checked against the performance figure afterward.",
+      "sourceRefs": [
+        "SRT3 §9.6",
+        "/chapter/09#operators-own-losses"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Buy a second spare arm so that breakdowns end sooner"
+        },
+        {
+          "id": "b",
+          "text": "Reroute the cable so motion no longer pauses at the shelf"
+        },
+        {
+          "id": "c",
+          "text": "Rewrite the labeling guide so fewer takes are rejected"
+        },
+        {
+          "id": "d",
+          "text": "Shorten the recalibration that follows each task change"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c09-old-ticket",
+      "concept": "What an open ticket tells you",
+      "difficulty": "challenge",
+      "prompt": "Nine in ten outages at a site are cable faults that always clear within 3 h. The rest are encoder faults that clear between 40 h and 60 h, when a part arrives. The overall mean is 6 h. A ticket has now been open for 8 h with no logged cause, and one validated spare arm is on the shelf. Which response fits?",
+      "explanation": "No cable fault lasts beyond 3 h, so at 8 h the ticket belongs to the slow group and has at least 32 h to go. The 90% share described tickets when they opened. Expecting a constant 6 h remaining would suit an exponential downtime, which this two-humped history rules out.",
+      "sourceRefs": [
+        "SRT3 §9.4",
+        "/chapter/09#waiting-tail"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Wait, because the mean says the job is already overdue and should finish soon"
+        },
+        {
+          "id": "b",
+          "text": "Wait another 6 h, because the expected remaining time is always the mean"
+        },
+        {
+          "id": "c",
+          "text": "Send a second technician, because the 90% cable share makes that cause likely"
+        },
+        {
+          "id": "d",
+          "text": "Fit the spare arm, because this ticket is almost surely waiting for a part"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c09-connector-trial",
+      "concept": "Evidence for a serviceable design",
+      "difficulty": "exam",
+      "prompt": "A team wants to replace a soldered wrist harness with a plug-in one. The case rests on less station downtime. Select every result that belongs in the approval evidence.",
+      "explanation": "The new connector can add interruptions, so its retention and failure rate have to be measured beside the minutes saved. Representative technicians reveal the full outage. The designer's best swap at home pose shows what is physically possible. It says little about diagnosis, acceptance or behavior at full reach.",
+      "sourceRefs": [
+        "SRT3 §9.2",
+        "/chapter/09#serviceable-design"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Connector retention after the planned number of matings, tested in motion"
+        },
+        {
+          "id": "b",
+          "text": "Interruptions per 1,000 h for both designs on the same task"
+        },
+        {
+          "id": "c",
+          "text": "Loss-to-acceptance minutes with ordinary technicians and real faults"
+        },
+        {
+          "id": "d",
+          "text": "The designer's fastest swap with the arm parked at home pose"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "c09-hidden-functions",
+      "concept": "Finding hidden failures",
+      "difficulty": "foundation",
+      "prompt": "You are deciding where a scheduled function test is worth considering. Select every item whose failure would stay hidden during normal production.",
+      "explanation": "The backup recorder and the shelved brake can be dead without changing today's production, so someone has to ask them to work. Losing the only camera or the host supply stops the station and announces itself. A camera that silently repeats old frames would be a different, hidden failure mode.",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#choosing-tasks"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The only wrist camera, which the task needs on every take"
+        },
+        {
+          "id": "b",
+          "text": "A backup recorder that runs only when the main recorder stops"
+        },
+        {
+          "id": "c",
+          "text": "The host power supply that runs the whole station"
+        },
+        {
+          "id": "d",
+          "text": "A spare arm's brake that nobody has exercised since delivery"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c09-warning-breaks",
+      "concept": "Limits of a warning interval",
+      "difficulty": "challenge",
+      "prompt": "Image dropouts have always appeared at least 60 operating hours before a harness breaks. A sweep every 20 h looks for them, and a stocked harness can be fitted within 10 h of a warning. Select every new finding that undermines this plan.",
+      "explanation": "A 6 h warning can fall entirely between sweeps. An empty shelf means the response no longer fits inside the warning. Payload-driven dropouts make the signal ambiguous. Different installation dates do not matter here, because the interval starts when the dropouts appear on each harness.",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#choosing-tasks"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Harnesses of a new revision break within 6 h of the first dropout"
+        },
+        {
+          "id": "b",
+          "text": "The harness supplier now needs three weeks and the shelf is empty"
+        },
+        {
+          "id": "c",
+          "text": "The rigs had been installed on different calendar dates"
+        },
+        {
+          "id": "d",
+          "text": "A heavier test payload causes dropouts even in sound harnesses"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c09-next-outage",
+      "concept": "Mean downtime of a mixed stream",
+      "difficulty": "foundation",
+      "prompt": "Cable faults arrive at 6 per 1,000 operating hours and stop the station for 0.5 h on average. Encoder faults arrive at 2 per 1,000 h and stop it for 10 h. Ignoring overlaps, what is the mean downtime of the next failure, in hours?",
+      "explanation": "Weight each downtime by its share of failures. That gives (6 × 0.5 + 2 × 10)/8 = 23/8 = 2.875 h. A plain average of 0.5 and 10 gives 5.25 h and would hold only if the two causes were equally frequent.",
+      "sourceRefs": [
+        "SRT3 §9.4",
+        "/chapter/09#waiting-tail"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2.875,
+      "answerLabel": "hours",
+      "tolerance": 0.03
+    },
+    {
+      "id": "c09-oee-product",
+      "concept": "Equipment effectiveness",
+      "difficulty": "foundation",
+      "prompt": "A shift achieves 92% availability, 85% performance and 96% quality, with each factor measured on what the previous one left. What is the overall equipment effectiveness? Enter a percentage from 0 to 100.",
+      "explanation": "The factors multiply, so 0.92 × 0.85 × 0.96 = 0.7507. Averaging them gives 91%, which hides the way each loss acts on the time the previous one left behind.",
+      "sourceRefs": [
+        "SRT3 §9.6",
+        "/chapter/09#operators-own-losses"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 75.07,
+      "answerLabel": "percent",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c09-break-even",
+      "concept": "Serviceability break-even",
+      "difficulty": "exam",
+      "prompt": "A soldered harness interrupts production 1.5 times per 1,000 h and costs 120 station-minutes each time. A plug-in version costs 45 station-minutes per interruption. At how many interruptions per 1,000 h would the plug-in version lose the same number of minutes?",
+      "explanation": "The soldered design loses 1.5 × 120 = 180 min per 1,000 h. The plug-in version matches that at 180/45 = 4 interruptions. Below 4 it wins on minutes. A promise of long uninterrupted takes could still favor the soldered design.",
+      "sourceRefs": [
+        "SRT3 §9.2",
+        "/chapter/09#serviceable-design"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 4,
+      "answerLabel": "per 1,000 h",
+      "tolerance": 0.02
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c09-bench-tool",
+      "scenario": "The tool that arrived too late",
+      "setup": "Rig 5 loses its arm. Detection and queue take 10 min, fitting the only spare takes 14 min and acceptance takes 6 min, one after another. The failed arm then spends 8 h in bench repair before it is ready as the new spare. A proposed bench tool would cut that repair to 4 h. Bench repair begins when Rig 5 returns to service.",
+      "concept": "Station and bench clocks",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §9.4",
+        "/chapter/09#outage-ledger"
+      ],
+      "parts": [
+        {
+          "id": "c09-bench-first",
+          "concept": "Station clock",
+          "difficulty": "foundation",
+          "prompt": "With the bench tool in use, how long is this outage at Rig 5, in minutes?",
+          "explanation": "The station is down for 10 + 14 + 6 = 30 min with or without the tool. The bench repair starts after service returns, so it sits on the arm's clock and contributes nothing to this outage.",
+          "sourceRefs": [
+            "SRT3 §9.4",
+            "/chapter/09#outage-ledger"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 30,
+          "answerLabel": "minutes",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c09-bench-second",
+          "concept": "Replenishing the spare pool",
+          "difficulty": "exam",
+          "prompt": "New information arrives. Rig 9 loses its arm 5 h after Rig 5 returned to service, and the arm on the bench is the only possible replacement. Compared with the old bench process, how much waiting for a spare does the tool save at Rig 9?",
+          "explanation": "The old process delivers the spare at 8 h, so Rig 9 waits 3 h. With the tool it is ready at 4 h and there is no wait. The other hour of improvement passes while nobody needs the arm. If Rig 9 had failed before the 4 h mark, the full 4 h would have been saved.",
+          "sourceRefs": [
+            "SRT3 §9.4",
+            "/chapter/09#outage-ledger"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "3 h, because the spare would otherwise be ready 3 h after the failure"
+            },
+            {
+              "id": "b",
+              "text": "4 h, because that is the reduction in bench repair time"
+            },
+            {
+              "id": "c",
+              "text": "0 h, because bench work never affects a station's outage"
+            },
+            {
+              "id": "d",
+              "text": "5 h, because the tool has the spare ready before the failure"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "c09-sweep-window",
+      "scenario": "A warning with a deadline",
+      "setup": "Every P–F interval for a harness is at least 50 operating hours, measured from the first detectable dropout. Sweeps detect dropouts perfectly. Once a warning is found, planning and fitting a stocked harness takes 18 operating hours.",
+      "concept": "Inspection interval",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#choosing-tasks"
+      ],
+      "parts": [
+        {
+          "id": "c09-sweep-longest",
+          "concept": "Inspection interval",
+          "difficulty": "exam",
+          "prompt": "What is the longest sweep interval, in operating hours, that still guarantees the harness can be replaced before it breaks?",
+          "explanation": "In the worst case a dropout begins just after a sweep, so the warning is found one full interval late. The interval plus 18 h must fit inside 50 h, giving 32 h. A 50 h interval could reveal the problem just as the harness breaks.",
+          "sourceRefs": [
+            "SRT3 §9.5",
+            "/chapter/09#choosing-tasks"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 32,
+          "answerLabel": "operating hours",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c09-sweep-empty",
+          "concept": "Lead time beyond the warning",
+          "difficulty": "challenge",
+          "prompt": "The stocked harness is used up. A replacement takes 10 days to arrive, and the rig runs 16 h a day. Which change restores a workable plan?",
+          "explanation": "Ten days is 160 operating hours, and the guaranteed warning is only 50 h. Even instant detection leaves the rig exposed for more than 100 h. Only a part already on site brings the response back to 18 h. More frequent sweeps would be the right fix if late detection were using up the margin.",
+          "sourceRefs": [
+            "SRT3 §9.5",
+            "/chapter/09#choosing-tasks"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Sweep every 8 h, so nearly all of the 50 h warning remains"
+            },
+            {
+              "id": "b",
+              "text": "Sweep continuously, so the order goes out at the first dropout"
+            },
+            {
+              "id": "c",
+              "text": "Hold a harness on site again and keep the sweep within 32 h"
+            },
+            {
+              "id": "d",
+              "text": "Order a harness at each warning and pay for a faster technician"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c09-worth-it",
+      "scenario": "A check that has to earn its minutes",
+      "setup": "Failures cost eight rigs a total of 300 station-minutes a week. A proposed weekly check takes 15 station-minutes on each rig and prevents 60% of those losses. Opening the covers is expected to cause another 20 station-minutes of trouble a week across the fleet.",
+      "concept": "Task effectiveness",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#choosing-tasks"
+      ],
+      "parts": [
+        {
+          "id": "c09-worth-net",
+          "concept": "Net value of a task",
+          "difficulty": "exam",
+          "prompt": "What is the expected net saving from checking all eight rigs, in station-minutes per week?",
+          "explanation": "The check prevents 0.60 × 300 = 180 min. It spends 8 × 15 = 120 min and adds 20 min of new trouble, leaving 40 min. Stopping at 180 counts the benefit and forgets that checking and disturbing the rigs also cost time.",
+          "sourceRefs": [
+            "SRT3 §9.5",
+            "/chapter/09#choosing-tasks"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 40,
+          "answerLabel": "station-minutes per week",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c09-worth-target",
+          "concept": "Targeting a task",
+          "difficulty": "challenge",
+          "prompt": "Now suppose two hard-used rigs account for 240 of the 300 weekly minutes. The check still prevents 60% of losses on any rig it covers and still causes 2.5 min of trouble per rig checked. Which plan saves the most station time?",
+          "explanation": "Two rigs give 0.60 × 240 − 30 − 5 = 109 min a week. All eight still give 40 min. The other six carry only 60 min of losses, so checking them prevents 36 min and spends 105. Covering everyone would make sense if losses were spread widely or the check were nearly free.",
+          "sourceRefs": [
+            "SRT3 §9.5",
+            "/chapter/09#choosing-tasks"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Check all eight rigs, because that prevents the most failure minutes"
+            },
+            {
+              "id": "b",
+              "text": "Check only the two hard-used rigs, for a net saving of 109 min"
+            },
+            {
+              "id": "c",
+              "text": "Check only the other six rigs, because they lack attention today"
+            },
+            {
+              "id": "d",
+              "text": "Check none, because 15 min per rig is spent whether or not it fails"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        }
+      ]
+    }
+  ]
+}

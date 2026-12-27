@@ -1,0 +1,524 @@
+{
+  "lectureId": "chapter-05",
+  "questions": [
+    {
+      "id": "c05-fifty-left",
+      "concept": "Density and hazard",
+      "difficulty": "foundation",
+      "prompt": "A bench test started 200 encoders. Fifty still work at 600 h, and five of those fail by 610 h. A rig holds one of the 50 working encoders at 600 h. Which estimate fits its next 10 h?",
+      "explanation": "The rig already holds a survivor, so the risk set is 50 and the estimate is 5/50 = 10%. Dividing by all 200 gives 2.5%, the chance seen from the start of the test that a new encoder fails in that late window. The 77.5% figure is cumulative failure by 610 h.",
+      "sourceRefs": [
+        "SRT3 §5.3",
+        "/chapter/05#conditional-risk"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "About 2.5%, because five of the original 200 failed"
+        },
+        {
+          "id": "b",
+          "text": "About 25%, because 50 of the original 200 remained"
+        },
+        {
+          "id": "c",
+          "text": "About 10%, because five of the 50 survivors failed"
+        },
+        {
+          "id": "d",
+          "text": "About 77.5%, because 155 of 200 failed by 610 h"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c05-old-driver",
+      "concept": "Memoryless life",
+      "difficulty": "foundation",
+      "prompt": "A motor driver's hazard is well supported as constant over 0–2,000 h under this duty. One driver has run 900 h and passes inspection. A planner wants to swap it for an identical new driver only because of its age. What does the model say about tomorrow's shift?",
+      "explanation": "With a constant hazard, conditional survival over the shift depends on the shift length and leaves age out. The new driver has the same modeled risk. An abnormal measurement, a rising hazard or an exposure beyond 2,000 h could change the recommendation.",
+      "sourceRefs": [
+        "SRT3 §5.4",
+        "/chapter/05#weibull-shapes"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The two drivers have the same modeled chance of failing"
+        },
+        {
+          "id": "b",
+          "text": "The old driver is safer because it passed the weak period"
+        },
+        {
+          "id": "c",
+          "text": "The new driver is safer because it has more life remaining"
+        },
+        {
+          "id": "d",
+          "text": "The old driver will fail once it reaches the mean lifetime"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c05-gear-screen",
+      "concept": "Screening under wear",
+      "difficulty": "exam",
+      "prompt": "Gearboxes from one homogeneous lot follow a Weibull life with shape 2.4 under representative load. A manager proposes 60 h of that load before installation to 'get past early failures.' What should you expect for a survivor's first 10 h in the field?",
+      "explanation": "Shape above one means a rising hazard, so a survivor begins field work at a more dangerous age. The screen does remove units that fail within 60 h, but this homogeneous model offers no weak subgroup whose removal offsets the aging. Evidence of a mixed lot would reopen the question.",
+      "sourceRefs": [
+        "SRT3 §5.4",
+        "/chapter/05#weibull-shapes"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Lower risk than new, since the shortest lives are gone"
+        },
+        {
+          "id": "b",
+          "text": "The same risk as new, since the field clock starts again"
+        },
+        {
+          "id": "c",
+          "text": "Lower risk than new, since shape above one marks a mixed lot"
+        },
+        {
+          "id": "d",
+          "text": "Higher risk than new, since 60 h of aging came first"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c05-flat-parts",
+      "concept": "Mixtures",
+      "difficulty": "exam",
+      "prompt": "A pooled arm shipment has a falling hazard. Bench work then shows that each of two suppliers' arms has its own constant hazard, with one much higher. No arm changes with use. What explains the falling pooled curve?",
+      "explanation": "High-hazard arms leave the survivor pool faster, so the average hazard of those left moves toward the lower value. Selection changes the mix. Reading the curve as healing or settling would assign a mechanism the bench work already ruled out.",
+      "sourceRefs": [
+        "SRT3 §5.3",
+        "/chapter/05#mixed-lot"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Arms from both suppliers settle in during early operation"
+        },
+        {
+          "id": "b",
+          "text": "The higher-hazard supplier makes up less of the pool with age"
+        },
+        {
+          "id": "c",
+          "text": "The lower-hazard supplier makes up less of the pool with age"
+        },
+        {
+          "id": "d",
+          "text": "The pooled count drops, which lowers any hazard automatically"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c05-mean-job",
+      "concept": "Mean and median life",
+      "difficulty": "foundation",
+      "prompt": "A connector's life distribution is strongly right-skewed. Its mean is 400 h and its median is 220 h. A job needs 300 h without a connector failure. Which statement is supported?",
+      "explanation": "The median says half fail by 220 h, so fewer than half can be promised beyond 300 h. More precisely, survival at 300 h is at most 50%. The mean of 400 h is pulled up by long lives and gives no majority guarantee.",
+      "sourceRefs": [
+        "SRT3 §5.3",
+        "/chapter/05#survivor-curve"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Most connectors finish, because the mean exceeds 300 h"
+        },
+        {
+          "id": "b",
+          "text": "Exactly 75% finish, because 300 h is three quarters of the mean"
+        },
+        {
+          "id": "c",
+          "text": "At most half finish, because the median comes before 300 h"
+        },
+        {
+          "id": "d",
+          "text": "None finish, because the median comes before 300 h"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c05-current-flag",
+      "concept": "Signals beyond age",
+      "difficulty": "challenge",
+      "prompt": "The pooled hazard is flat from 0 to 200 h. In a separate cohort on the same duty, 22 of 100 arms flagged by a two-minute current test failed within 100 h, against 6 of 200 unflagged arms. Which response uses the evidence best?",
+      "explanation": "Flat pooled hazard says age alone is uninformative over that range. The flag separates groups at 22% and 3% failure, so it may be valuable. Its worth still depends on costs, false rejects and whether the result repeats for new lots. The gap between groups does not itself reveal the physical cause.",
+      "sourceRefs": [
+        "SRT3 §5.6",
+        "/chapter/05#mixed-lot"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Drop the test, because constant hazard makes arms interchangeable"
+        },
+        {
+          "id": "b",
+          "text": "Trial the flag on new lots and price its misses and false rejects"
+        },
+        {
+          "id": "c",
+          "text": "Run every arm 100 h, because the flagged arms fail during that time"
+        },
+        {
+          "id": "d",
+          "text": "Scrap flagged arms now, because the test proves a motor defect"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c05-screen-ledger",
+      "concept": "Screening economics",
+      "difficulty": "exam",
+      "prompt": "You will compare a 48 h screen with immediate deployment. Select every item that belongs in a fair comparison of failures and cost.",
+      "explanation": "Randomizing within lots protects against comparing different populations. Bench failures must stay in the ledger or the screen can hide losses before deployment. Powered hours and delays are part of its cost. Starting only with arms that passed the screen erases the group the screen harmed or rejected.",
+      "sourceRefs": [
+        "SRT3 §5.3",
+        "/chapter/05#mixed-lot"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Random assignment to the two policies within each lot"
+        },
+        {
+          "id": "b",
+          "text": "Failures that occur during the 48 h on the bench"
+        },
+        {
+          "id": "c",
+          "text": "Bench hours used and station time lost while waiting"
+        },
+        {
+          "id": "d",
+          "text": "A cohort restricted to arms that passed all 48 h"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "c05-hot-bench",
+      "concept": "Accelerated testing",
+      "difficulty": "challenge",
+      "prompt": "A team wants to replace a 100 h cable screen with 8 h at high temperature. Select every finding that would seriously weaken the claimed time conversion.",
+      "explanation": "The conversion is mechanism specific. A new melting mode or a service failure driven by torsion breaks the link between hot hours and service hours. If hot tests change the Weibull shape, one constant time factor no longer maps the whole distribution. Reporting in kelvin is the correct input to an Arrhenius calculation.",
+      "sourceRefs": [
+        "SRT3 §5.6",
+        "/chapter/05#change-the-duty"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Hot cables fail by melting while service cables crack in torsion"
+        },
+        {
+          "id": "b",
+          "text": "The Arrhenius calculation was carried out with kelvin values"
+        },
+        {
+          "id": "c",
+          "text": "Service failures track wrist reversals and ignore temperature"
+        },
+        {
+          "id": "d",
+          "text": "The fitted Weibull shape changes sharply between temperatures"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c05-wear-claims",
+      "concept": "Aging classes",
+      "difficulty": "challenge",
+      "prompt": "A cable has a Weibull life with shape 1.8 and scale 500 h. Select every statement this model supports.",
+      "explanation": "A rising hazard makes a new cable at least as likely as a used one to survive any given further run, and its mean remaining life cannot exceed the new mean. Swapping in an identical new cable partway through a job therefore improves modeled completion odds, before swap time and installation faults are charged. The density rises and then falls for this shape.",
+      "sourceRefs": [
+        "SRT3 §5.9",
+        "/chapter/05#weibull-shapes"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A used cable is less likely than a new one to survive the next 50 h"
+        },
+        {
+          "id": "b",
+          "text": "The probability density increases at every age"
+        },
+        {
+          "id": "c",
+          "text": "Expected remaining life at 200 h is below the new-cable mean"
+        },
+        {
+          "id": "d",
+          "text": "A perfect instant swap halfway through a 300 h job raises completion odds"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c05-next-ten",
+      "concept": "Conditional failure probability",
+      "difficulty": "foundation",
+      "prompt": "A fitted survivor curve gives S(40 h) = 0.80 and S(50 h) = 0.72. An arm is working at 40 h. What is its probability of failing by 50 h? Enter a percentage from 0 to 100.",
+      "explanation": "The conditional failure probability is 1 − 0.72/0.80 = 10%. The 8-point drop is the unconditional chance for a new arm. Conditioning divides by the 80% that reached 40 h.",
+      "sourceRefs": [
+        "SRT3 §5.3",
+        "/chapter/05#conditional-risk"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 10,
+      "answerLabel": "percent",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c05-heavy-camera",
+      "concept": "Changing the life clock",
+      "difficulty": "exam",
+      "prompt": "Under a light camera, a harness has Weibull shape 2 and scale 300 h. A heavier camera is modeled as making the life clock run 1.5 times faster. What percentage of new harnesses survives 100 h with the heavier camera?",
+      "explanation": "One hundred heavy hours consume 150 baseline hours. Survival is exp[−(150/300)²] = exp(−0.25) = 77.9%. Equivalently, the new scale is 200 h. Multiplying the light-camera failure probability by 1.5 would use a different model.",
+      "sourceRefs": [
+        "SRT3 §5.6",
+        "/chapter/05#change-the-duty"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 77.88,
+      "answerLabel": "percent",
+      "tolerance": 0.15
+    },
+    {
+      "id": "c05-twenty-boots",
+      "concept": "Counts and repeated demands",
+      "difficulty": "foundation",
+      "prompt": "Each boot of a camera succeeds independently with probability 0.98. A demonstration needs 20 successful boots in a row. What is the chance of completing it? Enter a percentage from 0 to 100.",
+      "explanation": "All 20 must succeed, so 0.98²⁰ = 66.8%. The expected number of failed boots is only 0.4, yet one or more failures occur in about a third of demonstrations. Heat buildup or a shared fault would challenge independence.",
+      "sourceRefs": [
+        "SRT3 §5.8",
+        "/chapter/05#pick-a-clock"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 66.76,
+      "answerLabel": "percent",
+      "tolerance": 0.15
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c05-sieve",
+      "scenario": "The pallet with two histories",
+      "setup": "A receiving model for 100 arms contains 20 weak arms and 80 strong arms. After a 24 h screen, 20% of weak arms and 95% of strong arms are expected to survive. The classes cannot be distinguished by looking.",
+      "concept": "Selection through screening",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §5.3",
+        "/chapter/05#mixed-lot"
+      ],
+      "parts": [
+        {
+          "id": "c05-sieve-share",
+          "concept": "Selection through screening",
+          "difficulty": "exam",
+          "prompt": "Among arms expected to survive the screen, what percentage is weak?",
+          "explanation": "Four weak arms (20 × 0.20) and 76 strong arms (80 × 0.95) remain. The weak share is 4/80 = 5%, down from 20%. The screen also removes four strong arms, which belongs in its cost.",
+          "sourceRefs": [
+            "SRT3 §5.3",
+            "/chapter/05#mixed-lot"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 5,
+          "answerLabel": "percent",
+          "tolerance": 0.05
+        },
+        {
+          "id": "c05-sieve-cart",
+          "concept": "Where a defect enters",
+          "difficulty": "exam",
+          "prompt": "An investigation changes the story. All 20 weak arms are damaged on the cart ride from the bench to the stations, after screening. Which change best targets those failures?",
+          "explanation": "The bench cannot detect damage that has yet to occur. A check after the final move can, and packaging can prevent it. Longer or harsher bench time adds cost and possible wear while leaving the cart ride untouched.",
+          "sourceRefs": [
+            "SRT3 §5.3",
+            "/chapter/05#mixed-lot"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Extend the bench screen to 48 h with the same motion"
+            },
+            {
+              "id": "b",
+              "text": "Raise the bench load so weak arms fail within 24 h"
+            },
+            {
+              "id": "c",
+              "text": "Sort the arms by lot before they start the bench screen"
+            },
+            {
+              "id": "d",
+              "text": "Protect the arms in transit and check function on arrival"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c05-same-scale",
+      "scenario": "One scale, two shapes",
+      "setup": "Connector life in powered hours follows S(t) = exp[−(t/100)^β]. A connector is working at 60 h and must finish another 20 h.",
+      "concept": "Shape and conditional risk",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §5.4",
+        "/chapter/05#weibull-shapes"
+      ],
+      "parts": [
+        {
+          "id": "c05-scale-wear",
+          "concept": "Conditional Weibull risk",
+          "difficulty": "exam",
+          "prompt": "With β = 2, what is the probability that this connector fails during those 20 h? Enter a percentage from 0 to 100.",
+          "explanation": "The extra cumulative hazard is 0.8² − 0.6² = 0.28. Failure probability is 1 − e^−0.28 = 24.4%. A new connector's 20 h risk would be only 1 − e^−0.04 = 3.9%.",
+          "sourceRefs": [
+            "SRT3 §5.4",
+            "/chapter/05#weibull-shapes"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 24.42,
+          "answerLabel": "percent",
+          "tolerance": 0.15
+        },
+        {
+          "id": "c05-scale-flip",
+          "concept": "Shape and policy",
+          "difficulty": "challenge",
+          "prompt": "New evidence supports β = 0.5 with the same 100 h scale. Compare the 60 h survivor with an unused connector for the same 20 h run. Which choice has the better modeled odds?",
+          "explanation": "At β = 0.5 the survivor's failure probability is 1 − exp[−(√0.8 − √0.6)] = 11.3%. A new connector's is 1 − exp(−√0.2) = 36.1%. The scale fixes survival at 100 h for a new unit. It does not make the two next-run risks equal.",
+          "sourceRefs": [
+            "SRT3 §5.4",
+            "/chapter/05#weibull-shapes"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The unused connector, because it has accumulated no wear"
+            },
+            {
+              "id": "b",
+              "text": "The 60 h survivor, because its hazard is now lower"
+            },
+            {
+              "id": "c",
+              "text": "Either one, because both share a 100 h scale parameter"
+            },
+            {
+              "id": "d",
+              "text": "The unused connector, because its mean life starts at 100 h"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "c05-crimps",
+      "scenario": "Thirty good crimps",
+      "setup": "A harness has 30 crimps. Each has a 0.999 probability of surviving the job, and any crimp failure stops the rig. The first estimate treats crimps as independent and identical.",
+      "concept": "Weakest link",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §5.5",
+        "/chapter/05#pick-a-clock"
+      ],
+      "parts": [
+        {
+          "id": "c05-crimp-product",
+          "concept": "Weakest link",
+          "difficulty": "foundation",
+          "prompt": "What is the estimated probability that the harness survives the job? Enter a percentage from 0 to 100.",
+          "explanation": "All crimps must survive, so 0.999³⁰ = 97.0%. A failure chance of 0.1% per crimp becomes about 3% for the harness. Quoting the reliability of one crimp would understate the station risk.",
+          "sourceRefs": [
+            "SRT3 §5.5",
+            "/chapter/05#pick-a-clock"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 97.04,
+          "answerLabel": "percent",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c05-crimp-assume",
+          "concept": "Limits of independence",
+          "difficulty": "challenge",
+          "prompt": "The harness is rerouted. Select every new finding that would require replacing the simple 0.999³⁰ calculation.",
+          "explanation": "One snag can load several crimps together, creating dependence. A sharp bend gives nearby crimps a different survival probability. A longer job changes the 0.999 input. A new jacket color with the same tested construction and exposure gives no stated reason to change the calculation.",
+          "sourceRefs": [
+            "SRT3 §5.5",
+            "/chapter/05#pick-a-clock"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "A snag on the shelf loads eight crimps at the same moment"
+            },
+            {
+              "id": "b",
+              "text": "Crimps near the wrist bend fail more often than the others"
+            },
+            {
+              "id": "c",
+              "text": "The jacket changes color with construction and duty unchanged"
+            },
+            {
+              "id": "d",
+              "text": "The job now lasts three times as long under the same load"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        }
+      ]
+    }
+  ]
+}

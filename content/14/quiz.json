@@ -1,0 +1,519 @@
+{
+  "lectureId": "chapter-14",
+  "questions": [
+    {
+      "id": "c14-sixty-hours",
+      "concept": "Selection on failure",
+      "difficulty": "foundation",
+      "prompt": "A supplier review lists four failed motors with an average life of 60 h. The same delivery contains 16 motors still running, with ages from 90 to 300 h. What does the 60 h figure estimate?",
+      "explanation": "Entry to the average required having failed already, so long lives were filtered out. The 16 running motors each show a life beyond 90 h. Sampling error would be the main worry if all 20 motors had been run to failure. Future failures will come at ages above 90 h and pull the average up.",
+      "sourceRefs": [
+        "SRT3 §14.2",
+        "/chapter/14#missing-arms"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The mean life of the delivery, with ordinary error from a small sample"
+        },
+        {
+          "id": "b",
+          "text": "An upper limit on the mean life, because more motors will fail later"
+        },
+        {
+          "id": "c",
+          "text": "The average life among early failures, which understates the delivery"
+        },
+        {
+          "id": "d",
+          "text": "The median life of the delivery, because half the failures came sooner"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c14-one-row",
+      "concept": "First failure and repair time",
+      "difficulty": "foundation",
+      "prompt": "A harness fails after 130 operating hours. The part arrives 18 days later and the ticket closes that day. Two more tickets describe the same fault while the arm waits. How should this harness enter a study of time to first failure?",
+      "explanation": "The lifetime ended at the first qualifying failure, at 130 operating hours. The 18 days belong in a study of restoration time. A later repair does not turn an observed failure into a censored one, and repeat tickets describe the same event. Three rows would invent two harnesses.",
+      "sourceRefs": [
+        "SRT3 §14.2",
+        "/chapter/14#missing-arms"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "One row at 130 h with status 1"
+        },
+        {
+          "id": "b",
+          "text": "One row at 130 h plus 18 days with status 1"
+        },
+        {
+          "id": "c",
+          "text": "One row at 130 h with status 0, since it was repaired"
+        },
+        {
+          "id": "d",
+          "text": "Three rows at 130 h with status 1, one per ticket"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c14-hot-pulls",
+      "concept": "Informative removal",
+      "difficulty": "exam",
+      "prompt": "Twelve arms start together. At 70 h operators pull five because their motors run hot, all still working. One of the other seven fails at 95 h and six pass 100 h. Treating the pulls as ordinary censoring gives 86% survival past 100 h. The purchase needs at least 80%. What should happen next?",
+      "explanation": "Heat triggered the removals, so the five probably differ from the seven that stayed. If all five would have failed, survival is 6/12 or 50%. If all would have lasted, it is 11/12 or 92%. The 80% requirement lies inside that range, so their fate matters. More arms under the same rule would repeat the bias. Approval would be reasonable if the removals had nothing to do with health.",
+      "sourceRefs": [
+        "SRT3 §14.2",
+        "/chapter/14#why-it-left"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Approve, because the pulled arms were counted for all 70 of their hours"
+        },
+        {
+          "id": "b",
+          "text": "Drop the five pulled arms and recompute, because their fate is unknown"
+        },
+        {
+          "id": "c",
+          "text": "Wait for more arms under the same pull rule, because the gap will shrink"
+        },
+        {
+          "id": "d",
+          "text": "Bound the pulled arms’ fates, then bench-test them if the decision changes"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c14-flat-tail",
+      "concept": "The end of the curve",
+      "difficulty": "exam",
+      "prompt": "A Kaplan–Meier curve sits flat at 70% from 90 h to 400 h, where the last arm leaves still working. Only two arms were followed beyond 250 h. A planner needs survival to 600 h. What does this curve support?",
+      "explanation": "The observations end at 400 h with a healthy arm, so the curve is silent after that age. From 250 h it rests on two arms, and flatness there means only that neither failed. Reaching 600 h takes longer follow-up or a parametric model whose extrapolation is stated openly.",
+      "sourceRefs": [
+        "SRT3 §14.5",
+        "/chapter/14#risk-set"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "About 70% at 600 h, because the curve has stopped falling"
+        },
+        {
+          "id": "b",
+          "text": "No estimate at 600 h, and a weak one beyond 250 h"
+        },
+        {
+          "id": "c",
+          "text": "Zero at 600 h, because no arm has been seen that old"
+        },
+        {
+          "id": "d",
+          "text": "About 55% at 600 h, by extending the average slope"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c14-no-overlap",
+      "concept": "Confounding without overlap",
+      "difficulty": "challenge",
+      "prompt": "Every arm from lot C works the heavy rack and every arm from lot D works the tabletop. Lot C fails at three times the rate per operating hour. An analyst has both lot and task recorded for every arm. What is the best next step?",
+      "explanation": "Lot and task always change together here, so the data cannot say which one drives the gap. A regression with both terms has no unique answer. It would help if each lot had arms on each task. Random assignment within task creates that overlap. Dividing by hours corrects for exposure and leaves the difference in severity.",
+      "sourceRefs": [
+        "SRT3 §14.8",
+        "/chapter/14#fair-comparison"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Fit a Cox model with lot and task, because adjustment separates them"
+        },
+        {
+          "id": "b",
+          "text": "Reject lot C, because a threefold gap is too large to blame on task"
+        },
+        {
+          "id": "c",
+          "text": "Put arms from both lots on both tasks, because the data have no overlap"
+        },
+        {
+          "id": "d",
+          "text": "Compare the pooled rates, because operating hours are already matched"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c14-bowed-plot",
+      "concept": "Shapes that suggest a policy",
+      "difficulty": "challenge",
+      "prompt": "For a gearbox with complete life data, the total-time-on-test plot bows well above the diagonal, and the Nelson–Aalen plot bends upward. A failure in service costs six times as much as a planned replacement. Which policy deserves study first?",
+      "explanation": "Both shapes point to a failure rate that rises with age. An old gearbox is then riskier than a new one, and an expensive failure can justify an earlier planned swap. The best age still needs a cost calculation. Burn-in would be worth studying if the total-time-on-test curve sagged below the diagonal at the start.",
+      "sourceRefs": [
+        "SRT3 §14.7",
+        "/chapter/14#fair-comparison"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Replacement at a chosen age, because failures cluster late in life"
+        },
+        {
+          "id": "b",
+          "text": "A burn-in before use, because weak gearboxes are failing early"
+        },
+        {
+          "id": "c",
+          "text": "Running to failure, because the plots suggest a constant rate"
+        },
+        {
+          "id": "d",
+          "text": "Replacement at random ages, because age gives no information"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c14-fair-exits",
+      "concept": "Independent censoring",
+      "difficulty": "foundation",
+      "prompt": "Four kinds of exit appear in a log of arms that were still working when they left. Select every exit that can plausibly be treated as ordinary independent censoring.",
+      "explanation": "A date set in advance, a lease and a random draw carry no hint about an individual arm’s remaining life. A grinding noise may well carry one, so that removal needs a flag and a sensitivity check. The lease case would deserve a second look if that site also ran harder jobs.",
+      "sourceRefs": [
+        "SRT3 §14.2",
+        "/chapter/14#why-it-left"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The study closed on a date fixed before it began"
+        },
+        {
+          "id": "b",
+          "text": "All arms at one site left when its lease expired"
+        },
+        {
+          "id": "c",
+          "text": "Operators removed an arm after hearing it grind"
+        },
+        {
+          "id": "d",
+          "text": "An arm was drawn by random serial for a demo"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c14-old-age-data",
+      "concept": "Where information comes from",
+      "difficulty": "exam",
+      "prompt": "The team must estimate the failure rate of arms older than 300 h. Six arms are now running at about 280 h. Select every step that would add direct evidence about that age range.",
+      "explanation": "Only exposure after 300 h can show failures after 300 h. The six arms will soon supply it, and used arms can supply it from the age at which they enter observation. The 500 short trials add 10,000 arm-hours, all at young ages. They would help greatly if a constant rate were already well supported.",
+      "sourceRefs": [
+        "SRT3 §14.4",
+        "/chapter/14#fit-a-rate"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep following the six arms well beyond 300 h"
+        },
+        {
+          "id": "b",
+          "text": "Start 500 new arms and watch each for 20 h"
+        },
+        {
+          "id": "c",
+          "text": "Recruit used arms at 350 h and follow them onward"
+        },
+        {
+          "id": "d",
+          "text": "Count repeat tickets from arms that failed at 40 h"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c14-ratio-claims",
+      "concept": "Reading a hazard ratio",
+      "difficulty": "exam",
+      "prompt": "A proportional hazards model gives heavy cameras a hazard ratio of 1.5 relative to light cameras. Assume the model holds. Select every statement it supports.",
+      "explanation": "The ratio multiplies the instantaneous rate, which raises the survivor function to the power 1.5. The Cox method estimates the ratio while leaving the baseline open. The failed share is close to 1.5 times as large only while risk is low. If 80% of light arms have failed, multiplying by 1.5 would give an impossible 120%.",
+      "sourceRefs": [
+        "SRT3 §14.8",
+        "/chapter/14#fair-comparison"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "At any given age, the heavy group has 1.5 times the failure rate"
+        },
+        {
+          "id": "b",
+          "text": "Heavy survival at an age equals light survival raised to the 1.5"
+        },
+        {
+          "id": "c",
+          "text": "By any age, 1.5 times as large a share of heavy arms has failed"
+        },
+        {
+          "id": "d",
+          "text": "The ratio can be estimated without choosing a baseline shape"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c14-rate-all-hours",
+      "concept": "Rate from censored data",
+      "difficulty": "foundation",
+      "prompt": "Four arms failed at 40, 90, 110 and 160 h. Six more are still running at 200, 250, 300, 350, 400 and 500 h. Assuming a constant failure rate, what is the maximum likelihood estimate in failures per 1,000 operating hours?",
+      "explanation": "The failed arms supply 400 h and the running arms supply 2,000 h. Four failures over 2,400 h gives 1.67 per 1,000 h. Using only the failed arms gives 10 per 1,000 h, six times too high, because the healthy exposure disappears.",
+      "sourceRefs": [
+        "SRT3 §14.4",
+        "/chapter/14#fit-a-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.667,
+      "answerLabel": "failures per 1,000 h",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c14-six-arm-curve",
+      "concept": "Kaplan–Meier product",
+      "difficulty": "exam",
+      "prompt": "Six arms enter together. Their exit ages are 30, 45+, 80, 110+, 150 and 200+ h, where a plus marks an arm still working. What is the Kaplan–Meier estimate of survival just after 150 h? Enter a percentage from 0 to 100.",
+      "explanation": "The numbers at risk at the three failures are 6, 4 and 2. The product is $\\frac56\\cdot\\frac34\\cdot\\frac12=0.3125$, or 31.25%. Censored arms cause no drop when they leave, and they shrink the denominator for the next failure. Counting three failures among six arms would give 50%.",
+      "sourceRefs": [
+        "SRT3 §14.5",
+        "/chapter/14#risk-set"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 31.25,
+      "answerLabel": "percent",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c14-used-arrivals",
+      "concept": "Late entry",
+      "difficulty": "challenge",
+      "prompt": "Ages are in operating hours. Arm A was observed from 0 to 150 and failed. B was observed from 0 to 90 and left working. C joined used at 100 and was observed to 260. D joined used at 180 and was observed to 300. E was observed from 0 to 220. How many arms were at risk just before A failed?",
+      "explanation": "A, C and E were all running and under observation just before age 150. B had already left. D had lived past 150, and it joined the study at 180, so a failure at 150 would never have been recorded. Counting D because it was known to survive would bias survival upward.",
+      "sourceRefs": [
+        "SRT3 §14.2",
+        "/chapter/14#risk-set"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 3,
+      "answerLabel": "arms",
+      "tolerance": 0.01
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c14-three-pulls",
+      "scenario": "Three arms leave at 60 hours",
+      "setup": "Ten arms start together. One fails at 50 h. Three leave at 60 h, still working. One fails at 90 h. The other five are still working at 120 h, when the study closes on schedule.",
+      "concept": "Censoring assumptions",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §14.5",
+        "/chapter/14#risk-set"
+      ],
+      "parts": [
+        {
+          "id": "c14-three-pulls-curve",
+          "concept": "Survival with exits",
+          "difficulty": "foundation",
+          "prompt": "Treat all exits of working arms as independent censoring. What is the Kaplan–Meier estimate of survival just after 90 h? Enter a percentage from 0 to 100.",
+          "explanation": "Ten arms are at risk at 50 h and six at 90 h. The estimate is $\\frac{9}{10}\\cdot\\frac56=0.75$. Counting two failures among ten arms gives 80%, which assumes the three departed arms would all have passed 90 h.",
+          "sourceRefs": [
+            "SRT3 §14.5",
+            "/chapter/14#risk-set"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 75,
+          "answerLabel": "percent",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c14-three-pulls-cause",
+          "concept": "Sensitivity to exit reasons",
+          "difficulty": "challenge",
+          "prompt": "The exit log now shows that the three arms were pulled because their motors were overheating. The rule for releasing the design is at least 70% survival past 90 h. Without assuming anything about the three arms’ fates, what should the team do?",
+          "explanation": "If all three would have failed by 90 h, five of ten survive. If all would have lasted, eight of ten survive. The 70% rule sits inside that range, so the next step is to learn what those arms would have done. The 75% figure relied on the exits being unrelated to health. Dropping the arms gives 71% and relies on the same idea. Treating every pull as a failure gives only the lower end.",
+          "sourceRefs": [
+            "SRT3 §14.2",
+            "/chapter/14#why-it-left"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Release, because the estimate remains 75% with the arms censored"
+            },
+            {
+              "id": "b",
+              "text": "Hold, because survival could be anywhere from 50% to 80%"
+            },
+            {
+              "id": "c",
+              "text": "Release, because excluding the three arms leaves five of seven"
+            },
+            {
+              "id": "d",
+              "text": "Reject, because survival can be at most 50% with the pulls"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "c14-young-failures",
+      "scenario": "Two failures, both young",
+      "setup": "A fleet has logged 4,000 arm-hours and two failures. Of those hours, 800 were run by arms younger than 100 h, and both failures happened there. Arms older than 100 h supplied 3,200 h with no failures.",
+      "concept": "Checking a constant rate",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §14.4",
+        "/chapter/14#fit-a-rate"
+      ],
+      "parts": [
+        {
+          "id": "c14-young-chance",
+          "concept": "A test of one rate",
+          "difficulty": "exam",
+          "prompt": "Suppose the failure rate is the same at every age. Given that two failures occurred in this exposure, what is the chance that both fall in the young 800 h? Enter a percentage from 0 to 100.",
+          "explanation": "Under one rate, each failure lands in the young exposure with probability 800/4,000 = 0.2. Both do so with probability $0.2^2=4\\%$. That is uncomfortable for the constant-rate model, though two failures are still very thin evidence.",
+          "sourceRefs": [
+            "SRT3 §14.4",
+            "/chapter/14#fit-a-rate"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 4,
+          "answerLabel": "percent",
+          "tolerance": 0.05
+        },
+        {
+          "id": "c14-young-plan",
+          "concept": "Acting on thin evidence",
+          "difficulty": "challenge",
+          "prompt": "A planner wants to use one rate of 0.5 failures per 1,000 h for arms of every age. What is the best advice?",
+          "explanation": "Young arms failed at 2.5 per 1,000 h, five times the overall rate, and one shared rate would rarely produce that split. Separate planning and a look at commissioning are cheap responses to a plausible early-life problem. Zero failures leaves an upper limit near 0.9 per 1,000 h for older arms at 95% confidence, so zero is too bold. A falling fleet rate can also come from weak arms dropping out while no arm improves.",
+          "sourceRefs": [
+            "SRT3 §14.4",
+            "/chapter/14#fit-a-rate"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Plan young arms separately and inspect how they are commissioned"
+            },
+            {
+              "id": "b",
+              "text": "Use 0.5 everywhere, because all exposure is already included in it"
+            },
+            {
+              "id": "c",
+              "text": "Use zero for older arms, because 3,200 h passed without a failure"
+            },
+            {
+              "id": "d",
+              "text": "Conclude each arm improves with use, because the rate fell with age"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "c14-rack-duty",
+      "scenario": "Two heavy arms and four light ones",
+      "setup": "Just before a failure at 140 h, two heavy-duty arms and four light-duty arms are at risk. A proportional hazards model gives heavy duty a hazard ratio of 3 relative to light duty. The arms are otherwise alike.",
+      "concept": "Proportional hazards",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §14.8",
+        "/chapter/14#fair-comparison"
+      ],
+      "parts": [
+        {
+          "id": "c14-rack-softmax",
+          "concept": "Partial likelihood",
+          "difficulty": "exam",
+          "prompt": "One arm fails at 140 h. According to the model, what is the probability that it is heavy arm H1, one particular heavy arm? Enter a percentage from 0 to 100.",
+          "explanation": "Each heavy arm has weight 3 and each light arm has weight 1, for a total of $2(3)+4(1)=10$. H1 has probability 3/10, or 30%. The chance that some heavy arm fails is 60%. With no duty effect, H1 would have a chance of one in six.",
+          "sourceRefs": [
+            "SRT3 §14.8",
+            "/chapter/14#fair-comparison"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 30,
+          "answerLabel": "percent",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c14-rack-approval",
+          "concept": "Survival under a hazard ratio",
+          "difficulty": "exam",
+          "prompt": "A new job needs at least 72% survival to 200 h under heavy duty. Light-duty survival to 200 h is 90%. The hazard ratio of 3 holds at every age. What does the model say?",
+          "explanation": "Tripling the hazard triples the accumulated hazard, so survival becomes $0.9^3=0.729$. Tripling the 10% failure chance gives 70%, a fair approximation at low risk that is just coarse enough to flip this decision. With a margin this thin, the uncertainty in 90% and in the ratio should be checked before approval.",
+          "sourceRefs": [
+            "SRT3 §14.8",
+            "/chapter/14#fair-comparison"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Fails at 70%, because the chance of failure triples to 30%"
+            },
+            {
+              "id": "b",
+              "text": "Passes at 90%, because the baseline survival is unchanged"
+            },
+            {
+              "id": "c",
+              "text": "Fails at 30%, because survival is divided by three"
+            },
+            {
+              "id": "d",
+              "text": "Passes at 73%, because light survival is cubed"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    }
+  ]
+}

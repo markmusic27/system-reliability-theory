@@ -1,0 +1,537 @@
+{
+  "lectureId": "chapter-01",
+  "questions": [
+    {
+      "id": "c01-friday-choice",
+      "concept": "Study that fits the decision",
+      "difficulty": "exam",
+      "prompt": "On Friday the team buys either a spare arm or new cable mounts, at equal price. Outage lengths in last month's log range from 3 minutes to two full shifts. Which analysis should you start?",
+      "explanation": "The replay answers the purchase question in the right unit and arrives before Friday. Its one-month sample still deserves a stated uncertainty. Ticket counts are quick and would do if every outage cost about the same, but these range from minutes to days. The simulation misses the date, and handbook rates describe other loads and repair habits.",
+      "sourceRefs": [
+        "SRT3 §1.6",
+        "/chapter/01#fit-the-study"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A cable fatigue simulation at every wrist angle, ready in three weeks"
+        },
+        {
+          "id": "b",
+          "text": "Station-minutes each purchase would have saved last month, ready Thursday"
+        },
+        {
+          "id": "c",
+          "text": "Handbook failure rates for each connector and motor, ready Wednesday"
+        },
+        {
+          "id": "d",
+          "text": "A count of last month's tickets for each failed part, ready today"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c01-loaded-wrist",
+      "concept": "Operating context",
+      "difficulty": "foundation",
+      "prompt": "An arm passed 80 hours of unloaded tabletop motion. A new job repeatedly rotates the wrist under a heavy camera. Which change would make the next trial most informative for the new job?",
+      "explanation": "The new claim concerns rotation under load, so the trial has to include both. More empty hours or more arms would tighten the estimate for the old tabletop job. A static hold brings the camera weight but leaves out the twisting cable, and would suit a job that never rotates.",
+      "sourceRefs": [
+        "SRT3 §1.3",
+        "/chapter/01#service-promise"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeat the empty sweeps for another 200 powered hours"
+        },
+        {
+          "id": "b",
+          "text": "Repeat the empty sweeps on five more arms from the lot"
+        },
+        {
+          "id": "c",
+          "text": "Hold the heavy camera still through an 80-hour powered test"
+        },
+        {
+          "id": "d",
+          "text": "Replay the target loads, rotations and cable path for 40 hours"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c01-repair-tickets",
+      "concept": "Maintaining a system",
+      "difficulty": "foundation",
+      "prompt": "On two otherwise identical rigs, a removable access panel cuts the same repair from 90 to 15 minutes with the same technician, tools and test. Which claim can the team make now?",
+      "explanation": "The comparison measures maintainability, the ease of restoring the item with stated people, tools and tests. Higher availability is tempting, and it would follow if failures were equally frequent and hands-on time dominated each outage. Nobody measured how often either rig fails or how long it waits for parts.",
+      "sourceRefs": [
+        "SRT3 §1.3",
+        "/chapter/01#restore-service"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The new rig is easier to restore under these conditions"
+        },
+        {
+          "id": "b",
+          "text": "The new rig will run longer between failures of this kind"
+        },
+        {
+          "id": "c",
+          "text": "The new rig will show higher availability on every task"
+        },
+        {
+          "id": "d",
+          "text": "The new rig will need fewer spare parts over a month"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c01-midnight-bug",
+      "concept": "Software triggers",
+      "difficulty": "exam",
+      "prompt": "Rig 02's wrist video froze the first time a session ran past midnight. Engineers reproduced the freeze and traced it to a date-handling bug. Eleven other rigs run the same software version and have 4,000 clean hours, all in sessions that ended before midnight. Tonight four of them will run past midnight. What should you expect?",
+      "explanation": "The bug waits for a condition, and the clean hours never supplied it. A rate per hour would be sensible for a fault that strikes at random during operation. Here the four rigs share both the code and tonight's trigger. Software has no wear that would single out the oldest rig.",
+      "sourceRefs": [
+        "SRT3 §1.3",
+        "/chapter/01#evidence"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "About one freeze per 4,000 hours, so tonight is very likely clean"
+        },
+        {
+          "id": "b",
+          "text": "A freeze only on Rig 02, since the other rigs have proved themselves"
+        },
+        {
+          "id": "c",
+          "text": "A likely freeze on all four, since each will meet the same trigger"
+        },
+        {
+          "id": "d",
+          "text": "A freeze on the oldest rigs first, since they have the most hours"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c01-two-plugs",
+      "concept": "Load and strength",
+      "difficulty": "challenge",
+      "prompt": "Cable tugs are normal with mean 30 N and standard deviation 4 N. Plug P has mean grip 50 N with standard deviation 10 N. Plug Q has mean grip 44 N with standard deviation 3 N. Grip and tug are independent and normal. Which plug is less likely to let go on a given tug?",
+      "explanation": "Q has a mean margin of 14 N and a standard deviation of $\\sqrt{3^2+4^2}=5$ N, so failure sits 2.8 deviations away, about 0.26%. P has 20 N of margin but a deviation of $\\sqrt{10^2+4^2}\\approx10.8$ N, only about 1.86 deviations, or 3.2%. The larger average would win if the two plugs varied equally.",
+      "sourceRefs": [
+        "SRT3 §1.5",
+        "/chapter/01#evidence"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Plug Q, because its margin spans more standard deviations"
+        },
+        {
+          "id": "b",
+          "text": "Plug P, because its average grip exceeds the tug by more"
+        },
+        {
+          "id": "c",
+          "text": "Plug P, because its strongest units hold far more than Q's"
+        },
+        {
+          "id": "d",
+          "text": "Either one, because both average grips exceed the average tug"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c01-late-shift",
+      "concept": "Readiness at an instant",
+      "difficulty": "exam",
+      "prompt": "Across 100 shifts a camera was ready at every closing check. Logs also show a ten-minute reboot in the middle of every shift. Which claim survives both observations?",
+      "explanation": "The checks establish readiness at one instant of each shift. They miss the midday reboot every time. A 99% ready share would need shifts longer than 1,000 minutes with a ten-minute loss in each, and the logs leave repairs unmentioned. Interval records would be needed to state the share of time lost.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#three-clocks"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Every observed shift finished without an interruption"
+        },
+        {
+          "id": "b",
+          "text": "The camera was ready for more than 99% of scheduled time"
+        },
+        {
+          "id": "c",
+          "text": "The camera needed no repair during any of the 100 shifts"
+        },
+        {
+          "id": "d",
+          "text": "The camera was ready at all 100 sampled closing times"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c01-clean-reroute",
+      "concept": "Matching evidence to a claim",
+      "difficulty": "exam",
+      "prompt": "You want interruptions per 1,000 attempted wrist sweeps, grouped by cable route under comparable conditions. Select every field needed to compute that comparison from matched runs.",
+      "explanation": "The route identifies the group. Attempted sweeps supply the exposure, including the quiet ones. A consistent incident count supplies the numerator. Camera price feels relevant because it enters the later purchasing decision, but the rate can be computed without it.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#evidence"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Route revision in force during each run"
+        },
+        {
+          "id": "b",
+          "text": "Cash price of a replacement camera"
+        },
+        {
+          "id": "c",
+          "text": "Number of sweeps attempted, including trouble-free runs"
+        },
+        {
+          "id": "d",
+          "text": "Number of interruptions under the same event definition"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c01-two-clocks",
+      "concept": "Ready time and yield",
+      "difficulty": "foundation",
+      "prompt": "A powered and calibrated rig is ready throughout a shift. Which changes can reduce accepted minutes while leaving hardware readiness unchanged? Select all that apply.",
+      "explanation": "Waiting for a task and rejected labels cut output while the equipment could still work. A dark required camera or a failed calibration also cuts output, which makes them tempting, but each one removes readiness under the stated function.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#three-clocks"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The operator spends a ready hour waiting for a task"
+        },
+        {
+          "id": "b",
+          "text": "A required camera loses power during a take"
+        },
+        {
+          "id": "c",
+          "text": "Reviewers find duplicate labels in a recorded batch"
+        },
+        {
+          "id": "d",
+          "text": "The arm fails its mandatory calibration for an hour"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c01-still-open",
+      "concept": "What an open ticket means",
+      "difficulty": "challenge",
+      "prompt": "At 10:00 a joint fails. At 10:18 a spare passes every acceptance check. The failed arm has no compatible part and is still quarantined at 18:00. Select every defensible entry at closing time.",
+      "explanation": "The service was restored at 10:18, so the station lost 18 minutes. The failed serial has eight hours of observed downtime and is still down, so its total is at least that. Calling it an 18-minute repair borrows the station's clock. Its return to stock is unknown.",
+      "sourceRefs": [
+        "SRT3 §1.3",
+        "/chapter/01#restore-service"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The station lost 18 minutes from this incident"
+        },
+        {
+          "id": "b",
+          "text": "The original arm was repaired in 18 minutes"
+        },
+        {
+          "id": "c",
+          "text": "The arm was unavailable for at least eight hours"
+        },
+        {
+          "id": "d",
+          "text": "The original arm can be counted as tomorrow’s spare"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c01-budget",
+      "concept": "Downtime budget",
+      "difficulty": "foundation",
+      "prompt": "A station is scheduled for exactly 50 hours this week. Its observed readiness target is at least 99%. How many total minutes may it lose and still meet that target?",
+      "explanation": "One percent of 3,000 scheduled minutes is 30 minutes. Applying the target to all 168 hours of the calendar week gives about 101 minutes, which would be right only for a station scheduled around the clock.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#three-clocks"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 30,
+      "answerLabel": "minutes",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c01-concurrent",
+      "concept": "Overlapping outages",
+      "difficulty": "exam",
+      "prompt": "One station needs both the wrist camera and the encoder. The camera is unavailable 10:00–10:18. The encoder is unavailable 10:12–10:25. There is no additional verification time. How many station-minutes were lost?",
+      "explanation": "The union runs from 10:00 to 10:25. Adding 18 and 13 gives 31 and counts six shared minutes twice. That sum would be right if the two outages never overlapped. Both component tickets remain useful even though the station was down once.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#three-clocks"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 25,
+      "answerLabel": "minutes",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c01-fleet-minutes",
+      "concept": "Fleet exposure",
+      "difficulty": "challenge",
+      "prompt": "Two rigs are scheduled for 4 h and 6 h respectively. The first loses 30 min and the second loses none. What percentage of all scheduled station-minutes was ready? Enter a number from 0 to 100.",
+      "explanation": "There are 600 scheduled station-minutes and 570 ready ones, so 95% was ready. Averaging the two rigs' percentages gives 93.75%, which would be right only if both shifts had the same length.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#three-clocks"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 95,
+      "answerLabel": "percent",
+      "tolerance": 0.001
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c01-lost-frame",
+      "scenario": "The one-take contract",
+      "setup": "A client accepts only an unbroken 20-minute camera-and-state recording. The operator records for 20 minutes, losing one second of required video halfway through. The hardware is fully ready again after that second.",
+      "concept": "Mission versus uptime",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#service-promise"
+      ],
+      "parts": [
+        {
+          "id": "c01-contract",
+          "concept": "Mission versus uptime",
+          "difficulty": "exam",
+          "prompt": "What does the incident log show for this take?",
+          "explanation": "One second of 1,200 was lost, so readiness exceeds 99.9%. The contract asks for an unbroken take, and this one broke. Passing it because the gap was short would be right under a contract that tolerates brief gaps.",
+          "sourceRefs": [
+            "SRT3 §1.4",
+            "/chapter/01#service-promise"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "A success because the station was ready at the end"
+            },
+            {
+              "id": "b",
+              "text": "A failure despite more than 99.9% observed readiness"
+            },
+            {
+              "id": "c",
+              "text": "A failure with zero observed station availability"
+            },
+            {
+              "id": "d",
+              "text": "A success because the missing interval is under a minute"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        },
+        {
+          "id": "c01-contract-change",
+          "concept": "Changing the service promise",
+          "difficulty": "exam",
+          "prompt": "The client revises the contract to allow one gap up to two seconds. Nothing else changes. Which outcome changes for this recording?",
+          "explanation": "The evidence stays fixed and the criterion moves, so the take now passes. The share of time with video is tempting because the verdict improved, but the camera still delivered 1,199 of 1,200 seconds.",
+          "sourceRefs": [
+            "SRT3 §1.1",
+            "/chapter/01#service-promise"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The one-second interruption disappears from the evidence"
+            },
+            {
+              "id": "b",
+              "text": "The technician’s restoration time becomes two seconds"
+            },
+            {
+              "id": "c",
+              "text": "The fraction of time that video was present increases"
+            },
+            {
+              "id": "d",
+              "text": "The same take now meets the client’s acceptance rule"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c01-shop",
+      "scenario": "Two clocks on the wall",
+      "setup": "Station 3 loses its only required arm at 11:00. A compatible spare is mounted at 11:07 and passes the required reference-motion check at 11:20. The original returns to stock at 16:00. Scheduled operation covers all those hours.",
+      "concept": "Return to service",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §1.3",
+        "/chapter/01#restore-service"
+      ],
+      "parts": [
+        {
+          "id": "c01-handover",
+          "concept": "Return to service",
+          "difficulty": "foundation",
+          "prompt": "How many minutes of station downtime belong to this incident?",
+          "explanation": "The station can perform its specified function again at 11:20, after 20 minutes. Seven minutes would be right if mounting alone met the requirement. The five-hour wait belongs to the failed arm.",
+          "sourceRefs": [
+            "SRT3 §1.3",
+            "/chapter/01#restore-service"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 20,
+          "answerLabel": "minutes",
+          "tolerance": 0.001
+        },
+        {
+          "id": "c01-tool",
+          "concept": "Unexpected bottleneck",
+          "difficulty": "exam",
+          "prompt": "A new tool moves the original arm’s return to 13:00. The exchange and validation still end at 11:20. What does the tool improve in this replay?",
+          "explanation": "The spare restored the station at 11:20 in either case, so its recording time is unchanged. Three more station hours would be right if no spare had been fitted. Here the faster repair refills the shelf earlier, which matters if a second arm fails in the meantime.",
+          "sourceRefs": [
+            "SRT3 §1.3",
+            "/chapter/01#restore-service"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "It reduces the station interruption from 20 minutes to seven"
+            },
+            {
+              "id": "b",
+              "text": "It prevents the failure that started at 11:00"
+            },
+            {
+              "id": "c",
+              "text": "It restores the reserve of compatible arms three hours earlier"
+            },
+            {
+              "id": "d",
+              "text": "It adds three hours to the active station’s recording time"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c01-rush",
+      "scenario": "The overnight backlog",
+      "setup": "A lab can capture synchronized records even with its only uplink offline. A live remote view uses that same link. The only network outage runs from 14:00 to 15:00. All recordings remain complete and the remote copy finishes at 16:10. The customer deadline is 17:00.",
+      "concept": "Scope of failure",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §1.1",
+        "/chapter/01#service-promise"
+      ],
+      "parts": [
+        {
+          "id": "c01-night",
+          "concept": "Scope of failure",
+          "difficulty": "exam",
+          "prompt": "Which measurements show a failure? Select all that apply.",
+          "explanation": "The dead link breaks continuous transmission and the live view. Local capture continues, and the copy lands at 16:10, before 17:00. The backlog looks like a failure and would be one if the promise were immediate delivery.",
+          "sourceRefs": [
+            "SRT3 §1.1",
+            "/chapter/01#service-promise"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Ability to capture synchronized records locally"
+            },
+            {
+              "id": "b",
+              "text": "Ability to transmit over the uplink continuously"
+            },
+            {
+              "id": "c",
+              "text": "Completion of the remote copy by its deadline"
+            },
+            {
+              "id": "d",
+              "text": "Availability of an uninterrupted live remote view"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "b",
+            "d"
+          ]
+        },
+        {
+          "id": "c01-deadline",
+          "concept": "Which clock changed?",
+          "difficulty": "challenge",
+          "prompt": "The next contract requires a complete remote copy by 15:45. Replay exactly the same events. By how many minutes does the copy miss the revised deadline?",
+          "explanation": "The copy finishes at 16:10, which is 25 minutes after 15:45. Entering 60 charges the length of the network outage, which measures a different clock. The station kept collecting throughout.",
+          "sourceRefs": [
+            "SRT3 §1.4",
+            "/chapter/01#three-clocks"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 25,
+          "answerLabel": "minutes",
+          "tolerance": 0.001
+        }
+      ]
+    }
+  ]
+}

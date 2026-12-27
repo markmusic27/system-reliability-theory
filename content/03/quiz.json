@@ -1,0 +1,556 @@
+{
+  "lectureId": "chapter-03",
+  "questions": [
+    {
+      "id": "c03-drift-date",
+      "concept": "Failure as an event",
+      "difficulty": "foundation",
+      "prompt": "A joint encoder must stay within 0.50° of a reference. Weekly checks read 0.31°, 0.44° and 0.57° in weeks 1, 2 and 3. In week 5 an operator complains that grasps are missing. When did the encoder fail?",
+      "explanation": "The requirement was met at the week 2 check and broken at the week 3 check, so the failure lies between them. Week 5 is when the effect became annoying enough to report. Week 1 already showed error, but the encoder could still do what was required of it.",
+      "sourceRefs": [
+        "SRT3 §3.2",
+        "/chapter/03#event-and-state"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "In week 1, because the error was already growing"
+        },
+        {
+          "id": "b",
+          "text": "Between weeks 2 and 3, when the error crossed 0.50°"
+        },
+        {
+          "id": "c",
+          "text": "In week 5, when an operator first noticed bad grasps"
+        },
+        {
+          "id": "d",
+          "text": "At no point yet, because it still reports an angle"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c03-count-tickets",
+      "concept": "Failure modes",
+      "difficulty": "foundation",
+      "prompt": "You will count tickets on two harness revisions this month. No failed harness has been opened yet. Which ticket wording gives a count you can defend?",
+      "explanation": "A mode describes the lost function as seen from outside, so it stays true after the teardown. The other three name a suspected part, mechanism or culprit. Each might prove right, and each would make the comparison depend on who wrote the ticket.",
+      "sourceRefs": [
+        "SRT3 §3.4",
+        "/chapter/03#mode-cause-effect"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Encoder failed after the harness was flexed"
+        },
+        {
+          "id": "b",
+          "text": "Conductor fatigue at the elbow connector"
+        },
+        {
+          "id": "c",
+          "text": "Harness installed with the clip too close"
+        },
+        {
+          "id": "d",
+          "text": "No joint 4 update for over 100 ms while powered"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c03-flat-but-moving",
+      "concept": "Interpreting traces",
+      "difficulty": "exam",
+      "prompt": "After a 20° command, video shows the elbow moving. The displayed angle stays at 63.0°. An independent listener sees joint 4 samples arriving every 10 ms with advancing measurement timestamps, and all other joints look normal. Which explanation should lead?",
+      "explanation": "Fresh samples with a false value mean the reporting path works while the measurement is wrong. An open shared segment would stop the timestamps and probably affect neighbors. A stopped drive conflicts with the video. A hung display would show normal changing values on the listener.",
+      "sourceRefs": [
+        "SRT3 §3.7",
+        "/chapter/03#read-the-traces"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The position sensing inside joint 4 is stuck"
+        },
+        {
+          "id": "b",
+          "text": "The bus segment that serves joint 4 is open"
+        },
+        {
+          "id": "c",
+          "text": "The joint 4 motor drive has stopped working"
+        },
+        {
+          "id": "d",
+          "text": "The host program is displaying old samples"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c03-split-two",
+      "concept": "Discriminating checks",
+      "difficulty": "exam",
+      "prompt": "On screen, joints 4, 5 and 6 freeze at the same moment. Two explanations remain. The bus segment to those joints is open, or the host program that reads those joints has hung. Which check separates them best?",
+      "explanation": "An open segment silences the joints on the wire. A hung reader leaves normal traffic on the wire and stale numbers on the screen. The heartbeat can stay alive in both cases. Video of a still arm also fits both, since a controller may hold when its feedback goes stale. A swap changes several things at once and may disturb the evidence.",
+      "sourceRefs": [
+        "SRT3 §3.7",
+        "/chapter/03#read-the-traces"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Confirm that the host heartbeat is still arriving"
+        },
+        {
+          "id": "b",
+          "text": "Watch video to see whether the arm is moving"
+        },
+        {
+          "id": "c",
+          "text": "Listen to the raw bus with a separate device"
+        },
+        {
+          "id": "d",
+          "text": "Replace the joint 4 encoder and run it again"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c03-night-shift",
+      "concept": "Correlation and cause",
+      "difficulty": "challenge",
+      "prompt": "Dropouts hit 10 of 50 night shifts and 4 of 50 day shifts. All rack work happens at night, and all table work happens by day. Which next step best tells you what to fix?",
+      "explanation": "Shift and task are perfectly tangled, so this record cannot separate them. Running both tasks on both shifts breaks the link. Retraining the night crew would be right if the crew were already known to matter. A larger sample with the same tangled schedule only makes the ambiguous gap more precise.",
+      "sourceRefs": [
+        "SRT3 §3.5",
+        "/chapter/03#ask-why-carefully"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Retrain the night crew, whose dropout rate is 2.5 times higher"
+        },
+        {
+          "id": "b",
+          "text": "Collect another 100 shifts under the current work schedule"
+        },
+        {
+          "id": "c",
+          "text": "Inspect the night rigs, since they have the worse hardware"
+        },
+        {
+          "id": "d",
+          "text": "Schedule both kinds of task on both shifts, then compare"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c03-third-controller",
+      "concept": "Systematic failures",
+      "difficulty": "exam",
+      "prompt": "Three controllers on different rigs froze as their motion counter passed 65,535. Each frozen unit was replaced by a new one with the same firmware. What should you expect from the replacements?",
+      "explanation": "The failure repeats whenever the same trigger meets the same firmware, so every copy carries it. New units look healthy only until their counters reach the limit. Random aging would justify a stock of spares. Here the code needs changing, with an interim reset before the limit if that is approved.",
+      "sourceRefs": [
+        "SRT3 §3.6",
+        "/chapter/03#kinds-of-failure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "They will freeze at the same count until the firmware changes"
+        },
+        {
+          "id": "b",
+          "text": "They will mostly last longer, since the weak units are gone"
+        },
+        {
+          "id": "c",
+          "text": "They will freeze at random times, like any aging electronics"
+        },
+        {
+          "id": "d",
+          "text": "They will be safe if the rigs run fewer episodes each day"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c03-quiet-faults",
+      "concept": "Hidden faults",
+      "difficulty": "foundation",
+      "prompt": "During a normal, uneventful shift, which conditions could exist without anyone noticing? Select all that apply.",
+      "explanation": "A shelf spare, an alarm and a holding brake are only exercised on demand, so their faults stay hidden until a test or a bad day. A drive that trips during a commanded reach interrupts the task at once.",
+      "sourceRefs": [
+        "SRT3 §3.3",
+        "/chapter/03#event-and-state"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A cracked wire in the spare arm on the shelf"
+        },
+        {
+          "id": "b",
+          "text": "A stale-data alarm that was left disabled"
+        },
+        {
+          "id": "c",
+          "text": "A joint drive that trips in the middle of a reach"
+        },
+        {
+          "id": "d",
+          "text": "A worn brake that must hold the arm if power is lost"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c03-arm-is-fine",
+      "concept": "Causes outside the item",
+      "difficulty": "exam",
+      "prompt": "Your study item is the arm, with power and commands arriving from outside its boundary. Select every incident in which the arm itself most likely needs no repair.",
+      "explanation": "Lost supply, a bad limits file and a disconnected network are failures of inputs or control. Restore them and the arm can work, provided an inspection finds no secondary damage. Gearbox wear is inside the boundary and stays until the part is repaired or replaced.",
+      "sourceRefs": [
+        "SRT3 §3.6",
+        "/chapter/03#kinds-of-failure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The station breaker trips and the arm loses power"
+        },
+        {
+          "id": "b",
+          "text": "A worn elbow gearbox slips under its rated load"
+        },
+        {
+          "id": "c",
+          "text": "A config push sends joint limits that block every reach"
+        },
+        {
+          "id": "d",
+          "text": "The network switch feeding the host is left unplugged"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c03-clip-evidence",
+      "concept": "Evidence for a root cause",
+      "difficulty": "challenge",
+      "prompt": "The team claims that clip position causes harness dropouts by forcing a sharp bend at the plug. Select every finding that adds real support to that claim.",
+      "explanation": "Random assignment protects the comparison from other differences. Reproducing the fault by restoring the old position tests the claimed trigger. Fractures at the predicted spot support the mechanism. A new harness working on day one fits almost any harness explanation, including plain aging, and says nothing about the clip.",
+      "sourceRefs": [
+        "SRT3 §3.5",
+        "/chapter/03#ask-why-carefully"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Moving the clip on a random half of matched rigs cuts their dropouts"
+        },
+        {
+          "id": "b",
+          "text": "A new harness with the old clip position works on its first day"
+        },
+        {
+          "id": "c",
+          "text": "A sweep test drops out with the old position and passes with the new"
+        },
+        {
+          "id": "d",
+          "text": "Opened harnesses show conductor breaks at the bend beside the plug"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c03-true-age",
+      "concept": "Sample freshness",
+      "difficulty": "exam",
+      "prompt": "A joint node's clock runs 0.15 s ahead of the host clock. Its last sample is stamped 10:14:02.50 by the node. The host clock now reads 10:14:05.10. How old is that sample, in seconds?",
+      "explanation": "On the host clock the sample was taken at 02.50 − 0.15 = 02.35 s. Its age is 5.10 − 2.35 = 2.75 s. Subtracting the raw stamps gives 2.60 s and hides the clock offset.",
+      "sourceRefs": [
+        "SRT3 §3.7",
+        "/chapter/03#read-the-traces"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2.75,
+      "answerLabel": "s",
+      "tolerance": 0.005
+    },
+    {
+      "id": "c03-snag-budget",
+      "concept": "Secondary failures",
+      "difficulty": "foundation",
+      "prompt": "A harness snags 4 times per 100 operating hours. Each snag breaks it with probability 0.15. Assume a broken harness is replaced at once and the odds stay constant. How many breaks do you expect in 250 hours?",
+      "explanation": "Expect 4 × 2.5 = 10 snags, and 10 × 0.15 = 1.5 breaks. Halving the snags or halving the vulnerability would each bring this to 0.75.",
+      "sourceRefs": [
+        "SRT3 §3.6",
+        "/chapter/03#kinds-of-failure"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.5,
+      "answerLabel": "breaks",
+      "tolerance": 0.01
+    },
+    {
+      "id": "c03-suspect-takes",
+      "concept": "Bounding a hidden fault",
+      "difficulty": "exam",
+      "prompt": "Back-to-back 10-minute episodes start at 09:00. Joint tracking was verified good at 09:24 and found bad at 11:06. The onset time is unknown. How many episodes overlap the suspect window and need review?",
+      "explanation": "The window runs from minute 24 to minute 126. The first affected episode covers minutes 20–30 and the last covers 120–130. That is episodes 3 through 13, or 11 episodes. Reviewing only the episode in which the fault was noticed assumes it began at discovery.",
+      "sourceRefs": [
+        "SRT3 §3.2",
+        "/chapter/03#event-and-state"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 11,
+      "answerLabel": "episodes",
+      "tolerance": 0
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c03-repeat-sender",
+      "scenario": "The joint that keeps talking",
+      "setup": "On Rig 14 the wrist is commanded through 30°. Overhead video shows it turning. The screen stays at 12.0°. An independent listener receives a wrist message every 10 ms, but every message carries the same measurement counter, 8841. The other five joints report normally with advancing counters.",
+      "concept": "Stale data on a live bus",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §3.7",
+        "/chapter/03#read-the-traces"
+      ],
+      "parts": [
+        {
+          "id": "c03-repeat-reading",
+          "concept": "Stale data on a live bus",
+          "difficulty": "exam",
+          "prompt": "Which interpretation fits all of this evidence?",
+          "explanation": "Messages arrive on time, so the wire and transmitter work. The frozen counter shows that each one repeats an old measurement. Message arrival is a tempting sign of freshness, and it would be enough if each message were guaranteed to carry a new sample.",
+          "sourceRefs": [
+            "SRT3 §3.7",
+            "/chapter/03#read-the-traces"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The bus segment to the wrist is open, so its messages stop"
+            },
+            {
+              "id": "b",
+              "text": "The wrist node is alive and resending one old measurement"
+            },
+            {
+              "id": "c",
+              "text": "The wrist encoder is fresh and correctly reads 12.0°"
+            },
+            {
+              "id": "d",
+              "text": "The wrist motor has stopped, so its angle cannot change"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        },
+        {
+          "id": "c03-repeat-harness",
+          "concept": "Evidence for a costly swap",
+          "difficulty": "challenge",
+          "prompt": "A technician wants to replace the bus harness, which takes two hours. Which new finding would do most to justify that job?",
+          "explanation": "Errors that follow the harness bend tie the symptom to a physical condition of the harness. The original evidence shows clean, timely delivery, which argues against it. A stale counter after a restart points at the node. Harness age raises the prior a little and predicts nothing specific about this incident.",
+          "sourceRefs": [
+            "SRT3 §3.7",
+            "/chapter/03#read-the-traces"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The counter stays frozen after the host program restarts"
+            },
+            {
+              "id": "b",
+              "text": "The harness is the oldest one on the floor by six months"
+            },
+            {
+              "id": "c",
+              "text": "Wrist messages show errors whenever the harness is bent"
+            },
+            {
+              "id": "d",
+              "text": "The other five joints keep sending normal messages"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c03-zoom",
+      "scenario": "Zooming through one incident",
+      "setup": "A crimp in an elbow harness opens under bending. The harness then drops bus traffic. The arm controller sees missing feedback and holds position. The station loses the take. The harness is replaced as one unit, and 25 other rigs use the same build sheet, which gives no clip position.",
+      "concept": "Levels of analysis",
+      "difficulty": "foundation",
+      "sourceRefs": [
+        "SRT3 §3.5",
+        "/chapter/03#mode-cause-effect"
+      ],
+      "parts": [
+        {
+          "id": "c03-zoom-level",
+          "concept": "Levels of analysis",
+          "difficulty": "foundation",
+          "prompt": "You are writing the analysis at the level of the **harness**. How should the open crimp be recorded?",
+          "explanation": "Seen from the harness, the open crimp explains why the harness lost bus traffic, so it is a cause. One level down, at the crimp, the same open circuit is the failure mode. The held arm and lost take are effects higher up.",
+          "sourceRefs": [
+            "SRT3 §3.5",
+            "/chapter/03#mode-cause-effect"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "As the failure mode, because it is what physically broke"
+            },
+            {
+              "id": "b",
+              "text": "As an effect, because bending of the harness came first"
+            },
+            {
+              "id": "c",
+              "text": "As the end effect, because the station finally stopped"
+            },
+            {
+              "id": "d",
+              "text": "As a cause, because it explains the harness losing traffic"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        },
+        {
+          "id": "c03-zoom-recur",
+          "concept": "Correcting root causes",
+          "difficulty": "exam",
+          "prompt": "Which actions could reduce recurrence across the other rigs? Select all that apply.",
+          "explanation": "A specified clip position removes the harmful bend, and an acceptance sweep catches builds that still have it. Checking the 25 rigs finds existing cases. Replacing this one harness restores one arm and leaves the shared build sheet as it was.",
+          "sourceRefs": [
+            "SRT3 §3.7",
+            "/chapter/03#ask-why-carefully"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Add a clip position with a bend limit to the build sheet"
+            },
+            {
+              "id": "b",
+              "text": "Watch the bus during an elbow sweep at acceptance"
+            },
+            {
+              "id": "c",
+              "text": "Replace the failed harness with an identical new one"
+            },
+            {
+              "id": "d",
+              "text": "Inspect and correct the clips on the 25 other rigs"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c03-empty-command",
+      "scenario": "Two rigs, one bug",
+      "setup": "A parser crashes whenever an episode contains an empty gripper command. This occurs in 1 of every 250 episodes, independently, on every rig. Rig A runs 50 episodes a day and Rig B runs 10. Both use the same software version.",
+      "concept": "Triggers and exposure",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §3.6",
+        "/chapter/03#kinds-of-failure"
+      ],
+      "parts": [
+        {
+          "id": "c03-empty-day",
+          "concept": "Trigger probability",
+          "difficulty": "exam",
+          "prompt": "What is the probability that Rig A crashes at least once in a day? Enter a percentage from 0 to 100.",
+          "explanation": "The chance of no trigger is $(249/250)^{50}=81.8\\%$, so at least one crash has probability 18.2%. Adding 50 × 0.4% gives 20%, which is the expected number of crashes per day and slightly overstates the chance of at least one.",
+          "sourceRefs": [
+            "SRT3 §3.6",
+            "/chapter/03#kinds-of-failure"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 18.16,
+          "answerLabel": "percent",
+          "tolerance": 0.15
+        },
+        {
+          "id": "c03-empty-reputation",
+          "concept": "Failure counts and workload",
+          "difficulty": "challenge",
+          "prompt": "After 30 days Rig A has 7 crashes and Rig B has 1. The floor lead wants to replace Rig A's computer. What do you recommend?",
+          "explanation": "The model expects 1,500/250 = 6 crashes on Rig A and 300/250 = 1.2 on Rig B, so the counts match one shared bug under different workloads. A new computer would run the same parser. Shifting episodes to Rig B moves the crashes with them. A crash rate per episode that differed clearly between rigs would reopen the hardware question.",
+          "sourceRefs": [
+            "SRT3 §3.6",
+            "/chapter/03#kinds-of-failure"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Fix the parser on both rigs, since both crash as often per episode as expected"
+            },
+            {
+              "id": "b",
+              "text": "Replace the computer, since Rig A crashes seven times as often as Rig B"
+            },
+            {
+              "id": "c",
+              "text": "Move episodes from Rig A to Rig B, since Rig B has proved more reliable"
+            },
+            {
+              "id": "d",
+              "text": "Leave both alone, since random software crashes average out over time"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    }
+  ]
+}

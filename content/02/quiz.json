@@ -1,0 +1,554 @@
+{
+  "lectureId": "chapter-02",
+  "questions": [
+    {
+      "id": "c02-bench-pass",
+      "concept": "System boundary",
+      "difficulty": "foundation",
+      "prompt": "A wrist encoder runs for two hours on the bench with a short test lead. On the rig it drops out twice a shift, only while the forearm rotates. You can fund one study. What should sit inside its boundary?",
+      "explanation": "The fault appears only when the rig harness and the rotation are present, so both have to be in the study. A longer bench run would make sense if the dropout also appeared there. The straight pull omits rotation, and the week-long watch adds parts that no clue points to.",
+      "sourceRefs": [
+        "SRT3 §2.3",
+        "/chapter/02#draw-the-boundary"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The encoder and its circuit board, run on the bench for 20 hours"
+        },
+        {
+          "id": "b",
+          "text": "The encoder, its rig harness and its clips, with forearm motion applied"
+        },
+        {
+          "id": "c",
+          "text": "The harness alone, pulled straight on a tensile tester until it fails"
+        },
+        {
+          "id": "d",
+          "text": "The rig, the network and the upload service, watched for a full week"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c02-open-bid",
+      "concept": "Performance requirement",
+      "difficulty": "foundation",
+      "prompt": "You are asking for bids on a gripper camera link. The rig will do rack work, and you want wired and wireless proposals judged by one test. Which line belongs in the request?",
+      "explanation": "The third line gives a function, a limit, a duration and the real motion, and any technology can attempt it. The parked test is just as measurable and would suit a fixed camera, but it leaves out the motion that threatens this link. The cable line picks the solution, and 'robustly' gives a tester nothing to check.",
+      "sourceRefs": [
+        "SRT3 §2.5",
+        "/chapter/02#name-the-job"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Carry video on a shielded 40 cm cable with a locking connector at each end"
+        },
+        {
+          "id": "b",
+          "text": "Carry video robustly, with minimal delay and few interruptions in rack work"
+        },
+        {
+          "id": "c",
+          "text": "Deliver frames within 50 ms through 1,000 rack cycles at production payload"
+        },
+        {
+          "id": "d",
+          "text": "Deliver frames within 50 ms for eight hours with the arm parked at home"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c02-quarterly-pull",
+      "concept": "Hidden failures",
+      "difficulty": "exam",
+      "prompt": "A breakaway plug should separate when a snag pulls harder than 60 N. It has carried video for eight months without a dropout or a snag. A manager wants to cancel its quarterly pull test. What do you recommend?",
+      "explanation": "Carrying video and letting go are separate functions. The first is watched constantly. The second is needed only in a snag, so a stuck plug would stay hidden. Eight clean months are good evidence for the video function alone. A frame alarm watches that same function, and waiting for a snag spends the port to learn the answer.",
+      "sourceRefs": [
+        "SRT3 §2.5",
+        "/chapter/02#functions-you-forget"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Keep the pull test, since steady video leaves the release untested"
+        },
+        {
+          "id": "b",
+          "text": "Cancel the pull test, since eight months of video covers the plug"
+        },
+        {
+          "id": "c",
+          "text": "Replace the pull test with an alarm that reports lost video frames"
+        },
+        {
+          "id": "d",
+          "text": "Pause the pull test until a real snag shows whether the plug releases"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c02-rack-pose",
+      "concept": "Conflicting constraints",
+      "difficulty": "exam",
+      "prompt": "A fixed cable length must suit every pose. Home allows 7–12 cm, reach 10–16 cm and tuck 9–13 cm. A new rack pose needs 14–18 cm. Which plan can satisfy all four stated ranges?",
+      "explanation": "The rack asks for at least 14 cm while home tolerates at most 12, so no length works on the present route. After the anchor move, the largest minimum is 11 and the smallest maximum is 12, and 11.5 fits. The 13 cm compromise misses both home and the rack. Splitting the difference helps only when the ranges overlap.",
+      "sourceRefs": [
+        "SRT3 §2.4",
+        "/chapter/02#sweep-the-envelope"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Cut the cable to 13 cm, halfway between the home and rack limits"
+        },
+        {
+          "id": "b",
+          "text": "Cut the cable to 14 cm, the shortest length that suits the rack"
+        },
+        {
+          "id": "c",
+          "text": "Keep the cable at 11 cm, which suits every pose except the rack"
+        },
+        {
+          "id": "d",
+          "text": "Move an anchor so the rack allows 11–15 cm, then cut to 11.5 cm"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
+      "id": "c02-third-brake",
+      "concept": "One layout, two functions",
+      "difficulty": "exam",
+      "prompt": "Two shoulder brakes act on one shaft. Either can hold the arm still, and both must release before it can move. The team proposes a third identical brake. Assume brake faults are independent. What changes?",
+      "explanation": "Holding needs any one brake, so a third adds a path. Moving needs every brake to release, so a third adds a requirement. Calling the brake a spare for both functions would be right only if a stuck brake could be bypassed. Each function needs its own diagram.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#draw-the-success-path"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Holding and moving both become more reliable, since there is a spare"
+        },
+        {
+          "id": "b",
+          "text": "Holding becomes less reliable, since there are more parts to fail"
+        },
+        {
+          "id": "c",
+          "text": "Holding becomes more reliable, while moving becomes less reliable"
+        },
+        {
+          "id": "d",
+          "text": "Neither changes, since one brake was already enough to hold the arm"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c02-fewer-dropouts",
+      "concept": "Feedback in the fleet",
+      "difficulty": "challenge",
+      "prompt": "After a policy update, dropouts per hour fall by 40%. The harness is unchanged. Pose logs show that far reaches fell from 30% to 12% of motion. What should you do before reporting a hardware improvement?",
+      "explanation": "The task mix moved, so the hourly count may fall while each far reach stays just as risky. Dividing by far reaches tests that explanation. More hours would help if noise were the main doubt, but they would only make the confounded number more precise. Dropping the hard motions from the requirement would lock in the loss of useful data.",
+      "sourceRefs": [
+        "SRT3 §2.7",
+        "/chapter/02#take-it-apart"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Repeat the component tests on the camera and cable with tighter limits"
+        },
+        {
+          "id": "b",
+          "text": "Compare dropouts per far reach before and after the policy update"
+        },
+        {
+          "id": "c",
+          "text": "Extend the hourly comparison until the drop is statistically certain"
+        },
+        {
+          "id": "d",
+          "text": "Remove far reaches from the requirement, since demand for them fell"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c02-new-duty",
+      "concept": "Operating context",
+      "difficulty": "foundation",
+      "prompt": "A harness has 300 clean test hours from table folding. The rig is moving to rack work. Select every change that weakens those hours as evidence about the harness.",
+      "explanation": "Shelf edges and larger rotation change what the cable meets and how far it twists, so the old hours describe a different duty. The upload schedule may matter to delivery, which makes it tempting, but it acts after the recording is made and leaves the harness's loads alone. A label changes nothing physical.",
+      "sourceRefs": [
+        "SRT3 §2.4",
+        "/chapter/02#name-the-job"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Recordings are uploaded each night after the rig has shut down"
+        },
+        {
+          "id": "b",
+          "text": "Metal shelf edges now sit inside the path of the cable loop"
+        },
+        {
+          "id": "c",
+          "text": "The host is given a new asset label and inventory number"
+        },
+        {
+          "id": "d",
+          "text": "The wrist now rotates through twice its former angle"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c02-dark-pixels",
+      "concept": "Function inputs and controls",
+      "difficulty": "exam",
+      "prompt": "Frames reach the host on time and pass their checksums, yet every pixel is nearly black. The camera's self-test passes with its internal test pattern. Select every explanation that fits all of this evidence.",
+      "explanation": "Missing light, a bad exposure control and a covered lens all produce intact frames of darkness. The test pattern bypasses all three. An open data conductor is a natural first guess for a black display, but it would interrupt frames or corrupt them, and these arrive on time with valid checksums.",
+      "sourceRefs": [
+        "SRT3 §2.5",
+        "/chapter/02#name-the-job"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The lights over the station are switched off"
+        },
+        {
+          "id": "b",
+          "text": "A data conductor in the camera cable is open"
+        },
+        {
+          "id": "c",
+          "text": "The exposure setting has been driven close to zero"
+        },
+        {
+          "id": "d",
+          "text": "An opaque shipping film still covers the lens"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "c02-five-poses",
+      "concept": "Limits of sampled poses",
+      "difficulty": "challenge",
+      "prompt": "A route is checked at five stationary poses. At each one a gauge shows acceptable tension and a camera shows no contact. Nothing else was measured. Select every production problem that could occur without contradicting those checks.",
+      "explanation": "Five still poses say nothing about repeated flexing or the angles in between. Bend radius was never measured, so it can be bad even at a checked pose. Excess tension at the same pose with the same setup would contradict the record. It would become possible if payload, routing or cable length changed.",
+      "sourceRefs": [
+        "SRT3 §2.4",
+        "/chapter/02#sweep-the-envelope"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A conductor cracks after thousands of wrist reversals"
+        },
+        {
+          "id": "b",
+          "text": "The cable pulls tight at an angle between two checked poses"
+        },
+        {
+          "id": "c",
+          "text": "The gauge reads excess tension at a checked pose, same setup"
+        },
+        {
+          "id": "d",
+          "text": "The cable bends too sharply at one of the checked poses"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "b",
+        "d"
+      ]
+    },
+    {
+      "id": "c02-window",
+      "concept": "Common feasible range",
+      "difficulty": "foundation",
+      "prompt": "Four poses allow fixed cable lengths of 5–12 cm, 8–13 cm, 7–10.5 cm and 6–11 cm. How wide is the range of lengths that suits all four?",
+      "explanation": "The largest minimum is 8 cm and the smallest maximum is 10.5 cm, so the shared range is 2.5 cm wide. The narrowest single pose is 3.5 cm wide, which would be the answer only if its whole range lay inside the others.",
+      "sourceRefs": [
+        "SRT3 §2.4",
+        "/chapter/02#sweep-the-envelope"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2.5,
+      "answerLabel": "cm",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c02-between",
+      "concept": "Margin between samples",
+      "difficulty": "exam",
+      "prompt": "Two poses 15° apart each need at least 10 cm of cable. Between them the minimum length can change by at most 0.04 cm per degree. What is the shortest length guaranteed to meet the minimum everywhere between the two poses?",
+      "explanation": "The farthest unseen angle is 7.5° from the nearest sample, so the minimum can rise by $0.04\\times7.5=0.3$ cm to 10.3 cm. Using the full 15° gives 10.6 cm, which is safe but longer than the guarantee needs. It would be right if only one end had been measured.",
+      "sourceRefs": [
+        "SRT3 §2.4",
+        "/chapter/02#sweep-the-envelope"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 10.3,
+      "answerLabel": "cm",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c02-hidden-tag",
+      "concept": "Voted structure",
+      "difficulty": "challenge",
+      "prompt": "A rig locates itself while it can see at least three of its five wall tags. A new shelf permanently hides one tag. What is the smallest number of further tag losses that stops localization?",
+      "explanation": "Four tags remain and three are needed. One further loss leaves three, and the second leaves two, which stops the function. Three losses would be right for the original five visible tags. The shelf has already used one of them.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#draw-the-success-path"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2,
+      "answerLabel": "tags",
+      "tolerance": 0.001
+    }
+  ],
+  "bundles": [
+    {
+      "id": "c02-shelf",
+      "scenario": "The shelf arrives",
+      "setup": "A camera cable has one fixed length. On the folding table, home allows 9–15 cm, reach allows 11–16 cm and tuck allows 8–13 cm. A rack will be installed next week. The minimum lengths come from the arm's geometry and the maximum lengths come from nearby objects.",
+      "concept": "Changing the envelope",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §2.4",
+        "/chapter/02#sweep-the-envelope"
+      ],
+      "parts": [
+        {
+          "id": "c02-shelf-margin",
+          "concept": "Clearance budget",
+          "difficulty": "exam",
+          "prompt": "Suppose the rack lowers all three maximum lengths by the same amount. What is the largest reduction that still leaves at least one length suitable for every pose?",
+          "explanation": "The largest minimum is 11 cm and the smallest maximum is 13 cm, so the maximums can fall by 2 cm before the last shared length disappears. Reach alone could lose 5 cm. That would be the budget if one pose had to be satisfied at a time.",
+          "sourceRefs": [
+            "SRT3 §2.4",
+            "/chapter/02#sweep-the-envelope"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 2,
+          "answerLabel": "cm",
+          "tolerance": 0.001
+        },
+        {
+          "id": "c02-shelf-clip",
+          "concept": "Which constraint to move",
+          "difficulty": "challenge",
+          "prompt": "The rack is measured. It lowers only the tuck maximum, from 13 to 10.5 cm. You may make one change. Which one leaves a length that suits every pose?",
+          "explanation": "Reach needs 11 cm while tuck now tolerates only 10.5, so those two poses conflict. Lowering the reach minimum to 10 opens a shared range of 10–10.5 cm. Trimming to 10.5 clears the rack and leaves reach tight. The home changes widen a range that was never part of the conflict.",
+          "sourceRefs": [
+            "SRT3 §2.4",
+            "/chapter/02#sweep-the-envelope"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Trim the cable to 10.5 cm so that it clears the rack in tuck"
+            },
+            {
+              "id": "b",
+              "text": "Move a clip so that home allows 7–15 cm and the rest stay put"
+            },
+            {
+              "id": "c",
+              "text": "Move a clip so that home allows 9–18 cm and the rest stay put"
+            },
+            {
+              "id": "d",
+              "text": "Move a clip so that reach allows 10–16 cm and the rest stay put"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c02-views",
+      "scenario": "Either view will do",
+      "setup": "A task accepts video from a wrist camera or an overhead camera. Each camera has its own cable. Both cables enter one hub, which feeds one host. The host makes the recording.",
+      "concept": "Success path",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#draw-the-success-path"
+      ],
+      "parts": [
+        {
+          "id": "c02-views-single",
+          "concept": "Single points of failure",
+          "difficulty": "foundation",
+          "prompt": "Select every item whose loss, on its own, stops the accepted recording.",
+          "explanation": "The hub and host lie on every success path. Losing the wrist camera or the overhead cable leaves the other view in service. Either one would belong on the list if the task needed both views at once.",
+          "sourceRefs": [
+            "SRT3 §2.8",
+            "/chapter/02#draw-the-success-path"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The hub shared by the two cameras"
+            },
+            {
+              "id": "b",
+              "text": "The wrist camera"
+            },
+            {
+              "id": "c",
+              "text": "The overhead camera's cable"
+            },
+            {
+              "id": "d",
+              "text": "The host that records the video"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "d"
+          ]
+        },
+        {
+          "id": "c02-views-changed",
+          "concept": "Redundancy for a function",
+          "difficulty": "challenge",
+          "prompt": "The task changes. It now needs a wrist view at every moment, and overhead video no longer counts. Which purchase removes a single point of failure for this new requirement?",
+          "explanation": "A second live wrist view means either wrist camera or cable can fail without a gap. The hub and host remain shared. The drawer spare would help a task that tolerates a 15-minute interruption, and this one tolerates none. Overhead hardware improved the old result and contributes nothing to the new one.",
+          "sourceRefs": [
+            "SRT3 §2.8",
+            "/chapter/02#draw-the-success-path"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "A second wrist camera and cable, registered and running alongside"
+            },
+            {
+              "id": "b",
+              "text": "A second hub and cable used only by the overhead camera"
+            },
+            {
+              "id": "c",
+              "text": "A spare wrist camera in a drawer, with a 15-minute exchange"
+            },
+            {
+              "id": "d",
+              "text": "A second overhead camera and cable, running alongside the first"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "c02-night",
+      "scenario": "The mode nobody ordered",
+      "setup": "A smart camera has a night mode that no task uses. After 18:00 the aisle lights dim, night mode switches on by itself and the rate falls from 30 to 15 frames per second. The task needs at least 25. The camera board and cable pass every electrical test. With night mode forced off in the same dim light, the rate stays at 30 and the images remain usable.",
+      "concept": "Superfluous functions",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §2.5",
+        "/chapter/02#functions-you-forget"
+      ],
+      "parts": [
+        {
+          "id": "c02-night-cause",
+          "concept": "Interacting functions",
+          "difficulty": "foundation",
+          "prompt": "Which finding should go in the report?",
+          "explanation": "Forcing the mode off restores 30 frames per second with the same light, camera and cable. That isolates the unwanted mode. Blaming the dim aisle is tempting because dimming sets off the problem, and it would be right if the rate stayed low with the mode off.",
+          "sourceRefs": [
+            "SRT3 §2.5",
+            "/chapter/02#functions-you-forget"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The camera hardware is wearing out and slows late in the shift"
+            },
+            {
+              "id": "b",
+              "text": "An unneeded function is interrupting one that the task depends on"
+            },
+            {
+              "id": "c",
+              "text": "The dim aisle is too dark for this camera to meet the requirement"
+            },
+            {
+              "id": "d",
+              "text": "The cable cannot sustain 30 frames per second in evening use"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        },
+        {
+          "id": "c02-night-release",
+          "concept": "Evidence for a fix",
+          "difficulty": "exam",
+          "prompt": "The team disables night mode in the camera settings. Which check gives the best evidence before the rig returns to evening work?",
+          "explanation": "The fix has to survive a restart and hold under the trigger, which is dim light. The settings page reports an intention and may revert or be wrong. A bright shift is longer but never triggers the mode. It would be the better test if the fault had appeared at random times of day.",
+          "sourceRefs": [
+            "SRT3 §2.5",
+            "/chapter/02#functions-you-forget"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Confirm that the settings page lists night mode as disabled"
+            },
+            {
+              "id": "b",
+              "text": "Run a full bright-aisle shift and confirm 30 frames per second"
+            },
+            {
+              "id": "c",
+              "text": "Restart the camera, dim the lights and confirm at least 25 frames per second"
+            },
+            {
+              "id": "d",
+              "text": "Repeat the electrical tests on the board and cable at 18:00"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    }
+  ]
+}
