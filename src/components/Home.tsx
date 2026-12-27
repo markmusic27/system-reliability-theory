@@ -12,7 +12,6 @@ type Chapter = Course["chapters"][number];
 
 const QUIZ_MINUTES = 20;
 const QUIZ_QUESTIONS = 12;
-const DAILY_CHAPTERS = 2;
 
 /** Kept by chapter, so a day still reads correctly after work moves. */
 const DECISIONS: Record<string, string> = {
@@ -611,6 +610,7 @@ function DayCard({
   chapters,
   isToday = false,
   unplaced = 0,
+  overdue = false,
   sticker,
 }: {
   number: string;
@@ -619,6 +619,7 @@ function DayCard({
   isToday?: boolean;
   /** Chapters on this card that no remaining day has room for. */
   unplaced?: number;
+  overdue?: boolean;
   sticker?: ReactNode;
 }) {
   const total = chapters.length * 2;
@@ -657,7 +658,9 @@ function DayCard({
         {unplaced ? (
           <p className={styles.cardUnplaced}>
             <Icon name="alert" />
-            {plural(unplaced, "extra session")} needed
+            {overdue
+              ? `${plural(unplaced, "chapter")} still open`
+              : `${plural(unplaced, "extra session")} needed`}
           </p>
         ) : null}
       </div>
@@ -691,9 +694,6 @@ function Syllabus({ course }: { course: Course }) {
         {days.map((day) => {
           const planned = day.chapters.flatMap((id) => byId.get(id) ?? []);
           const index = calendar.indexOf(day.date);
-          const open = planned.filter((chapter) => !chapter.done || !chapter.quizDone);
-          // Overflow stays on its own date: past days have no slots, later ones two.
-          const slots = day.date < today ? 0 : DAILY_CHAPTERS - (planned.length - open.length);
           return (
             <DayCard
               key={day.date}
@@ -701,7 +701,9 @@ function Syllabus({ course }: { course: Course }) {
               heading={formatDate(day.date)}
               isToday={ready && day.date === today}
               chapters={planned}
-              unplaced={ready && extra > 0 ? Math.max(0, open.length - slots) : 0}
+              // Chapters that fit no remaining day all land on the last one.
+              unplaced={ready && day === days[days.length - 1] ? extra : 0}
+              overdue={today > day.date}
               sticker={<DaySticker index={index} />}
             />
           );

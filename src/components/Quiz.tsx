@@ -40,15 +40,12 @@ function createSession(banks: QuizSessionBank[], done: string[], target: string 
   const quizzes = target
     ? [...banks.filter(b => b.lectureId !== target && done.includes(b.lectureId)), ...banks.filter(b => b.lectureId === target)]
     : banks
-  // The engine cannot restore a select-all whose key is empty, so only accept
-  // a draw that will survive a reload.
   for (let draw = 0; draw < 60; draw++) {
     try {
       const options = {quizzes, seed: seed + ':' + draw}
-      const session = target
+      return target
         ? createPostLectureQuizSession({...options, lectureId: target})
         : createGlobalReviewQuizSession({...options, completedLectureIds: done})
-      if (materializeQuizSession(session.spec, banks)) return session
     } catch { /* another draw may balance; otherwise the caller explains */ }
   }
   return null
@@ -64,18 +61,39 @@ function restoreSession(attempt: Attempt | undefined, banks: QuizSessionBank[], 
   }
 }
 
-function freshSeed(id: string) {
-  return id + ':' + (globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36))
+/** The seed names how many finished chapters the draw could review. */
+function seedPrefix(id: string, target: string | null, banks: QuizSessionBank[], done: string[]) {
+  return id + ':' + banks.filter(b => b.lectureId !== target && done.includes(b.lectureId)).length + ':'
 }
 
-/** Text that isn't a number yet still needs an answer. */
+function freshSeed(prefix: string) {
+  return prefix + (globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + Math.random().toString(36))
+}
+
+const answerSize = (answer: number | readonly number[]) => typeof answer === 'number' ? 1 : answer.length
+
+/** The engine splits on commas, so 1,520 would read as two numbers. */
+function cleanNumeric(value: string, answer: number | readonly number[]) {
+  const text = value.replace(/[\u2212\u2013]/g, '-')
+  if (answerSize(answer) > 1) return text
+  return text.replace(/(?<![\d.,])[1-9]\d{0,2}(?:,\d{3})+(?![\d,])/g, group => group.replaceAll(',', ''))
+}
+
+/** Text that isn't yet the number, or count of numbers, asked for. */
+function isUnreadable(answer: number | readonly number[], value: string) {
+  return parseNumericQuizAnswer(value)?.length !== answerSize(answer)
+}
+
 function isResolved(question: QuizSessionQuestion, response?: QuizSessionResponse) {
   if (!response) return false
-  return response.kind === 'skipped' || response.numericValue === undefined || !!parseNumericQuizAnswer(response.numericValue)
+  if (response.kind === 'skipped') return true
+  return isNumericAnswerQuestion(question)
+    ? response.numericValue !== undefined && !isUnreadable(question.correctAnswer, response.numericValue)
+    : !!response.optionIds?.length
 }
 
 function numericPlaceholder(answer: number | readonly number[]) {
-  const size = typeof answer === 'number' ? 1 : answer.length
+  const size = answerSize(answer)
   return size === 1 ? 'one number' : (NUMBER_WORDS[size] ?? size) + ' numbers, comma separated'
 }
 
@@ -96,6 +114,7 @@ function groupQuestions(questions: readonly QuizSessionQuestion[]) {
 
 function scoreMessage(score: number, total: number, skipped: number) {
   if (score === total) return 'Every part correct, from memory.'
+  if (skipped === total) return 'Read the explanations, then try another mix from memory.'
   if (skipped > 0 && score + skipped === total) return 'Everything you attempted was correct. Read the skipped explanations before the next try.'
   if (score >= Math.ceil(total * .6)) return 'Solid recall. Work through the misses while the cases are fresh.'
   return 'Now you know what to revisit. Read the explanations, then try another mix.'
@@ -129,7 +148,10 @@ export default function Quiz({chapter, banks}: Props) {
   const attempt = attempts.at(-1)
   const lessonDone = !!chapter && !!data.records[chapter.id]?.done
   const done = useMemo(() => chapters.filter(c => c.done).map(c => c.id), [chapters])
-  const session = useMemo(() => restoreSession(attempt, banks, target), [attempt, banks, target])
+  const prefix = useMemo(() => seedPrefix(id, target, banks, done), [id, target, banks, done])
+  // An untouched draft is drawn again once there are more chapters to review.
+  const stale = !!attempt && !attempt.submitted && !Object.keys(attempt.responses).length && !attempt.spec.seed.startsWith(prefix)
+  const session = useMemo(() => stale ? null : restoreSession(attempt, banks, target), [stale, attempt, banks, target])
   const groups = useMemo(() => session ? groupQuestions(session.questions) : [], [session])
   const locked = !chapter && done.length === 0
   const hasBank = !chapter || banks.some(b => b.lectureId === chapter.id)
@@ -145,9 +167,9 @@ export default function Quiz({chapter, banks}: Props) {
     const key = attempt?.spec.sessionId ?? 'first'
     if (starting.current === key) return
     starting.current = key
-    const fresh = createSession(banks, done, target, freshSeed(id))
+    const fresh = createSession(banks, done, target, freshSeed(prefix))
     if (fresh) saveAttempt(id, {spec: fresh.spec, responses: {}}, attempt && !attempt.submitted ? attempt.spec.sessionId : undefined)
-  }, [ready, session, locked, failed, attempt, banks, done, target, id])
+  }, [ready, session, locked, failed, attempt, banks, done, target, id, prefix])
 
   // Questions render only after saved work loads, so the browser's own jump to
   // #q-3 on the way back from a lesson has already missed.
@@ -211,7 +233,7 @@ export default function Quiz({chapter, banks}: Props) {
       const current = response?.kind === 'answer' ? response.optionIds ?? [] : []
       const chosen = !isMultipleAnswerQuestion(question) ? [optionId]
         : checked ? [...current, optionId] : current.filter(x => x !== optionId)
-      // Clearing the last box means unanswered. "None" is its own choice.
+      // Clearing the last box means unanswered.
       if (chosen.length) save(answerQuizSessionQuestion(responses, session, question.key, chosen))
       else clear(question.key)
     }
@@ -219,7 +241,7 @@ export default function Quiz({chapter, banks}: Props) {
       const response = responses[key]
       if (response?.kind !== 'skipped') save(skipQuizSessionQuestion(responses, session, key))
       else if (response.previousNumericValue) save(answerQuizSessionNumericQuestion(responses, session, key, response.previousNumericValue))
-      else if (response.previousOptionIds) save(answerQuizSessionQuestion(responses, session, key, response.previousOptionIds))
+      else if (response.previousOptionIds?.length) save(answerQuizSessionQuestion(responses, session, key, response.previousOptionIds))
       else clear(key)
     }
     function check() {
@@ -231,7 +253,7 @@ export default function Quiz({chapter, banks}: Props) {
       goTo('result')
     }
     function retry() {
-      const fresh = createSession(banks, done, target, freshSeed(id))
+      const fresh = createSession(banks, done, target, freshSeed(prefix))
       if (!fresh) return
       saveAttempt(id, {spec: fresh.spec, responses: {}})
       goTo('q-1')
@@ -249,15 +271,16 @@ export default function Quiz({chapter, banks}: Props) {
       const name = attempt.spec.sessionId + ':' + key
       const stored = response?.kind === 'answer' ? response.numericValue ?? '' : ''
       // Saved numbers are trimmed. Keep the spaces while someone is typing.
-      const typed = drafts[name]?.trim() === stored ? drafts[name] : stored
-      const unreadable = !!stored && !parseNumericQuizAnswer(stored)
+      const draft = drafts[name]
+      const typed = numeric && draft !== undefined && cleanNumeric(draft, question.correctAnswer).trim() === stored ? draft : stored
+      const unreadable = numeric && !!stored && isUnreadable(question.correctAnswer, stored)
       const part = bundle ? BUNDLE_PART_LABELS[bundle.partIndex] : null
       const field = 'q-' + number
 
       const row = (rowId: string, marker: string, text: ReactNode, chosen: boolean, isRight: boolean, onPick: (checked: boolean) => void) => {
         const showRight = !!submitted && isRight
         const showWrong = !!submitted && chosen && !isRight
-        return <label key={rowId} className={s.option} data-none={marker === '—' || undefined} data-picked={chosen || undefined} data-locked={submitted ? true : undefined}
+        return <label key={rowId} className={s.option} data-picked={chosen || undefined} data-locked={submitted ? true : undefined}
           data-state={showRight ? 'right' : showWrong ? 'wrong' : undefined}>
           <input className={s.hidden} type={multiple ? 'checkbox' : 'radio'} name={name} value={rowId} checked={chosen} disabled={!!submitted}
             onChange={e => onPick(e.target.checked)}/>
@@ -295,11 +318,12 @@ export default function Quiz({chapter, banks}: Props) {
               aria-invalid={unreadable || undefined} aria-describedby={unreadable && !submitted ? field + '-error' : undefined}
               onChange={e => {
                 setDrafts({...drafts, [name]: e.target.value})
-                save(answerQuizSessionNumericQuestion(responses, session, key, e.target.value))
+                save(answerQuizSessionNumericQuestion(responses, session, key, cleanNumeric(e.target.value, question.correctAnswer)))
               }}/>
             {question.answerLabel && <span className={s.unit}><Markdown inline>{question.answerLabel}</Markdown></span>}
           </div>
-          {unreadable && !submitted && <p id={field + '-error'} className={s.error}>That isn’t a number yet. Leave out units and symbols.</p>}
+          {unreadable && !submitted && <p id={field + '-error'} className={s.error}>{parseNumericQuizAnswer(stored)
+            ? 'Enter ' + numericPlaceholder(question.correctAnswer) + '.' : 'That isn’t a number yet. Leave out units and symbols.'}</p>}
           {submitted && <p className={s.accepted}>Correct answer: <b>{shownAnswer(question.correctAnswer)}</b> {question.answerLabel && <Markdown inline>{question.answerLabel}</Markdown>}
             {!!question.tolerance && <> · within ±{question.tolerance}</>}</p>}
         </div> : <div className={s.options}>
@@ -307,8 +331,6 @@ export default function Quiz({chapter, banks}: Props) {
             option.id, String.fromCharCode(65 + i), <Markdown inline>{option.text}</Markdown>,
             !!picked?.includes(option.id), correct.includes(option.id), checked => choose(question, option.id, checked),
           ))}
-          {multiple && row('none', '—', 'None of these', picked?.length === 0, correct.length === 0,
-            checked => checked ? save(answerQuizSessionQuestion(responses, session, key, [])) : clear(key))}
         </div>}
 
         {submitted ? <div className={s.feedback} data-state={right ? 'right' : 'wrong'}>

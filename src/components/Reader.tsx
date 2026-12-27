@@ -1,5 +1,5 @@
 'use client'
-import {useEffect, useRef, useState, useMemo, useSyncExternalStore, Fragment} from 'react'
+import {useEffect, useLayoutEffect, useRef, useState, useMemo, useSyncExternalStore, Fragment} from 'react'
 import Link from 'next/link'
 import {useRouter} from 'next/navigation'
 import {saveRecord, useCourse} from '@/lib/progress'
@@ -34,6 +34,7 @@ export default function Reader({chapter:c,lesson}:Props) {
   const toggleRef=useRef<HTMLButtonElement>(null)
   const noteRef=useRef<HTMLTextAreaElement>(null)
   const restored=useRef(false)
+  const held=useRef<{node:Element,top:number}|null>(null)
   const article=useRef<HTMLElement>(null)
   const Lab=labs[c.nn]
   const nav=useMemo(()=>[
@@ -67,26 +68,42 @@ export default function Reader({chapter:c,lesson}:Props) {
       const last=window.scrollY+window.innerHeight>=document.documentElement.scrollHeight-8
       const block=last?'decision':hits.at(-1)?.id??'case'
       setActive(block)
-      if(!new URLSearchParams(location.search).has('back'))saveRecord(c.id,{block})
+      // The address changes before this page unmounts, and a review visit isn't progress.
+      if(location.pathname!=='/chapter/'+c.nn||new URLSearchParams(location.search).has('back'))return
+      saveRecord(c.id,{block})
+      // Past the linked section, a reload should return to the saved place.
+      if(location.hash&&location.hash.slice(1)!==block)history.replaceState(null,'',location.pathname+location.search)
     }
     function onScroll(){if(!frame)frame=requestAnimationFrame(track)}
     window.addEventListener('scroll',onScroll,{passive:true})
     onScroll()
     return ()=>{window.removeEventListener('scroll',onScroll);cancelAnimationFrame(frame)}
-  },[nav,c.id,ready])
+  },[nav,c.id,c.nn,ready])
+  // The column reflows beside the sheet, so hold the line being read in place.
+  function holdPlace(){
+    const node=[...article.current?.querySelectorAll('h1,h2,h3,p,li,tr,svg,textarea')??[]].find(x=>x.getBoundingClientRect().bottom>130)
+    held.current=node?{node,top:node.getBoundingClientRect().top}:null
+  }
+  useLayoutEffect(()=>{
+    if(held.current)window.scrollBy(0,held.current.node.getBoundingClientRect().top-held.current.top)
+    held.current=null
+  },[notes])
+  function openNotes(){holdPlace();setNotes(true)}
+  // Focus would otherwise fall back to the top of the page with the sheet.
+  function closeNotes(){holdPlace();setNotes(false);toggleRef.current?.focus({preventScroll:true})}
   useEffect(()=>{
     function keys(e:KeyboardEvent){
       if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey)return
-      if(e.key==='Escape' && notes){setNotes(false);toggleRef.current?.focus();return}
+      if(e.key==='Escape' && notes){closeNotes();return}
       if((e.target as HTMLElement)?.closest('input,select,textarea,button[role="slider"],[contenteditable="true"]'))return
-      if(e.key.toLowerCase()==='n'&&!e.repeat){e.preventDefault();setNotes(open=>!open)}
+      if(e.key.toLowerCase()==='n'&&!e.repeat){e.preventDefault();if(notes)closeNotes();else openNotes()}
     }
     document.addEventListener('keydown',keys)
     return ()=>document.removeEventListener('keydown',keys)
-  },[notes])
+  })
   useEffect(()=>{if(notes)noteRef.current?.focus({preventScroll:true})},[notes])
   const setNoteSize=(n:number)=>setWidth(Math.max(295,Math.min(530,n)))
-  const toggle=()=>setNotes(n=>!n)
+  const toggle=()=>notes?closeNotes():openNotes()
   function finish(){
     saveRecord(c.id,{done:true,opened:true,block:'decision'},true)
     router.push(quiz)
@@ -95,7 +112,7 @@ export default function Reader({chapter:c,lesson}:Props) {
     <div className={s.links}>
       {nav.map((node,i)=><a key={node.id} href={'#'+node.id} aria-current={active===node.id?'location':undefined}
         onClick={e=>{const details=e.currentTarget.closest('details');if(details)details.open=false}}>
-        <span>{node.id==='experiment'?'↳': String(i+1).padStart(2,'0')}</span>{node.title}
+        <span>{node.id==='experiment'?'↳':String(nav.slice(0,i+1).filter(x=>x.id!=='experiment').length).padStart(2,'0')}</span>{node.title}
       </a>)}
     </div>
     <Link className={s.quizLink} href={quiz}>{graded?'View checked quiz':'Chapter quiz'} <span>→</span></Link>

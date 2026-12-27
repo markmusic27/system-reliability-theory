@@ -502,6 +502,7 @@ function readBackup(raw: string): StudyData {
           isObject(attempt.responses) &&
           (attempt.submitted === undefined ||
             (isObject(attempt.submitted) &&
+              typeof attempt.submitted.at === "number" &&
               typeof attempt.submitted.score === "number" &&
               Array.isArray(attempt.submitted.missed))),
       ),

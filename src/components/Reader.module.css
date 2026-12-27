@@ -1,4 +1,4 @@
-.shell{--gutter:20px;--nav-width:215px;--page-top:107px;min-height:calc(100dvh - 52px)}
+.shell{--gutter:20px;--nav-width:215px;--page-top:106px;min-height:calc(100dvh - 52px)}
 .top{position:sticky;top:52px;z-index:26;background:var(--background);border-bottom:1px solid var(--border)}
 .topInner{max-width:1540px;margin:auto;padding:0 var(--gutter);height:53px;display:flex;align-items:center;gap:14px}
 .back,.chapter{font:500 12px var(--font-ui);color:var(--muted-foreground);white-space:nowrap}
@@ -36,7 +36,7 @@
 .math[open] summary:before,.source[open] summary:before,.mobile[open] summary:before,.forecast[open] summary:before{content:"−"}
 .math[open]{padding-bottom:18px}
 .math summary::-webkit-details-marker,.forecast summary::-webkit-details-marker,.source summary::-webkit-details-marker,.mobile summary::-webkit-details-marker{display:none}
-.experiment{background:var(--card);margin:38px -42px 0;border:1px solid var(--border-hover);padding:24px 26px 0;min-width:0}
+.experiment{background:var(--card);margin:38px -27px 0;border:1px solid var(--border-hover);padding:24px 26px 0;min-width:0}
 .labHead,.decisionTools,.finish{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .labHead{padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:20px}
 .labHead h2{font-size:23px;margin:5px 0 0}
@@ -64,11 +64,9 @@
 .resize:hover{background:var(--border)}
 .backdrop{display:none}
 @media(min-width:1120px){
-.shell[data-notes]{padding-right:var(--notes-width)}
 .shell[data-notes] .rail{display:none}
-.shell[data-notes] .layout{display:block;max-width:800px;padding-inline:38px}
+.shell[data-notes] .layout{display:block;max-width:none;margin:0 var(--notes-width) 0 0;padding-inline:max(38px,calc((100% - var(--notes-width) - 724px)/2))}
 .shell[data-notes] .mobile{display:block;margin-bottom:25px;border-block:1px solid var(--border)}
-.shell[data-notes] .experiment{margin-inline:-12px}
 }
 @media(max-width:1250px){
 .layout{grid-template-columns:205px minmax(0,700px);gap:38px;justify-content:center}
