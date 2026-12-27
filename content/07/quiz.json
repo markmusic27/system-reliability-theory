@@ -164,7 +164,7 @@
       "explanation": "Multiply slope by uncertainty. The hub can shift the mission estimate by about ±0.018 and the camera by ±0.001. The camera would deserve the week if the slopes were similar. Rough inputs are good enough to find out where precision is worth buying.",
       "sourceRefs": [
         "SRT3 §7.4",
-        "/chapter/07#marginal-value"
+        "/chapter/07#station-minutes"
       ],
       "options": [
         {
@@ -335,6 +335,81 @@
       "correctAnswer": 150,
       "answerLabel": "dollars",
       "tolerance": 0.5
+    },
+    {
+      "id": "c07-camera-criticality",
+      "concept": "Criticality from a structure",
+      "difficulty": "exam",
+      "prompt": "A rig needs its hub and at least one of two cameras. Per shift the hub works with probability 0.97, Camera A with 0.90 and Camera B with 0.80, all independent. What is the criticality importance of Camera A? Enter a percentage from 0 to 100.",
+      "explanation": "System reliability is 0.97 × (1 − 0.10 × 0.20) = 0.9506, so failure is 0.0494. Camera A is critical when the hub is up and B is down, 0.97 × 0.20 = 0.194. Multiply by A's failure probability of 0.10 to get 0.0194. The share is 0.0194/0.0494 = 39.3%. Leaving out A's own failure probability gives the share for a part that has already failed, which is a different question.",
+      "sourceRefs": [
+        "SRT3 §7.6",
+        "/chapter/07#who-broke-it"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 39.27,
+      "answerLabel": "percent",
+      "tolerance": 0.3
+    },
+    {
+      "id": "c07-raw-route",
+      "concept": "Risk achievement worth",
+      "difficulty": "exam",
+      "prompt": "A rig needs its motion computer and at least one of two network routes. Per shift the computer fails with probability 0.01, Route 1 with 0.04 and Route 2 with 0.10, all independent. What is the risk achievement worth of Route 1?",
+      "explanation": "The baseline failure probability is 1 − 0.99 × (1 − 0.04 × 0.10) = 0.01396. With Route 1 out, the rig needs the computer and Route 2, so it fails with probability 1 − 0.99 × 0.90 = 0.109. The ratio is 0.109/0.01396 = 7.81. Adding cut sets gives 0.110/0.014 = 7.86, which is close enough here.",
+      "sourceRefs": [
+        "SRT3 §7.9",
+        "/chapter/07#pull-a-part"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 7.81,
+      "answerLabel": "times the baseline",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c07-two-upgrades",
+      "concept": "Interacting upgrades",
+      "difficulty": "exam",
+      "prompt": "A controller with reliability 0.95 feeds two independent cameras, and either view is enough. One purchase raises Camera A from 0.85 to 0.95 and Camera B from 0.80 to 0.90 together. By how many percentage points does mission reliability rise?",
+      "explanation": "The pair's failure probability falls from 0.15 × 0.20 = 0.030 to 0.05 × 0.10 = 0.005. Behind the controller the gain is 0.95 × 0.025 = 0.02375, or 2.375 points. Adding the two separate gains gives 3.325 points, which counts the overlap between redundant cameras as if it could be bought twice.",
+      "sourceRefs": [
+        "SRT3 §7.5",
+        "/chapter/07#price-the-bid"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2.375,
+      "answerLabel": "percentage points",
+      "tolerance": 0.01
+    },
+    {
+      "id": "c07-stop-interval",
+      "concept": "Stop frequency with repair",
+      "difficulty": "challenge",
+      "prompt": "A station needs its hub and at least one of two cameras. The hub averages 245 h up and 5 h down. Each camera averages 57 h up and 3 h down. Failures and repairs are independent. Over the long run, how many hours pass between the starts of station stops?",
+      "explanation": "Availabilities are 245/250 = 0.98 and 57/60 = 0.95. The hub is critical with probability 1 − 0.05² = 0.9975 and fails 1/250 = 0.004 times per hour, giving 0.00399. Each camera is critical with probability 0.98 × 0.05 = 0.049 and fails 1/60 times per hour, giving 0.000817. The total is 0.00399 + 2 × 0.000817 = 0.005623 per hour, or one stop every 178 h.",
+      "sourceRefs": [
+        "SRT3 §7.10",
+        "/chapter/07#repaired-floor"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 177.8,
+      "answerLabel": "hours",
+      "tolerance": 1
+    },
+    {
+      "id": "c07-repair-minutes",
+      "concept": "Minutes from faster repair",
+      "difficulty": "exam",
+      "prompt": "A gripper cell needs both its drive and its jaw. The drive averages 190 h up and 10 h down. The jaw has availability 0.97. A service kit halves the drive's mean downtime. How many station-minutes does the kit recover over 500 calendar hours?",
+      "explanation": "The drive's availability rises from 190/200 = 0.95 to 190/195 = 0.97436, a step of 0.02436. The drive is critical when the jaw is up, so the station gains 0.97 × 0.02436 = 0.02363. Over 500 × 60 = 30,000 minutes that is 709 minutes. Assuming availability rises to exactly 0.975 gives 728, because the shorter repair also shortens the whole cycle.",
+      "sourceRefs": [
+        "SRT3 §7.1",
+        "/chapter/07#repaired-floor"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 708.8,
+      "answerLabel": "station-minutes",
+      "tolerance": 5
     }
   ],
   "bundles": [
@@ -405,7 +480,7 @@
       "difficulty": "challenge",
       "sourceRefs": [
         "SRT3 §7.7",
-        "/chapter/07#who-broke-it"
+        "/chapter/07#rank-a-network"
       ],
       "parts": [
         {
@@ -416,7 +491,7 @@
           "explanation": "The cut sets have probabilities 0.004, 0.001 and 0.002, a total of 0.007. A appears in the last two, which sum to 0.003. The share is 0.003/0.007 = 42.9%. Counting how many cut sets contain A would give two of three and ignore how likely each one is.",
           "sourceRefs": [
             "SRT3 §7.7",
-            "/chapter/07#who-broke-it"
+            "/chapter/07#rank-a-network"
           ],
           "answerMode": "numeric",
           "correctAnswer": 42.86,
@@ -512,6 +587,65 @@
           ],
           "answerMode": "single",
           "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "c07-patch",
+      "scenario": "Two encoders and a patch link",
+      "setup": "Encoder 1 feeds Uplink 1 and Encoder 2 feeds Uplink 2. A patch link lets either encoder feed the other uplink. The station streams while any working encoder reaches a working uplink. Failure probabilities per mission are 0.02 for Encoder 1, 0.05 for Encoder 2, 0.10 for the patch link, 0.04 for Uplink 1 and 0.01 for Uplink 2. Failures are independent, and you may add minimal cut set probabilities.",
+      "concept": "Ranking from a diagram",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §7.7",
+        "/chapter/07#rank-a-network"
+      ],
+      "parts": [
+        {
+          "id": "c07-patch-loss",
+          "concept": "Cut sets from a description",
+          "difficulty": "exam",
+          "prompt": "Find the minimal cut sets. How many missions in 1,000 do you expect to lose?",
+          "explanation": "The cut sets are both encoders (0.02 × 0.05 = 0.00100), both uplinks (0.04 × 0.01 = 0.00040), Encoder 1 with the patch and Uplink 2 (0.02 × 0.10 × 0.01 = 0.00002), and Encoder 2 with the patch and Uplink 1 (0.05 × 0.10 × 0.04 = 0.00020). They add to 0.00162, or 1.62 missions in 1,000. The exact value is 1.61. Stopping at the two pairs gives 1.40 and misses the patch.",
+          "sourceRefs": [
+            "SRT3 §7.7",
+            "/chapter/07#rank-a-network"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 1.62,
+          "answerLabel": "missions per 1,000",
+          "tolerance": 0.02
+        },
+        {
+          "id": "c07-patch-rank",
+          "concept": "Improve one part, protect another",
+          "difficulty": "challenge",
+          "prompt": "You can make one part nearly perfect. Separately, you must name the one part that nobody may take out during a mission. Which plan removes the most risk and prevents the largest rise?",
+          "explanation": "Add the cut sets that hold each part. Encoder 2 has 0.00120, the largest share at 74%, so improving it removes the most. For removal, divide by the part's own failure probability. Encoder 1 gives 0.00102/0.02 = 0.051, Uplink 2 gives 0.042, Encoder 2 gives 0.024, Uplink 1 gives 0.015 and the patch gives 0.002. Losing Encoder 1 leaves the weak encoder alone, so mission loss climbs to about 5.2%.",
+          "sourceRefs": [
+            "SRT3 §7.9",
+            "/chapter/07#rank-a-network"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Improve Encoder 1 and protect Encoder 2, the weaker of the two"
+            },
+            {
+              "id": "b",
+              "text": "Improve the patch link and protect Uplink 2, the most reliable part"
+            },
+            {
+              "id": "c",
+              "text": "Improve Encoder 2 and protect Encoder 1, its stronger partner"
+            },
+            {
+              "id": "d",
+              "text": "Improve Encoder 2 and protect Encoder 2, since it carries most risk"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
         }
       ]
     }

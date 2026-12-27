@@ -227,7 +227,7 @@
       "concept": "Explicit and implicit modeling",
       "difficulty": "exam",
       "prompt": "The shared power supply is already an explicit event in the fault tree. You now add a beta allowance for causes you cannot name. Select every step that keeps the model consistent.",
-      "explanation": "The allowance should cover only what the tree leaves out, so supply trips must be removed from its data. The supply must appear as one shared event. Including the trips in beta charges the pair twice for the same cause. Two independent supply events would describe two separate supplies and erase the very dependence you found.",
+      "explanation": "The allowance should cover only what the tree leaves out, so supply trips must be removed from its data. The supply must appear as one shared event. Including the trips in beta charges the pair twice for the same cause. If the diagram repeats the supply, every copy must keep the same event name. Two independent supply events would describe two separate supplies and erase the very dependence you found.",
       "sourceRefs": [
         "SRT3 §8.5",
         "/chapter/08#beta-budget"
@@ -314,7 +314,7 @@
       "explanation": "The log contains 46 + 2 × 4 = 54 camera failures, and 8 of them happened in shared incidents. Beta is 8/54 = 14.8%. Dividing 4 by 50 incidents gives 8%, the share of incidents that were shared. That is a useful number under a different definition.",
       "sourceRefs": [
         "SRT3 §8.7",
-        "/chapter/08#beta-budget"
+        "/chapter/08#fleet-log"
       ],
       "answerMode": "numeric",
       "correctAnswer": 14.81,
@@ -335,6 +335,96 @@
       "correctAnswer": 0.675,
       "answerLabel": "shifts",
       "tolerance": 0.005
+    },
+    {
+      "id": "c08-trio-shift",
+      "concept": "Beta factor in a voted group",
+      "difficulty": "challenge",
+      "prompt": "Three identical cameras feed a task that needs any two views. Each camera has a total failure rate of 0.005 per hour, and the beta factor is 0.08. All three start a 10-hour shift working and nothing is repaired. What is the probability that the group fails the task before the shift ends? Enter a percentage from 0 to 100.",
+      "explanation": "The individual part is $x=0.92\\times0.005\\times10=0.046$ and the shared part is $0.08\\times0.05=0.004$. Survival is $e^{-0.004}(3e^{-0.092}-2e^{-0.138})=0.99015$, so failure is 0.985%. The quick sum $0.004+3\\times0.046^2$ gives 1.03% and is also accepted. Setting beta to zero gives about 0.70% and misses the shared path.",
+      "sourceRefs": [
+        "SRT3 §8.7",
+        "/chapter/08#beta-budget"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.985,
+      "answerLabel": "percent",
+      "tolerance": 0.06
+    },
+    {
+      "id": "c08-pair-mttf",
+      "concept": "Mean life with a shared fraction",
+      "difficulty": "exam",
+      "prompt": "Two identical cameras back each other up and are not repaired. Each has a total failure rate of 0.002 per hour, and the beta factor is 0.20. What is the mean time until both are dark?",
+      "explanation": "Expanding the pair's survival gives $2e^{-\\lambda t}-e^{-(2-\\beta)\\lambda t}$. Each exponential adds its coefficient divided by its rate, so the mean is $2/0.002-1/(1.8\\times0.002)=1000-277.8=722.2$ hours. Independent cameras would give 750 hours. The mean moves by under 4%, although short missions become much riskier.",
+      "sourceRefs": [
+        "SRT3 §8.7",
+        "/chapter/08#beta-budget"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 722.2,
+      "answerLabel": "hours",
+      "tolerance": 1
+    },
+    {
+      "id": "c08-shock-count",
+      "concept": "Binomial shock model",
+      "difficulty": "challenge",
+      "prompt": "A three-camera rig meets nonlethal shocks at 0.002 per hour. Each shock takes out each camera independently with probability 0.25. Lethal shocks, which take out all three, arrive at 0.0001 per hour. The task needs any two views, and damage is repaired before the next shock. How many shock-caused group failures do you expect in 4,000 hours?",
+      "explanation": "A nonlethal shock stops the task when two or three cameras go down, with probability $3\\times0.25^2\\times0.75+0.25^3=0.15625$. That gives $0.002\\times0.15625=0.0003125$ per hour. Adding lethal shocks gives $0.0004125$ per hour, and $0.0004125\\times4000=1.65$. Counting every shock would give 8.4, although many hurt one camera or none.",
+      "sourceRefs": [
+        "SRT3 §8.8",
+        "/chapter/08#partial-shocks"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.65,
+      "answerLabel": "group failures",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c08-repaired-doubles",
+      "concept": "Repaired pair with a shared fraction",
+      "difficulty": "challenge",
+      "prompt": "A fleet logs 8,000 pair-hours in a month. Each camera has a total failure rate of 0.005 per hour, the beta factor is 0.06, and a failed camera is repaired in 3 hours on average. Counting shared events and separate faults that overlap during repair, how many double blackouts do you expect in the month?",
+      "explanation": "The shared rate is $0.06\\times0.005=0.0003$ per hour. The individual rate is $0.0047$, so overlaps occur at $2\\times0.0047^2\\times3=0.0001325$ per hour. The sum is $0.0004325$, and over 8,000 hours it gives 3.46. Shared events alone give 2.40 and overlaps alone 1.06, so both routes matter here.",
+      "sourceRefs": [
+        "SRT3 §8.7",
+        "/chapter/08#fleet-log"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 3.46,
+      "answerLabel": "double blackouts",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c08-explicit-plus-beta",
+      "concept": "Combining explicit and implicit causes",
+      "difficulty": "challenge",
+      "prompt": "Each of two redundant cameras fails in 3.5% of shifts. That record includes a shared supply sag at 0.6% and a bad shared firmware release at 0.3%, both drawn as explicit events. A beta factor of 0.10 covers the remaining failures. Adding the small contributions, in what percentage of shifts are both cameras lost?",
+      "explanation": "Strip the named causes first, leaving $r=0.035-0.006-0.003=0.026$. The residual shared part is $0.10\\times0.026=0.0026$ and coincidence is $(0.90\\times0.026)^2=0.00055$. The total is $0.006+0.003+0.0026+0.00055=0.01215$, or 1.21%. Applying beta to the full 3.5% gives 1.35% and charges the supply and firmware twice.",
+      "sourceRefs": [
+        "SRT3 §8.5",
+        "/chapter/08#run-the-analysis"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.215,
+      "answerLabel": "percent",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c08-test-length",
+      "concept": "Length of a discriminating test",
+      "difficulty": "exam",
+      "prompt": "You believe a shared sag hits a rig in 2% of shifts, independently from shift to shift. What is the smallest whole number of shifts that gives at least a 95% chance of seeing one or more sags?",
+      "explanation": "No sag appears in $n$ shifts with probability $0.98^n$. Setting this to 0.05 gives $n=\\ln0.05/\\ln0.98=148.3$, so 149 shifts are needed. After 50 shifts, the expected count is one, yet the chance of seeing any is only 64%. A quiet week would therefore say very little.",
+      "sourceRefs": [
+        "SRT3 §8.4",
+        "/chapter/08#coupling"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 149,
+      "answerLabel": "shifts",
+      "tolerance": 1
     }
   ],
   "bundles": [
@@ -531,6 +621,108 @@
             "a",
             "b"
           ]
+        }
+      ]
+    },
+    {
+      "id": "c08-log-forecast",
+      "scenario": "A forecast meets the log",
+      "setup": "A design review modeled a redundant camera pair with a total rate of 0.003 failures per camera-hour and a beta factor of 0.15. The fleet then ran 10,000 pair-hours. Failed cameras were repaired in about one hour.",
+      "concept": "Checking beta against a log",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §8.7",
+        "/chapter/08#fleet-log"
+      ],
+      "parts": [
+        {
+          "id": "c08-forecast-singles",
+          "concept": "Expected single failures",
+          "difficulty": "exam",
+          "prompt": "How many single-camera failures should the review have expected in this record?",
+          "explanation": "Each camera fails alone at $0.85\\times0.003=0.00255$ per hour. Two cameras over 10,000 pair-hours give $2\\times0.00255\\times10{,}000=51$. Shared events are counted separately, at $0.15\\times0.003\\times10{,}000=4.5$ doubles. Using the full rate gives 60 and counts the shared failures as singles.",
+          "sourceRefs": [
+            "SRT3 §8.7",
+            "/chapter/08#fleet-log"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 51,
+          "answerLabel": "single failures",
+          "tolerance": 0.5
+        },
+        {
+          "id": "c08-forecast-gap",
+          "concept": "Reading a mismatch",
+          "difficulty": "challenge",
+          "prompt": "The log shows 49 single failures and 12 double blackouts. Which reading fits the evidence best?",
+          "explanation": "The model expects 51 singles and 4.5 shared doubles, plus $2\\times0.00255^2\\times1\\times10{,}000=0.13$ overlaps during repair. Singles match. Twelve doubles against 4.6 would happen by luck in about 0.3% of such records, so the shared rate looks too low. Slower repair cannot explain the gap, since the overlap term would need to be about 60 times larger.",
+          "sourceRefs": [
+            "SRT3 §8.7",
+            "/chapter/08#fleet-log"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The individual rate is too low, since more single faults overlapped"
+            },
+            {
+              "id": "b",
+              "text": "The shared rate is too low, while the individual rate looks right"
+            },
+            {
+              "id": "c",
+              "text": "Repairs run slightly long, which turns single faults into doubles"
+            },
+            {
+              "id": "d",
+              "text": "The model holds, since doubles always scatter this widely"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "c08-trio-letters",
+      "scenario": "What a failed camera tells you",
+      "setup": "In 1,500 checks of a three-camera group, 54 found exactly one camera down, 9 found exactly two down and 4 found all three down. Treat every multiple failure as shared.",
+      "concept": "Multi-parameter models",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §8.8",
+        "/chapter/08#partial-hits"
+      ],
+      "parts": [
+        {
+          "id": "c08-gamma",
+          "concept": "Second Greek letter",
+          "difficulty": "exam",
+          "prompt": "You pick up a failed camera and learn that at least one other camera was down in the same check. What is the probability that all three were down? Enter a percentage from 0 to 100.",
+          "explanation": "Count failed cameras. Doubles contributed $2\\times9=18$ and triples $3\\times4=12$, so 30 failed in company. Of those, 12 were in triples, giving $\\gamma=12/30=40\\%$. Counting checks gives $4/13=31\\%$, which answers a question about incidents and ignores that a triple puts three failed cameras in the pile.",
+          "sourceRefs": [
+            "SRT3 §8.8",
+            "/chapter/08#partial-hits"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 40,
+          "answerLabel": "percent",
+          "tolerance": 0.5
+        },
+        {
+          "id": "c08-beta-shared-term",
+          "concept": "Shared term of the simple model",
+          "difficulty": "challenge",
+          "prompt": "An analyst keeps only a beta factor estimated by counting failed cameras. In what percentage of checks does the shared part of that model take out the group?",
+          "explanation": "There were $54+18+12=84$ camera failures in $3\\times1500=4500$ camera checks, so $Q=1.867\\%$. Beta is $30/84=0.357$, and $\\beta Q=30/4500=0.667\\%$. The log shows two or more cameras down in $13/1500=0.867\\%$ of checks, so the shared term falls short for a two-view task. For loss of all three, seen in 0.267%, it is far too high.",
+          "sourceRefs": [
+            "SRT3 §8.7",
+            "/chapter/08#partial-hits"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.667,
+          "answerLabel": "percent",
+          "tolerance": 0.01
         }
       ]
     }

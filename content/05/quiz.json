@@ -130,7 +130,7 @@
       "concept": "Mean and median life",
       "difficulty": "foundation",
       "prompt": "A connector's life distribution is strongly right-skewed. Its mean is 400 h and its median is 220 h. A job needs 300 h without a connector failure. Which statement is supported?",
-      "explanation": "The median says half fail by 220 h, so fewer than half can be promised beyond 300 h. More precisely, survival at 300 h is at most 50%. The mean of 400 h is pulled up by long lives and gives no majority guarantee.",
+      "explanation": "The median says half fail by 220 h, so survival at 300 h is at most 50%. The mean of 400 h is pulled up by long lives and gives no majority guarantee.",
       "sourceRefs": [
         "SRT3 §5.3",
         "/chapter/05#survivor-curve"
@@ -160,8 +160,8 @@
       "id": "c05-current-flag",
       "concept": "Signals beyond age",
       "difficulty": "challenge",
-      "prompt": "The pooled hazard is flat from 0 to 200 h. In a separate cohort on the same duty, 22 of 100 arms flagged by a two-minute current test failed within 100 h, against 6 of 200 unflagged arms. Which response uses the evidence best?",
-      "explanation": "Flat pooled hazard says age alone is uninformative over that range. The flag separates groups at 22% and 3% failure, so it may be valuable. Its worth still depends on costs, false rejects and whether the result repeats for new lots. The gap between groups does not itself reveal the physical cause.",
+      "prompt": "A pooled hazard estimate shows no clear trend from 0 to 200 h. In a separate cohort on the same duty, 22 of 100 arms flagged by a two-minute current test failed within 100 h, against 6 of 200 unflagged arms. Which response uses the evidence best?",
+      "explanation": "The flag separates groups at 22% and 3% failure, so it may be valuable. A trendless curve limits how large a hidden weak group can be, but a modest sample can miss the mild decline that sorting would cause, and aging within groups can hide it. Its worth still depends on costs, false rejects and whether the result repeats for new lots. The gap between groups does not itself reveal the physical cause.",
       "sourceRefs": [
         "SRT3 §5.6",
         "/chapter/05#mixed-lot"
@@ -169,7 +169,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Drop the test, because constant hazard makes arms interchangeable"
+          "text": "Drop the test, because a steady hazard makes arms interchangeable"
         },
         {
           "id": "b",
@@ -336,6 +336,96 @@
       "correctAnswer": 66.76,
       "answerLabel": "percent",
       "tolerance": 0.15
+    },
+    {
+      "id": "c05-rate-target",
+      "concept": "Target to rate",
+      "difficulty": "exam",
+      "prompt": "A station must finish a 72 h campaign without a failure 97% of the time. Its failure rate is constant. What is the largest rate that meets the target? Enter failures per 1,000 h.",
+      "explanation": "Solve $e^{-72\\lambda}=0.97$. The rate is $-\\ln(0.97)/72=0.03046/72=0.000423$ per hour, or 0.423 per 1,000 h. That is an MTTF near 2,364 h for a 72 h job, which shows how much margin a high target needs.",
+      "sourceRefs": [
+        "SRT3 §5.4",
+        "/chapter/05#target-to-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.423,
+      "answerLabel": "failures per 1,000 h",
+      "tolerance": 0.003
+    },
+    {
+      "id": "c05-age-band",
+      "concept": "Rate by age band",
+      "difficulty": "exam",
+      "prompt": "Eight wrist motors ran until failure at 20, 45, 70, 90, 140, 160, 200 and 260 h. Estimate the failure rate for the age band from 50 to 100 h. Enter failures per 1,000 h.",
+      "explanation": "Six motors enter the band. Two fail, at 70 and 90 h, adding 20 and 40 h at risk. The other four each add 50 h. The estimate is 2/260 = 0.00769 per hour, or 7.69 per 1,000 h. Dividing by 6 × 50 = 300 h would credit the failed motors with hours they never ran.",
+      "sourceRefs": [
+        "SRT3 §5.3",
+        "/chapter/05#conditional-risk"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 7.69,
+      "answerLabel": "failures per 1,000 h",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c05-links-b10",
+      "concept": "Weibull percentile in series",
+      "difficulty": "challenge",
+      "prompt": "Each of 25 independent solder joints has a Weibull life with shape 2 and scale 6,000 h. A board fails at its first joint failure. At what age have 10% of boards failed?",
+      "explanation": "The board keeps shape 2, and its scale is $6{,}000/\\sqrt{25}=1{,}200$ h. Its B10 is $1{,}200\\sqrt{-\\ln 0.9}=1{,}200(0.3246)=389.5$ h. One joint alone has a B10 of about 1,948 h, five times longer.",
+      "sourceRefs": [
+        "SRT3 §5.4",
+        "/chapter/05#percentile-links"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 389.5,
+      "answerLabel": "hours",
+      "tolerance": 2
+    },
+    {
+      "id": "c05-cable-percentile",
+      "concept": "Lognormal percentile",
+      "difficulty": "exam",
+      "prompt": "A cable's life is lognormal with median 150,000 reversals and log standard deviation 0.4. By how many reversals have 10% of cables failed? Use $z_{0.10}=-1.282$ and enter thousands of reversals.",
+      "explanation": "The percentile is $150{,}000\\,e^{-1.282(0.4)}=150{,}000\\,e^{-0.5128}=150{,}000(0.5988)=89{,}800$ reversals. Subtracting 1.282 × 0.4 from the median itself would mix the log scale with the reversal scale.",
+      "sourceRefs": [
+        "SRT3 §5.4",
+        "/chapter/05#cable-bends"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 89.8,
+      "answerLabel": "thousand reversals",
+      "tolerance": 0.5
+    },
+    {
+      "id": "c05-dead-box",
+      "concept": "Binomial tail",
+      "difficulty": "exam",
+      "prompt": "A supplier's encoders arrive dead 10% of the time, independently. What is the probability that a box of 10 holds three or more dead encoders? Enter a percentage from 0 to 100.",
+      "explanation": "Subtract the milder boxes. Zero has probability $0.9^{10}=0.3487$, one has $10(0.1)(0.9)^9=0.3874$ and two has $45(0.1)^2(0.9)^8=0.1937$. The tail is $1-0.9298=7.0\\%$. Stopping at the probability of exactly three, 5.7%, would omit worse boxes.",
+      "sourceRefs": [
+        "SRT3 §5.8",
+        "/chapter/05#pick-a-clock"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 7.02,
+      "answerLabel": "percent",
+      "tolerance": 0.15
+    },
+    {
+      "id": "c05-hot-hours",
+      "concept": "Arrhenius time conversion",
+      "difficulty": "challenge",
+      "prompt": "A connector ages by a chemical process with activation energy 0.6 eV. Service runs at 30 °C and the bench at 60 °C. How many bench hours represent 200 service hours? Use $k=8.617\\times10^{-5}$ eV/K.",
+      "explanation": "In kelvin the temperatures are 303.15 and 333.15. The factor is $\\exp[(0.6/8.617\\times10^{-5})(1/303.15-1/333.15)]=e^{2.068}=7.91$, so $200/7.91=25.3$ h. The conversion covers this chemical process alone and says nothing about torsion cracks.",
+      "sourceRefs": [
+        "SRT3 §5.6",
+        "/chapter/05#change-the-duty"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 25.3,
+      "answerLabel": "hours",
+      "tolerance": 0.3
     }
   ],
   "bundles": [
@@ -465,7 +555,7 @@
       "difficulty": "exam",
       "sourceRefs": [
         "SRT3 §5.5",
-        "/chapter/05#pick-a-clock"
+        "/chapter/05#percentile-links"
       ],
       "parts": [
         {
@@ -476,7 +566,7 @@
           "explanation": "All crimps must survive, so 0.999³⁰ = 97.0%. A failure chance of 0.1% per crimp becomes about 3% for the harness. Quoting the reliability of one crimp would understate the station risk.",
           "sourceRefs": [
             "SRT3 §5.5",
-            "/chapter/05#pick-a-clock"
+            "/chapter/05#percentile-links"
           ],
           "answerMode": "numeric",
           "correctAnswer": 97.04,
@@ -491,7 +581,7 @@
           "explanation": "One snag can load several crimps together, creating dependence. A sharp bend gives nearby crimps a different survival probability. A longer job changes the 0.999 input. A new jacket color with the same tested construction and exposure gives no stated reason to change the calculation.",
           "sourceRefs": [
             "SRT3 §5.5",
-            "/chapter/05#pick-a-clock"
+            "/chapter/05#percentile-links"
           ],
           "options": [
             {
@@ -517,6 +607,92 @@
             "b",
             "d"
           ]
+        }
+      ]
+    },
+    {
+      "id": "c05-budget",
+      "scenario": "A rate budget for one station",
+      "setup": "A station stops when any of three independent parts fails. The constant rates per hour are 0.0006 for the drives, 0.0001 for the camera and 0.0002 for the cable. A campaign lasts 60 h.",
+      "concept": "Rates in series",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §5.4",
+        "/chapter/05#target-to-rate"
+      ],
+      "parts": [
+        {
+          "id": "c05-budget-now",
+          "concept": "Rates in series",
+          "difficulty": "foundation",
+          "prompt": "What is the probability that the station finishes the campaign without a failure? Enter a percentage from 0 to 100.",
+          "explanation": "Rates add for parts that must all survive, giving 0.0009 per hour. Survival is $e^{-0.0009(60)}=e^{-0.054}=94.7\\%$. Using only the worst part's rate would give 96.5% and hide the other two.",
+          "sourceRefs": [
+            "SRT3 §5.4",
+            "/chapter/05#target-to-rate"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 94.74,
+          "answerLabel": "percent",
+          "tolerance": 0.1
+        },
+        {
+          "id": "c05-budget-drives",
+          "concept": "Allocating a rate target",
+          "difficulty": "challenge",
+          "prompt": "The target becomes 97% and only the drives can be improved. What is the largest acceptable rate for the drives? Enter failures per 1,000 h.",
+          "explanation": "The station budget is $-\\ln(0.97)/60=0.000508$ per hour. The camera and cable use 0.0003, leaving 0.000208 per hour, or 0.208 per 1,000 h. The drives need roughly a 65% cut, a sign that the camera and cable may also need work.",
+          "sourceRefs": [
+            "SRT3 §5.4",
+            "/chapter/05#target-to-rate"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.208,
+          "answerLabel": "failures per 1,000 h",
+          "tolerance": 0.003
+        }
+      ]
+    },
+    {
+      "id": "c05-bend-route",
+      "scenario": "Two stresses, one new route",
+      "setup": "Bench tests of a flexing cable give median lives of 121,500 reversals at 20 MPa and 24,000 at 30 MPa. Life follows the stress power law, with lognormal scatter and log standard deviation 0.5 at every stress.",
+      "concept": "Fatigue life",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §5.4",
+        "/chapter/05#cable-bends"
+      ],
+      "parts": [
+        {
+          "id": "c05-bend-exponent",
+          "concept": "Stress-life exponent",
+          "difficulty": "exam",
+          "prompt": "What is the exponent $b$ in $N s^b=c$?",
+          "explanation": "Take the ratio of the two tests. $b=\\ln(121{,}500/24{,}000)/\\ln(30/20)=1.622/0.4055=4.0$. A 50% rise in stress therefore cuts median life by a factor of about five.",
+          "sourceRefs": [
+            "SRT3 §5.4",
+            "/chapter/05#cable-bends"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 4,
+          "answerLabel": "exponent",
+          "tolerance": 0.05
+        },
+        {
+          "id": "c05-bend-replace",
+          "concept": "Low percentile at a new stress",
+          "difficulty": "challenge",
+          "prompt": "A new route bends the cable at 25 MPa. By how many reversals would 5% of cables fail? Use $z_{0.05}=-1.645$ and enter thousands of reversals.",
+          "explanation": "Move the median first, from 30 to 25 MPa. It is $24{,}000(30/25)^4=49{,}770$ reversals. The 5% point is $49{,}770\\,e^{-1.645(0.5)}=49{,}770(0.4394)=21{,}900$ reversals. Planning at the median would leave half the cables to break in service.",
+          "sourceRefs": [
+            "SRT3 §5.4",
+            "/chapter/05#cable-bends"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 21.9,
+          "answerLabel": "thousand reversals",
+          "tolerance": 0.3
         }
       ]
     }

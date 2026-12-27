@@ -261,7 +261,7 @@
       "concept": "Nonreturning units",
       "difficulty": "challenge",
       "prompt": "One station has been dark since day 6. Its failed arms cannot be repaired, the shelf is empty and a replacement is due on day 18. Select every action that can shorten this outage.",
-      "explanation": "Only an arrival of a usable arm can end the outage. Extra labor has no repairable job. Changing a rate in the model changes the forecast while the actual shelf stays empty.",
+      "explanation": "Only an arrival of a usable arm can end the outage. Extra labor has no repairable job. Changing a rate in the model changes the forecast while the actual shelf stays empty. Stock and deliveries extend the book’s repairable models.",
       "sourceRefs": [
         "SRT3 §11.13",
         "/chapter/11#memory-and-calendars"
@@ -334,6 +334,111 @@
       "correctAnswer": 600,
       "answerLabel": "hours",
       "tolerance": 0.1
+    },
+    {
+      "id": "c11-fill-diagonal",
+      "concept": "Filling a rate matrix",
+      "difficulty": "foundation",
+      "prompt": "Two identical live recorders each fail on their own at 0.003 per hour. A shared power event kills both at 0.0005 per hour. In the rate matrix with rates per hour, what is the diagonal entry for the state “both working”? Give it multiplied by 1,000, with its sign.",
+      "explanation": "Two exits leave the state: $2\\times0.003=0.006$ to one working and 0.0005 to none working. The row must sum to zero, so the diagonal is $-(0.006+0.0005)=-0.0065$ per hour, or −6.5 per 1,000 hours.",
+      "sourceRefs": [
+        "SRT3 §11.2",
+        "/chapter/11#floor-to-matrix"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": -6.5,
+      "answerLabel": "per 1,000 hours",
+      "tolerance": 0.01
+    },
+    {
+      "id": "c11-solve-shares",
+      "concept": "Solving a steady state",
+      "difficulty": "exam",
+      "prompt": "A station moves between three states. Running goes to degraded at 0.02 per hour and straight to dark at 0.005. Degraded returns to running at 0.08 and goes to dark at 0.02. Dark returns to running at 0.10. What percentage of the long run is dark?",
+      "explanation": "Set running to 1. Degraded balances when $0.02=(0.08+0.02)D$, so $D=0.2$. Dark balances when $0.10X=0.005+0.02(0.2)=0.009$, so $X=0.09$. The weights add to 1.29, and $0.09/1.29=6.98\\%$.",
+      "sourceRefs": [
+        "SRT3 §11.3",
+        "/chapter/11#floor-to-matrix"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 6.98,
+      "answerLabel": "percent",
+      "tolerance": 0.06
+    },
+    {
+      "id": "c11-reduced-solve",
+      "concept": "Reduced solve for first outage",
+      "difficulty": "challenge",
+      "prompt": "A station starts “good”. From good it goes to “on spare” at 0.010 per hour and straight to dark at 0.002. From on spare it returns to good at 0.08 and goes dark at 0.02. What is the mean time to the first dark state?",
+      "explanation": "Drop the dark state. On spare: $(0.08+0.02)x_1=0.010x_2$, so $x_1=0.1x_2$. Good: $0.012x_2=1+0.08x_1=1+0.008x_2$, so $x_2=250$ and $x_1=25$. The mean is 275 hours. As a check, $250(0.002)+25(0.02)=1$.",
+      "sourceRefs": [
+        "SRT3 §11.5",
+        "/chapter/11#reduce-and-solve"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 275,
+      "answerLabel": "hours",
+      "tolerance": 1
+    },
+    {
+      "id": "c11-two-counts",
+      "concept": "Waiting and hands-on stages",
+      "difficulty": "exam",
+      "prompt": "Three stations share five arms and one technician. Right now two arms are waiting for parts, one is on the bench and two are running. Active arms fail at 0.01 per hour. A part takes 40 hours on average and a bench job 5 hours, all exponential. What is the mean time until the next event?",
+      "explanation": "Failures arrive at $2\\times0.01=0.02$ per hour. Both waits run together at $2/40=0.05$. The bench finishes at $1/5=0.2$. The total is 0.27 per hour, so the mean stay is $1/0.27=3.70$ hours.",
+      "sourceRefs": [
+        "SRT3 §11.2",
+        "/chapter/11#waiting-or-wrench"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 3.7,
+      "answerLabel": "hours",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c11-reset-vector",
+      "concept": "Inspection as a reset",
+      "difficulty": "exam",
+      "prompt": "Just before an inspection an arm is healthy with probability 0.70, worn with 0.24 and failed with 0.06. The inspection catches 75% of worn arms and every failed arm, and replaces each one it catches. Of the replacements, 5% are fitted badly and start out worn. What is the percentage chance that the arm is healthy just after the inspection?",
+      "explanation": "Caught arms total $0.75(0.24)+0.06=0.24$. Of these 95% start healthy, which adds 0.228. Healthy arms stay healthy, so the result is $0.70+0.228=0.928$. The remaining 7.2% is worn: 6% missed and 1.2% badly fitted.",
+      "sourceRefs": [
+        "SRT3 §11.11",
+        "/chapter/11#before-equilibrium"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 92.8,
+      "answerLabel": "percent",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c11-draw-race",
+      "concept": "Drawing the next event",
+      "difficulty": "exam",
+      "prompt": "A simulated station is running on its spare. The active arm’s life is exponential with mean 150 hours and the repair is exponential with mean 30 hours. Using $t=-\\text{mean}\\times\\ln u$, the life draws $u=0.80$ and the repair draws $u=0.25$. How many hours until the next event?",
+      "explanation": "The life is $-150\\ln0.80=33.5$ hours and the repair is $-30\\ln0.25=41.6$ hours. The smaller time wins, so the station goes dark after 33.5 hours, before the repair is done.",
+      "sourceRefs": [
+        "SRT3 §11.13",
+        "/chapter/11#simulate-the-race"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 33.5,
+      "answerLabel": "hours",
+      "tolerance": 0.2
+    },
+    {
+      "id": "c11-run-error",
+      "concept": "Simulation error",
+      "difficulty": "exam",
+      "prompt": "A simulation of 900 independent histories gives a mean time to first outage of 1,310 hours with a standard deviation of 1,260 hours. What is the half-width of the 95% interval for the mean?",
+      "explanation": "The standard error is $1{,}260/\\sqrt{900}=42$ hours. The half-width is $1.96\\times42=82.3$ hours, so the interval runs from about 1,228 to 1,392 hours. Halving it would take 3,600 histories.",
+      "sourceRefs": [
+        "SRT3 §11.13",
+        "/chapter/11#simulate-the-race"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 82.3,
+      "answerLabel": "hours",
+      "tolerance": 2
     }
   ],
   "bundles": [
@@ -367,7 +472,7 @@
           "id": "c11-paired",
           "concept": "Full-capacity service",
           "difficulty": "exam",
-          "prompt": "The second client’s demonstrations need both stations at once. Two upgrades cost the same. A gives 93% average station readiness and both stations ready 84% of the time. B gives 91% and 88%. Which should this client’s work favor?",
+          "prompt": "The second client’s demonstrations need both stations at once. Two upgrades cost the same. A gives 91.5% average station readiness and both stations ready 84% of the time. B gives 91% and 88%. Which should this client’s work favor?",
           "explanation": "Paired work happens only when both stations run, so 88% beats 84%. A wins for solo work. The ranking changed because the service changed, with the same floor and the same upgrades.",
           "sourceRefs": [
             "SRT3 §11.3",
@@ -460,6 +565,49 @@
       ]
     },
     {
+      "id": "c11-rhythm",
+      "scenario": "From shares to outages",
+      "setup": "A station’s long-run shares are 80% good, 15% on spare and 5% dark. It goes from good straight to dark at 0.001 per hour, and from on spare to dark at 0.010 per hour. No other arrow leads to dark.",
+      "concept": "Outage frequency and duration",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §11.3",
+        "/chapter/11#floor-to-matrix"
+      ],
+      "parts": [
+        {
+          "id": "c11-outage-rate",
+          "concept": "Outage frequency",
+          "difficulty": "exam",
+          "prompt": "How many outages should you expect per 1,000 hours in the long run?",
+          "explanation": "Weight each arrow into dark by the share of time at its tail: $0.80(0.001)+0.15(0.010)=0.0008+0.0015=0.0023$ per hour. That is 2.3 outages per 1,000 hours.",
+          "sourceRefs": [
+            "SRT3 §11.3",
+            "/chapter/11#floor-to-matrix"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 2.3,
+          "answerLabel": "outages",
+          "tolerance": 0.01
+        },
+        {
+          "id": "c11-outage-length",
+          "concept": "Mean outage",
+          "difficulty": "exam",
+          "prompt": "What is the mean length of an outage?",
+          "explanation": "Unavailability is frequency times mean duration. So the mean outage is $0.05/0.0023=21.7$ hours. The outages take 50 hours in every 1,000, spread over 2.3 events.",
+          "sourceRefs": [
+            "SRT3 §11.3",
+            "/chapter/11#floor-to-matrix"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 21.7,
+          "answerLabel": "hours",
+          "tolerance": 0.3
+        }
+      ]
+    },
+    {
       "id": "c11-scrap",
       "scenario": "Fifteen days to the truck",
       "setup": "Two stations and one validated spare start healthy. Failed arms are scrap. Failures occur at the start of days 3, 7 and 12. Swaps are instant. Two new arms arrive together at the start of day 15 and none fail afterward. The replay ends at the start of day 20.",
@@ -475,7 +623,7 @@
           "concept": "Lost station-days",
           "difficulty": "exam",
           "prompt": "How many station-days are lost in the replay?",
-          "explanation": "The spare covers day 3. One station is dark from day 7 to 15, costing 8 days. The second is also dark from day 12 to 15, costing 3. The delivery restores both, for a total of 11.",
+          "explanation": "The spare covers day 3. One station is dark from day 7 to 15, costing 8 days. The second is also dark from day 12 to 15, costing 3. The delivery restores both, for a total of 11. This ledger extends the book’s repairable models.",
           "sourceRefs": [
             "SRT3 §11.13",
             "/chapter/11#memory-and-calendars"
