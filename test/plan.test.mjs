@@ -2,20 +2,21 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { dateHere, empty, plan } from "../src/lib/plan.ts";
+import { bestResult, dateHere, empty, formatDay, plan } from "../src/lib/plan.ts";
+import { QUIZ_MINUTES } from "../src/lib/quiz-session.ts";
 
 const catalog = JSON.parse(
   readFileSync(new URL("../src/data/catalog.json", import.meta.url), "utf8"),
 );
 const ids = catalog.map((chapter) => chapter.id);
-const START = "2026-12-26";
+const START = "2026-12-27";
 const LAST = "2027-01-05";
 
 const id = (number) => `chapter-${String(number).padStart(2, "0")}`;
 const range = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => id(from + i));
 const original = (chapter) => catalog.find((entry) => entry.id === chapter).date;
-const submitted = (date, score = 9) => ({
-  spec: {},
+const submitted = (date, score = 9, total = 14) => ({
+  spec: { questions: Array(total).fill({}) },
   responses: {},
   submitted: { at: new Date(`${date}T12:00:00`).getTime(), score, missed: [] },
 });
@@ -50,17 +51,26 @@ test("dateHere uses the local calendar date and pads it", () => {
   assert.equal(dateHere(new Date(2027, 0, 5, 12)), "2027-01-05");
 });
 
-test("the default calendar is 11 consecutive dates with five double days", () => {
+test("the catalog times are a lesson plus the quiz", () => {
+  assert.ok(catalog.every(({ minutes }) => minutes - QUIZ_MINUTES >= 30));
+});
+
+test("formatDay does not shift the calendar day", () => {
+  assert.equal(formatDay(START), "Dec 27");
+  assert.equal(formatDay(LAST), "Jan 5");
+});
+
+test("the default calendar is 10 consecutive dates with six double days", () => {
   const result = plan(catalog, empty, START);
   assert.deepEqual(
     result.days.map((day) => day.date),
-    Array.from({ length: 11 }, (_, i) =>
-      new Date(Date.UTC(2026, 11, 26 + i)).toISOString().slice(0, 10),
+    Array.from({ length: 10 }, (_, i) =>
+      new Date(Date.UTC(2026, 11, 27 + i)).toISOString().slice(0, 10),
     ),
   );
   assert.equal(result.days.at(-1).date, LAST);
-  assert.equal(result.days.filter((day) => day.chapters.length === 2).length, 5);
-  assert.equal(result.days.filter((day) => day.chapters.length === 1).length, 6);
+  assert.equal(result.days.filter((day) => day.chapters.length === 2).length, 6);
+  assert.equal(result.days.filter((day) => day.chapters.length === 1).length, 4);
   assert.deepEqual(result.days.flatMap((day) => day.chapters), ids);
   assert.equal(result.extra, 0);
 });
@@ -103,16 +113,24 @@ test("the best score survives a weaker or unfinished retry", () => {
   const data = study({ finished: [id(1)] });
   data.attempts[id(1)] = [submitted(START, 10), submitted("2026-12-29", 4), { spec: {}, responses: {} }];
   const [chapter] = plan(catalog, data, START).chapters;
-  assert.equal(chapter.best, 10);
+  assert.deepEqual(chapter.best, { score: 10, total: 14 });
   assert.equal(chapter.quizDone, true);
 });
 
+test("the best score is the highest share, against that attempt's own length", () => {
+  assert.equal(bestResult([]), null);
+  assert.equal(bestResult([{ spec: {}, responses: {} }]), null);
+  const older = submitted(START, 11, 12);
+  assert.deepEqual(bestResult([older, submitted(START, 12)]), { score: 11, total: 12 });
+  assert.deepEqual(bestResult([older, submitted(START, 13)]), { score: 13, total: 14 });
+});
+
 test("a missed first day moves its chapters to today and shifts the rest", () => {
-  const result = plan(catalog, empty, "2026-12-27");
+  const result = plan(catalog, empty, "2026-12-28");
   const days = layout(result);
   assert.equal(days[START], undefined);
-  assert.deepEqual(days["2026-12-27"], range(1, 2));
-  assert.deepEqual(days["2026-12-28"], range(3, 4));
+  assert.deepEqual(days["2026-12-28"], range(1, 2));
+  assert.deepEqual(days["2026-12-29"], range(3, 4));
   assert.equal(result.extra, 0);
   assertEveryChapterOnce(result);
 });
@@ -140,35 +158,35 @@ test("completion dates outside the calendar clamp to its first and last day", ()
 });
 
 test("work finished on schedule leaves the calendar as it was", () => {
-  const result = plan(catalog, study({ finished: range(1, 5) }), "2026-12-29");
+  const result = plan(catalog, study({ finished: range(1, 5) }), "2026-12-30");
   assert.deepEqual(result.days, plan(catalog, empty, START).days);
 });
 
 test("chapters finished today count against today's cap", () => {
-  const one = plan(catalog, study({ finished: [id(1)], on: () => "2026-12-27" }), "2026-12-27");
-  assert.deepEqual(layout(one)["2026-12-27"], range(1, 2));
-  assert.deepEqual(layout(one)["2026-12-28"], range(3, 4));
+  const one = plan(catalog, study({ finished: [id(1)], on: () => "2026-12-28" }), "2026-12-28");
+  assert.deepEqual(layout(one)["2026-12-28"], range(1, 2));
+  assert.deepEqual(layout(one)["2026-12-29"], range(3, 4));
 
-  const two = plan(catalog, study({ finished: range(1, 2), on: () => "2026-12-27" }), "2026-12-27");
-  assert.deepEqual(layout(two)["2026-12-27"], range(1, 2));
-  assert.deepEqual(layout(two)["2026-12-28"], range(3, 4));
+  const two = plan(catalog, study({ finished: range(1, 2), on: () => "2026-12-28" }), "2026-12-28");
+  assert.deepEqual(layout(two)["2026-12-28"], range(1, 2));
+  assert.deepEqual(layout(two)["2026-12-29"], range(3, 4));
 
-  const three = plan(catalog, study({ finished: range(1, 3), on: () => "2026-12-27" }), "2026-12-27");
-  assert.deepEqual(layout(three)["2026-12-27"], range(1, 3));
-  assert.deepEqual(layout(three)["2026-12-28"], range(4, 5));
+  const three = plan(catalog, study({ finished: range(1, 3), on: () => "2026-12-28" }), "2026-12-28");
+  assert.deepEqual(layout(three)["2026-12-28"], range(1, 3));
+  assert.deepEqual(layout(three)["2026-12-29"], range(4, 5));
 });
 
 test("a chapter whose quiz is still pending moves with the unfinished work", () => {
   const data = study({ finished: [id(1)], lessonOnly: [id(2)] });
-  const result = plan(catalog, data, "2026-12-27");
-  assert.equal(dayOf(result, id(2)), "2026-12-27");
+  const result = plan(catalog, data, "2026-12-28");
+  assert.equal(dayOf(result, id(2)), "2026-12-28");
   assert.equal(result.next.href, "/chapter/02/quiz");
 });
 
 test("catching up keeps order, a cap of two a day and never moves work earlier", () => {
   for (let done = 0; done <= 16; done += 1) {
-    for (let day = 0; day <= 10; day += 1) {
-      const today = new Date(Date.UTC(2026, 11, 26 + day)).toISOString().slice(0, 10);
+    for (let day = 0; day <= 9; day += 1) {
+      const today = new Date(Date.UTC(2026, 11, 27 + day)).toISOString().slice(0, 10);
       const where = `${done} finished on ${today}`;
       const finished = ids.slice(0, done);
       const on = (chapter) => (original(chapter) < today ? original(chapter) : today);
@@ -198,7 +216,7 @@ test("finishing early shows the work when it was done and leaves no next step", 
   const ahead = plan(catalog, study({ finished: range(1, 5), on: () => START }), START);
   assert.equal(ahead.next.href, "/chapter/06");
   assert.deepEqual(layout(ahead)[START], range(1, 5));
-  assert.equal(dayOf(ahead, id(6)), "2026-12-29");
+  assert.equal(dayOf(ahead, id(6)), "2026-12-30");
 
   const result = plan(catalog, study({ finished: ids, on: () => "2026-12-30" }), "2026-12-30");
   assert.equal(result.next, null);

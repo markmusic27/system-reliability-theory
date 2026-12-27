@@ -19,12 +19,13 @@ import { unified } from "unified";
 
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-const MIN_WORDS = 1400;
-const MAX_WORDS = 2600;
+const MIN_WORDS = 1600;
+const MAX_WORDS = 4800;
 const MIN_EXPLANATION = 80;
 const LONGEST_SHARE = 0.6;
-const STANDALONE_MODES = { single: 6, multiple: 3, numeric: 3 };
-const BUNDLES = 3;
+// Minimums, 15 standalone questions in all.
+const STANDALONE_MODES = { single: 6, multiple: 3, numeric: 6 };
+const MIN_BUNDLES = 3;
 const BUNDLE_PARTS = 2;
 const OPTION_IDS = ["a", "b", "c", "d"];
 const DIFFICULTIES = ["foundation", "exam", "challenge"];
@@ -150,7 +151,7 @@ export function checkMarkdown(text, where, report, { prose = false, inline = fal
   for (const text of semicolons) report.warn(`${where}: semicolon in prose near ${excerpt(text)}`);
 }
 
-/** Returns the usable section ids and the body word count. */
+/** Returns the usable section ids, the body word count and the exercise count. */
 export function checkLesson(lesson, chapter, report) {
   for (const field of LESSON_TEXT) {
     if (isText(lesson[field])) {
@@ -161,12 +162,42 @@ export function checkLesson(lesson, chapter, report) {
   }
 
   const sections = list(lesson.sections);
-  if (sections.length < 4 || sections.length > 6) {
-    report.fail(`lesson has ${sections.length} sections, needs 4 to 6`);
+  if (sections.length < 4 || sections.length > 10) {
+    report.fail(`lesson has ${sections.length} sections, needs 4 to 10`);
   }
 
   const ids = new Set();
+  const practiceIds = new Set();
+  const anchors = [];
   let count = 0;
+
+  function checkPractice(section, where) {
+    if (section.practice === undefined) return;
+    if (!Array.isArray(section.practice)) {
+      report.fail(`${where}: practice must be an array`);
+      return;
+    }
+    section.practice.forEach((item, index) => {
+      if (!isObject(item)) {
+        report.fail(`${where}: practice ${index + 1} is not an object`);
+        return;
+      }
+      const itemWhere = `${where} practice ${isText(item.id) ? item.id : index + 1}`;
+      if (!isText(item.id) || !KEBAB.test(item.id)) {
+        report.fail(`${itemWhere}: id must be kebab-case`);
+      } else if (practiceIds.has(item.id)) {
+        report.fail(`${itemWhere}: duplicate practice id`);
+      } else {
+        practiceIds.add(item.id);
+        anchors.push({ where: itemWhere, id: `${section.id}-${item.id}` });
+      }
+      for (const field of ["prompt", "solution"]) {
+        if (isText(item[field])) checkMarkdown(item[field], `${itemWhere} ${field}`, report, { prose: true });
+        else report.fail(`${itemWhere}: ${field} is empty`);
+      }
+    });
+  }
+
   sections.forEach((section, index) => {
     if (!isObject(section)) {
       report.fail(`section ${index + 1} is not an object`);
@@ -196,6 +227,8 @@ export function checkLesson(lesson, chapter, report) {
       else checkMarkdown(section.math, `${where} math`, report, { prose: true });
     }
 
+    checkPractice(section, where);
+
     if (list(section.refs).length === 0) report.fail(`${where}: refs is missing or empty`);
     for (const ref of list(section.refs)) {
       if (typeof ref !== "string" || !Object.hasOwn(chapter.sections, ref)) {
@@ -207,10 +240,18 @@ export function checkLesson(lesson, chapter, report) {
   if (!ids.has(lesson.labAfter)) {
     report.fail(`labAfter ${JSON.stringify(lesson.labAfter)} is not a section id`);
   }
+  if (lesson.pauseAfter !== undefined && !ids.has(lesson.pauseAfter)) {
+    report.fail(`pauseAfter ${JSON.stringify(lesson.pauseAfter)} is not a section id`);
+  }
+  // The page gives each exercise the id section-practice, which must stay unique.
+  for (const { where, id } of anchors) {
+    if (ids.has(id)) report.fail(`${where}: its page id ${id} is also a section id`);
+  }
   if (count < MIN_WORDS || count > MAX_WORDS) {
     report.warn(`section bodies have ${count} words, target is ${MIN_WORDS} to ${MAX_WORDS}`);
   }
-  return { sectionIds: ids, words: count };
+  const exercises = sections.reduce((sum, section) => sum + list(section?.practice).length, 0);
+  return { sectionIds: ids, words: count, exercises };
 }
 
 /** `sectionIds` is null when the lesson is unavailable, so anchors stay unchecked. */
@@ -331,18 +372,16 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
     if (Object.hasOwn(modes, mode)) modes[mode] += 1;
     checkQuestion(question, label(question, `question ${index + 1}`));
   });
-  if (
-    list(quiz.questions).length !== 12 ||
-    Object.entries(STANDALONE_MODES).some(([mode, needed]) => modes[mode] !== needed)
-  ) {
+  if (Object.entries(STANDALONE_MODES).some(([mode, needed]) => modes[mode] < needed)) {
+    const { single, multiple, numeric } = STANDALONE_MODES;
     report.fail(
-      `quiz has ${list(quiz.questions).length} standalone questions (${modes.single} single, ${modes.multiple} multiple, ${modes.numeric} numeric), needs 12 (6, 3, 3)`,
+      `quiz has ${list(quiz.questions).length} standalone questions (${modes.single} single, ${modes.multiple} multiple, ${modes.numeric} numeric), needs at least ${single} single, ${multiple} multiple and ${numeric} numeric`,
     );
   }
 
   const bundles = list(quiz.bundles);
-  if (bundles.length !== BUNDLES) {
-    report.fail(`quiz has ${bundles.length} bundles, needs ${BUNDLES}`);
+  if (bundles.length < MIN_BUNDLES) {
+    report.fail(`quiz has ${bundles.length} bundles, needs at least ${MIN_BUNDLES}`);
   }
   bundles.forEach((bundle, index) => {
     if (!isObject(bundle)) {
@@ -428,7 +467,7 @@ export function verifyChapter(chapter, root = ROOT) {
   else report.fail(`src/labs/${chapter.nn}.tsx is missing`);
 
   scanFiles([...filesUnder(folder), ...(hasLab ? [labFile] : [])], root, report);
-  return { nn: chapter.nn, words: checked?.words ?? null, ...report };
+  return { nn: chapter.nn, words: checked?.words ?? null, exercises: checked?.exercises ?? 0, ...report };
 }
 
 /** Private-string scan of everything in content/ and src/ outside the chapters. */
@@ -471,9 +510,9 @@ function main(args) {
   const broken = ({ failures, warnings }) =>
     failures.length > 0 || (strict && warnings.length > 0);
   for (const result of results) {
-    const { nn, words: count, failures, warnings } = result;
+    const { nn, words: count, exercises, failures, warnings } = result;
     const name = nn === "shared" ? "shared files" : `chapter ${nn}`;
-    const size = count === null ? "" : `, ${count} words`;
+    const size = count === null ? "" : `, ${count} words, ${exercises} exercises`;
     console.log(
       `${broken(result) ? "FAIL" : "ok  "} ${name}: ${failures.length} failures, ${warnings.length} warnings${size}`,
     );

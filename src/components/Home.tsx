@@ -3,15 +3,14 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
+import { formatDay } from "@/lib/plan";
 import { useCourse } from "@/lib/progress";
+import { QUIZ_MINUTES, QUIZ_SESSION_QUESTION_COUNT } from "@/lib/quiz-session";
 
 import styles from "./Home.module.css";
 
 type Course = ReturnType<typeof useCourse>;
 type Chapter = Course["chapters"][number];
-
-const QUIZ_MINUTES = 20;
-const QUIZ_QUESTIONS = 12;
 
 /** Kept by chapter, so a day still reads correctly after work moves. */
 const DECISIONS: Record<string, string> = {
@@ -41,14 +40,6 @@ function cx(...names: Array<string | false | null | undefined>) {
 function formatDate(iso: string) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     weekday: "short",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}
-
-function formatDay(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
     timeZone: "UTC",
@@ -469,7 +460,7 @@ function UpNext({ course }: { course: Course }) {
           <span className={styles.nextMeta}>
             <Icon name="clock" />
             {next.quiz
-              ? `${QUIZ_QUESTIONS} questions, about ${QUIZ_MINUTES} minutes`
+              ? `${QUIZ_SESSION_QUESTION_COUNT} questions, about ${QUIZ_MINUTES} minutes`
               : `${lessonMinutes(chapter)} minute lesson`}
           </span>
         </span>
@@ -572,13 +563,11 @@ function StepRow({
 }
 
 function ChapterRows({ chapter }: { chapter: Chapter }) {
-  const quizMeta = chapter.quizDone
-    ? chapter.best === null
-      ? `${QUIZ_QUESTIONS} questions`
-      : `Best ${chapter.best}/${QUIZ_QUESTIONS}`
+  const quizMeta = chapter.best
+    ? `Best ${chapter.best.score}/${chapter.best.total}`
     : chapter.quizStarted
       ? "In progress"
-      : `${QUIZ_QUESTIONS} questions · about ${QUIZ_MINUTES} min`;
+      : `${QUIZ_SESSION_QUESTION_COUNT} questions · about ${QUIZ_MINUTES} min`;
 
   return (
     <>

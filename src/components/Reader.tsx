@@ -3,6 +3,7 @@ import {useEffect, useLayoutEffect, useRef, useState, useMemo, useSyncExternalSt
 import Link from 'next/link'
 import {useRouter} from 'next/navigation'
 import {saveRecord, useCourse} from '@/lib/progress'
+import {QUIZ_MINUTES, QUIZ_SESSION_QUESTION_COUNT} from '@/lib/quiz-session'
 import type {Chapter, Lesson, LabState} from '@/lib/types'
 import {labs} from '@/labs'
 import Markdown from './Markdown'
@@ -52,12 +53,12 @@ export default function Reader({chapter:c,lesson}:Props) {
     const target=hash||(rec.done?'':rec.block)
     const source=readBack()
     saveRecord(c.id,{opened:true},!source)
-    if(target && nav.some(x=>x.id===target)) {
+    if(target && document.getElementById(target)) {
       const restore=()=>scrollToBlock(target)
       requestAnimationFrame(restore)
       if(document.fonts.status==='loading')void document.fonts.ready.then(()=>{if(article.current)restore()})
     }
-  },[c,ready,rec.done,rec.block,nav])
+  },[c,ready,rec.done,rec.block])
 
   useEffect(()=>{
     if(!ready)return
@@ -72,7 +73,8 @@ export default function Reader({chapter:c,lesson}:Props) {
       if(location.pathname!=='/chapter/'+c.nn||new URLSearchParams(location.search).has('back'))return
       saveRecord(c.id,{block})
       // Past the linked section, a reload should return to the saved place.
-      if(location.hash&&location.hash.slice(1)!==block)history.replaceState(null,'',location.pathname+location.search)
+      const linked=location.hash.slice(1)
+      if(linked&&document.getElementById(linked)?.closest('section')?.id!==block)history.replaceState(null,'',location.pathname+location.search)
     }
     function onScroll(){if(!frame)frame=requestAnimationFrame(track)}
     window.addEventListener('scroll',onScroll,{passive:true})
@@ -135,7 +137,7 @@ export default function Reader({chapter:c,lesson}:Props) {
       <article ref={article} className={s.article}>
         <details className={s.mobile}><summary>In this chapter</summary><nav aria-label="Sections">{contents}</nav></details>
         <section id="case" className={s.case}>
-          <div className={s.lead}><span className="kicker">Chapter {c.nn} / 16</span><span className="detail">{c.minutes-20} min lesson · 20 min quiz</span></div>
+          <div className={s.lead}><span className="kicker">Chapter {c.nn} / 16</span><span className="detail">{c.minutes-QUIZ_MINUTES} min lesson · {QUIZ_MINUTES} min quiz</span></div>
           <h1>{c.title}</h1>
           <div className={s.hook}><Markdown>{lesson.hook}</Markdown></div>
           <div className={s.prediction}>
@@ -151,6 +153,14 @@ export default function Reader({chapter:c,lesson}:Props) {
             <h2><a href={'#'+sec.id}>{sec.title}</a></h2>
             <Markdown>{sec.body}</Markdown>
             {sec.math&&<details className={s.math}><summary>Show the math</summary><Markdown>{sec.math}</Markdown></details>}
+            {sec.practice?.map((item,i,all)=>{
+              const id=sec.id+'-'+item.id
+              return <div key={item.id} id={id} role="group" aria-labelledby={id+'-label'} className={s.practice}>
+                <div id={id+'-label'} className="kicker">Work it yourself{all.length>1&&` · ${i+1} of ${all.length}`}</div>
+                <Markdown>{item.prompt}</Markdown>
+                <details><summary>Show a worked solution</summary><Markdown>{item.solution}</Markdown></details>
+              </div>
+            })}
           </section>
           {lesson.labAfter===sec.id&&<section id="experiment" className={s.experiment}>
             <div className={s.labHead}>
@@ -161,6 +171,7 @@ export default function Reader({chapter:c,lesson}:Props) {
             <div className="lab">{ready?<Lab key={revision} value={rec.lab??blank} onChange={patch=>saveRecord(c.id,{lab:{...rec.lab,...patch}})}/>:<div className={s.loading}>Preparing experiment…</div>}</div>
             <div className={s.debrief}><Markdown>{lesson.debrief}</Markdown></div>
           </section>}
+          {lesson.pauseAfter===sec.id&&<p className={s.pause}><span>A good place to stop.{!rec.done&&' Your place is saved.'}</span></p>}
         </Fragment>)}
         <section id="decision" className={s.decision}>
           <div className="kicker">Field notebook · Chapter {c.nn}</div>
@@ -175,7 +186,7 @@ export default function Reader({chapter:c,lesson}:Props) {
           {rec.modelVisible&&<div className={s.model}><Markdown>{lesson.modelAnswer}</Markdown></div>}
         </section>
         <div className={s.finish}>
-          <div><div className="kicker">{graded?'Checked':'Next activity'}</div><strong>Chapter {c.nn} quiz</strong><p className="detail">12 questions · about 20 minutes</p></div>
+          <div><div className="kicker">{graded?'Checked':'Next activity'}</div><strong>Chapter {c.nn} quiz</strong><p className="detail">{QUIZ_SESSION_QUESTION_COUNT} questions · about {QUIZ_MINUTES} minutes</p></div>
           <button className="ui-button" disabled={!ready} onClick={finish}>{rec.done?(graded?'See results':'Go to quiz'):'Finish lesson & take quiz'} →</button>
         </div>
         <details className={s.source} id="source" open={showSource} onToggle={e=>setShowSource(e.currentTarget.open)}>

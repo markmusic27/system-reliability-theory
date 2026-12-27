@@ -3,8 +3,11 @@
 import {useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode} from 'react'
 import Link from 'next/link'
 import {BUNDLE_PART_LABELS} from '@/data/quiz-schema'
+import {bestResult} from '@/lib/plan'
 import {saveAttempt, useCourse} from '@/lib/progress'
 import {
+  QUIZ_MINUTES,
+  QUIZ_SESSION_QUESTION_COUNT,
   answerQuizSessionNumericQuestion,
   answerQuizSessionQuestion,
   createGlobalReviewQuizSession,
@@ -184,18 +187,18 @@ export default function Quiz({chapter, banks}: Props) {
   }, [session])
 
   const submitted = attempt?.submitted
-  const scores = attempts.flatMap(a => a.submitted ? [a.submitted.score] : [])
-  const best = scores.length ? Math.max(...scores) : null
+  const best = bestResult(attempts)
   const label = (chapterId: string) => {
     const c = chapters.find(x => x.id === chapterId)
     return c ? 'Chapter ' + c.nn + ' · ' + c.topic : chapterId === 'synthesis' ? 'Across chapters' : chapterId
   }
+  const count = session?.questions.length ?? QUIZ_SESSION_QUESTION_COUNT
   const reviewCount = session?.questions.filter(q => q.origin === 'review').length ?? 0
   const about = chapter
     ? reviewCount
-      ? `Questions 1–${reviewCount} revisit chapters you finished. Questions ${reviewCount + 1}–12 work through ${chapter.topic}.`
-      : `Twelve questions on ${chapter.topic}.`
-    : 'Twelve questions drawn only from chapters you finished. Each attempt is a new mix.'
+      ? `Questions 1–${reviewCount} revisit chapters you finished. Questions ${reviewCount + 1}–${count} work through ${chapter.topic}.`
+      : `${count} questions on ${chapter.topic}.`
+    : `${count} questions drawn only from chapters you finished. Each attempt is a new mix.`
 
   let body: ReactNode
   if (!ready) body = <p className={s.loading} role="status">Loading your saved work…</p>
@@ -208,7 +211,7 @@ export default function Quiz({chapter, banks}: Props) {
     <h2>This quiz can’t start yet.</h2>
     <p>{!hasBank
       ? 'The question bank for this chapter is missing or can’t be read. The lesson still works.'
-      : 'There aren’t enough usable questions here to fill twelve places.'} Your saved results are untouched.</p>
+      : `There aren’t enough usable questions here to fill ${QUIZ_SESSION_QUESTION_COUNT} places.`} Your saved results are untouched.</p>
     <Link className="ui-button quiet" href={chapter ? '/chapter/' + chapter.nn : '/'}>{chapter ? 'Open the lesson' : 'Back to the syllabus'}</Link>
   </div>
   else if (!session || !attempt) body = <p className={s.loading} role="status">Preparing your questions…</p>
@@ -374,7 +377,7 @@ export default function Quiz({chapter, banks}: Props) {
           <p className={s.origin}>Result · Attempt {attempts.length}</p>
           <p className={s.score}>{submitted.score} / {total}</p>
           <p className={s.message}>{result.skipped > 0 && `${result.skipped} skipped. `}{scoreMessage(submitted.score, total, result.skipped)}</p>
-          <p className={s.origin}>Best score {best} / {total}</p>
+          {best && <p className={s.origin}>Best score {best.score} / {best.total}</p>}
           {missed.length > 0 && <p className={s.missed}>To review: {missed.map(n => <a key={n} href={'#q-' + n} aria-label={'Question ' + n}>{n}</a>)}</p>}
         </div>
         <button type="button" className="ui-button quiet" onClick={retry}>Retry with a new mix</button>
@@ -404,7 +407,7 @@ export default function Quiz({chapter, banks}: Props) {
     </p>}
     <div className={s.card}>
       <div className={s.head}>
-        <span><b>{submitted && session ? 'Checked' : chapter ? 'Quiz' : 'Review quiz'}</b> 12 questions · about 20 min</span>
+        <span><b>{submitted && session ? 'Checked' : chapter ? 'Quiz' : 'Review quiz'}</b> {count} questions · about {QUIZ_MINUTES} min</span>
         <span className={s.code}>{chapter ? 'Ch. ' + chapter.nn : ready ? done.length + (done.length === 1 ? ' chapter' : ' chapters') + ' ready' : ''}</span>
       </div>
       <div className={s.content}>
@@ -419,7 +422,7 @@ export default function Quiz({chapter, banks}: Props) {
             <h2 id="next-title">Next activity</h2>
             {best === null ? <p>Check this quiz to continue. Any score unlocks it.</p>
               : <p>{upcoming ? `Chapter ${upcoming.nn} · ${next.quiz ? 'Quiz' : 'Lesson'} · ${upcoming.topic}` : 'You’ve finished all sixteen chapters.'}</p>}
-            {best !== null && !submitted && session && <p className={s.origin}>Your best score is {best} / 12. An earlier checked attempt keeps this open.</p>}
+            {best !== null && !submitted && session && <p className={s.origin}>Your best score is {best.score} / {best.total}. An earlier checked attempt keeps this open.</p>}
           </div>
           {best === null ? <button type="button" className="ui-button" disabled>Continue →</button>
             : <Link className="ui-button" href={next?.href ?? '/'}>{next ? 'Continue' : 'Back to the syllabus'} →</Link>}

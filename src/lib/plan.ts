@@ -1,9 +1,25 @@
-import type { Chapter, StudyData } from './types'
+import type { Attempt, Chapter, StudyData } from './types'
 
 export const empty: StudyData = { version: 1, records: {}, attempts: {} }
 
 export function dateHere(d: Date) {
   return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+
+/** ISO dates are calendar days, so format them without a local time shift. */
+export function formatDay(iso: string) {
+  return new Date(iso+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})
+}
+
+/** Highest share correct. Attempts differ in length, so each keeps its own total. */
+export function bestResult(attempts: readonly Attempt[]) {
+  let best: {score:number,total:number} | null = null
+  for(const {spec,submitted} of attempts) {
+    if(!submitted) continue
+    const result = {score:submitted.score,total:spec.questions.length}
+    if(!best || result.score/result.total>best.score/best.total) best = result
+  }
+  return best
 }
 
 const DAILY_CHAPTERS = 2
@@ -12,10 +28,10 @@ export function plan(catalog: Chapter[], data: StudyData, today: string) {
   const chapters = catalog.map(c => {
     const record = data.records[c.id]
     const runs = data.attempts[c.id] || []
-    const scores = runs.flatMap(r=>r.submitted?[r.submitted.score]:[])
+    const best = bestResult(runs)
     return {
       ...c, done: !!record?.done, started: !!record?.opened,
-      quizStarted:runs.length>0, quizDone:scores.length>0, best:scores.length?Math.max(...scores):null,
+      quizStarted:runs.length>0, quizDone:best!==null, best,
     }
   })
   const pending = chapters.filter(c=>!c.done || !c.quizDone)

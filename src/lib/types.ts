@@ -1,11 +1,19 @@
 import type { QuizSessionSpec, QuizSessionResponseMap } from './quiz-session'
 
+/** An exercise to work on paper, with its solution hidden until asked for. */
+export interface Practice {
+  id: string
+  prompt: string
+  solution: string
+}
+
 export interface Section {
   id: string
   title: string
   body: string
   refs: string[]
   math?: string
+  practice?: Practice[]
 }
 
 export interface Lesson {
@@ -13,6 +21,8 @@ export interface Lesson {
   prediction: string
   sections: Section[]
   labAfter: string
+  /** Section after which the reader suggests a break. */
+  pauseAfter?: string
   debrief: string
   decision: string
   modelAnswer: string

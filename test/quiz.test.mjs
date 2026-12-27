@@ -112,6 +112,12 @@ function forEachSeed(prefix, check) {
   }
 }
 
+test("a session has 14 questions, 4 review then 10 current", () => {
+  assert.equal(QUIZ_SESSION_QUESTION_COUNT, 14);
+  assert.equal(POST_LECTURE_REVIEW_QUESTION_COUNT, 4);
+  assert.equal(POST_LECTURE_CURRENT_QUESTION_COUNT, 10);
+});
+
 test("the synthesis bank id matches the authoring schema", () => {
   assert.equal(SYNTHESIS_BANK_ID, SCHEMA_SYNTHESIS_BANK_ID);
 });
@@ -140,6 +146,15 @@ catalog.forEach(({ id, nn }, position) => {
         current.every((item) => item.origin === "current" && item.lectureId === id),
         "the rest come from this chapter",
       );
+    });
+  });
+
+  test(`chapter ${nn}: ${SEEDS} sessions with nothing to review`, { skip }, () => {
+    const alone = [banks.get(id)];
+    forEachSeed(`alone-${nn}`, (seed) => {
+      const session = createPostLectureQuizSession({ quizzes: alone, lectureId: id, seed });
+      assertSoundSession(session, alone);
+      assert.ok(session.questions.every((question) => question.origin === "current"));
     });
   });
 

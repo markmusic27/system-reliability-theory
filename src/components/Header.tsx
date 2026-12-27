@@ -4,9 +4,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useSyncExternalStore } from "react";
 
+import catalog from "@/data/catalog.json";
+import { formatDay } from "@/lib/plan";
+
 import styles from "./Header.module.css";
 
 const THEME_KEY = "reliability.theme";
+const TERM = `${formatDay(catalog[0].date)} – ${formatDay(catalog[catalog.length - 1].date)}`;
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 type Theme = "light" | "dark";
@@ -119,7 +123,7 @@ export default function Header() {
         <Link href="/" className={styles.brand} aria-label="Reliability Engineering home">
           <ModuleMark />
           <span className={styles.name}>Reliability</span>
-          <span className={styles.term}>Dec 26 – Jan 5</span>
+          <span className={styles.term}>{TERM}</span>
         </Link>
         <nav className={styles.nav} aria-label="Course">
           <Link

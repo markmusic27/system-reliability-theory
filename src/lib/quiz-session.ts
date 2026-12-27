@@ -6,9 +6,11 @@ import type {
 } from "@/data/quiz-schema";
 
 export const QUIZ_SESSION_VERSION = 3 as const;
-export const QUIZ_SESSION_QUESTION_COUNT = 12 as const;
-export const POST_LECTURE_CURRENT_QUESTION_COUNT = 8 as const;
+export const QUIZ_SESSION_QUESTION_COUNT = 14 as const;
+export const POST_LECTURE_CURRENT_QUESTION_COUNT = 10 as const;
 export const POST_LECTURE_REVIEW_QUESTION_COUNT = 4 as const;
+/** Planned time for one session. A chapter's catalog minutes include it. */
+export const QUIZ_MINUTES = 30;
 
 /**
  * Mirrors SYNTHESIS_BANK_ID in @/data/quiz-schema. It is duplicated because
@@ -152,9 +154,9 @@ const MAX_BUNDLE_PARTS = 4;
 const REVIEW_BLOCK_MAX_BUNDLE_PARTS = 2;
 const DIFFICULTIES = ["foundation", "exam", "challenge"] as const;
 
-/** Roughly half single-select, a quarter select-all, a quarter numeric. */
-const NUMERIC_SHARE = 0.25;
-const MULTIPLE_SHARE = 0.25;
+/** Roughly 40% numeric, 20% select-all, and single-select for the rest. */
+const NUMERIC_SHARE = 0.4;
+const MULTIPLE_SHARE = 0.2;
 
 export function isNumericAnswerQuestion<T extends QuizSessionQuestionSource>(
   question: T,

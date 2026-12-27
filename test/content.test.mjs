@@ -41,8 +41,10 @@ function makeLesson() {
       refs: ["1.1"],
       body: `Costs \\$5 when $x<1$. ${"word ".repeat(400)}`,
       math: "$$\n\\frac{1}{2}\n$$",
+      practice: [{ id: `try-${index + 1}`, prompt: "Find $x$.", solution: "It is $1$." }],
     })),
     labAfter: "part-2",
+    pauseAfter: "part-2",
     debrief: "Debrief",
     decision: "Decision",
     modelAnswer: "Answer",
@@ -70,7 +72,7 @@ function makeQuiz() {
   const modes = [
     ...Array(6).fill("single"),
     ...Array(3).fill("multiple"),
-    ...Array(3).fill("numeric"),
+    ...Array(6).fill("numeric"),
   ];
   return {
     lectureId: "chapter-01",
@@ -123,12 +125,42 @@ for (const [name, change, expected] of [
   ["an id that is not kebab-case", (lesson) => (lesson.sections[0].id = "Part_1"), /kebab-case/],
   ["an empty body", (lesson) => (lesson.sections[0].body = " "), /body is empty/],
   ["a reference outside the chapter", (lesson) => (lesson.sections[0].refs = ["1.2"]), /ref "1\.2"/],
+  ["too many sections", (lesson) => lesson.sections.push(...makeLesson().sections, ...makeLesson().sections), /12 sections, needs 4 to 10/],
   ["a dangling labAfter", (lesson) => (lesson.labAfter = "nowhere"), /labAfter/],
+  ["a dangling pauseAfter", (lesson) => (lesson.pauseAfter = "nowhere"), /pauseAfter/],
+  ["practice that is not an array", (lesson) => (lesson.sections[0].practice = {}), /practice must be an array/],
+  ["a practice id that is not kebab-case", (lesson) => (lesson.sections[0].practice[0].id = "Try_1"), /practice Try_1: id must be kebab-case/],
+  ["a practice id repeated in another section", (lesson) => (lesson.sections[1].practice[0].id = "try-1"), /duplicate practice id/],
+  ["an exercise that shares a section's page id", (lesson) => (lesson.sections[1].id = "part-1-try-1"), /also a section id/],
+  ["an empty exercise prompt", (lesson) => (lesson.sections[0].practice[0].prompt = ""), /try-1: prompt is empty/],
+  ["a missing exercise solution", (lesson) => delete lesson.sections[0].practice[0].solution, /try-1: solution is empty/],
+  ["broken math in a solution", (lesson) => (lesson.sections[0].practice[0].solution = "$\\frac{1$"), /try-1 solution: KaTeX error/],
 ]) {
   test(`the lesson check catches ${name}`, () => {
     assert.match(lessonReport(change).failures.join("\n"), expected);
   });
 }
+
+test("practice and pauseAfter are optional, and exercises stay out of the word count", () => {
+  const lesson = makeLesson();
+  const full = checkLesson(lesson, chapter, createReport());
+  assert.equal(full.exercises, 4);
+  delete lesson.pauseAfter;
+  for (const section of lesson.sections) delete section.practice;
+  const report = createReport();
+  const bare = checkLesson(lesson, chapter, report);
+  assert.deepEqual(report.failures, []);
+  assert.equal(bare.exercises, 0);
+  assert.equal(bare.words, full.words);
+});
+
+test("a bank may hold more than the minimum", () => {
+  const { failures } = quizReport((quiz) => {
+    quiz.questions.push(makeQuestion("extra", "numeric"), makeQuestion("extra-2", "single"));
+    quiz.bundles.push({ ...quiz.bundles[0], id: "c01-b4", parts: [makeQuestion("b4-a", "single"), makeQuestion("b4-b", "numeric")] });
+  });
+  assert.deepEqual(failures, []);
+});
 
 test("a short lesson is a warning, not a failure", () => {
   const { failures, warnings } = lessonReport((lesson) => {
@@ -140,7 +172,8 @@ test("a short lesson is a warning, not a failure", () => {
 
 for (const [name, change, expected] of [
   ["a wrong lectureId", (quiz) => (quiz.lectureId = "chapter-02"), /lectureId/],
-  ["a wrong mode split", (quiz) => (quiz.questions[0] = makeQuestion("q0", "numeric")), /needs 12 \(6, 3, 3\)/],
+  ["too few single-answer questions", (quiz) => (quiz.questions[0] = makeQuestion("q0", "numeric")), /5 single.*needs at least 6 single, 3 multiple and 6 numeric/],
+  ["too few numeric questions", (quiz) => quiz.questions.pop(), /5 numeric.*needs at least/],
   ["a missing bundle", (quiz) => quiz.bundles.pop(), /2 bundles/],
   ["no bundles at all", (quiz) => delete quiz.bundles, /0 bundles/],
   ["a third bundle part", (quiz) => quiz.bundles[0].parts.push(makeQuestion("x", "single")), /3 parts/],

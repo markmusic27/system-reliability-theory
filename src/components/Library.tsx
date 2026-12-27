@@ -4,7 +4,7 @@ import Link from "next/link";
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, KeyboardEvent } from "react";
 
-import { empty } from "@/lib/plan";
+import { empty, formatDay } from "@/lib/plan";
 import { parseStudy, replaceStudy, useCourse } from "@/lib/progress";
 import type { ChapterRecord, StudyData } from "@/lib/types";
 
@@ -30,7 +30,6 @@ type Course = ReturnType<typeof useCourse>;
 type Chapter = Course["chapters"][number];
 
 const STORAGE_KEY = "reliability.study.v1";
-const QUIZ_QUESTIONS = 12;
 
 const NAV = [
   { id: "chapters", title: "Chapters" },
@@ -45,15 +44,6 @@ const ENTRIES = [
   { key: "decision", title: "Decision", anchor: "#decision" },
   { key: "note", title: "Notes", anchor: "" },
 ] as const;
-
-/** ISO dates are calendar days, so format them without a local time shift. */
-function formatDate(iso: string) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  });
-}
 
 function plural(count: number, noun: string) {
   return `${count} ${noun}${count === 1 ? "" : "s"}`;
@@ -154,7 +144,7 @@ function ChapterRow({
         <dl className={styles.facts}>
           <div>
             <dt>Date</dt>
-            <dd>{formatDate(date)}</dd>
+            <dd>{formatDay(date)}</dd>
           </div>
           <div data-done={(ready && chapter.done) || undefined}>
             <dt>Lesson</dt>
@@ -170,7 +160,7 @@ function ChapterRow({
           </div>
           <div>
             <dt>Best</dt>
-            <dd>{ready && chapter.best !== null ? `${chapter.best}/${QUIZ_QUESTIONS}` : "–"}</dd>
+            <dd>{ready && chapter.best ? `${chapter.best.score}/${chapter.best.total}` : "–"}</dd>
           </div>
         </dl>
         <button
@@ -499,6 +489,7 @@ function readBackup(raw: string): StudyData {
           isObject(attempt) &&
           isObject(attempt.spec) &&
           typeof attempt.spec.sessionId === "string" &&
+          Array.isArray(attempt.spec.questions) &&
           isObject(attempt.responses) &&
           (attempt.submitted === undefined ||
             (isObject(attempt.submitted) &&
