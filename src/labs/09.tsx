@@ -319,7 +319,7 @@ export default function Lab({ value, onChange }: LabProps) {
         rig and the failed arm as separate tickets.
       </p>
 
-      <div className="lab-grid">
+      <div className="lab-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))' }}>
         <Slider label="Detect and diagnose" shown={mins(setup.detect)} value={setup.detect} min={0} max={60} step={1} onChange={(v) => onChange({ detect: v })} />
         <Slider label="Wait for the technician" shown={mins(setup.wait)} value={setup.wait} min={0} max={240} step={5} onChange={(v) => onChange({ wait: v })} />
         <Slider label="Hands-on harness work" shown={mins(setup.work)} value={setup.work} min={2} max={120} step={1} onChange={(v) => onChange({ work: v })} />
@@ -350,7 +350,7 @@ export default function Lab({ value, onChange }: LabProps) {
       <div className="lab-grid">
         <Stat label="Rig 12 outage" value={station.end === null ? `≥ ${clock} min` : mins(station.end)} hint={station.end === null ? 'still open' : 'failure to valid capture'} />
         <Stat label="Original arm ticket" value={arm.end === null ? `≥ ${clock} min` : mins(arm.end)} hint={arm.end === null ? 'still open' : 'failure to repaired arm'} />
-        <Stat label="Hands-on harness work" value={setup.stocked ? mins(hands) : 'not started'} />
+        <Stat label="Hands-on harness work" value={setup.stocked ? mins(hands) : 'not started'} hint={!setup.stocked ? 'no harness to fit' : setup.serviceable ? 'one part of the ticket' : `${SOLDER_EXTRA} min of it is access and rework`} />
       </div>
       <p role="status"><strong>{verdict}</strong></p>
 
@@ -376,7 +376,11 @@ export default function Lab({ value, onChange }: LabProps) {
                     ? 'You picked the larger saving.'
                     : 'The other choice saves more here.'}
           </p>
-          <p className="lab-hint">Now make the harness unavailable, or exchange the whole arm, and watch these bars again.</p>
+          <p className="lab-hint">
+            {setup.stocked && !setup.spare && setup.serviceable
+              ? 'Now try the soldered harness, make the part unavailable, or exchange the whole arm, and watch these bars again.'
+              : 'Change one thing back at a time and see which choice moves the bars.'}
+          </p>
         </>
       )}
 

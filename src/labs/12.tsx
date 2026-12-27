@@ -10,6 +10,7 @@ const TEAL = 'var(--link)';
 const RED = 'var(--destructive)';
 const mono = { fontFamily: 'var(--font-mono)', fontSize: 11 } as const;
 const ui = { fontFamily: 'var(--font-ui)', fontSize: 12 } as const;
+const CHECK = { display: 'flex', alignItems: 'baseline', gap: 2 } as const;
 
 const num = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
@@ -226,7 +227,7 @@ function Race({ warning, lead, fit, stocked }: { warning: number; lead: number; 
             <g key={r.name}>
               <text x={left} y={y + 9} fill={FG} style={{ ...ui, fontWeight: r.on ? 700 : 400 }}>{r.name}</text>
               {r.wait > 0 && <rect x={x(0)} y={y + 16} width={x(r.wait) - x(0)} height={24} fill={MUTED} fillOpacity={0.22} />}
-              {r.wait > 0 && wide && <text x={(x(0) + x(r.wait)) / 2} y={y + 32} textAnchor="middle" fill={FG} style={ui}>in transit</text>}
+              {r.wait > 0 && wide && <text x={x(0) + 7} y={y + 32} fill={FG} style={ui}>{x(warning) - x(0) > 72 || warning >= r.wait ? 'in transit' : ''}</text>}
               <rect x={x(r.wait)} y={y + 16} width={Math.max(2, x(r.wait + fit) - x(r.wait))} height={24} fill={TEAL} fillOpacity={r.on ? 1 : 0.45} />
               <text x={x(r.wait + fit) + 5} y={y + 32} fill={TEAL} stroke="var(--background)" strokeWidth={3} paintOrder="stroke" style={ui}
                 textAnchor="start">{x(r.wait + fit) > right - 30 ? '' : 'fit'}</text>
@@ -268,6 +269,7 @@ function ArmTrace({ arm, rules }: { arm: number; rules: Rules }) {
           <g key={a}><line x1={left} x2={right} y1={y(a)} y2={y(a)} stroke={LINE} /><text x={left - 5} y={y(a) + 4} textAnchor="end" fill={MUTED} style={mono}>{a.toFixed(1)}</text></g>
         ))}
         <path d={truth} fill="none" stroke={MUTED} strokeWidth={2} />
+        <text x={left + 4} y={y(LIMIT_A) - 5} fill={RED} stroke="var(--background)" strokeWidth={4} paintOrder="stroke" style={ui}>worn out at {LIMIT_A.toFixed(1)}</text>
         <line x1={left} x2={right} y1={y(rules.threshold)} y2={y(rules.threshold)} stroke={FG} strokeWidth={1.5} strokeDasharray="6 4" />
         {alarm.readings.map((r) => (
           <circle key={r.t} cx={x(r.t)} cy={y(r.amps)} r={r.alarm ? 5 : 2.2} fill={r.alarm ? 'var(--background)' : TEAL} stroke={TEAL} strokeWidth={r.alarm ? 2.5 : 0} />
@@ -302,7 +304,8 @@ function Sweep({ lines, threshold, bench }: { lines: { name: string; costs: numb
   const top = 14;
   const base = 172;
   const all = [...lines.flatMap((l) => l.costs), bench];
-  const max = Math.ceil(Math.max(...all));
+  // Very low lines can cost far more than anything worth choosing, so the curve may leave the top.
+  const max = Math.max(Math.ceil(bench), Math.min(6, Math.ceil(Math.max(...all))));
   const x = (a: number) => left + ((a - 2) / 1) * (right - left);
   const y = (v: number) => base - (v / max) * (base - top);
   const near = THRESHOLDS.reduce((b, a, i) => (Math.abs(a - threshold) < Math.abs(THRESHOLDS[b] - threshold) ? i : b), 0);
@@ -330,9 +333,9 @@ function Sweep({ lines, threshold, bench }: { lines: { name: string; costs: numb
           <line x1={x(threshold)} x2={x(threshold)} y1={top} y2={base} stroke={FG} strokeDasharray="3 3" />
           {lines.map((l) => (
             <path key={l.name} fill="none" stroke={l.main ? TEAL : FG} strokeWidth={2.5} strokeDasharray={l.main ? undefined : '6 4'}
-              d={l.costs.map((v, i) => `${i ? 'L' : 'M'}${x(THRESHOLDS[i]).toFixed(1)},${y(v).toFixed(1)}`).join('')} />
+              d={l.costs.map((v, i) => (v > max ? '' : `${i && l.costs[i - 1] <= max ? 'L' : 'M'}${x(THRESHOLDS[i]).toFixed(1)},${y(v).toFixed(1)}`)).join('')} />
           ))}
-          <circle cx={x(THRESHOLDS[near])} cy={y(main.costs[near])} r={5} fill={TEAL} stroke="var(--background)" strokeWidth={2} />
+          <circle cx={x(THRESHOLDS[near])} cy={y(Math.min(max, main.costs[near]))} r={5} fill={TEAL} stroke="var(--background)" strokeWidth={2} />
         </svg>
       </div>
     </div>
@@ -394,7 +397,8 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <h3>Now, twelve arms for 1,000 hours</h3>
       <p>
-        Each arm meets the same hidden motor lives under all four policies. Current rises as most motors wear. A few stop without any warning.
+        A sound shoulder motor draws {BASE_A.toFixed(1)} A on the reference motion, and a worn one stops at {LIMIT_A.toFixed(1)} A. Your line at {`${threshold.toFixed(2)}\u00a0A`} is
+        an excess of {Math.round(100 * (threshold / BASE_A - 1))}%. A few motors stop without any warning. All four policies face the same hidden motor lives.
       </p>
       <div className="lab-grid">
         <Slider label="Alarm threshold" shown={`${threshold.toFixed(2)} A`} value={threshold} min={THRESHOLDS[0]} max={THRESHOLDS[THRESHOLDS.length - 1]} step={0.05} onChange={(v) => onChange({ threshold: Math.round(v * 100) / 100 })} />
@@ -402,8 +406,8 @@ export default function Lab({ value, onChange }: LabProps) {
         <Slider label="Age and calendar interval" shown={h(interval)} value={interval} min={80} max={500} step={20} onChange={(v) => onChange({ interval: v })} />
       </div>
       <div className="lab-grid">
-        <label><input type="checkbox" checked={matched} onChange={(e) => onChange({ matched: e.target.checked })} />Measure on a matched motion, with the same payload, pose, speed and warm-up</label>
-        <label><input type="checkbox" checked={heavy} onChange={(e) => onChange({ heavy: e.target.checked })} />A heavier task starts at hour {NEW_TASK} and wears motors 1.5 times as fast</label>
+        <label style={CHECK}><input type="checkbox" checked={matched} onChange={(e) => onChange({ matched: e.target.checked })} /><span>Measure on a matched motion, with the same payload, pose, speed and warm-up</span></label>
+        <label style={CHECK}><input type="checkbox" checked={heavy} onChange={(e) => onChange({ heavy: e.target.checked })} /><span>A heavier task starts at hour {NEW_TASK} and wears motors 1.5 times as fast</span></label>
       </div>
       <label>Show arm{' '}
         <select value={arm} onChange={(e) => onChange({ arm: Number(e.target.value) })}>

@@ -346,6 +346,7 @@ export default function Lab({ value, onChange }: LabProps) {
   const j = Math.round(num(value.j, 0, 0, f.n + f.s));
   const metric: Metric = value.metric === 'full' ? 'full' : 'avg';
   const bid = value.bid === 'tech' || value.bid === 'spare' ? value.bid : null;
+  const saver = value.saver === 'tech' || value.saver === 'spare' || value.saver === 'none' ? value.saver : null;
   const spares = Math.round(num(value.spares, 1, 0, 3));
   const techs = Math.round(num(value.techs, 1, 1, 4));
   const delivery = Math.round(num(value.delivery, 21, 6, 30));
@@ -378,6 +379,10 @@ export default function Lab({ value, onChange }: LabProps) {
 
       {view === 'rates' ? (
         <>
+          <p>
+            A station runs while it has a working arm. A failed arm goes to the bench, and each technician repairs one arm at a time.
+            Choose a floor, then change one number and see where it spends its time.
+          </p>
           <Choice label="Start from" value={PRESETS.findIndex((p) => (Object.keys(p.f) as (keyof Fleet)[]).every((k) => p.f[k] === f[k]))}
             options={PRESETS.map((p, i) => [i, p.name] as const)} onChange={(i) => onChange({ ...PRESETS[i].f, j: PRESETS[i].j, bid: '' })} />
           <div className="lab-grid">
@@ -449,11 +454,15 @@ export default function Lab({ value, onChange }: LabProps) {
             <Slider label="New arm arrives" shown={`day ${delivery}`} value={delivery} min={6} max={30} step={1} onChange={(v) => onChange({ delivery: v })} />
           </div>
           <CalendarStrip run={run} delivery={delivery} />
-          <div className="lab-grid">
-            <Stat label="Station-days lost" value={`${run.lost}`} hint="of 30 scheduled" />
-            <Stat label="One more technician" value={`${runTech.lost}`} hint={run.lost === runTech.lost ? 'saves 0 days' : `saves ${days(run.lost - runTech.lost)}`} />
-            <Stat label="One more spare" value={`${runSpare.lost}`} hint={`saves ${days(run.lost - runSpare.lost)}`} />
-          </div>
+          <Stat label="Station-days lost" value={`${run.lost}`} hint="of 30 scheduled" />
+          <Choice label="Which bid would have shortened this outage?" value={saver}
+            options={[['tech', 'One more technician'], ['spare', 'One more spare'], ['none', 'Neither']]} onChange={(v) => onChange({ saver: v })} />
+          {saver && (
+            <div className="lab-grid">
+              <Stat label="Lost with one more technician" value={`${runTech.lost}`} hint={`saves ${days(run.lost - runTech.lost)}`} />
+              <Stat label="Lost with one more spare" value={`${runSpare.lost}`} hint={`saves ${days(run.lost - runSpare.lost)}`} />
+            </div>
+          )}
           <div className="lab-scroll">
             <table>
               <thead><tr><th scope="col">Start of day</th><th scope="col">What happened</th></tr></thead>

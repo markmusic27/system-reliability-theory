@@ -352,23 +352,23 @@
           "id": "c12-q-total",
           "concept": "Scoring an alarm in minutes",
           "difficulty": "exam",
-          "prompt": "What is the total loss under alarm Q, in station-minutes?",
-          "explanation": "Eight timely swaps cost $8\\times40=320$. The other two failures cost $2\\times300=600$. The $24-9=15$ false alarms cost $15\\times40=600$. The total is 1,520. One of the nine true flags came too late, so it counts as a failure.",
+          "prompt": "Averaged over the 100 arm-runs, how many station-minutes does each run lose under alarm Q?",
+          "explanation": "Eight timely swaps cost $8\\times40=320$. The other two failures cost $2\\times300=600$. The $24-9=15$ false alarms cost $15\\times40=600$. The total is 1,520, or 15.2 per run. One of the nine true flags came too late, so it counts as a failure.",
           "sourceRefs": [
             "SRT3 §12.2",
             "/chapter/12#score-the-alarm"
           ],
           "answerMode": "numeric",
-          "correctAnswer": 1520,
-          "answerLabel": "station-minutes",
-          "tolerance": 0.5
+          "correctAnswer": 15.2,
+          "answerLabel": "station-minutes per run",
+          "tolerance": 0.05
         },
         {
           "id": "c12-scarce-spares",
           "concept": "A cost change that flips the choice",
           "difficulty": "challenge",
           "prompt": "Spare arms become scarce, and each false alarm now costs 150 station-minutes. Timely swaps still cost 40 and failures 300. Which alarm should run?",
-          "explanation": "Alarm P now loses $3\\times40+7\\times300+1\\times150=2{,}370$. Alarm Q loses $320+600+15\\times150=3{,}170$. At the original 40 minutes Q wins, 1,520 to 2,260. The choice flips once a false alarm costs more than about 93 minutes.",
+          "explanation": "In total, alarm P now loses $3\\times40+7\\times300+1\\times150=2{,}370$. Alarm Q loses $320+600+15\\times150=3{,}170$. At the original 40 minutes Q wins, 1,520 to 2,260 in total. The choice flips once a false alarm costs more than about 93 minutes.",
           "sourceRefs": [
             "SRT3 §12.5",
             "/chapter/12#score-the-alarm"

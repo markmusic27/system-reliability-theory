@@ -10,6 +10,7 @@ const TEAL = 'var(--link)';
 const RED = 'var(--destructive)';
 const mono = { fontFamily: 'var(--font-mono)', fontSize: 11 } as const;
 const ui = { fontFamily: 'var(--font-ui)', fontSize: 12 } as const;
+const CHECK = { display: 'flex', alignItems: 'baseline', gap: 2 } as const;
 
 const num = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
@@ -89,6 +90,7 @@ function mulberry32(seed: number) {
 const RECORD: Record<string, number[]> = {
   'A-17': [0.55, 1.65, 2.7, 3.525, 4.525, 5.65, 6.45, 7.7, 8.775],
   'B-04': [0.7, 1.5, 2.6, 3.9],
+  'B-11': [0.7, 1.5, 2.6, 3.9],
 };
 function marks(serial: string, record: number) {
   const rand = mulberry32(record * 997 + (serial === 'A-17' ? 11 : 503));
@@ -125,7 +127,7 @@ function follow(world: World, who: 'serial' | 'station') {
       if (world.action === 'move' && who === 'serial') station = 'Rig 9';
       if (world.action === 'exchange' && who === 'serial') { station = 'Bench'; idle = true; }
       if ((world.action === 'move' || world.action === 'exchange') && who === 'station') {
-        serial = 'B-04';
+        serial = world.action === 'move' ? 'B-04' : 'B-11';
         harness = SPARE_HOURS;
         other = SPARE_HOURS;
         level = 0;
@@ -220,7 +222,9 @@ function CountPlot({ data, clock, acted }: { data: ReturnType<typeof follow>; cl
       <div className="lab-row" style={{ gap: 14 }}>
         <span className="lab-hint" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><svg width={24} height={10} aria-hidden="true"><path d="M0,9 H10 V2 H24" fill="none" stroke={TEAL} strokeWidth={2.5} /></svg>recorded</span>
         <span className="lab-hint" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><svg width={24} height={8} aria-hidden="true"><line x1={0} x2={24} y1={4} y2={4} stroke={MUTED} strokeWidth={2} strokeDasharray="5 4" /></svg>expected by the model</span>
-        <span className="lab-hint">● harness</span><span className="lab-hint">○ encoder or gearbox</span>
+        {[['harness', TEAL], ['encoder or gearbox', 'var(--background)']].map(([part, fill]) => (
+          <span key={part} className="lab-hint" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}><svg width={11} height={11} aria-hidden="true"><circle cx={5.5} cy={5.5} r={4} fill={fill} stroke={TEAL} strokeWidth={2} /></svg>{part}</span>
+        ))}
       </div>
       <div ref={ref}>
         <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img" style={{ display: 'block' }}
@@ -339,8 +343,11 @@ export default function Lab({ value, onChange }: LabProps) {
   const who = value.who === 'station' ? 'station' : 'serial';
   const call = value.call === 'yes' || value.call === 'no' ? value.call : null;
   const gap = num(value.gap, 0, 0, 300);
+  const bet = value.bet === 'always' || value.bet === 'wear' || value.bet === 'never' ? value.bet : null;
 
   const data = useMemo(() => follow({ long, rack, cause, action, record }, who), [long, rack, cause, action, record, who]);
+  const lastMonth = useMemo(() => (['none', 'harness'] as const).map((a) =>
+    follow({ long, rack, cause, action: a, record }, 'serial').incidents.filter((e) => e.day >= ACTION).length), [long, rack, cause, record]);
   const { path, incidents } = data;
   const end = path[path.length - 1];
   const mid = path.find((s) => s.day >= CHANGE - 1e-6) ?? end;
@@ -373,7 +380,7 @@ export default function Lab({ value, onChange }: LabProps) {
       : `Rig 4 now holds B-04, which arrived with ${SPARE_HOURS} h on every part. This is one station’s record of two arms.`,
     exchange: who === 'serial'
       ? 'A-17 sits on the bench. Its age stops rising and its history stays open under the same serial.'
-      : `Rig 4 now holds B-04, which arrived with ${SPARE_HOURS} h on every part. The curve joins two arms, so do not read it as one arm healing.`,
+      : `Rig 4 now holds the spare, B-11, which arrived with ${SPARE_HOURS} h on every part. The curve joins two arms, so do not read it as one arm healing.`,
   };
 
   return (
@@ -414,8 +421,8 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <h3>Change what is true</h3>
       <div className="lab-grid">
-        <label><input type="checkbox" checked={long} onChange={(e) => onChange({ long: e.target.checked })} />Double the shift from day {CHANGE}</label>
-        <label><input type="checkbox" checked={rack} onChange={(e) => onChange({ rack: e.target.checked })} />Rack task from day {CHANGE}, twice the wrist reversals per hour</label>
+        <label style={CHECK}><input type="checkbox" checked={long} onChange={(e) => onChange({ long: e.target.checked })} /><span>Double the shift from day {CHANGE}</span></label>
+        <label style={CHECK}><input type="checkbox" checked={rack} onChange={(e) => onChange({ rack: e.target.checked })} /><span>Rack task from day {CHANGE}, twice the wrist reversals per hour</span></label>
       </div>
       <Choice label="What drives incidents in this simulation?" value={cause}
         options={[['hours', 'Operating hours, steady'], ['turns', 'Wrist reversals, steady'], ['wear', 'Harness wears with age']]} onChange={(v) => onChange({ cause: v })} />
@@ -427,8 +434,18 @@ export default function Lab({ value, onChange }: LabProps) {
       </div>
 
       <h3>What did the repair reset?</h3>
+      <Choice label={`Predict first. Would a new harness on day ${ACTION} make incidents rarer?`} value={bet}
+        options={[['always', 'Yes, always'], ['wear', 'Only if the harness wears'], ['never', 'No, never']]} onChange={(v) => onChange({ bet: v })} />
+      {bet && (
+        <p>
+          <strong>Days {ACTION + 1}–{DAYS} hold {lastMonth[0]} incidents without the new harness and {lastMonth[1]} with it.</strong>{' '}
+          {cause === 'wear'
+            ? `The harness wears in this simulation, so a fresh one has less to go wrong.${bet === 'wear' ? ' Good call.' : ''}`
+            : `At a steady rate a young harness fails as often as an old one. ${bet === 'always' ? 'So “always” is out.' : 'Now set the cause to “Harness wears with age” and read this line again.'}`}
+        </p>
+      )}
       <Choice label={`On day ${ACTION}`} value={action}
-        options={[['none', 'No change'], ['harness', 'New harness'], ['move', 'Swap A-17 with Rig 9’s arm'], ['exchange', 'Exchange the whole arm']]} onChange={(v) => onChange({ action: v })} />
+        options={[['none', 'No change'], ['harness', 'New harness'], ['move', 'Swap with B-04 at Rig 9'], ['exchange', 'Exchange for the spare']]} onChange={(v) => onChange({ action: v })} />
       <Choice label="Follow" value={who} options={[['serial', 'Serial A-17'], ['station', 'Station Rig 4']]} onChange={(v) => onChange({ who: v })} />
       <AgePlot path={path} action={action} who={subject} />
       <div className="lab-grid">
