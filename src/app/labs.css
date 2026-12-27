@@ -1,0 +1,23 @@
+.lab{color:var(--foreground);font:14px/1.52 var(--font-ui);min-width:0;overflow-wrap:anywhere}
+.lab :where(h3,h4){margin-bottom:6px;font-size:15px;line-height:1.3;font-weight:600}
+.lab :where(p){line-height:1.6}
+.lab :where(label){font-size:13px;line-height:1.45}
+.lab :where(button,select,input:not([type=range],[type=radio],[type=checkbox])){max-width:100%;min-height:36px;line-height:1.35;padding:7px 11px;border:1px solid var(--border-hover);font-size:13px;font-weight:500;background:var(--card)}
+.lab :where(button):enabled:hover{border-color:var(--link);color:var(--link)}
+.lab :where(button)[aria-pressed="true"],.lab :where(button)[aria-pressed="true"]:enabled:hover{background:var(--link);border-color:var(--link);color:var(--on-link)}
+.lab input[type=range]{margin:4px 0;display:block;width:100%;min-width:0;min-height:23px}
+.lab input[type=checkbox],.lab input[type=radio]{vertical-align:middle;margin:0 6px 1px 0}
+.lab table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px;width:100%}
+.lab :where(td,th){text-align:left;border-bottom:1px solid var(--border);padding:7px;line-height:1.45}
+.lab :where(th){font-weight:550;color:var(--secondary-foreground);background:var(--secondary)}
+.lab :where(svg){max-width:100%;height:auto;font-family:var(--font-ui)}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px}
+.lab-grid>*{min-width:0}
+.lab-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.lab-stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.lab-stack>*{min-width:0}
+.lab-stat{padding:12px 14px;border:1px solid var(--border);background:var(--secondary)}
+.lab-value{font:500 clamp(19px,2.8vw,25px)/1.3 var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.lab-hint{font:12px/1.55 var(--font-ui);color:var(--muted-foreground)}
+.lab-scroll{overflow-x:auto;max-width:100%}
+@media(max-width:600px){.lab select,.lab input:not([type=range]){font-size:16px}.lab :where(button){min-height:40px}.lab-row{gap:6px}}

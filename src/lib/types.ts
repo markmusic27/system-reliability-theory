@@ -27,6 +27,7 @@ export interface Chapter {
   date: string
   title: string
   topic: string
+  group: string
   minutes: number
   lab: string
   sourceTitle: string

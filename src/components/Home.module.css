@@ -1,0 +1,881 @@
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+}
+
+/* ---- Title and progress ---- */
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  padding: 48px 0 44px;
+  border-bottom: 1px solid var(--border);
+}
+
+.introMain {
+  min-width: 0;
+}
+
+.title {
+  max-width: 768px;
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.progress {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.progressTop {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.progressTitle {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+.progressNote {
+  margin-top: 4px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.progressCount {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 28px;
+  letter-spacing: -0.04em;
+}
+
+.progressCount > span:not(.srOnly) {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.bar {
+  height: 2px;
+  margin-top: 16px;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.bar > span {
+  display: block;
+  height: 100%;
+  background: var(--link);
+  transition: width 500ms ease-out;
+}
+
+.pace {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 12px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.paceValue {
+  color: var(--foreground);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.extra {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  color: var(--warning);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---- The first shift, drawn as a timing diagram ---- */
+
+.shift {
+  position: relative;
+  max-width: 672px;
+  margin-top: 24px;
+  padding-left: 20px;
+  border-left: 2px solid var(--link);
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.shiftTitle {
+  color: var(--secondary-foreground);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+.traces {
+  margin: 12px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+
+.trace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: baseline;
+  padding-top: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.traceName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.traceNote {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.noteDown {
+  color: var(--destructive);
+}
+
+.noteRejected {
+  color: var(--warning);
+}
+
+.traceTotal {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 20px;
+  letter-spacing: -0.04em;
+  text-align: right;
+}
+
+.traceTotal > span:not(.srOnly) {
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.track {
+  display: block;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  overflow: visible;
+}
+
+.guide {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.guideFailure {
+  stroke: var(--destructive);
+  stroke-dasharray: 2 3;
+  opacity: 0.55;
+}
+
+.level {
+  stroke-width: 2;
+}
+
+.ready .area {
+  fill: color-mix(in srgb, var(--link) 9%, transparent);
+}
+
+.ready .level,
+.edge {
+  stroke: var(--link);
+}
+
+.edge {
+  stroke-width: 1.25;
+}
+
+.down .area {
+  fill: color-mix(in srgb, var(--destructive) 7%, transparent);
+}
+
+.down .level {
+  stroke: var(--destructive);
+}
+
+.rejected .level,
+.hatch {
+  stroke: var(--warning);
+}
+
+.hatch {
+  stroke-width: 1.5;
+  opacity: 0.55;
+}
+
+.idle .area {
+  fill: none;
+}
+
+.idle .level {
+  stroke: var(--muted-foreground);
+}
+
+.traceLabel {
+  fill: var(--link);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.traceLabelDown {
+  fill: var(--destructive);
+}
+
+/* Browsers clip a nested svg unless a stylesheet says otherwise. */
+.failure {
+  overflow: visible;
+}
+
+.failureDisc {
+  fill: var(--background);
+  stroke: var(--destructive);
+  stroke-width: 1.25;
+}
+
+.failureCross {
+  fill: none;
+  stroke: var(--destructive);
+  stroke-width: 1.5;
+}
+
+.axis {
+  position: relative;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+  line-height: 14px;
+}
+
+.hours {
+  position: relative;
+  height: 14px;
+  margin-top: 6px;
+}
+
+.hours > span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.hours > span:first-child {
+  transform: none;
+}
+
+.hours > span:last-child {
+  transform: translateX(-100%);
+}
+
+.hours > .hourFailure {
+  color: var(--destructive);
+}
+
+.unit {
+  display: none;
+}
+
+/* 08:00 and 09:00 would touch on a phone. */
+@media (max-width: 479.98px) {
+  .hourMinutes {
+    display: none;
+  }
+}
+
+.caption {
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ---- Up next ---- */
+
+.continue {
+  padding: 44px 0;
+}
+
+.sectionLabel,
+.eyebrow {
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  display: block;
+  letter-spacing: 0.1em;
+}
+
+.continueTitle {
+  margin: 4px 0 16px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.025em;
+}
+
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 2px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  transition: border-color 150ms ease;
+}
+
+.next:hover:not(.nextPending),
+.nextComplete {
+  border-color: var(--link);
+}
+
+.nextPending .nextIcon {
+  background: var(--secondary);
+}
+
+.nextMain {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  /* Room for a two-line title, so loading and one-line titles keep the height. */
+  min-height: 142px;
+  padding: 20px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nextMain:focus-visible,
+.nextButton:focus-visible,
+.row:focus-visible {
+  outline: 1px solid var(--link);
+  outline-offset: -1px;
+}
+
+.nextIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.nextIcon .icon {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.1;
+}
+
+.next:hover .nextIcon:not(.nextIconDone) {
+  border-color: var(--link);
+  background: var(--secondary);
+}
+
+.nextIconDone {
+  border-color: var(--link);
+  background: var(--link);
+  color: var(--background);
+}
+
+.nextText {
+  min-width: 0;
+}
+
+.nextTitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+}
+
+.nextMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--muted-foreground);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.nextAction {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+}
+
+.nextButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 150ms ease;
+}
+
+.nextButton:hover {
+  background: var(--secondary);
+}
+
+.nextButton .icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 1.2;
+}
+
+/* ---- Syllabus ---- */
+
+.syllabusHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.syllabusTitle {
+  margin-top: 4px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  letter-spacing: -0.035em;
+}
+
+.syllabusNote {
+  display: none;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.cardToday {
+  border-color: var(--link);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--secondary);
+}
+
+.cardHead h3 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  letter-spacing: -0.015em;
+}
+
+.cardNumber {
+  margin-right: 8px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cardCount {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.today {
+  color: var(--link);
+  font-weight: 500;
+}
+
+.cardTheme {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.cardTheme .cardTime {
+  margin-top: 2px;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.cardTheme .cardUnplaced {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li + li {
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.row:hover {
+  background: color-mix(in srgb, var(--secondary) 50%, transparent);
+}
+
+.row:focus-visible {
+  background: var(--secondary);
+}
+
+.rowIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.rowIcon .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.rowIconStarted {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.rowIconDone {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowLabel,
+.rowMeta {
+  display: block;
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.rowLabel {
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rowTitle {
+  display: block;
+  margin: 2px 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.rowArrow {
+  color: var(--muted-foreground);
+  opacity: 0.6;
+  transition:
+    color 150ms ease,
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.row:hover .rowArrow {
+  color: var(--foreground);
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* A cut-paper sticker for a finished day. */
+.sticker {
+  position: absolute;
+  top: 5px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--link);
+  box-shadow: 0 2px 3px rgb(38 37 29 / 0.14);
+  transform: rotate(var(--sticker-rotation));
+  transition: transform 260ms cubic-bezier(0.2, 0.85, 0.3, 1);
+}
+
+.sticker:hover {
+  transform: rotate(calc(var(--sticker-rotation) * -0.6)) scale(1.08);
+}
+
+.sticker svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+}
+
+@media (min-width: 640px) {
+  .page {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .intro {
+    padding-top: 64px;
+  }
+
+  .shiftTitle {
+    font-size: 18px;
+  }
+
+  /* One line per clock, so the 09:00 guide runs unbroken down all three. */
+  .trace {
+    grid-template-columns: 120px minmax(0, 1fr) 58px;
+    align-items: center;
+    padding-top: 0;
+  }
+
+  .traceNote {
+    display: block;
+    margin-left: 0;
+    line-height: 14px;
+  }
+
+  .track {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .traceTotal {
+    grid-column: 3;
+  }
+
+  .axis {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) 58px;
+    column-gap: 12px;
+    margin-top: 6px;
+  }
+
+  .hours {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .unit {
+    display: block;
+    text-align: right;
+  }
+
+  .continue {
+    padding: 56px 0;
+  }
+
+  .nextMain {
+    gap: 20px;
+    min-height: 128px;
+    padding: 24px 0;
+  }
+
+  .nextIcon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .nextTitle {
+    font-size: 20px;
+  }
+
+  .syllabusNote {
+    display: block;
+  }
+}
+
+@media (min-width: 768px) {
+  .next {
+    grid-template-columns: minmax(0, 1fr) 190px;
+  }
+
+  .nextMain {
+    min-height: 152px;
+  }
+
+  .nextAction {
+    padding: 20px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+
+  .intro {
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: end;
+    padding-bottom: 56px;
+  }
+
+  .nextMain {
+    min-height: 128px;
+  }
+
+  .progress {
+    padding: 0 0 4px 28px;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+}
+
+@media (min-width: 1180px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar > span,
+  .next,
+  .nextIcon,
+  .nextButton,
+  .row,
+  .rowArrow,
+  .sticker {
+    transition: none;
+  }
+}

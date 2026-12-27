@@ -58,7 +58,8 @@
         "title": "Problems",
         "page": 26
       }
-    }
+    },
+    "group": "I · What failed?"
   },
   {
     "id": "chapter-02",
@@ -111,7 +112,8 @@
         "title": "Problems",
         "page": 51
       }
-    }
+    },
+    "group": "I · What failed?"
   },
   {
     "id": "chapter-03",
@@ -160,7 +162,8 @@
         "title": "Problems",
         "page": 76
       }
-    }
+    },
+    "group": "I · What failed?"
   },
   {
     "id": "chapter-04",
@@ -213,7 +216,8 @@
         "title": "Problems",
         "page": 131
       }
-    }
+    },
+    "group": "I · What failed?"
   },
   {
     "id": "chapter-05",
@@ -274,7 +278,8 @@
         "title": "Problems",
         "page": 210
       }
-    }
+    },
+    "group": "II · What is worth fixing?"
   },
   {
     "id": "chapter-06",
@@ -335,7 +340,8 @@
         "title": "Problems",
         "page": 291
       }
-    }
+    },
+    "group": "II · What is worth fixing?"
   },
   {
     "id": "chapter-07",
@@ -396,7 +402,8 @@
         "title": "Problems",
         "page": 333
       }
-    }
+    },
+    "group": "II · What is worth fixing?"
   },
   {
     "id": "chapter-08",
@@ -449,7 +456,8 @@
         "title": "Problems",
         "page": 366
       }
-    }
+    },
+    "group": "II · What is worth fixing?"
   },
   {
     "id": "chapter-09",
@@ -494,7 +502,8 @@
         "title": "Problems",
         "page": 398
       }
-    }
+    },
+    "group": "III · How do we keep collecting?"
   },
   {
     "id": "chapter-10",
@@ -539,7 +548,8 @@
         "title": "Problems",
         "page": 466
       }
-    }
+    },
+    "group": "III · How do we keep collecting?"
   },
   {
     "id": "chapter-11",
@@ -612,7 +622,8 @@
         "title": "Problems",
         "page": 536
       }
-    }
+    },
+    "group": "III · How do we keep collecting?"
   },
   {
     "id": "chapter-12",
@@ -657,7 +668,8 @@
         "title": "Problems",
         "page": 595
       }
-    }
+    },
+    "group": "III · How do we keep collecting?"
   },
   {
     "id": "chapter-13",
@@ -714,7 +726,8 @@
         "title": "Problems",
         "page": 644
       }
-    }
+    },
+    "group": "IV · What does the evidence justify?"
   },
   {
     "id": "chapter-14",
@@ -767,7 +780,8 @@
         "title": "Problems",
         "page": 730
       }
-    }
+    },
+    "group": "IV · What does the evidence justify?"
   },
   {
     "id": "chapter-15",
@@ -816,7 +830,8 @@
         "title": "Problems",
         "page": 764
       }
-    }
+    },
+    "group": "IV · What does the evidence justify?"
   },
   {
     "id": "chapter-16",
@@ -857,6 +872,7 @@
         "title": "Data Dossier",
         "page": 785
       }
-    }
+    },
+    "group": "IV · What does the evidence justify?"
   }
 ]

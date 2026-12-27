@@ -1,0 +1,203 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  /* Includes the border, so a bar pinned below meets it exactly. */
+  height: 60px;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+/* Same width and padding as the page below, so the mark meets the title. */
+.rail {
+  display: flex;
+  align-items: center;
+  max-width: 1180px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.compact {
+  height: 52px;
+}
+
+.compact .rail {
+  max-width: 1540px;
+}
+
+.brand {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.brand:focus-visible {
+  outline: 1px solid var(--link);
+  outline-offset: 4px;
+}
+
+.mark {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  overflow: visible;
+}
+
+.markSpare {
+  fill: none;
+  stroke: var(--link);
+  stroke-width: 1;
+  transition: transform 150ms ease;
+}
+
+.markModule {
+  fill: var(--link);
+  stroke: var(--background);
+  stroke-width: 1;
+  paint-order: stroke;
+}
+
+.brand:hover .markSpare {
+  transform: translate(1px, -1px);
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.term {
+  display: none;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.control {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.control:hover {
+  background: var(--secondary);
+}
+
+.control[aria-current="page"] {
+  border-color: var(--link);
+}
+
+.control:focus-visible {
+  border-color: var(--link);
+  outline: 1px solid var(--link);
+  outline-offset: 0;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+}
+
+.moon,
+:global(html[data-theme="dark"]) .sun {
+  display: none;
+}
+
+:global(html[data-theme="dark"]) .moon {
+  display: block;
+}
+
+.label,
+.divider {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .rail {
+    padding: 0 32px;
+  }
+
+  .compact .rail {
+    padding: 0 20px;
+  }
+
+  .brand {
+    gap: 12px;
+  }
+
+  .term,
+  .label {
+    display: block;
+  }
+
+  .nav {
+    gap: 8px;
+  }
+
+  .control:not(.square) {
+    width: auto;
+    padding: 0 8px;
+  }
+
+  .divider {
+    display: block;
+    width: 1px;
+    height: 16px;
+    margin: 0 2px;
+    background: var(--border);
+  }
+}
+
+@media (min-width: 1024px) {
+  .header:not(.compact) .rail {
+    padding: 0 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control,
+  .markSpare {
+    transition: none;
+  }
+}
