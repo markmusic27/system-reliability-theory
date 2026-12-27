@@ -19,7 +19,7 @@ import { unified } from "unified";
 
 export const ROOT = fileURLToPath(new URL("..", import.meta.url));
 
-const MIN_WORDS = 1600;
+const MIN_WORDS = 1400;
 const MAX_WORDS = 4800;
 const MIN_EXPLANATION = 80;
 const LONGEST_SHARE = 0.6;

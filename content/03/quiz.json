@@ -67,8 +67,8 @@
       "id": "c03-flat-but-moving",
       "concept": "Interpreting traces",
       "difficulty": "exam",
-      "prompt": "After a 20° command, video shows the elbow moving. The displayed angle stays at 63.0°. An independent listener sees joint 4 samples arriving every 10 ms with advancing measurement timestamps, and all other joints look normal. Which explanation should lead?",
-      "explanation": "Fresh samples with a false value mean the reporting path works while the measurement is wrong. An open shared segment would stop the timestamps and probably affect neighbors. A stopped drive conflicts with the video. A hung display would show normal changing values on the listener.",
+      "prompt": "After a 20° command, video shows the elbow moving. The displayed angle stays at 63.0°. An independent listener on the bus sees joint 4 samples arriving every 10 ms with advancing measurement timestamps, and every one of those new samples also reads 63.0°. All other joints look normal. Which explanation should lead?",
+      "explanation": "Fresh samples with a false value mean the reporting path works while the measurement is wrong. An open segment would stop the timestamps and probably affect neighbors. A stopped drive conflicts with the video. A host showing old samples is ruled out because the listener reads the same 63.0° directly from the wire, with new timestamps.",
       "sourceRefs": [
         "SRT3 §3.7",
         "/chapter/03#read-the-traces"
@@ -188,6 +188,99 @@
       "correctOptionId": "a"
     },
     {
+      "id": "c03-latch-gap",
+      "concept": "Listing failure modes",
+      "difficulty": "exam",
+      "prompt": "A door latch on a parts cabinet must lock on command, stay locked and unlock on command. A colleague lists four failure modes: does not lock on command, does not unlock on command, unlocks without a command, and locks without a command. You walk through each function and each state again. Which entry is the missing failure mode?",
+      "explanation": "The list covers both transitions, including the uncommanded ones. It skips the state between them, where the latch must hold against a pull. Giving way while locked delivers too little of the holding function. A bent bolt and a weak solenoid spring are causes, because they explain a loss without saying how it looks. Stolen parts are an effect.",
+      "sourceRefs": [
+        "SRT3 §3.4",
+        "/chapter/03#list-the-modes"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The bolt is bent after years of slammed doors"
+        },
+        {
+          "id": "b",
+          "text": "The solenoid spring is too weak to push the bolt"
+        },
+        {
+          "id": "c",
+          "text": "The latch gives way to a pull while it is locked"
+        },
+        {
+          "id": "d",
+          "text": "Parts are missing from the cabinet at the count"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c03-half-torque",
+      "concept": "Classifying by behavior",
+      "difficulty": "exam",
+      "prompt": "A shoulder motor passes its monthly torque check with no downward trend. The next day it loses half its torque in an instant and stays that way until it is replaced. How do you classify the failure?",
+      "explanation": "It stayed until replacement, so it is extended. Half the torque remains, so it is partial. The check gave no warning, so it is sudden. Catastrophic needs sudden and complete. Degraded needs gradual and partial. Sudden and partial has no special name, so write both words on the ticket.",
+      "sourceRefs": [
+        "SRT3 §3.6",
+        "/chapter/03#kinds-of-failure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Catastrophic, because it happened in an instant"
+        },
+        {
+          "id": "b",
+          "text": "Sudden and partial, a pairing with no special name"
+        },
+        {
+          "id": "c",
+          "text": "Degraded, because half of the torque still remains"
+        },
+        {
+          "id": "d",
+          "text": "Intermittent, because the motor still turns the arm"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c03-close-the-file",
+      "concept": "Steps of an investigation",
+      "difficulty": "exam",
+      "prompt": "An investigation of a slipping shoulder brake has a clear failure statement, dated evidence and a chain of whys ending at a service sheet with no torque value. The lining was replaced and the sheet now has a torque. The team wants to close the file. What does it still need most?",
+      "explanation": "The new lining handles the proximate cause and the corrected sheet handles the root cause for future services. Arms already serviced under the old sheet still carry the fault, and nobody has checked that the change works. A second lining repeats the proximate fix. Naming a person stops the analysis at an individual. A stronger brake might help, and nothing in the evidence calls for it.",
+      "sourceRefs": [
+        "SRT3 §3.7",
+        "/chapter/03#run-the-investigation"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The name of the technician who last serviced the brake"
+        },
+        {
+          "id": "b",
+          "text": "A second new lining, fitted in case the first one also slips"
+        },
+        {
+          "id": "c",
+          "text": "A design study of a stronger brake for the next arm order"
+        },
+        {
+          "id": "d",
+          "text": "A check of arms already serviced, then a set watch period"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
       "id": "c03-quiet-faults",
       "concept": "Hidden faults",
       "difficulty": "foundation",
@@ -293,6 +386,40 @@
       ]
     },
     {
+      "id": "c03-two-labels",
+      "concept": "Two labels per failure",
+      "difficulty": "exam",
+      "prompt": "Each finding carries a proposed label. Select every label that is correct.",
+      "explanation": "Slow drift past a limit while some function remains is gradual and partial, which is called degraded. A shelf snag loads the harness beyond its intended conditions, so the tear is secondary. A seizure without warning is sudden and complete, which is catastrophic. A dropout that heals by itself in a second is intermittent.",
+      "sourceRefs": [
+        "SRT3 §3.6",
+        "/chapter/03#kinds-of-failure"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "A gearbox seizes mid-reach without warning: degraded"
+        },
+        {
+          "id": "b",
+          "text": "Grip force drifts below its limit over ten weeks: degraded"
+        },
+        {
+          "id": "c",
+          "text": "A harness tears when it snags on a shelf: secondary"
+        },
+        {
+          "id": "d",
+          "text": "Video drops for one second and returns by itself: extended"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "b",
+        "c"
+      ]
+    },
+    {
       "id": "c03-true-age",
       "concept": "Sample freshness",
       "difficulty": "exam",
@@ -336,6 +463,66 @@
       "correctAnswer": 11,
       "answerLabel": "episodes",
       "tolerance": 0
+    },
+    {
+      "id": "c03-crossing-week",
+      "concept": "Dating a gradual failure",
+      "difficulty": "foundation",
+      "prompt": "An encoder's error must stay at or below 0.50°. Weekly checks read 0.22°, 0.25° and 0.28° in weeks 1, 2 and 3. If the same trend continues, which weekly check is the first to find the encoder failed? Enter the week number.",
+      "explanation": "The error grows by 0.03° a week. The remaining margin is 0.50 − 0.28 = 0.22°, which lasts 0.22 / 0.03 = 7.33 weeks after week 3. The limit is crossed during week 10, so the week 10 check reads 0.49° and passes. The week 11 check reads 0.52° and finds the fault.",
+      "sourceRefs": [
+        "SRT3 §3.2",
+        "/chapter/03#event-and-state"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 11,
+      "answerLabel": "week number",
+      "tolerance": 0
+    },
+    {
+      "id": "c03-watch-days",
+      "concept": "Sizing a watch period",
+      "difficulty": "exam",
+      "prompt": "A connector fault caused 0.6 dropouts per rig-month before a fix. The fix is now on 18 similar rigs that run every day. How many days without a dropout, across all 18, bring the probability of that silence down to 5% if the fix did nothing? Use a constant rate and a 30-day month.",
+      "explanation": "Solve $e^{-0.6T}=0.05$, which gives $T=\\ln 20/0.6\\approx3/0.6=5$ rig-months. Spread over 18 rigs that is 5/18 = 0.278 months, or 8.3 days. A single rig would need five months, which is why the fix is watched on every rig that has it.",
+      "sourceRefs": [
+        "SRT3 §3.7",
+        "/chapter/03#run-the-investigation"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 8.33,
+      "answerLabel": "days",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c03-same-task",
+      "concept": "Comparing within one task",
+      "difficulty": "exam",
+      "prompt": "Night shift: 40 rack takes with 10 dropouts, and 20 folding takes with 1. Day shift: 10 rack takes with 2 dropouts, and 50 folding takes with 2. Overall, night drops out in 18.3% of takes and day in 6.7%. Within rack work alone, how many percentage points higher is the night rate?",
+      "explanation": "Within rack work, night is 10/40 = 25% and day is 2/10 = 20%, a gap of 5 points. The overall gap of 11.7 points comes mostly from night doing four times as much rack work. Folding shows a gap of only 1 point. With so few day rack takes, even the 5 points could be luck.",
+      "sourceRefs": [
+        "SRT3 §3.5",
+        "/chapter/03#ask-why-carefully"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 5,
+      "answerLabel": "percentage points",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c03-lucky-replay",
+      "concept": "Testing a bug fix",
+      "difficulty": "challenge",
+      "prompt": "A freeze is triggered by a duplicate tag number, which appears at random in 1 of every 80 episodes. After a patch, someone replays 100 ordinary episodes without a freeze and calls the bug fixed. If the patch did nothing, what is the probability of getting 100 clean episodes anyway? Enter a percentage from 0 to 100.",
+      "explanation": "Each episode misses the trigger with probability 79/80. All 100 miss it with probability $(79/80)^{100}=0.284$, or 28.4%. The clean replay is weak evidence. Feeding the patched software a duplicate tag on purpose tests the fix directly in one episode.",
+      "sourceRefs": [
+        "SRT3 §3.6",
+        "/chapter/03#kinds-of-failure"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 28.43,
+      "answerLabel": "percent",
+      "tolerance": 0.3
     }
   ],
   "bundles": [
@@ -545,6 +732,85 @@
             {
               "id": "d",
               "text": "Leave both alone, since random software crashes average out over time"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
+        }
+      ]
+    },
+    {
+      "id": "c03-fishbone-cut",
+      "scenario": "Cutting a fishbone down",
+      "setup": "Rig 31's gripper sometimes fails to close, always with the wrist fully turned. The gripper's own board logs each command it receives, the arm's 24 V supply and the jaw motor current. In all 8 failures the board logged the close command, the supply read a steady 24 V, and the motor current stayed at zero. In normal closing the current rises to 0.8 A, and it rises higher when something blocks the jaw.",
+      "concept": "Pruning candidate causes",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §3.7",
+        "/chapter/03#run-the-investigation"
+      ],
+      "parts": [
+        {
+          "id": "c03-fishbone-strike",
+          "concept": "Pruning candidate causes",
+          "difficulty": "exam",
+          "prompt": "The team's fishbone holds these four candidates. Select every one that the evidence contradicts.",
+          "explanation": "The board logged every command, so the host did send them. The supply stayed at 24 V. A blocked jaw would raise the current above 0.8 A, and it read zero. An open motor lead explains a command and a supply with no current, and an open that appears when the lead twists also explains why the wrist position matters. That candidate stays.",
+          "sourceRefs": [
+            "SRT3 §3.7",
+            "/chapter/03#run-the-investigation"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The host never sends the close command"
+            },
+            {
+              "id": "b",
+              "text": "The motor lead opens when the wrist twists it"
+            },
+            {
+              "id": "c",
+              "text": "The 24 V supply sags as the jaw starts"
+            },
+            {
+              "id": "d",
+              "text": "A wad of lint blocks the jaw"
+            }
+          ],
+          "answerMode": "multiple",
+          "correctOptionIds": [
+            "a",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "id": "c03-fishbone-first",
+          "concept": "Choosing the first check",
+          "difficulty": "exam",
+          "prompt": "Two candidates remain: the motor lead opens when twisted, or the driver on the gripper board sometimes gives no output. A lead check takes 5 minutes and a board swap takes 2 hours. The arm is isolated under the approved procedure. What do you do first?",
+          "explanation": "The lead is the likelier candidate, since every failure came with the wrist turned, and it is also the easier one to check. An open that appears with the twist confirms it, and steady continuity shifts suspicion to the driver. A board swap costs two hours and disturbs the lead's connector. Re-reading the supply repeats evidence already in hand. A stationary check at home pose skips the condition that triggers the failure.",
+          "sourceRefs": [
+            "SRT3 §3.7",
+            "/chapter/03#run-the-investigation"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Measure the motor lead while turning the wrist by hand"
+            },
+            {
+              "id": "b",
+              "text": "Swap the gripper board, then run the gripper all shift"
+            },
+            {
+              "id": "c",
+              "text": "Go back through the supply log for the last 30 days"
+            },
+            {
+              "id": "d",
+              "text": "Measure the motor lead with the wrist at home pose"
             }
           ],
           "answerMode": "single",

@@ -111,7 +111,7 @@ function Timeline({ fault, found, interval, demands, revealed }: {
   return (
     <div ref={ref} style={box}>
       <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img"
-        aria-label={`120 day timeline with a proof test every ${interval} days. Production uptime stays at 100 percent. The test on day ${found} fails after a good start on day ${lastGood}. ${revealed ? `The fault struck on day ${fault} and stayed hidden for ${found - fault} days. ${demands.length ? `Demands arrived on days ${demands.map((d) => Math.floor(d)).join(', ')}.` : 'No demand arrived.'}` : 'The fault day is not known.'}`}>
+        aria-label={`120 day timeline with a proof test every ${interval} days. Production uptime stays at 100 percent. The test on day ${found} fails after a good start on day ${lastGood}. ${revealed ? `The fault struck on day ${fault}, ${found - fault} days before that test. ${demands.length ? `Demands arrived on days ${demands.map((d) => Math.floor(d)).join(', ')}.` : 'No demand arrived.'}` : 'The fault day is not known.'}`}>
         <text x={left} y={14} fill={FG} style={ui}>Production, as the dashboard sees it</text>
         <rect x={x(0)} y={21} width={x(HORIZON) - x(0)} height={14} fill={TEAL} fillOpacity={0.3} />
         <text x={left + 5} y={32} fill={FG} style={mono}>100% uptime</text>
@@ -299,6 +299,8 @@ export default function Lab({ value, onChange }: LabProps) {
   const demands = ALL_DEMANDS[seed - 1];
   const isUnprotected = (d: number) => d >= fault && d < found;
   const missed = demands.filter(isUnprotected).length;
+  const exposed = demands.find(isUnprotected);
+  const hiddenDays = exposed === undefined ? hidden : Math.floor(exposed) - fault;
   const met = demands.length - missed;
   const badHistories = ALL_DEMANDS.filter((list) => list.some(isUnprotected)).length;
   const nextBad = () => {
@@ -343,7 +345,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <div><button type="button" onClick={() => onChange({ revealed: true })}>Reveal the fault and the demands</button></div>
       </> : <>
         <div className="lab-grid">
-          <div className="lab-stat"><div>Hidden for</div><div className="lab-value">{plural(hidden, 'day')}</div><div className="lab-hint">day {fault} to day {found}</div></div>
+          <div className="lab-stat"><div>Hidden for</div><div className="lab-value">{hiddenDays === 0 ? 'under 1 day' : plural(hiddenDays, 'day')}</div><div className="lab-hint">{exposed === undefined ? `day ${fault} to the test on day ${found}` : `day ${fault} to the demand on day ${Math.floor(exposed)}`}</div></div>
           <div className="lab-stat"><div>Observed stop success</div><div className="lab-value">{met} / {demands.length}</div><div className="lab-hint">{demands.length === 0 ? 'no demands, so no estimate' : missed ? 'a demand met a dead stop' : 'demands that met a live stop'}</div></div>
           <div className="lab-stat"><div>Histories with an unprotected demand</div><div className="lab-value">{badHistories} in 1,000</div><div className="lab-hint">same fault, demands redrawn</div></div>
         </div>
@@ -353,7 +355,7 @@ export default function Lab({ value, onChange }: LabProps) {
           <span className="lab-hint">history {seed}</span>
         </div>
         <p role="status"><strong>
-          {missed ? `On day ${Math.floor(demands.find(isUnprotected) ?? 0)} the joint oversped and nothing cut power. That demand would have exposed the fault before the test did.`
+          {exposed !== undefined ? `On day ${Math.floor(exposed)} the joint oversped and nothing cut power. That demand would have exposed the fault before the test did.`
             : demands.length ? 'Every demand here met a live stop. The dead stretch passed without anyone asking.'
               : 'Nobody ever asked the stop to act. The dashboard stayed green through the whole dead stretch.'}
         </strong></p>
@@ -363,6 +365,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <p className="lab-hint">
           Try the first two. Testing more often can still find this one fault later, because the dates land differently. A single
           history is a poor judge of a schedule. Demands come at {DEMANDS_PER_YEAR} per 360-day year, independent of the fault, and a fault on a test day strikes just after the test.
+          The red band shows how long the stop would stay dead if only the tests could reveal the fault.
         </p>
       </>}
 

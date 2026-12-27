@@ -334,6 +334,81 @@
       "correctAnswer": 25,
       "answerLabel": "hours",
       "tolerance": 0.1
+    },
+    {
+      "id": "c12-better-age",
+      "concept": "Finding a swap age",
+      "difficulty": "challenge",
+      "prompt": "A camera cable's survival at 0, 50, 100 and 150 h is 1, 0.995, 0.964 and 0.882. A planned swap costs 30 station-minutes and a failure costs 300. Use trapezoids with 50 h steps to compare age replacement at 100 h and at 150 h. Enter the lower loss, in station-minutes per 100 running hours.",
+      "explanation": "At 100 h the mean cycle is $50(0.5+0.995+0.482)=98.85$ h and the mean cost is $30(0.964)+300(0.036)=39.72$, so the loss is $100\\times39.72/98.85=40.2$. At 150 h the cycle is $50(0.5+0.995+0.964+0.441)=145.0$ h and the cost is $30(0.882)+300(0.118)=61.86$, which gives 42.7. Swapping at 100 h wins.",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#clock-and-age"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 40.2,
+      "answerLabel": "station-minutes per 100 h",
+      "tolerance": 0.3
+    },
+    {
+      "id": "c12-check-price",
+      "concept": "Pricing an inspection schedule",
+      "difficulty": "exam",
+      "prompt": "Detectable faults begin once per 400 running hours and stop the joint 20 h later. The response takes 4 h. A perfect check costs 3 station-minutes, a planned swap 40 and a failure 260. Treat faults as rare. What is the total loss per 100 running hours with checks every 24 h?",
+      "explanation": "The usable time is $20-4=16$ h, so checks catch $16/24=2/3$ of faults. Checks cost $100\\times3/24=12.5$. A fault costs $\\frac23(40)+\\frac13(260)=113.3$ on average, and there are 0.25 per 100 h, which adds 28.3. The total is 40.8. Checking every 16 h would cost $18.75+10=28.75$.",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#how-often-to-look"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 40.83,
+      "answerLabel": "station-minutes per 100 h",
+      "tolerance": 0.3
+    },
+    {
+      "id": "c12-mixed-windows",
+      "concept": "Windows that vary",
+      "difficulty": "exam",
+      "prompt": "Past incidents show that 70% of bearing faults give 18 h of warning and 30% give 8 h. The response takes 3 h. Perfect checks run every 10 h. What percentage of faults are caught in time?",
+      "explanation": "The usable times are 15 h and 5 h. The long windows are always caught, and the short ones are caught with probability $5/10$. The average is $0.7(1)+0.3(0.5)=0.85$. The mean window is 15 h, which leaves 12 h and would wrongly suggest 100%.",
+      "sourceRefs": [
+        "SRT3 §12.3",
+        "/chapter/12#how-often-to-look"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 85,
+      "answerLabel": "percent",
+      "tolerance": 0.2
+    },
+    {
+      "id": "c12-fit-shape",
+      "concept": "Fitting gamma wear",
+      "difficulty": "exam",
+      "prompt": "Matched replays every 6 running hours give wear increments with mean 3.2 points and sample variance 5.12. Fit a gamma process by matching the mean and variance. What is the shape parameter of the wear added over the next 15 h?",
+      "explanation": "The rate is $3.2/5.12=0.625$ per point. The shape per 6 h is $3.2^2/5.12=2$. Shape grows in proportion to time, so over 15 h it is $2\\times15/6=5$. Using the 6 h shape directly would treat 15 h of wear as if it were 6.",
+      "sourceRefs": [
+        "SRT3 §12.4",
+        "/chapter/12#fit-the-wear"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 5,
+      "answerLabel": "shape parameter (no unit)",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c12-gamma-race",
+      "concept": "Losing the race to wear",
+      "difficulty": "challenge",
+      "prompt": "A joint reads 16% excess and fails at 26%. Its wear is a gamma process with shape 0.25 per running hour and rate 0.4 per point. A part takes 12 h to arrive and fit while the joint keeps running. What is the percentage chance that the joint fails first?",
+      "explanation": "The gap is 10 points, so $\\mu=0.4\\times10=4$. Over 12 h the shape is $0.25\\times12=3$, a whole number. The chance is $e^{-4}\\left(1+4+\\frac{4^2}{2}\\right)=0.0183\\times13=0.238$, or 23.8%. The mean wear in 12 h is only 7.5 points, which would suggest that the joint is safe.",
+      "sourceRefs": [
+        "SRT3 §12.4",
+        "/chapter/12#fit-the-wear"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 23.8,
+      "answerLabel": "percent",
+      "tolerance": 0.3
     }
   ],
   "bundles": [
@@ -514,6 +589,49 @@
           ],
           "answerMode": "single",
           "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "c12-graded-gearbox",
+      "scenario": "Two rules for a graded gearbox",
+      "setup": "A gearbox is graded every 24 h. A check costs 5 station-minutes, a planned swap 40, a failure 220 and a dark hour 60. Failures wait for the next check. Wear alone gives this table for one 24 h interval.\n\n| Start | New | Worn | Bad | Failed | Mean dark hours |\n|---|---:|---:|---:|---:|---:|\n| New | 0.909 | 0.081 | 0.009 | 0.001 | 0.009 |\n| Worn | 0 | 0.787 | 0.168 | 0.045 | 0.386 |\n\nRule 1 swaps at bad or failed. Rule 2 also swaps at worn. Every swap leaves the gearbox new.",
+      "concept": "A maintenance rule as a state model",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §12.5",
+        "/chapter/12#rule-as-states"
+      ],
+      "parts": [
+        {
+          "id": "c12-worn-share",
+          "concept": "Long-run mix under a rule",
+          "difficulty": "exam",
+          "prompt": "Under rule 1, what percentage of gearboxes leave a check in the worn state in the long run?",
+          "explanation": "Let $w$ be the worn share just after a check. New gearboxes join with chance 0.081 and worn ones stay with chance 0.787, so $w=0.081(1-w)+0.787w$. That gives $w=0.081/(0.081+0.213)=0.276$, or 27.6%.",
+          "sourceRefs": [
+            "SRT3 §12.5",
+            "/chapter/12#rule-as-states"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 27.55,
+          "answerLabel": "percent",
+          "tolerance": 0.3
+        },
+        {
+          "id": "c12-worn-swap-loss",
+          "concept": "Pricing a rule",
+          "difficulty": "exam",
+          "prompt": "Under rule 2, what is the long-run loss in station-minutes per 100 h?",
+          "explanation": "Every gearbox leaves a check new. One interval costs $5+40(0.081+0.009)+220(0.001)+60(0.009)=5+3.6+0.22+0.54=9.36$ minutes. Over 24 h that is $100\\times9.36/24=39.0$ per 100 h. Rule 1 costs about 70, because its worn gearboxes often fail before the next check.",
+          "sourceRefs": [
+            "SRT3 §12.5",
+            "/chapter/12#rule-as-states"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 39.0,
+          "answerLabel": "station-minutes per 100 h",
+          "tolerance": 0.3
         }
       ]
     }

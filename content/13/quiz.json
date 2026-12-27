@@ -4,9 +4,9 @@
     {
       "id": "c13-quiet-weeks",
       "concept": "Demands and denominators",
-      "difficulty": "foundation",
-      "prompt": "Rig 4 has run for six weeks with no overspeed event. During that time its protective stop passed three full proof tests. The weekly report wants one sentence on how the stop performs when needed. Which sentence is supported?",
-      "explanation": "There were zero demands, so a success fraction has nothing to divide by. The proof tests are real evidence and deserve their own line with their count and scope. Counting quiet days treats days as trials, which would make sense only if each day had challenged the stop.",
+      "difficulty": "exam",
+      "prompt": "Rig 4 has run for 42 days with no overspeed event. On the bench, the same stop passed 60 independent, realistic challenges without a failure. Which statement about its failure probability per challenge is supported at 95% confidence?",
+      "explanation": "With no failures in $n$ challenges, the 95% upper bound is about $3/n=3/60=5\\%$. The exact value is $1-0.05^{1/60}=4.9\\%$. The quiet days contained no demand, so adding them to the denominator treats days as trials. The figure $1/60$ is too optimistic, since a stop that fails once in 60 challenges on average would still pass 60 in a row about 36% of the time.",
       "sourceRefs": [
         "SRT3 §13.2",
         "/chapter/13#green-tile"
@@ -14,19 +14,19 @@
       "options": [
         {
           "id": "a",
-          "text": "It worked on 100% of demands, because no request was ever refused"
+          "text": "It is zero, because no challenge was ever refused"
         },
         {
           "id": "b",
-          "text": "Demand performance is unobserved, and three proof tests passed"
+          "text": "It is at most about 5%, based on the 60 challenges"
         },
         {
           "id": "c",
-          "text": "It works at least 97% of the time, because 42 days passed cleanly"
+          "text": "It is at most about 1.7%, because one failure in 60 would have shown"
         },
         {
           "id": "d",
-          "text": "Its demand performance is 0%, because it never stopped the arm"
+          "text": "It is at most about 3%, based on 60 challenges and 42 quiet days"
         }
       ],
       "answerMode": "single",
@@ -133,7 +133,7 @@
       "explanation": "A dead gate meets a demand within minutes, so a quarterly average PFD describes the wrong risk. The high-demand measure is dangerous failures per hour. Even the right number would cover only random hardware faults, while a SIL claim also needs evidence on design, software, installation and validation. More frequent tests would leave the gate in frequent use.",
       "sourceRefs": [
         "SRT3 §13.7",
-        "/chapter/13#claim-boundary"
+        "/chapter/13#required-pfd"
       ],
       "options": [
         {
@@ -188,6 +188,68 @@
       "correctOptionId": "a"
     },
     {
+      "id": "c13-next-upgrade",
+      "concept": "Where to spend in a loop",
+      "difficulty": "challenge",
+      "prompt": "A stop loop is tested every 1,000 hours. Its 2oo3 sensors have $\\lambda\\tau=0.01$ and $\\beta=0.1$. Its logic has a PFD of 0.0001. Its single contactor has $\\lambda\\tau=0.005$. Which change lowers the loop PFD the most?",
+      "explanation": "The sensors give $(0.009)^2+0.1(0.01)/2=0.00058$, the logic 0.0001 and the contactor 0.0025, for a loop of 0.0032. A 1oo2 contactor pair gives $(0.0045)^2/3+0.1(0.005)/2=0.00026$, so the loop falls to 0.0009. Testing every 500 hours roughly halves the loop, to 0.0016. The two sensor changes leave the contactor's 0.0025 in place.",
+      "sourceRefs": [
+        "SRT3 §13.3",
+        "/chapter/13#size-the-loop"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Add a fourth sensor of the same type and keep the two-channel vote"
+        },
+        {
+          "id": "b",
+          "text": "Test the sensors, the logic and the contactor every 500 hours"
+        },
+        {
+          "id": "c",
+          "text": "Add a second contactor in the same line, with $\\beta=0.1$ for the pair"
+        },
+        {
+          "id": "d",
+          "text": "Replace the sensors with a type that has half the failure rate"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c13-same-band",
+      "concept": "Targets and bands",
+      "difficulty": "exam",
+      "prompt": "One rig calls its overspeed stop about once every three years. Across the fleet, 40 overspeed demands reach the stops each year, and the site tolerates 0.08 unprotected demands per year. The proposed loop has a PFD of 0.006. A slide says “the target is SIL 2, the loop is SIL 2, done”. What does the calculation show?",
+      "explanation": "The required PFD is $0.08/40=0.002$. At 0.006 the fleet expects $40\\times0.006=0.24$ unprotected demands per year, three times the tolerable rate. Both figures sit in the band from 0.001 to 0.01, which spans a factor of ten and hides the miss. The low-demand column is right, because demand mode follows how often one rig calls the function.",
+      "sourceRefs": [
+        "SRT3 §13.7",
+        "/chapter/13#required-pfd"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The loop misses the target by three times, although both sit in one band"
+        },
+        {
+          "id": "b",
+          "text": "The loop meets the target, because any PFD in the SIL 2 band is enough"
+        },
+        {
+          "id": "c",
+          "text": "The loop needs the per-hour column, because the fleet sees 40 demands a year"
+        },
+        {
+          "id": "d",
+          "text": "The loop beats the target, because 0.006 is larger than the 0.002 required"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
       "id": "c13-signal-only",
       "concept": "Proof-test coverage",
       "difficulty": "exam",
@@ -229,8 +291,8 @@
       "prompt": "A stop now trips when either of two speed channels asks. The team moves to three channels of the same type, with any two needed to trip. All use the same test interval. For independent faults assume small, equal rates. Select every supported statement.",
       "explanation": "For independent faults the average goes from $(\\lambda\\tau)^2/3$ to $(\\lambda\\tau)^2$, since three different pairs can now defeat the vote. In return, a lone false signal is outvoted. Shared causes ignore the vote count, so a frozen common message still blinds every channel and a shared false signal still trips the arm.",
       "sourceRefs": [
-        "SRT3 §13.5",
-        "/chapter/13#shared-eyes"
+        "SRT3 §13.4",
+        "/chapter/13#size-the-loop"
       ],
       "options": [
         {
@@ -336,6 +398,96 @@
       "correctAnswer": 0.3,
       "answerLabel": "demands per year",
       "tolerance": 0.005
+    },
+    {
+      "id": "c13-log-to-pfd",
+      "concept": "Rate from a test log",
+      "difficulty": "exam",
+      "prompt": "A fleet's log shows 6 failed proof tests out of 500. Each test covered one channel over 800 hours, and as-found results were recorded. The team now wants to test every 1,200 hours. Using the rate from the log, what average PFD should it expect for one channel? Enter a percentage from 0 to 100.",
+      "explanation": "The log covers $500\\times800=400{,}000$ channel-hours, so $\\lambda=6/400{,}000=1.5\\times10^{-5}$ per hour. At the new interval the average PFD is $\\lambda\\tau/2=1.5\\times10^{-5}\\times1200/2=0.009$, or 0.9%. Half the failed share, 0.6%, is the PFD at the old interval.",
+      "sourceRefs": [
+        "SRT3 §13.3",
+        "/chapter/13#hidden-hours"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.9,
+      "answerLabel": "percent",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c13-three-of-four",
+      "concept": "Voted group PFD",
+      "difficulty": "exam",
+      "prompt": "A 3oo4 sensor group works while at least three of its four channels work. Faults are independent, all four channels are tested together, and each has $\\lambda\\tau=0.03$. Using the small-risk approximation, what is the average PFD of the group? Enter a percentage from 0 to 100.",
+      "explanation": "Any $4-3+1=2$ failures defeat the group. There are $\\binom{4}{2}=6$ such pairs, and each contributes $(\\lambda\\tau)^2/3=0.0009/3=0.0003$. The total is $6\\times0.0003=0.0018$, or 0.18%.",
+      "sourceRefs": [
+        "SRT3 §13.3",
+        "/chapter/13#size-the-loop"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.18,
+      "answerLabel": "percent",
+      "tolerance": 0.005
+    },
+    {
+      "id": "c13-loop-sum",
+      "concept": "Loop PFD",
+      "difficulty": "exam",
+      "prompt": "A stop loop is tested every 3,000 hours. Its 2oo3 sensors each have a dangerous undetected rate of $5\\times10^{-6}$ per hour, with a shared fraction of 0.08. Its logic has a PFD of 0.00015. Its single contactor has a dangerous undetected rate of $1\\times10^{-6}$ per hour. What is the average PFD of the loop? Enter a percentage from 0 to 100.",
+      "explanation": "For the sensors $\\lambda\\tau=0.015$. The independent part is $(0.92\\times0.015)^2=0.00019$ and the shared part is $0.08\\times0.015/2=0.00060$. The contactor gives $0.003/2=0.00150$. With the logic, the sum is $0.00019+0.00060+0.00015+0.00150=0.00244$, or 0.244%.",
+      "sourceRefs": [
+        "SRT3 §13.3",
+        "/chapter/13#size-the-loop"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.244,
+      "answerLabel": "percent",
+      "tolerance": 0.004
+    },
+    {
+      "id": "c13-false-stop-count",
+      "concept": "False stops across a fleet",
+      "difficulty": "exam",
+      "prompt": "Each of 30 rigs has a 1oo2 speed-sensor group on its stop. Each sensor gives false signals at $4\\times10^{-5}$ per hour, and 10% of those are shared by both sensors. Each rig is powered for 8,000 hours per year. How many false stops per year should the fleet expect from these sensors?",
+      "explanation": "Any false signal stops the arm, and a shared one counts once, so the rate is $(2-0.1)\\times4\\times10^{-5}=7.6\\times10^{-5}$ per hour. The fleet runs $30\\times8000=240{,}000$ hours, which gives 18.2 false stops per year. Counting the shared signals twice would give 19.2.",
+      "sourceRefs": [
+        "SRT3 §13.4",
+        "/chapter/13#size-the-loop"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 18.24,
+      "answerLabel": "false stops per year",
+      "tolerance": 0.3
+    },
+    {
+      "id": "c13-target-pfd",
+      "concept": "Required PFD",
+      "difficulty": "foundation",
+      "prompt": "A fleet of 60 rigs sees 0.75 overspeed demands per rig-year. A proven, independent limiter stops 75% of them before they reach the protective stop. The site tolerates 0.018 unprotected overspeeds per year across the fleet. What is the highest acceptable PFD for the stop? Enter a percentage from 0 to 100.",
+      "explanation": "The fleet sees $60\\times0.75=45$ demands per year, and $45\\times0.25=11.25$ of them reach the stop. The required PFD is $0.018/11.25=0.0016$, or 0.16%. Leaving out the limiter would give 0.04%, a target four times tighter than needed.",
+      "sourceRefs": [
+        "SRT3 §13.7",
+        "/chapter/13#required-pfd"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.16,
+      "answerLabel": "percent",
+      "tolerance": 0.003
+    },
+    {
+      "id": "c13-door-per-hour",
+      "concept": "Dangerous failures per hour",
+      "difficulty": "challenge",
+      "prompt": "A door stop is used many times per shift. It has two channels, and either can stop the arm. Each has a dangerous undetected rate of $6\\times10^{-6}$ per hour, 5% of it shared, and both are tested every 2,000 hours. What is the dangerous failure frequency of the pair? Give the answer in failures per 10 million hours, so $1\\times10^{-7}$ per hour is entered as 1.",
+      "explanation": "The shared part is $0.05\\times6\\times10^{-6}=3.0\\times10^{-7}$ per hour. The independent part is $(0.95\\times6\\times10^{-6})^2\\times2000=0.65\\times10^{-7}$ per hour. The total is $3.65\\times10^{-7}$ per hour, entered as 3.65, which sits in the SIL 2 band for high demand.",
+      "sourceRefs": [
+        "SRT3 §13.7",
+        "/chapter/13#required-pfd"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 3.65,
+      "answerLabel": "failures per 10 million hours",
+      "tolerance": 0.06
     }
   ],
   "bundles": [
@@ -513,6 +665,49 @@
           ],
           "answerMode": "single",
           "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "c13-worn-contactors",
+      "scenario": "Passed, and already worn",
+      "setup": "A proof test finds every dead contactor and replaces it with a new one. Worn contactors that still open stay in service. A contactor that starts the interval good ends it worn, still working, with probability 0.06. One that starts worn is still worn and working at the end with probability 0.90. Intervals that start good average a PFD of 0.004, and those that start worn average 0.020.",
+      "concept": "Wear carried across tests",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §13.9",
+        "/chapter/13#claim-boundary"
+      ],
+      "parts": [
+        {
+          "id": "c13-worn-share",
+          "concept": "Long-run share of worn starts",
+          "difficulty": "challenge",
+          "prompt": "In the long run, what share of intervals starts with a worn contactor? Enter a percentage from 0 to 100.",
+          "explanation": "Let $w$ be that share. After one interval and one test it must return to itself, so $w=0.06(1-w)+0.90w$. That gives $w(0.06+0.10)=0.06$ and $w=0.375$, or 37.5%. The average PFD under this rule is then $0.625\\times0.004+0.375\\times0.020=0.010$.",
+          "sourceRefs": [
+            "SRT3 §13.9",
+            "/chapter/13#claim-boundary"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 37.5,
+          "answerLabel": "percent",
+          "tolerance": 0.5
+        },
+        {
+          "id": "c13-worn-policy",
+          "concept": "PFD after a policy change",
+          "difficulty": "exam",
+          "prompt": "A revised rule also replaces visibly pitted contactors. It misses some, and 20% of intervals still start worn. What is the average PFD under the revised rule? Enter a percentage from 0 to 100.",
+          "explanation": "Weight each starting state by its share, which gives $0.80\\times0.004+0.20\\times0.020=0.0032+0.0040=0.0072$, or 0.72%. Replacing every worn unit would bring it down to 0.4%. The worn fifth of the intervals still supplies more than half of the risk.",
+          "sourceRefs": [
+            "SRT3 §13.9",
+            "/chapter/13#claim-boundary"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 0.72,
+          "answerLabel": "percent",
+          "tolerance": 0.01
         }
       ]
     }

@@ -23,14 +23,14 @@ const CASES: Case[] = [
   {
     id: '3', answer: 'shared',
     rows: [[0, 0, 0, 0, 0, 0, 0], [50, 2, 1, 0, 0, 1, 1], [100, 4, 1, 50, 50, 2, 3], [150, 6, 1, 100, 100, 3, 5]],
-    story: 'Two joints went quiet together while the host kept running. One shared path explains both more simply than two dead encoders. Bus wiring, shared power, the adapter and the logger that collects the messages are all still possible.',
+    story: 'Two joints went quiet together while the host kept running. One shared path explains both more simply than two dead encoders. Commands reach the wrist by a separate route on this rig, so it kept moving. Feedback wiring, the adapter, the logger that collects the messages and one node jamming the segment are all still possible.',
   },
 ];
 
 const CAUSES: { id: Cause; name: string; short: string }[] = [
   { id: 'command', name: 'No motion was commanded', short: 'No command' },
   { id: 'motion', name: 'The wrist is not moving', short: 'Wrist still' },
-  { id: 'feedback', name: 'The wrist’s feedback or its path', short: 'Wrist feedback' },
+  { id: 'feedback', name: 'The wrist’s own feedback or its path', short: 'Wrist feedback' },
   { id: 'shared', name: 'A path shared by several joints', short: 'Shared path' },
   { id: 'host', name: 'The host stopped', short: 'Host stopped' },
 ];
@@ -61,7 +61,7 @@ function finding(trace: TraceId, rows: Row[], opened: string): { text: string; o
       ? { text: 'The same sample is repeating. It is 100 ms old.', out: ['command', 'motion'] }
       : { text: `Every sample is new.${agrees ? ' The video agrees with the reading.' : ' The path works, but a stuck encoder can also report on time.'}`, out: agrees ? ['shared', 'host', 'feedback'] : ['shared', 'host'] };
     case 'n': return last[4] > 0
-      ? { text: 'The neighbor went quiet at the same moment.', out: ['command', 'motion', 'feedback'] }
+      ? { text: 'The neighbor went quiet at the same moment. A fault confined to the wrist would leave it reporting.', out: ['command', 'motion', 'feedback'] }
       : { text: 'The neighbor still reports on time.', out: ['shared', 'host'] };
     case 'k': return { text: 'New frames keep arriving, so the video is live.', out: ['host'] };
     case 'v': return last[6] > 1
