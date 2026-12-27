@@ -3,30 +3,30 @@
   "questions": [
     {
       "id": "c15-same-sticker",
-      "concept": "Evidence and uncertainty",
-      "difficulty": "foundation",
-      "prompt": "Lot F passes 9 of 10 missions. Lot G passes 90 of 100 under the same duty. Both analyses start from the same flat prior on mission success. Which lot has the stronger support for a success chance above 0.8?",
-      "explanation": "The two raw fractions match, but the longer record rules out more low values. The posterior is Beta(10,2) for F and Beta(91,11) for G. About 68% of F's posterior and more than 99% of G's lies above 0.8. Nine passes is good news with a wide interval around it.",
+      "concept": "Mean against assurance",
+      "difficulty": "exam",
+      "prompt": "Lot F passes 9 of 10 missions. Lot G passes 90 of 100 under the same duty. Both start from a flat prior on mission success $p$. Release requires at least 80% posterior probability that $p\\ge0.80$. Which lots qualify?",
+      "explanation": "F has posterior Beta(10,2). Its assurance is the chance of at least two failures in 11 tries at 0.20 each, which is $1-0.086-0.236=0.68$. That misses 80%. G has posterior Beta(91,11), whose standard deviation is about 0.03 around a mean of 0.89, so more than 99% lies above 0.80. Both means exceed 0.80, which is why the mean alone cannot apply this rule.",
       "sourceRefs": [
-        "SRT3 §15.2",
-        "/chapter/15#evidence-with-weight"
+        "SRT3 §15.4",
+        "/chapter/15#release-with-assurance"
       ],
       "options": [
         {
           "id": "a",
-          "text": "Lot F, because it had only one failure in total"
+          "text": "Both lots, because each posterior mean is above 0.80"
         },
         {
           "id": "b",
-          "text": "Lot G, because its posterior is concentrated more tightly"
+          "text": "Lot G only, because F reaches about 68% assurance"
         },
         {
           "id": "c",
-          "text": "Both equally, because their observed fractions match"
+          "text": "Lot F only, because it had a single failure in total"
         },
         {
           "id": "d",
-          "text": "Neither, because a flat prior prevents any comparison"
+          "text": "Neither lot, because a flat prior caps the assurance at 80%"
         }
       ],
       "answerMode": "single",
@@ -129,8 +129,8 @@
       "id": "c15-minute-factory",
       "concept": "Choosing a data model",
       "difficulty": "exam",
-      "prompt": "A supplier reports three motor stops over 200 powered hours. An analyst enters 11,997 successful minutes and three failed minutes as mission trials. You need the chance of finishing a six-hour run. Which repair is most defensible if stops appear at a steady rate?",
-      "explanation": "A count over continuous exposure fits a Poisson likelihood, and a Gamma prior gives a convenient update. The six-hour question then averages the no-stop probability over the posterior. Counting by the second changes the invented sample size again. One long binary trial needs actual six-hour outcomes.",
+      "prompt": "A supplier reports three motor stops over 200 powered hours. An analyst enters 197 successful hours and three failed hours as mission trials, then quotes the chance of one good trial as the chance of finishing a six-hour run. Which repair is most defensible if stops appear at a steady rate?",
+      "explanation": "An hour is a slice of exposure, and the question concerns six of them. A Poisson count with a Gamma prior states the exposure directly, and the no-stop probability is then averaged over the posterior for six hours. Cutting the time into seconds adds no information, since precision comes from three stops and 200 hours. It still leaves one slice standing in for a run. Raising the prior weight doesn't repair the unit.",
       "sourceRefs": [
         "SRT3 §15.3",
         "/chapter/15#hours-need-a-rate"
@@ -142,7 +142,7 @@
         },
         {
           "id": "b",
-          "text": "Count each second as a trial so that every stop has an exact position"
+          "text": "Count each second as a trial, since finer slices add more evidence"
         },
         {
           "id": "c",
@@ -150,7 +150,7 @@
         },
         {
           "id": "d",
-          "text": "Keep the minute trials and raise the prior weight to offset their number"
+          "text": "Keep the hourly trials and raise the prior weight to offset their number"
         }
       ],
       "answerMode": "single",
@@ -290,6 +290,40 @@
       ]
     },
     {
+      "id": "c15-two-reliabilities",
+      "concept": "Forecast against floor",
+      "difficulty": "challenge",
+      "prompt": "A stop rate has posterior Gamma(5, 1,000 h). The 90% chi-square point on 10 degrees of freedom is 15.99. For a 20-hour campaign, select every correct statement.",
+      "explanation": "The predictive chance is $(1000/1020)^5=0.906$. The rate limit is $15.99/2000=0.0080$ per hour, so the floor is $e^{-0.16}=0.852$. The mean time to a stop is $1000/(5-1)=250$ h, while 200 h is the inverse of the mean rate. The floor limits an unknown reliability. It is lower than the forecast because it guards against the high rates that remain plausible.",
+      "sourceRefs": [
+        "SRT3 §15.4",
+        "/chapter/15#limit-the-rate"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The next campaign runs with no stop with probability about 0.91"
+        },
+        {
+          "id": "b",
+          "text": "The mean time to a stop, averaged over the posterior, is 200 h"
+        },
+        {
+          "id": "c",
+          "text": "With 90% probability, true 20-hour reliability is at least about 0.85"
+        },
+        {
+          "id": "d",
+          "text": "The next campaign runs with no stop with probability about 0.85"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
       "id": "c15-camera-pilot",
       "concept": "Beta-binomial update",
       "difficulty": "foundation",
@@ -333,6 +367,111 @@
       "correctAnswer": 0.5833333333333334,
       "answerLabel": "probability",
       "tolerance": 0.002
+    },
+    {
+      "id": "c15-assurance-by-hand",
+      "concept": "Posterior assurance",
+      "difficulty": "exam",
+      "prompt": "From a flat prior, a new gripper motor passes 14 of 15 missions, so success chance $p$ has posterior Beta(15,2). What is the posterior probability that $p\\ge0.80$? Enter a decimal to three places.",
+      "explanation": "Use $15+2-1=16$ imaginary tries that each fail with chance 0.20, and ask for at least two failures. No failure has probability $0.8^{16}=0.0281$. One failure has probability $16(0.2)(0.8^{15})=0.1126$. The assurance is $1-0.0281-0.1126=0.859$.",
+      "sourceRefs": [
+        "SRT3 §15.4",
+        "/chapter/15#release-with-assurance"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.8592625,
+      "answerLabel": "probability",
+      "tolerance": 0.003
+    },
+    {
+      "id": "c15-clean-test-size",
+      "concept": "Sizing a clean test",
+      "difficulty": "exam",
+      "prompt": "Starting from a flat prior on mission success $p$, how many straight passes with no failure give at least 90% posterior probability that $p\\ge0.90$? Enter the smallest whole number.",
+      "explanation": "After $n$ straight passes the posterior is Beta($n+1$, 1), and the probability is $1-0.90^{n+1}$. You need $0.90^{n+1}\\le0.10$, so $n+1\\ge\\ln0.10/\\ln0.90=21.85$. That makes $n+1=22$ and $n=21$. The flat prior supplies the extra one.",
+      "sourceRefs": [
+        "SRT3 §15.4",
+        "/chapter/15#release-with-assurance"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 21,
+      "answerLabel": "missions",
+      "tolerance": 0
+    },
+    {
+      "id": "c15-gamma-from-records",
+      "concept": "Building a rate prior",
+      "difficulty": "exam",
+      "prompt": "Earlier batches of a lift motor had a mean rate of 0.006 stops per hour, and their true rates varied with a standard deviation of 0.003 per hour. For the matching Gamma prior, what is the exposure parameter $\\beta$, in hours?",
+      "explanation": "Match the mean and the variance. The exposure is $\\beta=m/s^2=0.006/0.003^2=667$ h, and the shape is $\\alpha=m^2/s^2=4$. The prior speaks with the weight of about four stops in 667 hours. As a check, $4/667=0.006$.",
+      "sourceRefs": [
+        "SRT3 §15.3",
+        "/chapter/15#limit-the-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 666.6666666666666,
+      "answerLabel": "h",
+      "tolerance": 2
+    },
+    {
+      "id": "c15-reliability-floor",
+      "concept": "Lower limit on reliability",
+      "difficulty": "challenge",
+      "prompt": "A stop rate has posterior Gamma(4, 1,300 h). The 90% chi-square point on 8 degrees of freedom is 13.36. What value does the true 40-hour reliability exceed with 90% posterior probability? Enter a decimal to three places.",
+      "explanation": "The 90% upper limit on the rate is $13.36/(2\\times1300)=0.00514$ per hour. Reliability falls as the rate rises, so the floor is $e^{-0.00514\\times40}=e^{-0.2055}=0.814$. The predictive chance of a clean run, $(1300/1340)^4=0.886$, answers a different question.",
+      "sourceRefs": [
+        "SRT3 §15.4",
+        "/chapter/15#limit-the-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.8141891606,
+      "answerLabel": "probability",
+      "tolerance": 0.003
+    },
+    {
+      "id": "c15-average-life",
+      "concept": "Mean time to a stop",
+      "difficulty": "exam",
+      "prompt": "A stop rate has posterior Gamma(5, 1,200 h). What is the posterior mean of the mean time to a stop, $1/\\lambda$, in hours?",
+      "explanation": "Averaging $1/\\lambda$ over the posterior gives $b/(a-1)=1200/4=300$ h. Inverting the mean rate gives $1200/5=240$ h. The average of an inverse is larger, because the low rates stretch it.",
+      "sourceRefs": [
+        "SRT3 §15.4",
+        "/chapter/15#limit-the-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 300,
+      "answerLabel": "h",
+      "tolerance": 0.5
+    },
+    {
+      "id": "c15-clean-hours",
+      "concept": "Predictive no-stop chance",
+      "difficulty": "exam",
+      "prompt": "A stop rate has a Gamma prior with shape 2 and exposure 300 h. Under the same steady duty you then log 3 stops in 600 h. What is the predictive probability that the next 100 h bring no stop? Enter a decimal to three places.",
+      "explanation": "The posterior is Gamma(5, 900 h). The no-stop chance is $(900/(900+100))^5=0.9^5=0.590$. Treating the mean rate as exact gives $e^{-5/9}=0.574$ and ignores the chance that the true rate is low.",
+      "sourceRefs": [
+        "SRT3 §15.5",
+        "/chapter/15#hours-need-a-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.59049,
+      "answerLabel": "probability",
+      "tolerance": 0.003
+    },
+    {
+      "id": "c15-worth-of-repeats",
+      "concept": "Effective sample size",
+      "difficulty": "exam",
+      "prompt": "You run 8 missions on each of 3 motors. Two missions on one motor have correlation 0.25, and different motors are independent. About how many independent missions is the test worth? Enter one decimal place.",
+      "explanation": "There are $3\\times8=24$ missions. The divisor is $1+(8-1)(0.25)=2.75$, so the test is worth $24/2.75=8.7$ independent missions. Spreading the same 24 missions as 2 on each of 12 motors would be worth $24/1.25=19.2$.",
+      "sourceRefs": [
+        "SRT3 §15.6",
+        "/chapter/15#price-the-bad-lot"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 8.727272727272727,
+      "answerLabel": "missions",
+      "tolerance": 0.1
     }
   ],
   "bundles": [
@@ -529,6 +668,49 @@
             "a",
             "c"
           ]
+        }
+      ]
+    },
+    {
+      "id": "c15-elbow-log",
+      "scenario": "The elbow motors run on",
+      "setup": "An elbow motor's stop rate has a Gamma prior with shape 2 and exposure 300 h. Two motors stopped after 60 h and 140 h, one was repaired and stopped again after 100 h more, and one motor is still running at 200 h. Duty is steady, and a repaired motor has the same rate.",
+      "concept": "From a log to a shelf",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §15.3",
+        "/chapter/15#stops-next-month"
+      ],
+      "parts": [
+        {
+          "id": "c15-elbow-ceiling",
+          "concept": "Upper limit on a rate",
+          "difficulty": "exam",
+          "prompt": "Update the prior with the whole log. The 90% chi-square point on 10 degrees of freedom is 15.99. What is the 90% upper limit on the stop rate, in stops per 1,000 hours?",
+          "explanation": "The log holds 3 stops over $60+140+100+200=500$ h, including the motor still running. The posterior is Gamma(5, 800 h). The limit is $15.99/(2\\times800)=0.00999$ per hour, or 10.0 per 1,000 h. The posterior mean is $5/800$, or 6.25 per 1,000 h. Leaving out the running motor would give 13.3.",
+          "sourceRefs": [
+            "SRT3 §15.4",
+            "/chapter/15#limit-the-rate"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 9.991987,
+          "answerLabel": "stops per 1,000 h",
+          "tolerance": 0.05
+        },
+        {
+          "id": "c15-elbow-spares",
+          "concept": "Predictive spares count",
+          "difficulty": "challenge",
+          "prompt": "Use the posterior from the whole log. The motors will run 200 h more, and each stop uses one spare. What is the smallest number of spares that covers demand with at least 95% predictive probability?",
+          "explanation": "The posterior is Gamma(5, 800 h), so $r=800/1000=0.8$. The probabilities for 0 to 4 stops are 0.328, 0.328, 0.197, 0.092 and 0.037. Three spares reach 0.944 and four reach 0.980, so the answer is 4. A Poisson count with the same mean of 1.25 reaches 0.962 at three, because it treats the rate as known.",
+          "sourceRefs": [
+            "SRT3 §15.5",
+            "/chapter/15#stops-next-month"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 4,
+          "answerLabel": "spares",
+          "tolerance": 0
         }
       ]
     }
