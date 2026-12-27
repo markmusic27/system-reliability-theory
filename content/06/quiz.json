@@ -428,7 +428,7 @@
           "concept": "A newly found single cut",
           "difficulty": "exam",
           "prompt": "Now include the bracket. Which single change removes the most time without a view?",
-          "explanation": "Separate brackets remove about 0.9 percentage points, even if each new bracket still slips 1% of the time, because one slip now costs one view. A third camera on the old bracket removes about 0.34 points. Halving the controller removes 0.2, and halving one camera removes 0.18. The third camera would beat those last two and still leaves the largest cut in place.",
+          "explanation": "Separate brackets remove about 0.9 percentage points, even if each new bracket still slips 1% of the time, because one slip now costs one view. A third camera on the old bracket removes about 0.33 points. Halving the controller removes 0.2, and halving one camera removes 0.18. The third camera would beat those last two and still leaves the largest cut in place.",
           "sourceRefs": [
             "SRT3 §6.7",
             "/chapter/06#cut-sets"

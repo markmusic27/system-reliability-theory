@@ -98,8 +98,8 @@
       "id": "c08-lot-m",
       "concept": "Confounded shared causes",
       "difficulty": "exam",
-      "prompt": "Cameras from lot M failed in 13 of 80 camera-weeks and lot N in 6 of 75. Split by task, lot M failed 12 of 60 on the rack and 1 of 20 on the counter. Lot N failed 3 of 15 on the rack and 3 of 60 on the counter. What does this record support?",
-      "explanation": "Both lots fail at 20% on the rack and 5% on the counter. Lot M looks worse overall because it spent most of its time on the rack. The overall comparison would be fair if both lots had the same task mix. Counts this small still leave room for a modest lot effect, so random assignment on matched tasks is a sensible next step.",
+      "prompt": "Cameras from lot M failed in 16 of 85 camera-weeks and lot N in 7 of 91. Split by bay, lot M failed 15 of 60 in the hot bay and 1 of 25 in the cool bay. Lot N failed 4 of 16 in the hot bay and 3 of 75 in the cool bay. What does this record support?",
+      "explanation": "Both lots fail at 25% in the hot bay and 4% in the cool bay. Lot M looks worse overall because it spent most of its time in the hot bay. The overall comparison would be fair if both lots had the same mix of bays. Counts this small still leave room for a modest lot effect, so random assignment within each bay is a sensible next step.",
       "sourceRefs": [
         "SRT3 §8.4",
         "/chapter/08#coupling"
@@ -107,19 +107,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Lot M carries a defect, since its overall rate is about double"
+          "text": "Lot M carries a defect, since its overall rate is more than double that of lot N"
         },
         {
           "id": "b",
-          "text": "The rack task explains the gap, since the lots match within each task"
+          "text": "The hot bay explains the gap, since the lots match in each bay"
         },
         {
           "id": "c",
-          "text": "Lot N carries a defect, since it fails even on the easy counter task"
+          "text": "Lot N carries a defect, since it fails even in the cool bay"
         },
         {
           "id": "d",
-          "text": "Nothing can be said, since each lot was used on both tasks"
+          "text": "Nothing can be said, since each lot was used in both bays"
         }
       ],
       "answerMode": "single",
@@ -448,7 +448,7 @@
             },
             {
               "id": "d",
-              "text": "The fan, because it now contributes about three times as much as the cascade"
+              "text": "The fan, because it now contributes three times what the cascade does"
             }
           ],
           "answerMode": "single",
@@ -480,11 +480,11 @@
           "options": [
             {
               "id": "a",
-              "text": "Two independent failures, because they happened three days apart"
+              "text": "Two independent failures, because they happened three full days apart"
             },
             {
               "id": "b",
-              "text": "A common-cause failure, because a shared cause left both down on Thursday"
+              "text": "A common-cause failure, because humidity left both down at once"
             },
             {
               "id": "c",

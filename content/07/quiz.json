@@ -18,7 +18,7 @@
         },
         {
           "id": "b",
-          "text": "The hub and Camera B, because losing either one now ends the view"
+          "text": "The hub and Camera B, because losing either ends the view"
         },
         {
           "id": "c",
@@ -57,7 +57,7 @@
         },
         {
           "id": "d",
-          "text": "The gripper, because the other two are most likely to be working"
+          "text": "The gripper, because the other two are likeliest to work"
         }
       ],
       "answerMode": "single",
@@ -80,7 +80,7 @@
         },
         {
           "id": "b",
-          "text": "Bid 1, because system reliability is five times as sensitive to A as to B"
+          "text": "Bid 1, because mission reliability is five times as sensitive to Camera A as to Camera B"
         },
         {
           "id": "c",
@@ -173,7 +173,7 @@
         },
         {
           "id": "b",
-          "text": "The hub, because its uncertainty moves the mission estimate far more"
+          "text": "The hub, because its error moves the mission estimate more"
         },
         {
           "id": "c",
@@ -381,7 +381,7 @@
             },
             {
               "id": "b",
-              "text": "The reroute, because joint failures now cost only 24 minutes in all"
+              "text": "The reroute, because joint stops now cost 24 minutes in all"
             },
             {
               "id": "c",
@@ -495,11 +495,11 @@
           "options": [
             {
               "id": "a",
-              "text": "The driver, because both harnesses rarely fail within four hours"
+              "text": "The driver, because both harnesses rarely fail in one mission"
             },
             {
               "id": "b",
-              "text": "The harness pair, because its two paths have the highest rates"
+              "text": "The harness pair, because its two paths have the highest failure rates"
             },
             {
               "id": "c",

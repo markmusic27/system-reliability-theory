@@ -8,8 +8,8 @@ const RUN_H = 10;
 const COHORT = 100;
 const X_MAX = 220;
 const WEAK_LIFE_H = 20;
-const SOUND_LIFE_H = 2000;
-const CHECK_H = 0.75;
+const STRONG_LIFE_H = 400;
+const CHECK_H = 0.5;
 const CRATED = 11;
 const BENCH_SLOTS = 4;
 
@@ -28,6 +28,12 @@ function meanBenchHours(a: number, k: number) {
   }
   return (a * sum) / n;
 }
+
+const GUESSES = [
+  { id: 'up', name: 'It rises' },
+  { id: 'same', name: 'It stays the same' },
+  { id: 'down', name: 'It falls' },
+] as const;
 
 const num = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
@@ -180,7 +186,8 @@ function RiskByAge({ age, lines, label, max }: {
           ))}
           {lines.filter((l) => l.mark).map((l) => {
             const v = l.fn(age);
-            const low = y(v) < top + 20;
+            // Sit below a rising curve, unless that would run into the axis.
+            const low = y(v) < top + 20 || (l.fn(age + 1) > v + 1e-6 && y(v) < base - 26);
             return (
               <g key={l.name}>
                 <circle cx={x(age)} cy={y(v)} r={5} fill={l.color} stroke="var(--background)" strokeWidth={2} />
@@ -198,9 +205,10 @@ export default function Lab({ value, onChange }: LabProps) {
   const age = num(value.age, 48, 0, 200);
   const shape = num(value.shape, 1, 0.5, 3);
   const revealed = value.revealed === true;
-  const weakPct = num(value.weakPct, 10, 0, 60);
+  const weakPct = num(value.weakPct, 20, 0, 60);
   const sensitivity = num(value.sensitivity, 80, 0, 100);
-  const falseReject = num(value.falseReject, 2, 0, 50);
+  const guess = GUESSES.find((g) => g.id === value.crateGuess);
+  const falseReject = num(value.falseReject, 5, 0, 50);
 
   const fresh = nextRunRisk(0, shape);
   const risk = nextRunRisk(age, shape);
@@ -213,39 +221,39 @@ export default function Lab({ value, onChange }: LabProps) {
   const verdict = age === 0
     ? 'No bench time yet. This is the risk straight out of the box.'
     : shape === 1
-      ? `Bench time bought nothing for the next run. It is still ${pct(risk, 2)}, and the soak used up arms to get there.`
+      ? `Bench time bought nothing for the next run. It is still ${pct(risk, 2)}, and the screen used up arms to get there.`
       : shape < 1
         ? `Survivors of ${age} h are safer in their next run by ${Math.abs(change).toFixed(1)} points. Weigh that against the arms and hours spent.`
-        : `The soak made things worse. Survivors carry ${change.toFixed(1)} points more risk into the next run because they have worn.`;
+        : `The screen made things worse. Survivors carry ${change.toFixed(1)} points more risk into the next run because they have worn.`;
 
   // Mixed batch: each class has a constant hazard, so no individual arm improves with age.
   const weak = weakPct / 100;
   const weakRisk = 1 - Math.exp(-RUN_H / WEAK_LIFE_H);
-  const soundRisk = 1 - Math.exp(-RUN_H / SOUND_LIFE_H);
+  const strongRisk = 1 - Math.exp(-RUN_H / STRONG_LIFE_H);
   const mixture = (t: number) => {
     const a = weak * Math.exp(-t / WEAK_LIFE_H);
-    const b = (1 - weak) * Math.exp(-t / SOUND_LIFE_H);
-    return (a * weakRisk + b * soundRisk) / (a + b);
+    const b = (1 - weak) * Math.exp(-t / STRONG_LIFE_H);
+    return (a * weakRisk + b * strongRisk) / (a + b);
   };
   const plans = [
-    { name: 'Ship untested', weakOut: COHORT * weak, soundOut: COHORT * (1 - weak), hours: 0 },
+    { name: 'Deploy untested', weakOut: COHORT * weak, strongOut: COHORT * (1 - weak), hours: 0 },
     {
-      name: `Soak ${age} h`,
+      name: `Screen ${age} h`,
       weakOut: COHORT * weak * Math.exp(-age / WEAK_LIFE_H),
-      soundOut: COHORT * (1 - weak) * Math.exp(-age / SOUND_LIFE_H),
-      hours: COHORT * (weak * WEAK_LIFE_H * (1 - Math.exp(-age / WEAK_LIFE_H)) + (1 - weak) * SOUND_LIFE_H * (1 - Math.exp(-age / SOUND_LIFE_H))),
+      strongOut: COHORT * (1 - weak) * Math.exp(-age / STRONG_LIFE_H),
+      hours: COHORT * (weak * WEAK_LIFE_H * (1 - Math.exp(-age / WEAK_LIFE_H)) + (1 - weak) * STRONG_LIFE_H * (1 - Math.exp(-age / STRONG_LIFE_H))),
     },
     {
-      name: '45 min signal check',
+      name: '30 min signal check',
       weakOut: COHORT * weak * (1 - sensitivity / 100),
-      soundOut: COHORT * (1 - weak) * (1 - falseReject / 100),
+      strongOut: COHORT * (1 - weak) * (1 - falseReject / 100),
       hours: COHORT * CHECK_H,
     },
   ].map((p) => ({
     ...p,
-    shipped: p.weakOut + p.soundOut,
-    goodLost: COHORT * (1 - weak) - p.soundOut,
-    risk: (p.weakOut * weakRisk + p.soundOut * soundRisk) / (p.weakOut + p.soundOut),
+    shipped: p.weakOut + p.strongOut,
+    goodLost: COHORT * (1 - weak) - p.strongOut,
+    risk: (p.weakOut * weakRisk + p.strongOut * strongRisk) / (p.weakOut + p.strongOut),
   }));
 
   return (
@@ -288,7 +296,7 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <div>
         <button type="button" aria-expanded={revealed} onClick={() => onChange({ revealed: !revealed })}>
-          {revealed ? 'Hide the cost of the soak' : 'Reveal the cost of the soak'}
+          {revealed ? 'Hide the cost of the screen' : 'Reveal the cost of the screen'}
         </button>
       </div>
       {revealed && (
@@ -300,8 +308,8 @@ export default function Lab({ value, onChange }: LabProps) {
           </div>
           <p>
             {age === 0
-              ? 'The 11 arms stacked behind Rig 11 could all go to work now.'
-              : `The ${CRATED} arms stacked behind Rig 11 share ${BENCH_SLOTS} bench slots. That is ${Math.ceil(CRATED / BENCH_SLOTS)} loads of ${age} h, so up to ${Math.ceil(CRATED / BENCH_SLOTS) * age} h before the last arm is free. Expect ${(CRATED * (1 - survival(age, shape))).toFixed(1)} of them to fail there.`}
+              ? 'The 11 arms stacked by the door could all go to work now.'
+              : `The ${CRATED} arms stacked by the door share ${BENCH_SLOTS} bench slots. That is ${Math.ceil(CRATED / BENCH_SLOTS)} loads of ${age} h, so up to ${Math.ceil(CRATED / BENCH_SLOTS) * age} h before the last arm is free. Expect ${(CRATED * (1 - survival(age, shape))).toFixed(1)} of them to fail there.`}
           </p>
           <details>
             <summary>Compare start ages as a table</summary>
@@ -319,43 +327,61 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <h3>Complication: two kinds of arm in one crate</h3>
       <p>
-        Suppose the crate hides weak arms with a hazard of 0.05 per hour among sound arms at 0.0005 per hour. Each arm&rsquo;s hazard is
-        constant, so running one longer never improves it. Watch what the batch does.
+        Drop the Weibull curve. This crate of 100 hides weak arms with a hazard of 0.05 per hour among strong arms at 0.0025 per hour.
+        Each arm&rsquo;s own hazard is constant, so running one longer never improves it.
       </p>
-      <Slider label="Weak arms in the crate" shown={`${weakPct}%`} value={weakPct} min={0} max={60} step={5} onChange={(v) => onChange({ weakPct: v })} />
-      <RiskByAge age={age} max={0.5}
-        label={`Weak arms stay at ${pct(weakRisk)}, sound arms stay at ${pct(soundRisk)}. The surviving batch moves from ${pct(mixture(0))} at age 0 to ${pct(mixture(age))} at ${age} hours.`}
-        lines={[
-          { name: 'Weak arm', fn: () => weakRisk, color: RED, dash: '2 4' },
-          { name: 'Sound arm', fn: () => soundRisk, color: MUTED, dash: '6 4' },
-          { name: 'Surviving batch', fn: mixture, color: TEAL, mark: true },
-        ]} />
-      <p>
-        {weakPct === 0
-          ? 'With one kind of arm the batch curve is flat. There is nothing to sort out.'
-          : 'The batch line falls because weak arms leave. No arm healed. A falling fitted hazard alone cannot tell sorting from units that settle in.'}
-      </p>
+      <fieldset>
+        <legend style={{ marginBottom: 8, fontWeight: 600 }}>
+          Your call. After 48 h on the bench, what happens to the next-run risk of an arm drawn from the survivors?
+        </legend>
+        <div className="lab-row">
+          {GUESSES.map((g) => (
+            <button key={g.id} type="button" aria-pressed={guess?.id === g.id} onClick={() => onChange({ crateGuess: g.id })}>{g.name}</button>
+          ))}
+        </div>
+      </fieldset>
+      {guess && (
+        <>
+          <p role="status">
+            <strong>{guess.id === 'down' ? 'Yes, it falls.' : 'It falls.'}</strong> With 20 weak arms in the crate, the risk drops from 9.8% to 3.4% over
+            48 h. {guess.id === 'same' ? 'Your answer is right for any single arm you can name. The mix of survivors is what changed.' : 'No arm got safer. The mix of survivors changed.'}
+          </p>
+          <Slider label="Weak arms in the crate" shown={`${weakPct}%`} value={weakPct} min={0} max={60} step={5} onChange={(v) => onChange({ weakPct: v })} />
+          <RiskByAge age={age} max={0.5}
+            label={`Weak arms stay at ${pct(weakRisk)}, strong arms stay at ${pct(strongRisk)}. The surviving batch moves from ${pct(mixture(0))} at age 0 to ${pct(mixture(age))} at ${age} hours.`}
+            lines={[
+              { name: 'Weak arm', fn: () => weakRisk, color: RED, dash: '2 4' },
+              { name: 'Strong arm', fn: () => strongRisk, color: MUTED, dash: '6 4' },
+              { name: 'Surviving batch', fn: mixture, color: TEAL, mark: true },
+            ]} />
+          <p>
+            {weakPct === 0
+              ? 'With one kind of arm the batch curve is flat. There is nothing to sort out.'
+              : 'The batch line falls because weak arms leave. No arm healed. A falling fitted hazard alone cannot tell sorting from units that settle in.'}
+          </p>
 
-      <h3>Try a signal instead of hours</h3>
-      <p>
-        A short functional check reads motor current. It uses information beyond age. Set how often it catches a weak arm and how often it
-        rejects a sound one.
-      </p>
-      <div className="lab-grid">
-        <Slider label="Weak arms caught" shown={`${sensitivity}%`} value={sensitivity} min={0} max={100} step={5} onChange={(v) => onChange({ sensitivity: v })} />
-        <Slider label="Sound arms rejected" shown={`${falseReject}%`} value={falseReject} min={0} max={50} step={1} onChange={(v) => onChange({ falseReject: v })} />
-      </div>
-      <div className="lab-scroll">
-        <table style={{ minWidth: 500, overflowWrap: 'normal' }}>
-          <caption className="lab-hint">Expected results per 100 arms received</caption>
-          <thead><tr><th scope="col">Plan</th><th scope="col">Shipped</th><th scope="col">Weak shipped</th><th scope="col">Sound lost</th><th scope="col">Bench h</th><th scope="col">Next-run risk</th></tr></thead>
-          <tbody>{plans.map((p) => (
-            <tr key={p.name}><th scope="row">{p.name}</th><td>{p.shipped.toFixed(1)}</td><td>{p.weakOut.toFixed(1)}</td><td>{p.goodLost.toFixed(1)}</td><td>{whole(p.hours)}</td><td>{pct(p.risk)}</td></tr>
-          ))}</tbody>
-        </table>
-      </div>
+          <h3>Try a signal instead of hours</h3>
+          <p>
+            A short functional check reads motor current. It uses information beyond age. Set how often it catches a weak arm and how often it
+            rejects a strong one.
+          </p>
+          <div className="lab-grid">
+            <Slider label="Weak arms caught" shown={`${sensitivity}%`} value={sensitivity} min={0} max={100} step={5} onChange={(v) => onChange({ sensitivity: v })} />
+            <Slider label="Strong arms rejected" shown={`${falseReject}%`} value={falseReject} min={0} max={50} step={1} onChange={(v) => onChange({ falseReject: v })} />
+          </div>
+          <div className="lab-scroll">
+            <table style={{ minWidth: 500, overflowWrap: 'normal' }}>
+              <caption className="lab-hint">Expected results per 100 arms received</caption>
+              <thead><tr><th scope="col">Plan</th><th scope="col">Deployed</th><th scope="col">Weak deployed</th><th scope="col">Strong lost</th><th scope="col">Bench h</th><th scope="col">Next-run risk</th></tr></thead>
+              <tbody>{plans.map((p) => (
+                <tr key={p.name}><th scope="row">{p.name}</th><td>{p.shipped.toFixed(1)}</td><td>{p.weakOut.toFixed(1)}</td><td>{p.goodLost.toFixed(1)}</td><td>{whole(p.hours)}</td><td>{pct(p.risk)}</td></tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </>
+      )}
       <p className="lab-hint">
-        Limits: the parameters are invented and independent of handling. Bench hours count like field hours, and wear during the 45 min
+        Limits: the parameters are invented and independent of handling. Bench hours count like field hours, and wear during the 30 min
         check is ignored. Real early failures may come from the factory, shipping or commissioning, so record lot, revision and
         installer, and keep an unscreened group with the same duty cycle.
       </p>

@@ -342,7 +342,7 @@
     {
       "id": "c05-sieve",
       "scenario": "The pallet with two histories",
-      "setup": "A receiving model for 100 arms contains 20 weak arms and 80 strong arms. After a 24 h screen, 20% of weak arms and 95% of strong arms are expected to survive. The classes cannot be distinguished by looking.",
+      "setup": "A receiving model for 200 arms contains 50 weak arms and 150 strong arms. After a 24 h screen, 24% of weak arms and 92% of strong arms are expected to survive. The classes cannot be distinguished by looking.",
       "concept": "Selection through screening",
       "difficulty": "exam",
       "sourceRefs": [
@@ -355,13 +355,13 @@
           "concept": "Selection through screening",
           "difficulty": "exam",
           "prompt": "Among arms expected to survive the screen, what percentage is weak?",
-          "explanation": "Four weak arms (20 × 0.20) and 76 strong arms (80 × 0.95) remain. The weak share is 4/80 = 5%, down from 20%. The screen also removes four strong arms, which belongs in its cost.",
+          "explanation": "Twelve weak arms (50 × 0.24) and 138 strong arms (150 × 0.92) remain. The weak share is 12/150 = 8%, down from 25%. The screen also removes 12 strong arms, which belongs in its cost.",
           "sourceRefs": [
             "SRT3 §5.3",
             "/chapter/05#mixed-lot"
           ],
           "answerMode": "numeric",
-          "correctAnswer": 5,
+          "correctAnswer": 8,
           "answerLabel": "percent",
           "tolerance": 0.05
         },
@@ -369,7 +369,7 @@
           "id": "c05-sieve-cart",
           "concept": "Where a defect enters",
           "difficulty": "exam",
-          "prompt": "An investigation changes the story. All 20 weak arms are damaged on the cart ride from the bench to the stations, after screening. Which change best targets those failures?",
+          "prompt": "An investigation changes the story. All 50 weak arms are damaged on the cart ride from the bench to the stations, after screening. Which change best targets those failures?",
           "explanation": "The bench cannot detect damage that has yet to occur. A check after the final move can, and packaging can prevent it. Longer or harsher bench time adds cost and possible wear while leaving the cart ride untouched.",
           "sourceRefs": [
             "SRT3 §5.3",

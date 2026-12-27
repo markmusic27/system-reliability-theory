@@ -116,7 +116,7 @@ function EventTree({ p, r, s }: { p: number; r: number; s: number }) {
   const [ref, w] = useWidth();
   const h = 282;
   const leafX = w - (w < 420 ? 78 : 150);
-  const x0 = 6;
+  const x0 = 14;
   const x1 = leafX * 0.36;
   const x2 = leafX * 0.7;
   const f = 1 - p;
@@ -244,7 +244,7 @@ function ShiftView({ fail, delay, budget, compatible, take }: { fail: number; de
     { name: 'No spare', swapped: false },
     { name: compatible ? 'Spare, swap works' : 'Spare rejected', swapped: compatible },
   ];
-  const h = 186;
+  const h = 192;
   return (
     <div ref={ref} style={box}>
       <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img" style={{ display: 'block' }}
@@ -255,11 +255,11 @@ function ShiftView({ fail, delay, budget, compatible, take }: { fail: number; de
           </pattern>
         </defs>
         {lanes.map((lane, i) => {
-          const y = 22 + i * 66;
+          const y = 30 + i * 66;
           const back = lane.swapped ? Math.min(SHIFT, fail + delay) : SHIFT;
           return (
             <g key={lane.name}>
-              <text x={left} y={y - 7} fill={FG} style={ui}>{lane.name}</text>
+              <text x={left} y={y - 14} fill={FG} style={ui}>{lane.name}</text>
               <rect x={x(0)} y={y} width={x(SHIFT) - x(0)} height={30} fill="none" stroke={LINE} />
               {!lane.swapped && <rect x={x(fail)} y={y} width={x(SHIFT) - x(fail)} height={30} fill={RED} fillOpacity={0.2} stroke={RED} />}
               {!lane.swapped && x(SHIFT) - x(fail) > 40 && <text x={(x(fail) + x(SHIFT)) / 2} y={y + 19} textAnchor="middle" fill={FG} style={ui}>down</text>}
@@ -272,10 +272,10 @@ function ShiftView({ fail, delay, budget, compatible, take }: { fail: number; de
           );
         })}
         {[0, 120, 240, 360, 480].map((m) => (
-          <text key={m} x={x(m)} y={138} textAnchor={m === 0 ? 'start' : m === SHIFT ? 'end' : 'middle'} fill={MUTED} style={mono}>{m}</text>
+          <text key={m} x={x(m)} y={144} textAnchor={m === 0 ? 'start' : m === SHIFT ? 'end' : 'middle'} fill={MUTED} style={mono}>{m}</text>
         ))}
-        <text x={(left + right) / 2} y={156} textAnchor="middle" fill={MUTED} style={ui}>minutes into the shift</text>
-        <g transform="translate(4,168)">
+        <text x={(left + right) / 2} y={162} textAnchor="middle" fill={MUTED} style={ui}>minutes into the shift</text>
+        <g transform="translate(4,174)">
           <rect width={10} height={10} fill={TEAL} fillOpacity={0.75} /><text x={15} y={10} fill={FG} style={ui}>take kept</text>
           <rect x={82} width={10} height={10} fill={RED} fillOpacity={0.75} /><text x={97} y={10} fill={FG} style={ui}>take lost</text>
           <rect x={160} width={10} height={10} fill={`url(#${hatch})`} stroke={AMBER} /><text x={175} y={10} fill={FG} style={ui}>swap</text>
@@ -325,7 +325,7 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <fieldset style={{ border: '1px solid var(--border)', padding: 12, margin: 0, minWidth: 0 }}>
         <legend>Is it really a spare?</legend>
-        <div className="lab-grid">
+        <div className="lab-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))' }}>
           {CHECKS.map((c) => (
             <label key={c.key} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
               <input type="checkbox" checked={value[c.key] !== false} onChange={(e) => onChange({ [c.key]: e.target.checked })} />
@@ -353,16 +353,19 @@ export default function Lab({ value, onChange }: LabProps) {
       <div className="lab-grid">
         <div className="lab-stat"><div>Mission success</div><div className="lab-value">{(100 * exact).toFixed(2)}%</div></div>
         <div className="lab-stat"><div>Main failures rescued</div><div className="lab-value">{(100 * rescue).toFixed(0)}%</div></div>
-        <div className="lab-stat"><div>If the spare were perfect</div><div className="lab-value">100%</div><div className="lab-hint">ready and transferring every time</div></div>
+        <div className="lab-stat"><div>If the switch never failed</div><div className="lab-value">{(100 * (p + (1 - p) * r)).toFixed(2)}%</div><div className="lab-hint">what a plain parallel formula assumes</div></div>
       </div>
+      <p><strong>Two fixes cost the same. Which one saves more missions?</strong> Pick one, return to the baseline odds, then try the other.</p>
       <div className="lab-row">
-        <button type="button" disabled={!compatible} onClick={() => onChange({ ready: 1 })}>Always keep it ready</button>
-        <button type="button" disabled={!compatible} onClick={() => onChange({ transfer: 1 })}>Make transfer perfect</button>
+        <button type="button" disabled={!compatible} onClick={() => onChange({ main: 0.9, ready: 1, transfer: 0.5, tried: true })}>Perfect readiness</button>
+        <button type="button" disabled={!compatible} onClick={() => onChange({ main: 0.9, ready: 0.8, transfer: 1, tried: true })}>Perfect transfer</button>
         <button type="button" onClick={() => onChange({ main: 0.9, ready: 0.8, transfer: 0.5 })}>Baseline odds</button>
       </div>
-      <p className="lab-hint">
-        From the baseline, perfect readiness gives 95%. Perfect transfer gives 98%. Fix the weaker link first.
-      </p>
+      {value.tried === true && (
+        <p role="status">
+          From 94%, perfect readiness gives 95% and perfect transfer gives 98%. The rescue chance is a product, so the weaker factor has more to give.
+        </p>
+      )}
 
       <h3>Check it with trials</h3>
       <div className="lab-row">
@@ -395,7 +398,7 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <h3>Now charge the swap to a shift</h3>
       <p>Assume the main unit does fail once in this 480 min shift, and no repair arrives before the end. Rig 04 lost its camera at minute 130, inside a 20 min take.</p>
-      <div className="lab-grid">
+      <div className="lab-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))' }}>
         <Slider label="Main fails at" shown={`${fail} min`} value={fail} min={10} max={460} step={10} onChange={(v) => onChange({ failAt: v })} />
         <Slider label="Swap and validation" shown={`${delay} min`} value={delay} min={0} max={60} step={1} onChange={(v) => onChange({ delay: v })} />
         <Slider label="Pause a take can absorb" shown={`${budget} min`} value={budget} min={0} max={30} step={1} onChange={(v) => onChange({ pauseBudget: v })} />

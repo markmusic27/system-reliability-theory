@@ -3,10 +3,10 @@
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import type { LabProps } from '@/lib/types';
 
-const MISSIONS = 1000;
-const MISSION_MIN = 60;
+const SHIFTS = 1000;
+const SHIFT_MIN = 480;
 const UPDATE_P = 0.005;
-const LOT_SHIFTS = 1000;
+const LOT_WEEKS = 1000;
 
 const num = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
@@ -25,19 +25,19 @@ function mulberry32(seed: number) {
 
 type Cause = 'power' | 'update' | 'own';
 type Loss = { cause: Cause; at: number };
-type Mission = { id: number; a?: Loss; b?: Loss };
+type Shift = { id: number; a?: Loss; b?: Loss };
 type Setup = { shared: boolean; shock: number; own: number; update: number };
 
-/** Every mission draws the same numbers in the same order, so changing the wiring replays the same luck. */
-function runMissions(seed: number, s: Setup) {
+/** Every shift draws the same numbers in the same order, so changing the wiring replays the same luck. */
+function runShifts(seed: number, s: Setup) {
   const rand = mulberry32(seed * 7919 + 17);
-  const log: Mission[] = [];
-  for (let id = 1; id <= MISSIONS; id++) {
+  const log: Shift[] = [];
+  for (let id = 1; id <= SHIFTS; id++) {
     const [p1, p2, u, a, b, tp1, tp2, tu, ta, tb] = Array.from({ length: 10 }, rand);
     const lose = (power: number, tPower: number, own: number, tOwn: number): Loss | undefined => {
-      if (power < s.shock) return { cause: 'power', at: tPower * MISSION_MIN };
-      if (u < s.update) return { cause: 'update', at: tu * MISSION_MIN };
-      if (own < s.own) return { cause: 'own', at: tOwn * MISSION_MIN };
+      if (power < s.shock) return { cause: 'power', at: tPower * SHIFT_MIN };
+      if (u < s.update) return { cause: 'update', at: tu * SHIFT_MIN };
+      if (own < s.own) return { cause: 'own', at: tOwn * SHIFT_MIN };
       return undefined;
     };
     log.push({ id, a: lose(p1, tp1, a, ta), b: s.shared ? lose(p1, tp1, b, tb) : lose(p2, tp2, b, tb) });
@@ -129,11 +129,11 @@ function Wiring({ shared, update }: { shared: boolean; update: boolean }) {
   );
 }
 
-function EventLog({ log, focus }: { log: Mission[]; focus?: number }) {
+function EventLog({ log, focus }: { log: Shift[]; focus?: number }) {
   const [ref, w] = useWidth();
   const left = 62;
   const right = w - 8;
-  const x = (id: number) => left + ((id - 1) / (MISSIONS - 1)) * (right - left);
+  const x = (id: number) => left + ((id - 1) / (SHIFTS - 1)) * (right - left);
   const doubles = log.filter((m) => m.a && m.b);
   const count = (k: 'a' | 'b') => log.filter((m) => m[k]).length;
   const lane = (k: 'a' | 'b', y: number, name: string) => (
@@ -146,7 +146,7 @@ function EventLog({ log, focus }: { log: Mission[]; focus?: number }) {
   return (
     <div ref={ref} style={box}>
       <svg width="100%" height={142} viewBox={`0 0 ${w} 142`} role="img"
-        aria-label={`Paired event log of ${MISSIONS} missions. Camera A fails in ${count('a')}, camera B in ${count('b')}, and both fail in ${doubles.length}.`}>
+        aria-label={`Paired event log of ${SHIFTS} shifts. Camera A fails in ${count('a')}, camera B in ${count('b')}, and both fail in ${doubles.length}.`}>
         {lane('a', 6, 'Camera A')}
         {lane('b', 58, 'Camera B')}
         {doubles.map((m) => (
@@ -159,7 +159,7 @@ function EventLog({ log, focus }: { log: Mission[]; focus?: number }) {
         {[1, 500, 1000].map((id) => (
           <text key={id} x={x(id)} y={97} textAnchor={id === 1 ? 'start' : id === 1000 ? 'end' : 'middle'} fill={MUTED} style={mono}>{id}</text>
         ))}
-        <text x={(left + right) / 2} y={114} textAnchor="middle" fill={MUTED} style={ui}>mission number</text>
+        <text x={(left + right) / 2} y={114} textAnchor="middle" fill={MUTED} style={ui}>shift number</text>
         <text x={left} y={135} fill={MUTED} style={ui}>gray: one failed · red: both failed</text>
       </svg>
     </div>
@@ -188,6 +188,12 @@ function OddsBars({ rows }: { rows: { name: string; v: number; hot?: boolean }[]
     </div>
   );
 }
+
+const GUESSES = [
+  { id: 'both', name: 'Both fall' },
+  { id: 'pair', name: 'Only double blackouts fall' },
+  { id: 'single', name: 'Only single records fall' },
+] as const;
 
 type Link = 'shared' | 'spread' | 'chance';
 const LINKS: { id: Link; name: string }[] = [
@@ -256,15 +262,15 @@ function IncidentTrace({ a, b, volts, title }: { a: number; b: number; volts: [n
   );
 }
 
-function LotBars({ rows }: { rows: { name: string; failures: number; shifts: number; lotK: boolean }[] }) {
+function LotBars({ rows }: { rows: { name: string; failures: number; shifts: number; lotX: boolean }[] }) {
   const [ref, w] = useWidth();
   const left = 104;
   const right = w - 52;
-  const max = 0.1;
+  const max = 0.2;
   return (
     <div ref={ref} style={box}>
       <svg width="100%" height={rows.length * 34} viewBox={`0 0 ${w} ${rows.length * 34}`} role="img"
-        aria-label={rows.map((r) => `${r.name}: ${r.shifts ? pct(r.failures / r.shifts, 1) : 'no shifts recorded'}`).join('. ')}>
+        aria-label={rows.map((r) => `${r.name}: ${r.shifts ? pct(r.failures / r.shifts, 1) : 'no weeks recorded'}`).join('. ')}>
         {rows.map((r, i) => {
           const y = i * 34 + 4;
           const rate = r.shifts ? r.failures / r.shifts : 0;
@@ -273,8 +279,8 @@ function LotBars({ rows }: { rows: { name: string; failures: number; shifts: num
             <g key={r.name}>
               <text x={1} y={y + 16} fill={FG} style={ui}>{r.name}</text>
               {r.shifts
-                ? <><rect x={left} y={y} width={len} height={23} fill={r.lotK ? TEAL : MUTED} fillOpacity={r.lotK ? 1 : 0.5} /><text x={left + len + 6} y={y + 16} fill={FG} style={{ ...mono, fontWeight: 700 }}>{pct(rate, 1)}</text></>
-                : <><rect x={left} y={y} width={right - left} height={23} fill="none" stroke={LINE} strokeDasharray="4 4" /><text x={left + 8} y={y + 16} fill={MUTED} style={ui}>no shifts to compare</text></>}
+                ? <><rect x={left} y={y} width={len} height={23} fill={r.lotX ? TEAL : MUTED} fillOpacity={r.lotX ? 1 : 0.5} /><text x={left + len + 6} y={y + 16} fill={FG} style={{ ...mono, fontWeight: 700 }}>{pct(rate, 1)}</text></>
+                : <><rect x={left} y={y} width={right - left} height={23} fill="none" stroke={LINE} strokeDasharray="4 4" /><text x={left + 8} y={y + 16} fill={MUTED} style={ui}>no weeks to compare</text></>}
             </g>
           );
         })}
@@ -292,7 +298,7 @@ export default function Lab({ value, onChange }: LabProps) {
   const beta = num(value.beta, 0.1, 0, 1);
   const setup: Setup = { shared, shock, own, update: updateOn ? UPDATE_P : 0 };
 
-  const log = runMissions(seed, setup);
+  const log = runShifts(seed, setup);
   const doubles = log.filter((m) => m.a && m.b);
   const focus = doubles.find((m) => m.id === value.focus) ?? doubles[0];
 
@@ -301,9 +307,12 @@ export default function Lab({ value, onChange }: LabProps) {
   const isolatedBoth = exactOdds({ ...setup, shared: false }).both;
   const naive = one * one;
   const ratio = naive > 0 ? both / naive : 0;
-  const expected = MISSIONS * both;
-  const sd = Math.sqrt(MISSIONS * both * (1 - both));
+  const expected = SHIFTS * both;
+  const sd = Math.sqrt(SHIFTS * both * (1 - both));
   const betaBoth = beta * one + ((1 - beta) * one) ** 2;
+
+  const guess = GUESSES.find((g) => g.id === value.guess);
+  const showIsolated = guess !== undefined || !shared;
 
   const incident = INCIDENTS.find((i) => i.key === value.incident) ?? INCIDENTS[0];
   const answer = LINKS.find((l) => l.id === value[incident.key]);
@@ -311,14 +320,14 @@ export default function Lab({ value, onChange }: LabProps) {
   const rackShare = Math.round(num(value.rackShare, 80, 0, 100) / 10) * 10;
   const split = value.split === true;
   const world = value.world === 'lot' ? 'lot' : 'task';
-  const rate = (lotK: boolean, rack: boolean) => ((world === 'task' ? rack : lotK) ? 0.1 : 0.02);
-  const cells = [true, false].flatMap((lotK) => [true, false].map((rack) => {
-    const shifts = LOT_SHIFTS * ((lotK === rack ? rackShare : 100 - rackShare) / 100);
-    return { lotK, rack, shifts, failures: Math.round(shifts * rate(lotK, rack)), name: `${lotK ? 'Lot K' : 'Lot M'} · ${rack ? 'rack' : 'counter'}` };
+  const rate = (lotX: boolean, rack: boolean) => ((world === 'task' ? rack : lotX) ? 0.2 : 0.05);
+  const cells = [true, false].flatMap((lotX) => [true, false].map((rack) => {
+    const shifts = LOT_WEEKS * ((lotX === rack ? rackShare : 100 - rackShare) / 100);
+    return { lotX, rack, shifts, failures: Math.round(shifts * rate(lotX, rack)), name: `${lotX ? 'Lot X' : 'Lot Y'} · ${rack ? 'rack' : 'counter'}` };
   }));
-  const pooled = [true, false].map((lotK) => {
-    const mine = cells.filter((c) => c.lotK === lotK);
-    return { lotK, name: `${lotK ? 'Lot K' : 'Lot M'} · all`, shifts: LOT_SHIFTS, failures: mine.reduce((s, c) => s + c.failures, 0) };
+  const pooled = [true, false].map((lotX) => {
+    const mine = cells.filter((c) => c.lotX === lotX);
+    return { lotX, name: `${lotX ? 'Lot X' : 'Lot Y'} · all`, shifts: LOT_WEEKS, failures: mine.reduce((s, c) => s + c.failures, 0) };
   });
   const confounded = rackShare === 0 || rackShare === 100;
   const byTask = [cells[0], cells[2], cells[1], cells[3]];
@@ -327,7 +336,7 @@ export default function Lab({ value, onChange }: LabProps) {
     <div className="lab-stack">
       <p>
         On Rig 09, two cameras back each other up. A power shock takes out every camera on that supply. Without a shock, each camera still has its own
-        separate chance of failing. Change the wiring and replay the same 1,000 missions.
+        separate chance of failing. Change the wiring and replay the same 1,000 shifts.
       </p>
       <div className="lab-row" role="group" aria-label="Power wiring">
         <button type="button" aria-pressed={shared} onClick={() => onChange({ isolated: false })}>Shared power</button>
@@ -335,32 +344,32 @@ export default function Lab({ value, onChange }: LabProps) {
       </div>
       <Wiring shared={shared} update={updateOn} />
       <div className="lab-grid">
-        <Slider label="Shock per supply, per mission" shown={pct(shock, 1)} value={shock} min={0} max={0.05} step={0.001} onChange={(v) => onChange({ shock: Math.round(v * 1000) / 1000 })} />
+        <Slider label="Shock per supply, per shift" shown={pct(shock, 1)} value={shock} min={0} max={0.05} step={0.001} onChange={(v) => onChange({ shock: Math.round(v * 1000) / 1000 })} />
         <Slider label="Own failure, given no shock" shown={pct(own, 1)} value={own} min={0} max={0.1} step={0.005} onChange={(v) => onChange({ own: Math.round(v * 1000) / 1000 })} />
       </div>
       <label>
         <input type="checkbox" checked={updateOn} onChange={(e) => onChange({ update: e.target.checked })} />
-        Add one firmware push to both cameras, with a 0.5% chance per mission of disabling them
+        Add one firmware push to both cameras, with a 0.5% chance per shift of disabling them
       </label>
 
       <h3>Paired event log</h3>
       <EventLog log={log} focus={focus?.id} />
       <div className="lab-row">
-        <button type="button" onClick={() => onChange({ seed: seed >= 9999 ? 1 : seed + 1 })}>Next 1,000 missions</button>
+        <button type="button" onClick={() => onChange({ seed: seed >= 9999 ? 1 : seed + 1 })}>Next 1,000 shifts</button>
         <span className="lab-hint">seed {seed}</span>
       </div>
       <p role="status">
-        Both failed in <strong>{doubles.length}</strong> of 1,000 missions. The model expects {expected.toFixed(1)}, with a typical swing of ±{sd.toFixed(1)}.
+        Both failed in <strong>{doubles.length}</strong> of 1,000 shifts. The model expects {expected.toFixed(1)}, with a typical swing of ±{sd.toFixed(1)}.
       </p>
       <details>
         <summary>Open the double failures as a table</summary>
         {doubles.length === 0 ? <p>None in this replay.</p> : (
           <div className="lab-scroll">
             <table style={{ minWidth: 290, overflowWrap: 'normal' }}>
-              <thead><tr><th scope="col">Mission</th><th scope="col">A stops, min</th><th scope="col">B stops, min</th><th scope="col">Simulated cause, A / B</th></tr></thead>
+              <thead><tr><th scope="col">Shift</th><th scope="col">A stops, min</th><th scope="col">B stops, min</th><th scope="col">Simulated cause, A / B</th></tr></thead>
               <tbody>{doubles.map((m) => (
                 <tr key={m.id}>
-                  <th scope="row"><button type="button" aria-pressed={m.id === focus?.id} aria-label={`Mark mission ${m.id} on the log`} onClick={() => onChange({ focus: m.id })}>{m.id}</button></th>
+                  <th scope="row"><button type="button" aria-pressed={m.id === focus?.id} aria-label={`Mark shift ${m.id} on the log`} onClick={() => onChange({ focus: m.id })}>{m.id}</button></th>
                   <td>{m.a?.at.toFixed(1)}</td><td>{m.b?.at.toFixed(1)}</td><td>{m.a?.cause} / {m.b?.cause}</td>
                 </tr>
               ))}</tbody>
@@ -370,10 +379,26 @@ export default function Lab({ value, onChange }: LabProps) {
       </details>
 
       <h3>What independence would have promised</h3>
+      <fieldset>
+        <legend style={{ marginBottom: 8, fontWeight: 600 }}>
+          Your call. Give each camera its own supply that sags just as often. What happens to each camera&rsquo;s own record and to double blackouts?
+        </legend>
+        <div className="lab-row">
+          {GUESSES.map((g) => (
+            <button key={g.id} type="button" aria-pressed={guess?.id === g.id} onClick={() => onChange({ guess: g.id })}>{g.name}</button>
+          ))}
+        </div>
+      </fieldset>
+      {guess && (
+        <p role="status">
+          <strong>{guess.id === 'pair' ? 'Right, only the doubles fall.' : 'Only the doubles fall.'}</strong> Each camera still meets a sag as often as
+          before. The two sags now rarely land in the same shift. Switch the wiring above to replay it.
+        </p>
+      )}
       <OddsBars rows={[
         { name: 'Naive: square one camera’s rate', v: naive },
         { name: 'Shared power', v: sharedBoth, hot: shared },
-        { name: 'Isolated power', v: isolatedBoth, hot: !shared },
+        ...(showIsolated ? [{ name: 'Isolated power', v: isolatedBoth, hot: !shared }] : []),
       ]} />
       <p style={{ fontFamily: 'var(--font-mono)' }}>
         {updateOn
@@ -382,15 +407,15 @@ export default function Lab({ value, onChange }: LabProps) {
             ? <>{shock.toFixed(3)} + {(1 - shock).toFixed(3)} × {own.toFixed(3)}² = <strong>{both.toFixed(6)}</strong></>
             : <>({shock.toFixed(3)} + {(1 - shock).toFixed(3)} × {own.toFixed(3)})² = <strong>{both.toFixed(6)}</strong></>}
       </p>
-      <div className="lab-grid">
-        <div className="lab-stat"><div>One camera fails</div><div className="lab-value">{one.toFixed(4)}</div><div className="lab-hint">the same with either wiring</div></div>
+      <div className="lab-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,150px),1fr))' }}>
+        <div className="lab-stat"><div>One camera fails</div><div className="lab-value">{one.toFixed(4)}</div><div className="lab-hint">{showIsolated ? 'the same with either wiring' : 'either camera, seen alone'}</div></div>
         <div className="lab-stat"><div>Both fail</div><div className="lab-value">{both.toFixed(6)}</div></div>
         <div className="lab-stat"><div>If A is dark, B is too</div><div className="lab-value">{one > 0 ? pct(both / one, 0) : 'n/a'}</div><div className="lab-hint">before looking at A, {pct(one, 1)}</div></div>
         <div className="lab-stat"><div>Against the naive estimate</div><div className="lab-value">{naive > 0 ? `${ratio.toFixed(1)}×` : 'n/a'}</div></div>
       </div>
       <p role="status"><strong>
         {both === 0 ? 'Nothing can fail at these settings.'
-          : shared && shock > 0 ? 'Each camera’s own record looks the same under either wiring. The damage shows only when you read the logs as pairs.'
+          : shared && shock > 0 ? 'Nothing in either camera’s own record reveals the shared supply. It shows only when you read the logs as pairs.'
             : updateOn ? 'The power link is gone. The update path still reaches both cameras, so the naive estimate is still too low.'
               : 'With no link left in the model, squaring one camera’s rate gives the right answer.'}
       </strong></p>
@@ -426,26 +451,26 @@ export default function Lab({ value, onChange }: LabProps) {
         )}
       </div>
 
-      <h3>Complication: is lot K bad, or is the rack hard?</h3>
+      <h3>Complication: is lot X bad, or is the rack hard?</h3>
       <p>
-        Two camera lots each log 1,000 shifts. Lot K spends {rackShare}% of its shifts reaching into the rack. Lot M spends {100 - rackShare}% there.
-        Decide whether you would send lot K back, then split the log by task.
+        Scale the lot record from earlier up to 1,000 camera-weeks per lot. Lot X spends {rackShare}% of them reaching into the rack and lot Y
+        spends {100 - rackShare}% there. Split the log by task, then look for an assignment that leaves the log unable to answer.
       </p>
       <LotBars rows={split ? byTask : pooled} />
       <div className="lab-row">
-        <button type="button" aria-pressed={!split} onClick={() => onChange({ split: false })}>Pool all shifts</button>
+        <button type="button" aria-pressed={!split} onClick={() => onChange({ split: false })}>Pool all weeks</button>
         <button type="button" aria-pressed={split} onClick={() => onChange({ split: true })}>Split by task</button>
       </div>
       {split && (
         <>
-          <Slider label="Lot K shifts on the rack" shown={`${rackShare}%`} value={rackShare} min={0} max={100} step={10} onChange={(v) => onChange({ rackShare: v })} />
+          <Slider label="Lot X weeks on the rack" shown={`${rackShare}%`} value={rackShare} min={0} max={100} step={10} onChange={(v) => onChange({ rackShare: v })} />
           <div className="lab-row" role="group" aria-label="What truly drives failure in the simulation">
             <button type="button" aria-pressed={world === 'task'} onClick={() => onChange({ world: 'task' })}>World 1: the rack causes it</button>
             <button type="button" aria-pressed={world === 'lot'} onClick={() => onChange({ world: 'lot' })}>World 2: the lot causes it</button>
           </div>
           <div className="lab-scroll">
             <table style={{ minWidth: 290, overflowWrap: 'normal' }}>
-              <thead><tr><th scope="col">Group</th><th scope="col">Shifts</th><th scope="col">Failures</th><th scope="col">Rate</th></tr></thead>
+              <thead><tr><th scope="col">Group</th><th scope="col">Camera-weeks</th><th scope="col">Failures</th><th scope="col">Rate</th></tr></thead>
               <tbody>{[...pooled, ...byTask].map((r) => (
                 <tr key={r.name}><th scope="row">{r.name}</th><td>{r.shifts}</td><td>{r.failures}</td><td>{r.shifts ? pct(r.failures / r.shifts, 1) : 'no data'}</td></tr>
               ))}</tbody>
@@ -456,7 +481,7 @@ export default function Lab({ value, onChange }: LabProps) {
               ? 'Each lot now works only one task. Switch worlds and the log does not change, so this data cannot separate lot from task.'
               : world === 'task'
                 ? 'Within each task the lots match. The pooled gap came from who was sent to the rack.'
-                : 'Lot K fails more within both tasks. Now the lot deserves the next test.'}
+                : 'Lot X fails more within both tasks. Now the lot deserves the next test.'}
           </strong></p>
           <p>Try 100%, then switch worlds. A useful trial assigns both lots to both tasks at random.</p>
         </>

@@ -23,10 +23,10 @@ const sensitivity = (r: Rel, id: PartId, task: Task) => system({ ...r, [id]: 1 }
 
 const LENSES: { id: Lens; name: string; unit: string; asks: string }[] = [
   { id: 'failures', name: 'Failures seen', unit: 'failures per 100 shifts', asks: 'Which part files the most tickets?' },
-  { id: 'structure', name: 'Position', unit: 'share of other-part states where it decides', asks: 'Where does the part sit, ignoring its reliability?' },
+  { id: 'structure', name: 'Structure', unit: 'share of other-part states where it decides', asks: 'Where does the part sit, ignoring its reliability?' },
   { id: 'sensitivity', name: 'Sensitivity', unit: 'system gain per unit of part reliability', asks: 'Where does a small, equal improvement count most?' },
-  { id: 'gain', name: 'Gain of this bid', unit: 'gain in system reliability', asks: 'What does the bid on the table deliver?' },
-  { id: 'perDollar', name: 'Gain per unit cost', unit: 'gain in system reliability per budget unit', asks: 'Which bid stretches the money furthest?' },
+  { id: 'gain', name: 'Gain of this bid', unit: 'gain in system reliability', asks: 'Which bid adds the most?' },
+  { id: 'perDollar', name: 'Gain per unit cost', unit: 'gain in system reliability per budget unit', asks: 'Which bid adds the most for its price?' },
 ];
 
 const num = (v: unknown, fallback: number, lo: number, hi: number) =>
