@@ -1,0 +1,527 @@
+.intro,
+.navRail,
+.body {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-right: 16px;
+  padding-left: 16px;
+}
+
+.intro {
+  padding-top: 48px;
+  padding-bottom: 28px;
+}
+
+.intro h1 {
+  font-size: clamp(2rem, 4vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+}
+
+.intro p {
+  margin-top: 12px;
+  color: var(--secondary-foreground);
+}
+
+.body {
+  padding-bottom: 80px;
+}
+
+/* ---- Section nav, pinned under the 60px header ---- */
+
+.nav {
+  position: sticky;
+  /* One pixel up, so its top rule tucks behind the header's bottom one. */
+  top: 59px;
+  z-index: 20;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.navRail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav a {
+  flex-shrink: 0;
+  padding: 12px 0 10px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted-foreground);
+  font: 500 12.5px/20px var(--font-ui);
+}
+
+.nav a:hover {
+  color: var(--foreground);
+}
+
+.nav a[aria-current] {
+  border-bottom-color: var(--link);
+  color: var(--link);
+}
+
+.nav a:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---- Shared section frame ---- */
+
+.section {
+  padding-top: 44px;
+  /* Adds to the 76px scroll padding on html to clear the pinned nav. */
+  scroll-margin-top: 12px;
+}
+
+.section + .section {
+  margin-top: 52px;
+  border-top: 1px solid var(--border);
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  margin-bottom: 16px;
+}
+
+.sectionHead h2 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  letter-spacing: -0.03em;
+}
+
+.number {
+  color: var(--muted-foreground);
+  font: 12px/24px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.lede {
+  max-width: 720px;
+  color: var(--secondary-foreground);
+}
+
+/* ---- Chapters ---- */
+
+.group + .group {
+  margin-top: 32px;
+}
+
+.group > h3 {
+  padding-bottom: 8px;
+}
+
+.chapters {
+  border-top: 1px solid var(--border-hover);
+  list-style: none;
+}
+
+.chapter {
+  border-bottom: 1px solid var(--border);
+}
+
+.chapterRow {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px 8px;
+  padding: 14px 0;
+}
+
+.chapterText h4 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.01em;
+}
+
+.chapterText p {
+  color: var(--muted-foreground);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.chapterText a:hover,
+.facts a:hover,
+.sections a:hover,
+.page h3 a:hover {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 46px repeat(2, minmax(0, 1fr)) 36px;
+  gap: 8px;
+  grid-column: 2;
+}
+
+.facts dt {
+  color: var(--muted-foreground);
+  font: 500 9px/16px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  font: 12px/18px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.facts [data-done] dd {
+  color: var(--link);
+  font-weight: 500;
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  grid-column: 2;
+  justify-self: start;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font: 500 12px/1 var(--font-ui);
+}
+
+.toggle:hover {
+  background: var(--secondary);
+}
+
+.toggle span {
+  color: var(--link);
+  font: 15px/1 var(--font-mono);
+}
+
+.sections {
+  padding: 0 0 16px 32px;
+}
+
+.sections ol {
+  border-left: 1px solid var(--border);
+  list-style: none;
+}
+
+.sections li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 16px;
+  padding: 5px 0 5px 14px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.refs {
+  color: var(--muted-foreground);
+  font: 10px/18px var(--font-mono);
+}
+
+/* ---- Notebook ---- */
+
+.page {
+  display: grid;
+  gap: 14px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+
+.page:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.page h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.entries {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.entry {
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--link);
+}
+
+.entry h4 a:hover {
+  color: var(--link);
+}
+
+.entry p {
+  max-width: 720px;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ---- Glossary ---- */
+
+.count {
+  color: var(--muted-foreground);
+  font: 11px/16px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.search {
+  width: 100%;
+  height: 44px;
+  margin-bottom: 20px;
+  padding: 0 14px;
+  /* 16px keeps iOS from zooming the page on focus. */
+  font: 16px var(--font-ui);
+}
+
+.terms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.term {
+  min-width: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.term dt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.termName {
+  font-weight: 700;
+  line-height: 24px;
+}
+
+.short {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+  font: 12px/20px var(--font-mono);
+}
+
+.term dd {
+  margin-top: 3px;
+  color: var(--secondary-foreground);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* The prose rule boxes inline math for scrolling, which stretches these short lines. */
+.terms .term dd :global(.katex):global(.katex) {
+  display: inline;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+.termLink {
+  color: var(--link);
+  font: 500 12px/1.5 var(--font-ui);
+  white-space: nowrap;
+}
+
+.termLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Source ---- */
+
+.table {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.table th,
+.table td {
+  padding: 7px 12px 7px 0;
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.table thead th {
+  border-bottom-color: var(--border-hover);
+  color: var(--muted-foreground);
+  font: 500 10px/16px var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.table td {
+  font: 12px/22px var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.table td:first-child {
+  width: 44px;
+  color: var(--muted-foreground);
+}
+
+.table tr > :last-child {
+  padding-right: 0;
+  text-align: right;
+}
+
+/* ---- Backup ---- */
+
+.saved {
+  margin-top: 10px;
+  color: var(--muted-foreground);
+  font: 13px/20px var(--font-ui);
+}
+
+.actions {
+  margin-top: 20px;
+}
+
+.actions .danger {
+  color: var(--destructive);
+}
+
+.confirm {
+  max-width: 720px;
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--destructive);
+  background: var(--danger-bg);
+  overflow-wrap: anywhere;
+}
+
+.confirm h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.confirm p {
+  margin: 8px 0 16px;
+}
+
+.confirm .dangerFill {
+  border-color: var(--destructive);
+  background: var(--destructive);
+  color: var(--background);
+}
+
+.confirm .dangerFill:hover {
+  border-color: var(--foreground);
+  background: var(--foreground);
+  color: var(--background);
+}
+
+.message {
+  min-height: 20px;
+  margin-top: 14px;
+  color: var(--link);
+  font: 13px/20px var(--font-ui);
+  overflow-wrap: anywhere;
+}
+
+.message[data-error] {
+  color: var(--destructive);
+}
+
+@media (min-width: 640px) {
+  .intro,
+  .navRail,
+  .body {
+    padding-right: 32px;
+    padding-left: 32px;
+  }
+
+  .intro {
+    padding-top: 64px;
+  }
+
+  .navRail {
+    gap: 28px;
+  }
+
+  .facts {
+    grid-template-columns: 60px 96px 96px 48px;
+  }
+
+  .page {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .chapterRow {
+    grid-template-columns: 32px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 0;
+  }
+
+  .chapterRow > .number {
+    align-self: start;
+  }
+
+  .chapterRow > .chapterText {
+    margin-left: -16px;
+  }
+
+  .facts,
+  .toggle {
+    grid-column: auto;
+  }
+
+  .facts {
+    grid-template-columns: 52px 80px 80px 44px;
+    gap: 16px;
+  }
+
+  .sections {
+    padding-left: 40px;
+  }
+
+  .terms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .intro,
+  .navRail,
+  .body {
+    padding-right: 48px;
+    padding-left: 48px;
+  }
+}
