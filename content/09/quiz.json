@@ -188,6 +188,68 @@
       "correctOptionId": "d"
     },
     {
+      "id": "c09-sort-four",
+      "concept": "Ordered task selection",
+      "difficulty": "exam",
+      "prompt": "Sort four failures with RCM's ordered questions. (1) A gear set wears out near a known age, most sets reach it, and rework restores it. (2) A sealed belt wears out near a known age, most belts reach it, it cannot be reworked, and a break wrecks the arm. (3) A backup hub can die unnoticed at a flat rate. (4) A joint's backlash grows measurably for weeks before it fails. Which list gives the tasks in order?",
+      "explanation": "Failure 1 ages and rework restores it, so it gets an overhaul. Failure 2 ages, cannot be restored and has major consequences, so it gets a replacement. Failure 3 is hidden with no wear-out age, so someone must ask it to work. Failure 4 gives a measurable warning, which is the first question in the order.",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#choosing-tasks"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Replacement, overhaul, on-condition task, function test"
+        },
+        {
+          "id": "b",
+          "text": "Overhaul, replacement, run to failure, function test"
+        },
+        {
+          "id": "c",
+          "text": "Overhaul, replacement, function test, on-condition task"
+        },
+        {
+          "id": "d",
+          "text": "On-condition task, replacement, function test, overhaul"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c09-no-warning-break",
+      "concept": "Updating the worksheet",
+      "difficulty": "challenge",
+      "prompt": "A harness row says “gradual, dropouts at least 40 h ahead, sweep every 20 h.” A harness then breaks 6 h after a clean sweep. The log shows no dropout at any time, and the bench finds a crushed conductor from a shelf snag. What should change first in the plan?",
+      "explanation": "The recorded characteristic was true for flex fatigue and false for snags. A tighter sweep still looks for a sign that this mechanism never gives. Reopen the row, add the snag mechanism and ask the task questions again, which probably leads to rerouting or a guard. Tighter sweeps would help if a dropout had started and been missed.",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#station-plan"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Add the snag as its own mechanism with no warning, then choose a task for it"
+        },
+        {
+          "id": "b",
+          "text": "Cut the sweep interval to 5 h so the next dropout is seen in time"
+        },
+        {
+          "id": "c",
+          "text": "Stop all sweeps, because one surprise shows the warning is not real"
+        },
+        {
+          "id": "d",
+          "text": "Keep the row as written, because one failure is too few to act on"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
       "id": "c09-connector-trial",
       "concept": "Evidence for a serviceable design",
       "difficulty": "exam",
@@ -292,6 +354,41 @@
       ]
     },
     {
+      "id": "c09-screen-sheet",
+      "concept": "Functional failure screening",
+      "difficulty": "exam",
+      "prompt": "A gripper sheet ranks each functional failure high, medium, low or negligible in the order safety, environment, availability, material. The team uses the chapter's screening rule. Select every row that goes forward to detailed analysis.",
+      "explanation": "One medium or high mark is enough. The brake goes forward on safety although it is rare. The slip goes forward on availability and the overheating pack on safety, environment and material. The dim lamp has nothing above low and is rare, so it leaves the study. A rare failure is dropped only when all of its consequences are also low or negligible.",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#station-plan"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Brake fails to hold: H, N, L, L, frequency low"
+        },
+        {
+          "id": "b",
+          "text": "Status lamp is dim: N, N, L, N, frequency low"
+        },
+        {
+          "id": "c",
+          "text": "Payload slips: N, N, M, L, frequency high"
+        },
+        {
+          "id": "d",
+          "text": "Battery pack overheats: M, M, L, M, frequency low"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
       "id": "c09-next-outage",
       "concept": "Mean downtime of a mixed stream",
       "difficulty": "foundation",
@@ -335,6 +432,81 @@
       "correctAnswer": 4,
       "answerLabel": "per 1,000 h",
       "tolerance": 0.02
+    },
+    {
+      "id": "c09-planned-in",
+      "concept": "Availability with planned work",
+      "difficulty": "foundation",
+      "prompt": "Over one month a station logs 400 up-hours. It has three failures that average 2.5 h of downtime each, plus 5 h of planned calibration. What is its availability when planned downtime counts as lost time? Enter a percentage from 0 to 100.",
+      "explanation": "Failures cost 3 × 2.5 = 7.5 h and calibration costs 5 h, so downtime is 12.5 h. Availability is 400/412.5 = 96.97%. Leaving calibration out gives 400/407.5 = 98.16%, which answers a different question.",
+      "sourceRefs": [
+        "SRT3 §9.4",
+        "/chapter/09#outage-ledger"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 96.97,
+      "answerLabel": "percent",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c09-zero-miss-trials",
+      "concept": "Maintainability demonstration",
+      "difficulty": "exam",
+      "prompt": "A team wants 90% confidence that at least 80% of harness swaps finish within 15 minutes. Every randomly assigned, independent trial must pass. What is the smallest number of trials it needs?",
+      "explanation": "If only 80% of swaps met the limit, all $n$ would pass with probability $0.8^n$. Require $0.8^n\\le0.10$, so $n\\ge\\ln0.10/\\ln0.8=10.3$. Round up to 11. Ten trials leave $0.8^{10}=0.107$, just over the allowed 0.10.",
+      "sourceRefs": [
+        "SRT3 §9.2",
+        "/chapter/09#serviceable-design"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 11,
+      "answerLabel": "trials",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c09-fit-p95",
+      "concept": "Fitting a lognormal",
+      "difficulty": "exam",
+      "prompt": "Four closed repairs from one cause took 20, 35, 60 and 150 minutes. Fit a lognormal, using the $n-1$ standard deviation of the natural logs. How many minutes will 95% of repairs beat? Use $z=1.645$.",
+      "explanation": "The logs are 2.996, 3.555, 4.094 and 5.011, with mean 3.914. Their squared deviations sum to 2.207, so $s=\\sqrt{2.207/3}=0.858$. The 95% point is $e^{3.914+1.645(0.858)}=e^{5.325}\\approx205$ minutes. The median is only $e^{3.914}\\approx50$.",
+      "sourceRefs": [
+        "SRT3 §9.4",
+        "/chapter/09#waiting-tail"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 205.4,
+      "answerLabel": "minutes",
+      "tolerance": 3
+    },
+    {
+      "id": "c09-two-of-three",
+      "concept": "Repair order",
+      "difficulty": "exam",
+      "prompt": "A task needs any two of three camera views, and all three cameras are down. Repairs take 15, 40 and 90 minutes. One technician does one repair at a time and can choose the order. What is the shortest possible time until the task can restart, in minutes?",
+      "explanation": "The task restarts when two views work. Repair the two quickest cameras first, which takes 15 + 40 = 55 minutes. The 90-minute camera can be repaired after service returns. Starting with it could stretch the outage to 105 minutes.",
+      "sourceRefs": [
+        "SRT3 §9.4",
+        "/chapter/09#waiting-tail"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 55,
+      "answerLabel": "minutes",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c09-row-net",
+      "concept": "Net value from a worksheet row",
+      "difficulty": "challenge",
+      "prompt": "Twelve rigs each run 50 h a week. A cable failure mode has an MTTF of 150 rig-hours, and every failure stops a station for 35 min. A test catches the mechanism behind 80% of failures in time for a repair between shifts. It takes 2 min per rig, runs every 25 h and causes 8 station-minutes of trouble a week. What is the net saving, in station-minutes per week?",
+      "explanation": "Exposure is 12 × 50 = 600 rig-hours, so expect 600/150 = 4 failures and 4 × 35 = 140 lost minutes a week. The test prevents 0.80 × 140 = 112. Two rounds a week cost 12 × 2 × 2 = 48, and trouble costs 8. The net saving is 112 − 48 − 8 = 56.",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#station-plan"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 56,
+      "answerLabel": "station-minutes per week",
+      "tolerance": 0.2
     }
   ],
   "bundles": [
@@ -512,6 +684,108 @@
           ],
           "answerMode": "single",
           "correctOptionId": "b"
+        }
+      ]
+    },
+    {
+      "id": "c09-long-ticket",
+      "scenario": "What two hours of silence means",
+      "setup": "Cable faults cause 75% of outages, and their downtime is exponential with a mean of 0.5 h. Encoder faults cause the other 25% and always take more than 8 h, because the part comes from another site. A new ticket has no logged cause.",
+      "concept": "Mixed downtime",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §9.4",
+        "/chapter/09#waiting-tail"
+      ],
+      "parts": [
+        {
+          "id": "c09-long-tail",
+          "concept": "Downtime tail",
+          "difficulty": "exam",
+          "prompt": "What percentage of outages last longer than 2 h? Enter a percentage from 0 to 100.",
+          "explanation": "A cable outage passes 2 h with probability $e^{-2/0.5}=0.0183$. Weight each cause by its share: $0.75(0.0183)+0.25(1)=0.0137+0.25=0.2637$, or 26.4%. One exponential would need a single mean for both causes and would lose the separate encoder group.",
+          "sourceRefs": [
+            "SRT3 §9.4",
+            "/chapter/09#waiting-tail"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 26.37,
+          "answerLabel": "percent",
+          "tolerance": 0.15
+        },
+        {
+          "id": "c09-long-cause",
+          "concept": "Updating on elapsed time",
+          "difficulty": "challenge",
+          "prompt": "The ticket is now 2 h old and still open. What is the probability that it is an encoder fault? Enter a percentage from 0 to 100.",
+          "explanation": "Of all outages, 25% are encoder faults still open at 2 h and 1.37% are cable faults still open. The encoder share of the open group is 0.25/0.2637 = 94.8%. The 25% share described the ticket when it opened, and two hours of waiting have removed nearly every cable fault.",
+          "sourceRefs": [
+            "SRT3 §9.4",
+            "/chapter/09#waiting-tail"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 94.8,
+          "answerLabel": "percent",
+          "tolerance": 0.3
+        }
+      ]
+    },
+    {
+      "id": "c09-ring-plan",
+      "scenario": "A slip ring with a birthday",
+      "setup": "Ten rigs each run 60 h a week. A sealed slip ring in the wrist gives no warning. Most rings reach 700 h, and nearly all fail soon after 800 h. A failure is critical because it shorts the wrist and ruins the arm. A sealed ring cannot be reworked. A new one takes 25 min to fit.",
+      "concept": "Age-based planning",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §9.5",
+        "/chapter/09#choosing-tasks"
+      ],
+      "parts": [
+        {
+          "id": "c09-ring-task",
+          "concept": "Choosing an age-based task",
+          "difficulty": "exam",
+          "prompt": "Which task fits this evidence?",
+          "explanation": "The questions in order give no warning, then a clear wear-out age that most rings reach. Rework cannot restore a ring, which rules out overhaul, and the consequence is major. Replacement by age is left. Run to failure would suit a flat failure rate with a tolerable consequence.",
+          "sourceRefs": [
+            "SRT3 §9.5",
+            "/chapter/09#choosing-tasks"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "An overhaul at 700 h, because the failure rate climbs with age"
+            },
+            {
+              "id": "b",
+              "text": "A replacement at 700 h, because age predicts failure and rework cannot help"
+            },
+            {
+              "id": "c",
+              "text": "A weekly inspection, because a worn ring should show some sign"
+            },
+            {
+              "id": "d",
+              "text": "Run to failure, because fitting a new ring takes only 25 min"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "b"
+        },
+        {
+          "id": "c09-ring-load",
+          "concept": "Workload of an age-based task",
+          "difficulty": "foundation",
+          "prompt": "The team replaces every ring at 700 h of its own use. Ignoring early failures, how much station time do these replacements take across the fleet, in minutes per week on average?",
+          "explanation": "The fleet accumulates 10 × 60 = 600 ring-hours a week. One ring is replaced per 700 ring-hours, so expect 600/700 = 0.857 replacements a week. At 25 min each that is 21.4 station-minutes a week. The figure is the task burden to compare with the failures it prevents.",
+          "sourceRefs": [
+            "SRT3 §9.5",
+            "/chapter/09#station-plan"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 21.43,
+          "answerLabel": "station-minutes per week",
+          "tolerance": 0.1
         }
       ]
     }

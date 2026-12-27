@@ -8,7 +8,7 @@ const FAIL = 60;
 const PART_BACK = 300;
 const REVIEW_AT = 360;
 const SECOND = 420;
-const VIDEO_AFTER = 2;
+const REGISTER = 10;
 
 type Span = [number, number];
 type Setup = { part: boolean; spare: boolean; swap: number; reject: number; second: boolean };
@@ -17,6 +17,9 @@ const span = (a: number, b: number): Span[] => (b > a ? [[a, b]] : []);
 const total = (list: Span[]) => list.reduce((sum, [a, b]) => sum + b - a, 0);
 const clip = (list: Span[], a: number, b: number) =>
   list.flatMap(([x, y]) => span(Math.max(a, x), Math.min(b, y)));
+
+/** Registration takes the last ten minutes of an exchange, less when the whole exchange is short. */
+const videoAfter = (swap: number) => Math.max(1, swap - REGISTER);
 
 /** One shift. The station records whenever it is ready; review rejects one window after 14:00. */
 function replay({ part, spare, swap, reject, second }: Setup) {
@@ -30,8 +33,8 @@ function replay({ part, spare, swap, reject, second }: Setup) {
     ...(covered ? span(SECOND + swap, SHIFT) : []),
   ];
   const unregistered = [
-    ...(spare ? span(FAIL + VIDEO_AFTER, FAIL + swap) : []),
-    ...(covered ? span(SECOND + VIDEO_AFTER, Math.min(SHIFT, SECOND + swap)) : []),
+    ...(spare ? span(FAIL + videoAfter(swap), FAIL + swap) : []),
+    ...(covered ? span(SECOND + videoAfter(swap), Math.min(SHIFT, SECOND + swap)) : []),
   ];
   const rejected = clip(station, REVIEW_AT, REVIEW_AT + reject);
   return {
@@ -269,7 +272,7 @@ export default function Lab({ value, onChange }: LabProps) {
       {guess && (
         <p role="status">
           <strong>{guess === 'arm' ? 'Yes, arm only.' : 'Only the arm’s clock moves.'}</strong>{' '}
-          Arm ready goes from 60 to 240 minutes. Station stays at 468 and accepted stays at 438, because the spare was already doing the job.
+          With a 12-minute exchange and 30 rejected minutes, arm ready goes from 60 to 240 minutes. Station stays at 468 and accepted stays at 438, because the spare was already doing the job.
         </p>
       )}
 
@@ -322,7 +325,7 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <div>
         <h3>Complication: stop the clock at first video?</h3>
-        <p>The replacement camera shows a picture after {VIDEO_AFTER} minutes. Registration takes the rest of the exchange.</p>
+        <p>The replacement camera shows a picture {videoAfter(swap)} {videoAfter(swap) === 1 ? 'minute' : 'minutes'} after the failure. Registration takes the last {swap - videoAfter(swap)} minutes of the exchange.</p>
         <label><input type="checkbox" checked={early} onChange={(e) => onChange({ early: e.target.checked })} />Report the station ready at first video</label>
         {early && (
           <p role="status">

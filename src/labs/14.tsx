@@ -314,7 +314,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <div className="lab-grid">
           <div className="lab-stat"><div>At risk just before</div><div className="lab-value">{now ? now.n : rows.length}</div><div className="lab-hint">{now ? `${now.age} h` : 'age 0'}</div></div>
           <div className="lab-stat"><div>Survival after</div><div className="lab-value">{now ? shown(now) : '1'}</div><div className="lab-hint">{edited && now && Math.abs(trueNow - now.s) > 1e-9 ? `honest log says ${trueNow.toFixed(3)}` : now ? `${(now.s * 100).toFixed(1)}%` : 'nobody has left yet'}</div></div>
-          <div className="lab-stat"><div>95% interval</div><div className="lab-value">{now && Number.isFinite(now.lo) ? `${now.lo.toFixed(2)}–${now.hi.toFixed(2)}` : 'none'}</div><div className="lab-hint">{now && Number.isFinite(now.lo) ? 'approximate, at this one age' : 'not defined at 0 or 100%'}</div></div>
+          <div className="lab-stat"><div>95% interval</div><div className="lab-value">{now && Number.isFinite(now.lo) ? `${now.lo.toFixed(2)}–${now.hi.toFixed(2)}` : 'none'}</div><div className="lab-hint">{now && Number.isFinite(now.lo) ? (key === 'pulled' ? 'sampling error only. Doubt about the pulled arms comes on top' : 'approximate, at this one age') : 'not defined at 0 or 100%'}</div></div>
         </div>
 
         <div className="lab-scroll">

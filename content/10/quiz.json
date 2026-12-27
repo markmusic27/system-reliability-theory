@@ -334,6 +334,157 @@
       "correctAnswer": 5,
       "answerLabel": "incidents",
       "tolerance": 0.02
+    },
+    {
+      "id": "c10-shape-fit",
+      "concept": "Fitting a power law",
+      "difficulty": "exam",
+      "prompt": "An arm was watched from new to exactly 1,000 operating hours on one task, with incidents at 300, 550, 760 and 900 h. Fit a power law for the expected cumulative count. What is the estimated shape $\\hat\\beta$?",
+      "explanation": "The logs of $1000/s_i$ are 1.204, 0.598, 0.274 and 0.105, which sum to 2.182. So $Z=4.363$ and $\\hat\\beta=2n/Z=8/4.363=1.83$. Four incidents leave a very wide interval around that estimate, from about 0.5 to 4.0.",
+      "sourceRefs": [
+        "SRT3 §10.4",
+        "/chapter/10#fit-the-curve"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.83,
+      "answerLabel": "shape (no unit)",
+      "tolerance": 0.03
+    },
+    {
+      "id": "c10-fit-forecast",
+      "concept": "Forecast from a fitted shape",
+      "difficulty": "exam",
+      "prompt": "An arm had 8 incidents in its first 1,000 operating hours. Its fitted power-law shape is $\\hat\\beta=2.2$. How many incidents does the fit forecast for the next 250 h?",
+      "explanation": "The forecast is $8[(1250/1000)^{2.2}-1]=8(1.634-1)=5.07$ incidents. A constant rate would forecast $8\\times0.25=2$. The gap between those two numbers is what the choice of model is worth.",
+      "sourceRefs": [
+        "SRT3 §10.4",
+        "/chapter/10#fit-the-curve"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 5.07,
+      "answerLabel": "incidents",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c10-pooled-u",
+      "concept": "Pooling two arms",
+      "difficulty": "challenge",
+      "prompt": "Two comparable arms were logged from new. Arm P ran 500 h with 4 incidents whose times sum to 1,350 h. Arm R ran 800 h with 5 incidents whose times sum to 3,100 h. What is the pooled Laplace statistic $U$?",
+      "explanation": "The midpoint sums are $4(250)+5(400)=3{,}000$, so the excess is $4{,}450-3{,}000=1{,}450$. The variance is $(4\\times500^2+5\\times800^2)/12=350{,}000$, with square root 591.6. So $U=1450/591.6=2.45$, which passes 1.96.",
+      "sourceRefs": [
+        "SRT3 §10.4",
+        "/chapter/10#several-arms"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2.45,
+      "answerLabel": "standard errors",
+      "tolerance": 0.03
+    },
+    {
+      "id": "c10-rate-drop",
+      "concept": "Testing a change in rate",
+      "difficulty": "exam",
+      "prompt": "A cable route had 5 incidents in 2,000 h. After a change it has had none in 1,000 h, on the same task. If the rate never changed, what is the probability that all 5 incidents would fall in the earlier period? Enter a percentage from 0 to 100.",
+      "explanation": "The earlier period holds $2000/3000=2/3$ of the exposure. Given 5 incidents in all, the chance that every one falls there is $(2/3)^5=13.2\\%$. An unchanged route would look this good about one time in eight, so more hours are needed before crediting the change.",
+      "sourceRefs": [
+        "SRT3 §10.2",
+        "/chapter/10#constant-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 13.2,
+      "answerLabel": "percent",
+      "tolerance": 0.2
+    },
+    {
+      "id": "c10-upper-limit",
+      "concept": "Upper limit with failures",
+      "difficulty": "exam",
+      "prompt": "A connector revision has 2 failures in 800 operating hours at a constant rate. Find the one-sided 95% upper confidence limit for the rate, in failures per 1,000 h. The 95% points of chi-square are 9.49 on 4 degrees of freedom, 11.07 on 5 and 12.59 on 6.",
+      "explanation": "An upper limit uses $2n+2=6$ degrees of freedom. It is $12.59/(2\\times800)=0.00787$ per hour, or 7.87 per 1,000 h. The point estimate is only 2.5, so two failures leave room for a rate about three times higher.",
+      "sourceRefs": [
+        "SRT3 §10.2",
+        "/chapter/10#constant-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 7.87,
+      "answerLabel": "failures per 1,000 h",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c10-finite-count",
+      "concept": "Expected renewals",
+      "difficulty": "exam",
+      "prompt": "A harness position starts with a new harness and runs 2,000 h, with every failure replaced by a new one. Lives have a mean of 500 h and a standard deviation of 100 h. Using the correction for a finite window, how many replacements do you expect? Give two decimals.",
+      "explanation": "$W(t)\\approx t/\\mu-\\tfrac12(1-\\sigma^2/\\mu^2)=4-\\tfrac12(1-0.04)=3.52$. Plain division gives 4, which overstates the count because the window opened with a new harness. The stock level still needs room above this average.",
+      "sourceRefs": [
+        "SRT3 §10.3",
+        "/chapter/10#renewal-counts"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 3.52,
+      "answerLabel": "replacements",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c10-inherited-life",
+      "concept": "Remaining life at a random visit",
+      "difficulty": "exam",
+      "prompt": "You inherit a rig that has replaced its harness at every failure for years. Lives have a mean of 600 h and a standard deviation of 240 h, and nobody knows when the current harness went in. What is its expected remaining life?",
+      "explanation": "At a random time far from the start, the mean remaining life is $(\\mu^2+\\sigma^2)/(2\\mu)=(360{,}000+57{,}600)/1{,}200=348$ h. Half the mean life would be 300 h. The visit is more likely to land inside a long life, which adds the extra 48 h.",
+      "sourceRefs": [
+        "SRT3 §10.3",
+        "/chapter/10#renewal-counts"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 348,
+      "answerLabel": "hours",
+      "tolerance": 2
+    },
+    {
+      "id": "c10-cluster-adjust",
+      "concept": "Trend or clustering",
+      "difficulty": "exam",
+      "prompt": "An arm's log gives a Laplace statistic of $U=2.40$. The gaps between its incidents average 120 h with a standard deviation of 180 h. Adjust $U$ for clustering. What is the adjusted value?",
+      "explanation": "The coefficient of variation is $180/120=1.5$, so the adjusted value is $2.40/1.5=1.60$. That no longer passes 1.96. The raw statistic rejected a steady Poisson process, and clustered repeat visits can do that without any aging.",
+      "sourceRefs": [
+        "SRT3 §10.6",
+        "/chapter/10#between-new-and-old"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.6,
+      "answerLabel": "standard errors",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c10-what-to-pool",
+      "concept": "Choosing arms to pool",
+      "difficulty": "exam",
+      "prompt": "You suspect that arms from one lot wear out on the counter task. Arm 61 has only 5 incidents, so you want to pool it with another arm. Every arm below was logged from new. Which one belongs in the pool?",
+      "explanation": "The pooled test compares each arm with its own midpoint, so different windows and different rates are fine. Another task or another event rule could bend a curve for reasons unrelated to wear. Choosing arms because they already show a trend would build the answer into the sample.",
+      "sourceRefs": [
+        "SRT3 §10.6",
+        "/chapter/10#several-arms"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "An arm of the same lot that split its hours between counter and rack tasks"
+        },
+        {
+          "id": "b",
+          "text": "An arm of the same lot and task, with a shorter window and the same event rule"
+        },
+        {
+          "id": "c",
+          "text": "An arm of the same lot and task, with every return visit logged as a new incident"
+        },
+        {
+          "id": "d",
+          "text": "An arm from any lot, provided that its own staircase already bends upward"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
     }
   ],
   "bundles": [
@@ -458,7 +609,7 @@
     {
       "id": "c10-late-cluster",
       "scenario": "Three tickets at the end",
-      "setup": "Arm 08 was watched for exactly 900 operating hours on one task. Incidents were logged at 420, 610, 700, 790, 850 and 880 h. For $n$ incidents with mean time $\\bar S$ in a window of length $t_0$, the trend statistic is $U=\\dfrac{\\bar S-t_0/2}{t_0/\\sqrt{12n}}$. It is roughly standard normal under a constant rate, and large positive values suggest deterioration.",
+      "setup": "Arm 08 was watched for exactly 900 operating hours on one task. Incidents were logged at 420, 610, 700, 790, 850 and 880 h. You will use the Laplace test to ask whether the arm is deteriorating.",
       "concept": "Testing for a trend",
       "difficulty": "challenge",
       "sourceRefs": [
@@ -470,8 +621,8 @@
           "id": "c10-late-u",
           "concept": "Laplace statistic",
           "difficulty": "exam",
-          "prompt": "Using all six logged incidents, what is $U$?",
-          "explanation": "The mean time is 4,250/6 = 708.3 h, which is 258.3 h past the midpoint. The standard error is $900/\\sqrt{72}=106.1$ h, so $U=2.44$. A steady rate would rarely push the incidents this late, provided the six are separate events.",
+          "prompt": "Using all six logged incidents, what is the Laplace statistic $U$?",
+          "explanation": "Use $U=(\\bar S-t_0/2)/(t_0/\\sqrt{12n})$ with $t_0=900$ and $n=6$. The mean time is 4,250/6 = 708.3 h, which is 258.3 h past the midpoint. The standard error is $900/\\sqrt{72}=106.1$ h, so $U=2.44$. A steady rate would rarely push the incidents this late, provided the six are separate events.",
           "sourceRefs": [
             "SRT3 §10.4",
             "/chapter/10#rising-rate"
@@ -507,6 +658,65 @@
             {
               "id": "d",
               "text": "Fix the connector acceptance check and keep watching the arm for a trend"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c10-raw-log",
+      "scenario": "Six tickets, one export",
+      "setup": "Arm 17 was logged from new to exactly 1,000 operating hours on one task. Tickets were opened at 240, 480, 481, 700, 860 and 950 h. The notes say the 481 h ticket was a return visit for the 480 h fault, before the arm had passed acceptance. Your rule counts one incident until acceptance passes. The 2.5% and 97.5% points of chi-square are 3.25 and 20.48 on 10 degrees of freedom, and 4.40 and 23.34 on 12.",
+      "concept": "From a raw log to a verdict",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §10.4",
+        "/chapter/10#fit-the-curve"
+      ],
+      "parts": [
+        {
+          "id": "c10-raw-z",
+          "concept": "Shape from a raw log",
+          "difficulty": "challenge",
+          "prompt": "Apply the merging rule, then fit a power law. What is the estimated shape $\\hat\\beta$?",
+          "explanation": "Merging leaves five incidents, at 240, 480, 700, 860 and 950 h. The logs of $1000/s_i$ are 1.427, 0.734, 0.357, 0.151 and 0.051, which sum to 2.720. So $Z=5.44$ and $\\hat\\beta=10/5.44=1.84$. Leaving the return visit in would give 1.74 and count one fault twice.",
+          "sourceRefs": [
+            "SRT3 §10.4",
+            "/chapter/10#fit-the-curve"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 1.84,
+          "answerLabel": "shape (no unit)",
+          "tolerance": 0.03
+        },
+        {
+          "id": "c10-raw-verdict",
+          "concept": "Reading the shape interval",
+          "difficulty": "challenge",
+          "prompt": "Now form the 95% interval for the shape from the merged log. Every repair was a small adjustment. Which conclusion does the evidence support?",
+          "explanation": "With five incidents, use 10 degrees of freedom. The interval runs from $3.25/5.44=0.60$ to $20.48/5.44=3.76$. It includes 1, so a steady rate is still possible, and so is rapid aging. Pooling comparable arms is the quickest way to narrow it. A repair that merely restores service leaves the arm's age alone, so nothing here supports renewal.",
+          "sourceRefs": [
+            "SRT3 §10.4",
+            "/chapter/10#fit-the-curve"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The interval lies above 1, so the arm is deteriorating and should be retired"
+            },
+            {
+              "id": "b",
+              "text": "The interval includes 1, so the arm is shown to have a constant rate"
+            },
+            {
+              "id": "c",
+              "text": "The interval lies below 1, so each repair is making the arm as good as new"
+            },
+            {
+              "id": "d",
+              "text": "The interval includes 1, so keep a rising rate in play and pool similar arms"
             }
           ],
           "answerMode": "single",

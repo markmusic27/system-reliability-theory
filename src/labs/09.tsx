@@ -346,6 +346,12 @@ export default function Lab({ value, onChange }: LabProps) {
         <button type="button" onClick={() => onChange({ clock: Math.min(480, clock + 60) })}>An hour later</button>
       </div>
       <Floor station={station} arm={arm} clock={clock} setup={setup} />
+      {setup.spare && (
+        <p className="lab-hint">
+          The replay charges the full diagnosis before the exchange. A quick check that the fault is in the arm would be shorter.
+          {setup.stocked && ' The failed arm queues until the technician finishes validating the rig, so its bench queue equals the validation time.'}
+        </p>
+      )}
 
       <div className="lab-grid">
         <Stat label="Rig 12 outage" value={station.end === null ? `≥ ${clock} min` : mins(station.end)} hint={station.end === null ? 'still open' : 'failure to valid capture'} />
@@ -388,6 +394,9 @@ export default function Lab({ value, onChange }: LabProps) {
       <p>
         The lesson’s trial fleet loses 150 min per soldered harness fault and {SERVICEABLE_MIN} min per serviceable one. The soldered design
         fails twice per 1,000 h. Raise the connector’s fault rate until it gives the advantage back.
+      </p>
+      <p className="lab-hint">
+        Those figures assume a 20 min wait. The replay above starts at 40 min, so its soldered outage reads 170 min until you shorten the wait.
       </p>
       <Slider label="Serviceable harness interruptions" shown={`${connector} per 1,000 h`} value={connector} min={1} max={12} step={0.5} onChange={(v) => onChange({ connector: v })} />
       <div className="lab-grid">

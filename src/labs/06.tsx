@@ -433,7 +433,7 @@ export default function Lab({ value, onChange }: LabProps) {
       </div>
       <p className="lab-hint">
         Limits: main, readiness and transfer are independent by assumption. The spare does not fail after takeover, and a failed transfer is
-        not retried. &ldquo;Save this take&rdquo; uses the mission odds above for a 20 min take and rescales them for other lengths at a constant hazard. The shift view starts from a failure that has already happened.
+        not retried. &ldquo;Save this take&rdquo; uses the mission odds above for a 20 min take and rescales them for other lengths at a constant hazard. The starting 90% is deliberately poor and means a camera life of about 3 h. The shift view is a separate case with exactly one failure, which has already happened.
       </p>
     </div>
   );

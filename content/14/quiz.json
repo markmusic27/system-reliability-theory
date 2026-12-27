@@ -160,16 +160,16 @@
       "id": "c14-bowed-plot",
       "concept": "Shapes that suggest a policy",
       "difficulty": "challenge",
-      "prompt": "For a gearbox with complete life data, the total-time-on-test plot bows well above the diagonal, and the Nelson–Aalen plot bends upward. A failure in service costs six times as much as a planned replacement. Which policy deserves study first?",
-      "explanation": "Both shapes point to a failure rate that rises with age. An old gearbox is then riskier than a new one, and an expensive failure can justify an earlier planned swap. The best age still needs a cost calculation. Burn-in would be worth studying if the total-time-on-test curve sagged below the diagonal at the start.",
+      "prompt": "Eight gearboxes all ran to failure. Their scaled total-time-on-test points include (0.25, 0.51), (0.50, 0.76) and (0.75, 0.92). The Nelson–Aalen plot bends upward. A failure in service costs six times as much as a planned replacement. Which policy deserves study first?",
+      "explanation": "Each height exceeds its horizontal position, so the curve bows above the diagonal. Half the gearboxes had failed only after 76% of all operating time was used. That points to a failure rate that rises with age, and an expensive failure can then justify an earlier planned swap. The best age still needs a cost calculation. Burn-in would be worth studying if the early points sat below the diagonal.",
       "sourceRefs": [
         "SRT3 §14.7",
-        "/chapter/14#fair-comparison"
+        "/chapter/14#hazard-plots"
       ],
       "options": [
         {
           "id": "a",
-          "text": "Replacement at a chosen age, because failures cluster late in life"
+          "text": "Replacement at a chosen age, because risk appears to rise with age"
         },
         {
           "id": "b",
@@ -329,12 +329,117 @@
       "explanation": "A, C and E were all running and under observation just before age 150. B had already left. D had lived past 150, and it joined the study at 180, so a failure at 150 would never have been recorded. Counting D because it was known to survive would bias survival upward.",
       "sourceRefs": [
         "SRT3 §14.2",
-        "/chapter/14#risk-set"
+        "/chapter/14#log-to-table"
       ],
       "answerMode": "numeric",
       "correctAnswer": 3,
       "answerLabel": "arms",
       "tolerance": 0.01
+    },
+    {
+      "id": "c14-late-entry-curve",
+      "concept": "Kaplan–Meier with late entry",
+      "difficulty": "exam",
+      "prompt": "Seven arms were watched over these operating ages, where a plus marks an arm still working at the end: A 0 to 120, B 0 to 130+, C 100 to 250, D 0 to 200, E 150 to 300+, F 0 to 180+, G 0 to 90+. The others failed at their final age. What is the Kaplan–Meier estimate of survival just after 200 h? Enter a percentage from 0 to 100.",
+      "explanation": "An arm is at risk at age $t$ when its entry age is below $t$ and its exit age is at least $t$. At 120 h that gives A, B, C, D and F, so the factor is 4/5. At 200 h it gives C, D and E, so the factor is 2/3. The product is $\\frac45\\cdot\\frac23=0.533$, or 53.3%. Starting C and E at zero would put six arms at risk at 120 h and give 55.6%.",
+      "sourceRefs": [
+        "SRT3 §14.5",
+        "/chapter/14#log-to-table"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 53.33,
+      "answerLabel": "percent",
+      "tolerance": 0.4
+    },
+    {
+      "id": "c14-rate-upper-limit",
+      "concept": "Interval for a constant rate",
+      "difficulty": "exam",
+      "prompt": "A study closed on a fixed date with four failures in 2,500 arm-hours. Assume a constant failure rate. What is the upper end of the two-sided 95% interval, in failures per 1,000 h? The 97.5% points of chi-square are 17.53 for 8 degrees of freedom and 20.48 for 10.",
+      "explanation": "With a fixed closing date the upper limit uses $2r+2=10$ degrees of freedom. The limit on the expected count is $20.48/2=10.24$. Dividing by 2,500 h gives 0.00410 per hour, or 4.10 per 1,000 h. The point estimate is 1.6 per 1,000 h. Using 8 degrees of freedom gives 3.51 and understates the limit.",
+      "sourceRefs": [
+        "SRT3 §14.4",
+        "/chapter/14#fit-a-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 4.096,
+      "answerLabel": "failures per 1,000 h",
+      "tolerance": 0.04
+    },
+    {
+      "id": "c14-hours-to-buy",
+      "concept": "Planning a demonstration test",
+      "difficulty": "exam",
+      "prompt": "The team wants to show, with 95% one-sided confidence, that a constant failure rate is below 8 per 1,000 h. The plan must still succeed if exactly one failure occurs. How many arm-hours are needed? The 95% points of chi-square are 5.99 for 2 degrees of freedom and 9.49 for 4.",
+      "explanation": "One failure needs $2r+2=4$ degrees of freedom, so the upper limit on the expected count is $9.49/2=4.745$. Setting $4.745/T=0.008$ gives $T=593$ arm-hours. A plan for no failures needs only $2.995/0.008=374$ h, and a single failure would sink it.",
+      "sourceRefs": [
+        "SRT3 §14.4",
+        "/chapter/14#fit-a-rate"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 593,
+      "answerLabel": "arm-hours",
+      "tolerance": 3
+    },
+    {
+      "id": "c14-nelson-survivor",
+      "concept": "Nelson–Aalen survival",
+      "difficulty": "exam",
+      "prompt": "Five arms start together. Their exit ages are 60, 90+, 130, 170+ and 210+ h, where a plus marks an arm still working. Use the Nelson–Aalen estimate to find survival just after 130 h. Enter a percentage from 0 to 100.",
+      "explanation": "Five arms are at risk at 60 h and three at 130 h. The accumulated hazard is $\\frac15+\\frac13=0.533$, and survival is $e^{-0.533}=0.587$, or 58.7%. The Kaplan–Meier product for the same rows is $\\frac45\\cdot\\frac23=53.3\\%$. The two differ because the risk sets are small.",
+      "sourceRefs": [
+        "SRT3 §14.6",
+        "/chapter/14#hazard-plots"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 58.67,
+      "answerLabel": "percent",
+      "tolerance": 0.4
+    },
+    {
+      "id": "c14-ttt-height",
+      "concept": "Total time on test with censoring",
+      "difficulty": "challenge",
+      "prompt": "Five arms start together. Their exit ages are 50, 80+, 120, 200 and 240+ h, where a plus marks an arm still working. Build the total-time-on-test plot from the Kaplan–Meier curve. What is the scaled height of the point for the failure at 120 h? Enter a number from 0 to 1.",
+      "explanation": "The risk sets at 50, 120 and 200 h are 5, 3 and 2, so survival is 0.8 after 50 h and $0.8\\cdot\\frac23=0.533$ after 120 h. The area is 50 h at the first failure, $50+70(0.8)=106$ h at the second and $106+80(0.533)=148.7$ h at the last. The height is $106/148.7=0.713$. Its horizontal position is $0.467/0.733=0.636$, so the point sits a little above the diagonal.",
+      "sourceRefs": [
+        "SRT3 §14.7",
+        "/chapter/14#hazard-plots"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.713,
+      "answerLabel": "scaled height, 0 to 1",
+      "tolerance": 0.006
+    },
+    {
+      "id": "c14-scale-given-shape",
+      "concept": "Weibull scale with survivors",
+      "difficulty": "exam",
+      "prompt": "Earlier evidence fixes the Weibull shape of a bearing at 2. In a new lot, two bearings fail at 300 and 400 h, and three are still running at 200, 500 and 500 h. What is the maximum likelihood estimate of the scale, in hours?",
+      "explanation": "In units of 100 h, the squares over all five bearings add to $9+16+4+25+25=79$. Divide by the two failures and take the square root, which gives $\\sqrt{39.5}=6.285$, or 628 h. Dividing by all five gives 397 h, and dropping the running bearings gives 354 h. Both throw away evidence of long life.",
+      "sourceRefs": [
+        "SRT3 §14.4",
+        "/chapter/14#fit-the-shape"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 628.5,
+      "answerLabel": "hours",
+      "tolerance": 3
+    },
+    {
+      "id": "c14-fit-ratio",
+      "concept": "Estimating a hazard ratio",
+      "difficulty": "challenge",
+      "prompt": "Two heavy-duty arms and four light-duty arms start together. A heavy arm fails first. No arm leaves before the second failure, which is a light arm. No others fail. What hazard ratio of heavy to light maximizes the partial likelihood?",
+      "explanation": "The first failure scores $\\psi/(2\\psi+4)$. The second is judged against one heavy and four light arms and scores $1/(\\psi+4)$. Setting one observed heavy failure equal to the expected number gives $\\frac{2\\psi}{2\\psi+4}+\\frac{\\psi}{\\psi+4}=1$. Clearing fractions leaves $\\psi^2=8$, so $\\psi=2.83$. Two failures leave a very wide interval around that ratio.",
+      "sourceRefs": [
+        "SRT3 §14.8",
+        "/chapter/14#fair-comparison"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2.828,
+      "answerLabel": "hazard ratio",
+      "tolerance": 0.05
     }
   ],
   "bundles": [
@@ -512,6 +617,65 @@
           ],
           "answerMode": "single",
           "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c14-two-lots",
+      "scenario": "Same shape, different evidence",
+      "setup": "Two gearbox lots are fitted with Weibull models that include the running units. Lot P has 11 failures, shape 2.4, scale 900 h and a 95% interval for the shape of 1.4 to 3.7. Lot Q has three failures, shape 2.4, scale 900 h and an interval of 0.7 to 5.3. A failure in service costs six times as much as a planned replacement.",
+      "concept": "Weibull fit and policy",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §14.4",
+        "/chapter/14#fit-the-shape"
+      ],
+      "parts": [
+        {
+          "id": "c14-two-lots-b10",
+          "concept": "B10 life",
+          "difficulty": "exam",
+          "prompt": "By what age does the fitted model expect 10% of either lot to have failed? Enter hours.",
+          "explanation": "Solve $e^{-(t/900)^{2.4}}=0.9$. Then $t=900(-\\ln0.9)^{1/2.4}=900(0.10536)^{0.4167}=352$ h. A constant rate with the same scale would put this age at only 95 h, because wear leaves the early life quiet.",
+          "sourceRefs": [
+            "SRT3 §14.4",
+            "/chapter/14#fit-the-shape"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 352.4,
+          "answerLabel": "hours",
+          "tolerance": 3
+        },
+        {
+          "id": "c14-two-lots-policy",
+          "concept": "Is replacement by age supported",
+          "difficulty": "challenge",
+          "prompt": "A planner proposes scheduled replacement by age for both lots. What does the evidence support?",
+          "explanation": "Planned replacement helps only when the failure rate rises with age, which needs a shape above 1. Lot P's whole interval lies above 1, so a cost study of the replacement age is justified. Lot Q's interval includes falling, constant and rising rates, so its identical estimate settles nothing. B10 marks when 10% have failed and ignores costs, so it does not choose the age by itself.",
+          "sourceRefs": [
+            "SRT3 §14.4",
+            "/chapter/14#fit-the-shape"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Replace both lots at the B10 age, because the fitted curves are the same"
+            },
+            {
+              "id": "b",
+              "text": "Run both lots to failure, because a Weibull fit cannot show wear"
+            },
+            {
+              "id": "c",
+              "text": "Study a replacement age for lot P, and gather more failures for lot Q"
+            },
+            {
+              "id": "d",
+              "text": "Burn in lot Q before use, because its interval reaches below 1"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
         }
       ]
     }

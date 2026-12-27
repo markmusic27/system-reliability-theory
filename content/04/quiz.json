@@ -36,8 +36,8 @@
       "id": "c04-harmless-rows",
       "concept": "Limits of FMEA",
       "difficulty": "foundation",
-      "prompt": "An FMEA lists 14 camera and cable faults. Each is marked minor because the other view covers it. The lead concludes that the redundant design needs no more analysis. What is missing?",
-      "explanation": "Each row assumes everything else is healthy, so the table cannot show pairs of faults or one event that removes both views. A fault tree searches for exactly those. Better scores or more rows of the same type would leave the gap open.",
+      "prompt": "An FMEA lists 14 camera and cable faults and nothing else. Each is marked minor because the other view covers it. The lead concludes that the redundant design needs no more analysis. What is missing?",
+      "explanation": "Each row assumes everything else is healthy, so the table never shows two faults together. It could show one event removing both views if the shared hub or supply had a row, and this table lists only cameras and cables. A fault tree searches for both. Better scores or more rows of the same type would leave the gap open.",
       "sourceRefs": [
         "SRT3 §4.2",
         "/chapter/04#one-part-at-a-time"
@@ -161,7 +161,7 @@
       "concept": "Evidence in a network",
       "difficulty": "challenge",
       "prompt": "In a Bayesian network, one power supply is the only shared influence on cameras A and B. You find camera A down. A trusted log then shows that the supply was healthy throughout. How should A's failure now affect your belief that B is down?",
-      "explanation": "Learning that A is down first raises suspicion of the supply, and with it suspicion of B. Knowing the supply's state blocks that route. B returns to its own failure chance given a healthy supply. If the cameras also shared a clip or a firmware push, the graph would need another arrow and A would still carry information.",
+      "explanation": "Learning that A is down first raises suspicion of the supply, and with it suspicion of B. Knowing the supply's state blocks that route. B returns to its own failure chance given a healthy supply. If the cameras also shared a clamp or a firmware push, the graph would need another arrow and A would still carry information.",
       "sourceRefs": [
         "SRT3 §4.8",
         "/chapter/04#shared-influences"
@@ -186,6 +186,99 @@
       ],
       "answerMode": "single",
       "correctOptionId": "a"
+    },
+    {
+      "id": "c04-row-repair",
+      "concept": "Completing a worksheet row",
+      "difficulty": "exam",
+      "prompt": "A worksheet row reads: function \"hold 50 N of grip until release\", failure mode \"hose rubs on the elbow cover\", detection \"alarm at 40 N\", station effect \"take lost\". Which correction does the row need most?",
+      "explanation": "A failure mode states how the function is lost, so it should read \"grip below 50 N before release\". Rubbing on the cover is the cause and belongs in the next column. With the mode written properly, the alarm also looks wrong, because at 40 N the function is already gone. Raising the trip point would help, and lowering it to 20 N would make the warning later still.",
+      "sourceRefs": [
+        "SRT3 §4.2",
+        "/chapter/04#one-part-at-a-time"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Write the mode as \"grip below 50 N\" and move the rubbing to cause"
+        },
+        {
+          "id": "b",
+          "text": "Write the mode as \"hose replaced\" and move the rubbing to effect"
+        },
+        {
+          "id": "c",
+          "text": "Keep the mode and lower the alarm to 20 N to avoid false alerts"
+        },
+        {
+          "id": "d",
+          "text": "Keep the mode and change the function to \"supply air to the gripper\""
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "a"
+    },
+    {
+      "id": "c04-gates-from-prose",
+      "concept": "Choosing gates from a description",
+      "difficulty": "exam",
+      "prompt": "A stop command reaches an arm by network or by radio, and either is enough. Network and radio each need their own transmitter. Both commands are carried out by the same brake. Which tree fits \"the commanded arm does not stop\"?",
+      "explanation": "Step back one link. Either the brake fails, or no command arrives, so the top gate is OR. No command arrives only if both routes are lost, so the lower gate is AND. The minimal cuts are {brake} and {network transmitter, radio transmitter}. Putting the brake under the AND would claim that a dead brake is harmless while a transmitter works.",
+      "sourceRefs": [
+        "SRT3 §4.3",
+        "/chapter/04#build-the-tree"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "brake fails AND (network lost OR radio lost)"
+        },
+        {
+          "id": "b",
+          "text": "brake fails AND network lost AND radio lost"
+        },
+        {
+          "id": "c",
+          "text": "brake fails OR (network lost AND radio lost)"
+        },
+        {
+          "id": "d",
+          "text": "brake fails OR network lost OR radio lost"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "c"
+    },
+    {
+      "id": "c04-shared-child",
+      "concept": "Explaining away",
+      "difficulty": "challenge",
+      "prompt": "In a network, a supply fault and a camera fault each point to \"view lost\". Either is enough to lose the view, and the two are independent beforehand. The view is lost. A meter then shows that the supply is healthy. What happens to your belief in a camera fault?",
+      "explanation": "The two causes compete once their shared child is observed. Ruling out the supply leaves the camera fault as the only listed cause, so belief in it rises to certainty within this model. Independence beforehand does not survive seeing the loss. Had the meter shown a dead supply, belief in a camera fault would have fallen back to its usual level.",
+      "sourceRefs": [
+        "SRT3 §4.8",
+        "/chapter/04#shared-influences"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "It falls, since a healthy supply makes a healthy camera likelier"
+        },
+        {
+          "id": "b",
+          "text": "It rises, since the supply no longer explains the loss"
+        },
+        {
+          "id": "c",
+          "text": "It stays put, since the two faults are independent"
+        },
+        {
+          "id": "d",
+          "text": "It returns to its usual level, since the loss is explained"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
     },
     {
       "id": "c04-repeated-supply",
@@ -291,6 +384,40 @@
       ]
     },
     {
+      "id": "c04-matrix-actions",
+      "concept": "Acting on a risk matrix",
+      "difficulty": "exam",
+      "prompt": "A wrist mount can release its camera over the table during a take, about once in 40 station-months. The row sits at severity 4, person or equipment at risk. Select every action that lowers the row's **severity**.",
+      "explanation": "Severity describes what follows once the mount has let go. A tether and a guarded table both change that outcome. A stronger bolt and a monthly torque check make release less frequent, which lowers occurrence and leaves a falling camera just as harmful.",
+      "sourceRefs": [
+        "SRT3 §4.2",
+        "/chapter/04#one-part-at-a-time"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Tether the camera so that it cannot reach the table"
+        },
+        {
+          "id": "b",
+          "text": "Fit a bolt with twice the fatigue strength"
+        },
+        {
+          "id": "c",
+          "text": "Check the bolt torque every month"
+        },
+        {
+          "id": "d",
+          "text": "Enclose the table so that nobody is under the mount and the drop lands on foam"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "d"
+      ]
+    },
+    {
       "id": "c04-cause-count",
       "concept": "Expanding gates",
       "difficulty": "foundation",
@@ -334,6 +461,66 @@
       "correctAnswer": 61.6,
       "answerLabel": "percent",
       "tolerance": 0.1
+    },
+    {
+      "id": "c04-rerate-row",
+      "concept": "Re-rating after an action",
+      "difficulty": "exam",
+      "prompt": "A connector failed 9 times with the arm moving and 3 times with it holding a payload, over 12 stations and 5 months. A new clip should prevent 80% of the moving failures and none of the holding ones. What total rate do you expect afterward, in failures per 100 station-months?",
+      "explanation": "Exposure is 12 × 5 = 60 station-months. Moving failures drop to 9 × 0.20 = 1.8 and holding stays at 3, for 4.8 in the same exposure. Then 4.8 / 60 = 0.08 per station-month, or 8 per 100. The old total was 12 / 60, or 20 per 100. Applying the 80% to both modes would give 4.",
+      "sourceRefs": [
+        "SRT3 §4.2",
+        "/chapter/04#one-part-at-a-time"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 8,
+      "answerLabel": "failures per 100 station-months",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c04-nested-expansion",
+      "concept": "Expanding a nested tree",
+      "difficulty": "exam",
+      "prompt": "Gripper air is lost if main valve $V$ fails OR both lines are lost. Line 1 is lost if regulator $R$ OR dryer $D$ fails. Line 2 is lost if hose $H$ fails, OR fitting $F$ fails, OR the same dryer $D$ fails, OR bottles $B_1$ AND $B_2$ are both empty. How many **minimal** cut sets are there?",
+      "explanation": "$V$ gives one row and the AND gives 2 × 4 = 8. The row $D,D$ is $\\{D\\}$, which absorbs every other row containing $D$. That leaves $\\{V\\}$, $\\{D\\}$, $\\{R,H\\}$, $\\{R,F\\}$ and $\\{R,B_1,B_2\\}$, so 5. Stopping before absorption gives 9.",
+      "sourceRefs": [
+        "SRT3 §4.3",
+        "/chapter/04#build-the-tree"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 5,
+      "answerLabel": "minimal cut sets",
+      "tolerance": 0
+    },
+    {
+      "id": "c04-scorched-garments",
+      "concept": "Event tree frequency",
+      "difficulty": "exam",
+      "prompt": "A gripper motor overloads 24 times a month. A cut-out stops it with probability 0.90. If the cut-out fails, the pads heat up, and a garment is in the gripper 40% of the time. A thermal fuse then opens before the garment scorches with probability 0.85. How many scorched garments do you expect per **year**?",
+      "explanation": "Follow the one bad path. The cut-out fails (0.10), a garment is present (0.40) and the fuse is late (0.15), so the probability is 0.10 × 0.40 × 0.15 = 0.006 per overload. Then 24 × 0.006 = 0.144 per month and 0.144 × 12 = 1.73 per year. Leaving out the garment condition gives 4.32.",
+      "sourceRefs": [
+        "SRT3 §4.4",
+        "/chapter/04#work-forward"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.728,
+      "answerLabel": "garments per year",
+      "tolerance": 0.02
+    },
+    {
+      "id": "c04-bridge-pivot",
+      "concept": "Pivotal decomposition",
+      "difficulty": "challenge",
+      "prompt": "Camera 1 feeds hub 4 and camera 2 feeds hub 5. A cross-link, part 3, lets either camera use either hub. Without it, each camera reaches only its own hub. One working route from a camera through a hub delivers the view. Of the 32 combinations of the five parts, how many deliver a view?",
+      "explanation": "Pivot on the cross-link. If it works, you need a camera (3 of 4 states) and a hub (3 of 4 states), giving 3 × 3 = 9 of 16. If it is down, you need chain 1–4 or chain 2–5. Each chain fails in 3 of 4 states, so both fail in 9 and 16 − 9 = 7 work. The total is 9 + 7 = 16.",
+      "sourceRefs": [
+        "SRT3 §4.7",
+        "/chapter/04#bigger-structures"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 16,
+      "answerLabel": "combinations",
+      "tolerance": 0
     }
   ],
   "bundles": [

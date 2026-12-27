@@ -291,6 +291,40 @@
       ]
     },
     {
+      "id": "c01-read-the-log",
+      "concept": "Reducing a log",
+      "difficulty": "exam",
+      "prompt": "Rig 14 was scheduled for 100 hours. Its log shows 4 station interruptions with no overlap, totalling 10 hours down. Select every statement this log supports.",
+      "explanation": "Frequency is $4/100=0.04$ per scheduled hour, and the ready share is $90/100=90\\%$. Mean uptime is $90/4=22.5$ h. The 25 h figure divides scheduled hours by failures and counts downtime as running time. The ready share is a share of time, so it gives no chance of an uninterrupted shift.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#six-numbers"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The failure frequency was 0.04 per scheduled hour"
+        },
+        {
+          "id": "b",
+          "text": "The mean uptime was 25 hours"
+        },
+        {
+          "id": "c",
+          "text": "The observed average availability was 90%"
+        },
+        {
+          "id": "d",
+          "text": "The next 8-hour shift has a 90% chance of no interruption"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
       "id": "c01-budget",
       "concept": "Downtime budget",
       "difficulty": "foundation",
@@ -334,6 +368,66 @@
       "correctAnswer": 95,
       "answerLabel": "percent",
       "tolerance": 0.001
+    },
+    {
+      "id": "c01-log-uptime",
+      "concept": "Mean uptime from a log",
+      "difficulty": "exam",
+      "prompt": "Rig 08 was scheduled for twelve 8-hour shifts. Its five station interruptions lasted 20, 35, 50, 45 and 90 minutes and never overlapped. What was its mean uptime, in hours?",
+      "explanation": "Downtime is $20+35+50+45+90=240$ min, or 4 h. Ready time is $96-4=92$ h, so mean uptime is $92/5=18.4$ h. Dividing the full 96 scheduled hours by 5 gives 19.2 h, which counts the outages as running time.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#six-numbers"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 18.4,
+      "answerLabel": "hours",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c01-mission-odds",
+      "concept": "Equal availability, different missions",
+      "difficulty": "challenge",
+      "prompt": "Two rigs both show 96% average availability. Rig A has mean uptime 48 h and mean downtime 2 h. Rig B has mean uptime 6 h and mean downtime 15 min. Assume constant failure rates. By how many percentage points does Rig A's chance of an uninterrupted 3-hour run exceed Rig B's?",
+      "explanation": "Rig A finishes with probability $e^{-3/48}\\approx0.9394$ and Rig B with $e^{-3/6}\\approx0.6065$. The gap is about 33.3 percentage points. Availability cannot show it, because Rig B hides frequent failures behind quick repairs.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#six-numbers"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 33.3,
+      "answerLabel": "percentage points",
+      "tolerance": 0.3
+    },
+    {
+      "id": "c01-clean-takes",
+      "concept": "Sizing a clean demonstration",
+      "difficulty": "exam",
+      "prompt": "A client wants each take to finish with probability at least 0.96, shown with 90% confidence. Takes are independent and the plan allows no failures. What is the smallest number of clean takes that demonstrates it?",
+      "explanation": "Require $0.96^n\\le0.10$, so $n\\ge\\ln0.10/\\ln0.96=2.3026/0.04082\\approx56.4$. Round up to 57, because 56 takes leave $0.96^{56}\\approx0.102$, just above 0.10. Using 95% confidence by habit would give 74.",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#testable-requirement"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 57,
+      "answerLabel": "takes",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c01-margin",
+      "concept": "Margin in standard deviations",
+      "difficulty": "foundation",
+      "prompt": "A connector's grip has mean 47 N and standard deviation 6 N. The peak tug has mean 27 N and standard deviation 2.5 N. Grip and tug are independent. How many standard deviations of margin separate the average connector from letting go?",
+      "explanation": "The mean margin is $47-27=20$ N. Its standard deviation is $\\sqrt{6^2+2.5^2}=6.5$ N, so the answer is $20/6.5\\approx3.08$. Adding the two deviations to get 8.5 N gives 2.35 and overstates the spread of independent quantities.",
+      "sourceRefs": [
+        "SRT3 §1.5",
+        "/chapter/01#evidence"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 3.08,
+      "answerLabel": "standard deviations",
+      "tolerance": 0.03
     }
   ],
   "bundles": [
@@ -518,18 +612,77 @@
         },
         {
           "id": "c01-deadline",
-          "concept": "Which clock changed?",
-          "difficulty": "challenge",
-          "prompt": "The next contract requires a complete remote copy by 15:45. Replay exactly the same events. By how many minutes does the copy miss the revised deadline?",
-          "explanation": "The copy finishes at 16:10, which is 25 minutes after 15:45. Entering 60 charges the length of the network outage, which measures a different clock. The station kept collecting throughout.",
+          "concept": "On-time delivery rate",
+          "difficulty": "exam",
+          "prompt": "Next month the lab books 48 overnight copies, each due by 17:00. It finishes 39 on time and 6 late, and it cancels 3. What percentage was delivered on time, counted against everything promised?",
+          "explanation": "All 48 booked copies were promised, so the rate is $39/48=81.25\\%$. Dividing by the 45 that finished gives 86.7% and rewards the lab for cancelling. That ratio would answer a narrower question about copies that were completed.",
           "sourceRefs": [
             "SRT3 §1.4",
-            "/chapter/01#three-clocks"
+            "/chapter/01#service-promise"
           ],
           "answerMode": "numeric",
-          "correctAnswer": 25,
-          "answerLabel": "minutes",
-          "tolerance": 0.001
+          "correctAnswer": 81.25,
+          "answerLabel": "percent",
+          "tolerance": 0.1
+        }
+      ]
+    },
+    {
+      "id": "c01-proof",
+      "scenario": "Proof for a client",
+      "setup": "A client will pay for uninterrupted 30-minute takes if the station finishes each one with probability at least 0.95, shown with 95% confidence. Past logs of the same task show 8 interruptions in 120 ready hours. The agreed plan is 59 independent takes with no failures allowed.",
+      "concept": "Predict, then demonstrate",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §1.4",
+        "/chapter/01#testable-requirement"
+      ],
+      "parts": [
+        {
+          "id": "c01-proof-predict",
+          "concept": "Predicted mission survival",
+          "difficulty": "exam",
+          "prompt": "Assume a constant failure rate. What percentage of 30-minute takes does the log predict will finish?",
+          "explanation": "Mean uptime is $120/8=15$ h and a take lasts 0.5 h, so $R=e^{-0.5/15}\\approx0.967$, or 96.7%. The prediction clears 0.95, which makes a test worthwhile. Entering 30 for the take length mixes minutes with hours.",
+          "sourceRefs": [
+            "SRT3 §1.4",
+            "/chapter/01#six-numbers"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 96.7,
+          "answerLabel": "percent",
+          "tolerance": 0.2
+        },
+        {
+          "id": "c01-proof-verdict",
+          "concept": "One failure in a clean plan",
+          "difficulty": "challenge",
+          "prompt": "The team runs all 59 takes. Take 41 breaks and the other 58 finish. What should the report say?",
+          "explanation": "The plan passes only with 59 clean takes, so the claim is not demonstrated. A station at 0.95 breaks one take or none in 59 about 20% of the time, so this result cannot rule that station out at 95% confidence. The observed 98.3% is an estimate and would answer a question about these takes alone.",
+          "sourceRefs": [
+            "SRT3 §1.1",
+            "/chapter/01#testable-requirement"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "The target is met, because 58 of 59 is 98.3% and exceeds 95%"
+            },
+            {
+              "id": "b",
+              "text": "The target is refuted, because a single take broke during the test"
+            },
+            {
+              "id": "c",
+              "text": "The target is not demonstrated, though it may still be true"
+            },
+            {
+              "id": "d",
+              "text": "The target is met, once take 41 is repaired and repeated"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
         }
       ]
     }

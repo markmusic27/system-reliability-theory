@@ -396,6 +396,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <strong>On this clock the expected rate after day {CHANGE} is {bend.toFixed(2)}× the earlier rate.</strong>{' '}
         {action === 'exchange' && who === 'serial' && clock === 'day' ? 'That averages working days and bench days. The line goes flat at day 90 because A-17 stops working.'
           : steady ? 'The expected line stays straight.' : bend > 1 ? 'The line bends upward.' : 'The line bends downward.'}
+        {cause === 'wear' && rack && clock === 'turns' && ' Wear here follows operating hours, and the rack task spreads those hours over twice the reversals. A wearing harness can look steadier on this axis than it is.'}
       </p>
 
       <Choice label="Your call: is this arm getting worse?" value={call} options={[['yes', 'Yes, it fails more often'], ['no', 'No, it works more']]} onChange={(v) => onChange({ call: v })} />
@@ -476,7 +477,7 @@ export default function Lab({ value, onChange }: LabProps) {
             : `${clusters} “incidents” from two faults. A chatty bus is not an arm that failed ${clusters} times.`}
       </p>
       <p className="lab-hint">
-        Assumptions: incidents follow a Poisson process with the chosen intensity. Repairs take no time and leave part ages alone unless you replace something. All rates and records are invented.
+        Assumptions: incidents follow a Poisson process with the chosen intensity. Harness wear follows operating hours. Repairs take no time and leave part ages alone unless you replace something. All rates and records are invented.
       </p>
     </div>
   );

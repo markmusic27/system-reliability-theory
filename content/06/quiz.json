@@ -161,7 +161,7 @@
       "concept": "Mission length and redundancy",
       "difficulty": "challenge",
       "prompt": "A 2-out-of-3 camera set has a mean time to failure of 83 h. One such camera has 100 h. Hazards are constant and failures independent. The set is inspected and restored to three working cameras before every 10 h mission. A manager proposes using one camera because its mean life is longer. What is best for the mission?",
-      "explanation": "One camera survives 10 h with probability $e^{-0.1}=90.5\\%$. The set survives with probability $3e^{-0.2}-2e^{-0.3}=97.5\\%$. The mean is pulled down by long unattended runs, which this policy never makes. For missions beyond about 69 h without restoration, one camera would win. Three units do produce more repair work, which is a separate cost.",
+      "explanation": "One camera survives 10 h with probability $e^{-0.1}=90.5\\%$. The set survives with probability $3e^{-0.2}-2e^{-0.3}=97.5\\%$. Its mean is lower because after one failure it needs both survivors, so it wears out at twice the rate. Restoring the set before every mission stops it from lingering in that weakened state. For missions beyond about 69 h without restoration, one camera would win. Three units do produce more repair work, which is a separate cost.",
       "sourceRefs": [
         "SRT3 §6.3",
         "/chapter/06#success-paths"
@@ -335,6 +335,111 @@
       "correctAnswer": 24,
       "answerLabel": "outages",
       "tolerance": 0.1
+    },
+    {
+      "id": "c06-stage-life",
+      "concept": "Mean life of a redundant set",
+      "difficulty": "exam",
+      "prompt": "Four identical force sensors run together, and a gripper needs at least two of them. Each has a constant hazard and a 120 h mean life. Nothing is repaired. What is the mean time until the gripper loses its force signal?",
+      "explanation": "Add the stages. With four, three and two sensors alive, the next failure takes $120/4=30$, $120/3=40$ and $120/2=60$ h on average. The third failure ends the function, so the mean is $30+40+60=130$ h. Adding the last 120 h would describe a gripper that needs only one sensor.",
+      "sourceRefs": [
+        "SRT3 §6.3",
+        "/chapter/06#success-paths"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 130,
+      "answerLabel": "hours",
+      "tolerance": 0.5
+    },
+    {
+      "id": "c06-cold-lead",
+      "concept": "Standby over a lead time",
+      "difficulty": "exam",
+      "prompt": "One arm must run throughout a 400 h wait for delivery. Arms have a constant hazard and a 500 h mean life. One cold spare is on the shelf, and a swap works with probability 0.75. What is the chance of reaching the delivery? Enter a percentage from 0 to 100.",
+      "explanation": "Expected failures are $x=400/500=0.8$. Zero failures has probability $e^{-0.8}=0.4493$. One failure followed by a good swap adds $0.75\\times0.8\\times0.4493=0.2696$. The total is $0.4493(1+0.6)=71.9\\%$. A perfect swap would give 80.9%.",
+      "sourceRefs": [
+        "SRT3 §6.4",
+        "/chapter/06#lead-time"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 71.9,
+      "answerLabel": "percent",
+      "tolerance": 0.3
+    },
+    {
+      "id": "c06-failed-transfers",
+      "concept": "From path odds to counts",
+      "difficulty": "foundation",
+      "prompt": "Main cameras across a floor fail 30 times a month. After a failure, a spare is ready with probability 0.7. A ready spare transfers successfully with probability 0.8. How many **failed transfers** should the floor expect each month?",
+      "explanation": "The path is main fails, spare ready, transfer fails. Its count is $30\\times0.7\\times0.2=4.2$ a month. The other paths give $30\\times0.7\\times0.8=16.8$ rescues and $30\\times0.3=9$ calls with no ready spare. The three add to 30, which checks the tree.",
+      "sourceRefs": [
+        "SRT3 §6.8",
+        "/chapter/06#standby-branches"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 4.2,
+      "answerLabel": "per month",
+      "tolerance": 0.05
+    },
+    {
+      "id": "c06-station-stops",
+      "concept": "Station outage frequency",
+      "difficulty": "exam",
+      "prompt": "A station needs its camera (mean uptime 200 h, mean downtime 2 h), arm (400 h, 16 h) and controller (1,000 h, 5 h). Repairs are independent. How many station outages should you expect per 1,000 calendar hours?",
+      "explanation": "Availability is $\\frac{200}{202}\\times\\frac{400}{416}\\times\\frac{1000}{1005}=0.9473$. Every part is required, so each causes $A_S/\\text{MUT}_i$ outages per hour. The sum is $0.9473(1/200+1/400+1/1000)=0.9473\\times0.0085=0.00805$ per hour, or 8.05 per 1,000 h. Leaving out availability gives 8.5, which counts failures while the station was already down.",
+      "sourceRefs": [
+        "SRT3 §6.6",
+        "/chapter/06#outage-worksheet"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 8.05,
+      "answerLabel": "outages per 1,000 h",
+      "tolerance": 0.1
+    },
+    {
+      "id": "c06-blackout-rate",
+      "concept": "TOP event frequency",
+      "difficulty": "challenge",
+      "prompt": "A station goes blind if its hub is down, or if both cameras are down. The hub runs 1,995 h and is down 5 h on average. Each camera runs 285 h and is down 15 h. All three are independent. How many times does the station go blind per 1,000 h?",
+      "explanation": "The hub has $q=0.0025$ and $w=1/2000=0.0005$. Each camera has $q=0.05$ and $w=1/300$. The pair begins at $2\\times0.05/300=0.000333$ per hour. Then $w_{\\text{top}}=0.0005(1-0.0025)+0.000333(1-0.0025)=0.000831$, or 0.83 per 1,000 h. Here the pair's $Q$ is also $0.05^2=0.0025$, so both corrections match.",
+      "sourceRefs": [
+        "SRT3 §6.7",
+        "/chapter/06#outages-from-cuts"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.83,
+      "answerLabel": "per 1,000 h",
+      "tolerance": 0.01
+    },
+    {
+      "id": "c06-hub-blame",
+      "concept": "Diagnosing a shared cause",
+      "difficulty": "exam",
+      "prompt": "Two views share a hub. The hub is down 2% of the time and camera A 8%, independently. View A goes dark. What is the chance that the hub is down? Enter a percentage from 0 to 100.",
+      "explanation": "View A is dark with probability $0.02+0.98\\times0.08=0.0984$. The hub accounts for 0.02 of that, so the answer is $0.02/0.0984=20.3\\%$. The symptom raised the hub from 2% to 20%, and the camera is still the likelier cause. Checking view B next would separate the two quickly.",
+      "sourceRefs": [
+        "SRT3 §6.9",
+        "/chapter/06#cut-sets"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 20.3,
+      "answerLabel": "percent",
+      "tolerance": 0.35
+    },
+    {
+      "id": "c06-finish-log",
+      "concept": "Next-event simulation",
+      "difficulty": "challenge",
+      "prompt": "Two arms start working, and either one keeps the station up. One technician repairs them first come, first served, and each repair takes 10 h. The drawn uptimes, in order, are 15 h, 8 h and 60 h for arm A, and 20 h and 50 h for arm B. How many hours is the station down in the first 70 h?",
+      "explanation": "A fails at 15 and is back at 25. B fails at 20 and waits, so the station is down from 20 to 25. B's repair runs from 25 to 35. A fails again at $25+8=33$ and waits, so the station is down from 33 to 35. A is back at 45. The next failures, B at 85 and A at 105, fall past the horizon. The total is $5+2=7$ h. A second technician would have B back at 30 and leave only the first 5 h.",
+      "sourceRefs": [
+        "SRT3 §6.10",
+        "/chapter/06#run-the-log"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 7,
+      "answerLabel": "hours",
+      "tolerance": 0.05
     }
   ],
   "bundles": [
@@ -487,7 +592,7 @@
           "concept": "When the crew is shared",
           "difficulty": "challenge",
           "prompt": "The budget now covers one technician for both arms. Failure rates and hands-on repair times stay the same, and an arm waits if the technician is busy. How should the team treat the first model's station downtime?",
-          "explanation": "If the second arm fails during a repair, it now waits. Periods with both arms down last longer, so the independent model is optimistic. The size of the change depends on the failure and repair rates, and a state model or simulation can supply it. Keeping the old figure would be sensible only if joint failures never competed for the technician.",
+          "explanation": "If the second arm fails during a repair, it now waits. Periods with both arms down last longer, so the independent model is optimistic. With exponential times, the exact figure rises from 0.64% to about 1.27%. It stays far below 8%, because one arm still covers most repairs of the other.",
           "sourceRefs": [
             "SRT3 §6.6",
             "/chapter/06#long-run-ready"
@@ -499,7 +604,7 @@
             },
             {
               "id": "b",
-              "text": "Double it exactly, because half the crews remain"
+              "text": "Replace it with 8%, because one technician makes the pair act like one arm"
             },
             {
               "id": "c",
@@ -512,6 +617,65 @@
           ],
           "answerMode": "single",
           "correctOptionId": "d"
+        }
+      ]
+    },
+    {
+      "id": "c06-monday-report",
+      "scenario": "The Monday report",
+      "setup": "Station 3 needs both its gripper and its arm. The gripper runs 100 h and is down 1 h on average. The arm runs 400 h and is down 20 h. Failures and repairs are independent, and every failure gets its own crew.",
+      "concept": "Outage frequency and blame",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §6.6",
+        "/chapter/06#outage-worksheet"
+      ],
+      "parts": [
+        {
+          "id": "c06-monday-length",
+          "concept": "Mean station downtime",
+          "difficulty": "challenge",
+          "prompt": "How long does an average station outage last?",
+          "explanation": "Availability is $\\frac{100}{101}\\times\\frac{400}{420}=0.9430$. Outages occur at $0.9430(1/100+1/400)=0.01179$ per hour. Mean downtime is $(1-0.9430)/0.01179=4.84$ h. It is far below the arm's 20 h because four outages in five are 1 h gripper stops.",
+          "sourceRefs": [
+            "SRT3 §6.6",
+            "/chapter/06#outage-worksheet"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 4.84,
+          "answerLabel": "hours",
+          "tolerance": 0.06
+        },
+        {
+          "id": "c06-monday-blame",
+          "concept": "Outages against lost hours",
+          "difficulty": "exam",
+          "prompt": "The customer complains about lost station hours. The operators complain about interrupted takes. Where does each complaint point?",
+          "explanation": "The gripper starts $\\frac{1/100}{1/100+1/400}=80\\%$ of outages. For lost hours, weigh each part by MDT over MUT. The arm has $20/400=0.05$ and the gripper $1/100=0.01$, so the arm holds about 83%. One ranking cannot serve both complaints, so the report should show both columns.",
+          "sourceRefs": [
+            "SRT3 §6.6",
+            "/chapter/06#outage-worksheet"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "Both point to the gripper, which causes 80% of the outages"
+            },
+            {
+              "id": "b",
+              "text": "Both point to the arm, which is down longest after each failure"
+            },
+            {
+              "id": "c",
+              "text": "Lost hours point to the arm, and interrupted takes to the gripper"
+            },
+            {
+              "id": "d",
+              "text": "Lost hours point to the gripper, and interrupted takes to the arm"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
         }
       ]
     }
