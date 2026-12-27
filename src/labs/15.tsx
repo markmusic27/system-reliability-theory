@@ -212,7 +212,7 @@ function FailureBars({ main, ghost, stock, label }: { main: number[]; ghost: num
             <rect x={x + slot * 0.12} y={y(v)} width={slot * 0.76} height={base - y(v)} fill={i > stock ? RED : TEAL} fillOpacity={0.6} />
             <line x1={x + slot * 0.04} x2={x + slot * 0.96} y1={y(ghost[i])} y2={y(ghost[i])} stroke={FG} strokeWidth={2} />
             {i % every === 0 && <text x={x + slot / 2} y={base + 15} textAnchor="middle" fill={MUTED} style={mono}>{i}</text>}
-            {(i === peak || (i === 0 && (peak !== 1 || slot > 24))) && <text x={Math.max(x + slot / 2, 18)} y={Math.min(y(v), y(ghost[i])) - 5} textAnchor="middle" fill={FG} style={{ ...mono, fontWeight: 700 }}>{pct(v, 0)}</text>}
+            {(i === peak || (i === 0 && (peak !== 1 || slot > 24))) && <text x={Math.max(x + slot / 2, 18)} y={ghost[i] <= v || base - y(v) < 22 ? Math.min(y(v), y(ghost[i])) - 5 : Math.max(y(v), y(ghost[i]) + 2) + 14} textAnchor="middle" fill={FG} style={{ ...mono, fontWeight: 700 }}>{pct(v, 0)}</text>}
           </g>;
         })}
         {stock < main.length - 1 && <>
@@ -297,7 +297,7 @@ export default function Lab({ value, onChange }: LabProps) {
   const lotBars = badBars.map((v, i) => bad * v + (1 - bad) * goodBars[i]);
   const lotPlug = binomial(m, lotMean);
   const isQuay = s === 8 && f === 2;
-  const isJuniper = s === 80 && f === 20;
+  const isLarch = s === 80 && f === 20;
 
   return (
     <div className="lab-stack">
@@ -307,7 +307,7 @@ export default function Lab({ value, onChange }: LabProps) {
       </p>
       <div className="lab-row" role="group" aria-label="Supplier test record">
         <button type="button" aria-pressed={isQuay} onClick={() => onChange({ pass: 8, fail: 2 })}>Quay, 8 of 10</button>
-        <button type="button" aria-pressed={isJuniper} onClick={() => onChange({ pass: 80, fail: 20 })}>Juniper, 80 of 100</button>
+        <button type="button" aria-pressed={isLarch} onClick={() => onChange({ pass: 80, fail: 20 })}>Larch, 80 of 100</button>
       </div>
       <div className="lab-grid">
         <Slider label="Passes" shown={String(s)} value={s} min={0} max={100} step={1} onChange={(v) => onChange({ pass: v })} />
@@ -322,7 +322,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <div className="lab-stat"><div>Next mission succeeds</div><div className="lab-value">{mean.toFixed(3)}</div><div className="lab-hint">{s + f > 0 ? `raw record says ${(s / (s + f)).toFixed(3)}` : 'nothing tested yet'}</div></div>
         <div className="lab-stat"><div>Middle 90% for p</div><div className="lab-value">{interval[0].toFixed(2)}–{interval[1].toFixed(2)}</div><div className="lab-hint">shaded, given this model and prior</div></div>
       </div>
-      <p className="lab-hint">The record’s curve is rescaled to area one so the shapes can be compared.{w > 0 ? ` Revision B is included at weight ${w.toFixed(2)}.` : ''}</p>
+      <p className="lab-hint">The record’s curve is rescaled to area one so the shapes can be compared.{priorMean === 0.5 && priorWeight === 2 && w === 0 ? ' Your prior is flat, so the posterior sits exactly on top of it.' : ''}{w > 0 ? ` Revision B is included at weight ${w.toFixed(2)}.` : ''}</p>
 
       <h3>What might the next {m} missions do?</h3>
       <p>Before you look, how likely is a run of {m} with no failure at all?</p>

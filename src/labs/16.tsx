@@ -34,7 +34,7 @@ const STATION_HOURS = (STATIONS * DAYS * SHIFT) / 60;
 // Invented placement of the incidents. No two overlap. Rigs 04 and 06 work the rack.
 const CABLE_CELLS: [number, number][] = [[4, 2], [4, 6], [6, 4], [1, 8], [6, 11], [4, 13], [3, 16], [6, 19]];
 const REROUTE_STOPS = 6; // one draw that matches the 75% average
-const ENCODER_RIG = 2;
+const ENCODER_RIG = 3;
 const ENCODER_DAYS = [9, 10];
 
 const num = (v: unknown, fallback: number, lo: number, hi: number) =>
@@ -217,8 +217,8 @@ function ShiftGrid({ choice, chance }: { choice: 'A' | 'B'; chance: number }) {
     <div ref={ref} style={box}>
       <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img"
         aria-label={choice === 'A'
-          ? `Six stations by 21 days. In this replay the reroute prevents ${REROUTE_STOPS} of ${CABLE_EVENTS} cable incidents. The two-shift encoder outage on rig 02 remains.`
-          : 'Six stations by 21 days. All eight cable incidents remain. The two-shift encoder outage on rig 02 shrinks to 12 minutes.'}>
+          ? `Six stations by 21 days. In this replay the reroute prevents ${REROUTE_STOPS} of ${CABLE_EVENTS} cable incidents. The two-shift encoder outage on rig 03 remains.`
+          : 'Six stations by 21 days. All eight cable incidents remain. The two-shift encoder outage on rig 03 shrinks to 12 minutes.'}>
         <text x={2} y={13} fill={FG} style={ui}>{chance === 1 ? 'The last 21 days, replayed' : `One possible window, encoder outage ${Math.round(chance * 100)}% likely`}</text>
         {Array.from({ length: STATIONS }, (_, r) => <g key={r}>
           <text x={left - 6} y={top + r * row + 15} textAnchor="end" fill={FG} style={mono}>{two(r + 1)}</text>
@@ -270,7 +270,7 @@ function FlipChart({ chance, prevented }: { chance: number; prevented: number })
           <text x={left - 5} y={y(v) + 4} textAnchor="end" fill={MUTED} style={mono}>{v}</text>
         </g>)}
         <line x1={x(0)} x2={x(1)} y1={y(saveA)} y2={y(saveA)} stroke={AMBER} strokeWidth={2.5} strokeDasharray="7 4" />
-        <text x={right} y={y(saveA) + 15} textAnchor="end" fill={FG} style={mono}>A · reroute, {mins(saveA)}</text>
+        <text x={right} y={y(saveA) + (saveA < 100 ? -7 : 15)} textAnchor="end" fill={FG} style={mono}>A · reroute, {mins(saveA)}</text>
         <line x1={x(0)} x2={x(1)} y1={y(0)} y2={y(SAVED_BY_SPARE)} stroke={TEAL} strokeWidth={2.5} />
         <text x={x(0.7)} y={y(0.76 * SAVED_BY_SPARE)} textAnchor="end" fill={FG} style={mono}>B · spare arm</text>
         <line x1={x(flip)} x2={x(flip)} y1={top + 14} y2={base} stroke={FG} strokeDasharray="3 3" />
@@ -401,7 +401,7 @@ export default function Lab({ value, onChange }: LabProps) {
       </div>
 
       <h3>4. The last shift</h3>
-      <p>Fund one change before the next 21-day delivery window. Costs are equal. The last window had eight cable incidents at 30 minutes and one encoder incident that took Rig 02 out for two full shifts.</p>
+      <p>Fund one change before the next 21-day delivery window. Costs are equal. The last window had eight cable incidents at 30 minutes and one encoder incident that took Rig 03 out for two full shifts. This is the chapter’s closing decision, so you can also come back to it from the last section.</p>
       <div className="lab-grid" role="group" aria-label="Your choice">
         <button type="button" aria-pressed={choice === 'A'} onClick={() => onChange({ choice: 'A', view: 'A' })}><strong>A · Reroute the cable</strong><br />Expected to prevent 75% of cable incidents</button>
         <button type="button" aria-pressed={choice === 'B'} onClick={() => onChange({ choice: 'B', view: 'B' })}><strong>B · Reserve a ready arm</strong><br />Replaces the encoder-failed arm in 12 minutes</button>
@@ -413,7 +413,7 @@ export default function Lab({ value, onChange }: LabProps) {
         </div>
         <ShiftGrid choice={view} chance={chance} />
         <p className="lab-hint">
-          <span style={{ color: AMBER }}>●</span> cable incident, 30 min. {view === 'A' ? <><span style={{ color: TEAL }}>○</span> prevented in this draw, 6 of 8 at the 75% estimate. <span style={{ color: RED }}>■</span> station out all shift.</> : <>The red sliver on Rig 02 is the 12-minute exchange.</>} Dates are invented.
+          <span style={{ color: AMBER }}>●</span> cable incident, 30 min. {view === 'A' ? <><span style={{ color: TEAL }}>○</span> prevented in this draw, 6 of 8 at the 75% estimate. <span style={{ color: RED }}>■</span> station out all shift.</> : <>The red sliver on Rig 03 is the 12-minute exchange.</>} Dates are invented.
         </p>
         <div className="lab-grid">
           <div className="lab-stat"><div>A saves</div><div className="lab-value">{mins(saveA)} min</div><div className="lab-hint">{Math.round(prevented * 100)}% × 8 × 30</div></div>

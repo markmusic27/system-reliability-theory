@@ -121,7 +121,7 @@ function Timeline({ fault, found, interval, demands, revealed }: {
         {tests.map((d) => d === found
           ? <g key={d} stroke={RED} strokeWidth={2.5}><path d={`M${x(d) - 5},75l10,10m0,-10l-10,10`} /></g>
           : <circle key={d} cx={x(d)} cy={80} r={3.5} fill={TEAL} />)}
-        <text x={x(found) + (found > 60 ? -9 : 9)} y={70} textAnchor={found > 60 ? 'end' : 'start'} fill={RED} style={{ ...mono, fontWeight: 700 }}>fails, day {found}</text>
+        <text x={found > 60 ? x(found) - 9 : Math.max(x(found) + 9, 82)} y={70} textAnchor={found > 60 ? 'end' : 'start'} fill={RED} style={{ ...mono, fontWeight: 700 }}>fails, day {found}</text>
 
         <text x={left} y={112} fill={FG} style={ui}>{revealed ? 'Stop channel, the truth' : 'Stop channel, what the crew can say'}</text>
         <rect x={x(0)} y={119} width={x(HORIZON) - x(0)} height={30} fill={TEAL} fillOpacity={0.3} />
