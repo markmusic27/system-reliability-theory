@@ -25,7 +25,7 @@ function minimalCuts(parts: string[], lost: (d: Down) => boolean) {
 }
 
 const NAMES: Record<string, string> = { H: 'Hub', A: 'A', B: 'B', C: 'C', H1: 'Hub 1', H2: 'Hub 2' };
-const show = (set: string[]) => `{${set.map((p) => NAMES[p]).join(', ')}}`;
+const show = (set: string[]) => `{${set.map((p) => NAMES[p].replace(' ', '\u00a0')).join(',\u00a0')}}`;
 const list = (sets: string[][]) => (sets.length < 2 ? sets.map(show).join('') : `${sets.slice(0, -1).map(show).join(', ')} and ${show(sets[sets.length - 1])}`);
 const SETS = [['H'], ['A'], ['B'], ['A', 'B'], ['H', 'A'], ['H', 'B'], ['H', 'A', 'B']];
 const ROWS: Down[] = Array.from({ length: 8 }, (_, m) => ({ H: !!(m & 4), A: !!(m & 2), B: !!(m & 1) }));
@@ -98,8 +98,8 @@ function FaultTree({ down, gate }: { down: Down; gate: Gate }) {
       <rect x={168} y={130} width={116} height={32} fill="var(--background)" stroke={both ? RED : FG} strokeWidth={1.5} />
       <text x={226} y={151} textAnchor="middle" fill={FG} style={{ ...ui, fontSize: 11 }}>Camera paths fail</text>
       <GateMark x={226} y={188} kind={gate} hot={both} />
-      {event(170, 254, 'A path', down.A)}
-      {event(284, 254, 'B path', down.B)}
+      {event(170, 254, 'Path A', down.A)}
+      {event(284, 254, 'Path B', down.B)}
       <text x={6} y={254} fill={MUTED} style={{ ...ui, fontSize: 11 }}>Your gate sits</text>
       <text x={6} y={269} fill={MUTED} style={{ ...ui, fontSize: 11 }}>above A and B</text>
     </svg>
@@ -131,8 +131,8 @@ function SuccessDiagram({ down, need }: { down: Down; need: Need }) {
           {wire('M218,112 H248 V74', b)}
           {wire('M248,74 H300', ok)}
           {block(89, 74, 'Hub', down.H)}
-          {block(191, 36, 'A path', down.A)}
-          {block(191, 112, 'B path', down.B)}
+          {block(191, 36, 'Path A', down.A)}
+          {block(191, 112, 'Path B', down.B)}
         </>
       ) : (
         <>
@@ -141,8 +141,8 @@ function SuccessDiagram({ down, need }: { down: Down; need: Need }) {
           {wire('M186,74 H220', a)}
           {wire('M274,74 H300', b)}
           {block(71, 74, 'Hub', down.H)}
-          {block(159, 74, 'A path', down.A)}
-          {block(247, 74, 'B path', down.B)}
+          {block(159, 74, 'Path A', down.A)}
+          {block(247, 74, 'Path B', down.B)}
         </>
       )}
       <circle cx={14} cy={74} r={6} fill={FG} />
@@ -175,6 +175,8 @@ function Wiring({ design, need }: { design: (typeof DESIGNS)[number]; need: Need
   );
 }
 
+const COUNTS = [{ id: '3', name: '3 of 8' }, { id: '4', name: '4 of 8' }, { id: '6', name: '6 of 8' }] as const;
+
 export default function Lab({ value, onChange }: LabProps) {
   const need: Need = value.need === 'both' ? 'both' : 'either';
   const gate: Gate = value.gate === 'or' ? 'or' : 'and';
@@ -194,10 +196,20 @@ export default function Lab({ value, onChange }: LabProps) {
   const oversized = picks.map((k) => SETS.find((s) => s.join('') === k)!).find((s) => treeLost(Object.fromEntries(s.map((p) => [p, true])), gate) && !keys.includes(s.join('')));
   const tooSmall = picks.map((k) => SETS.find((s) => s.join('') === k)!).find((s) => !treeLost(Object.fromEntries(s.map((p) => [p, true])), gate));
   const hide = { cuts: false, picks: '' };
+  const count = COUNTS.find((c) => c.id === value.count)?.id ?? '';
+  const kept = ROWS.filter((d) => !taskLost(d, need)).length;
 
   return (
     <div className="lab-stack">
-      <p>Two camera paths feed one hub. Choose what the task needs, choose the gate, then break things.</p>
+      <p>This is Station 5. Path A carries the wrist view, path B carries the overhead view, and both feed one hub.</p>
+      <Choice label="Make a call first. The task accepts either view. Each of the three parts is up or down, which makes eight combinations. How many still deliver a view?"
+        value={count} options={COUNTS} onPick={(id) => onChange({ count: id, need: 'either', gate: 'and', H: false, A: false, B: false, ...hide })} />
+      {count && (
+        <p role="status">
+          <strong>{count === '3' ? 'Yes, 3 of 8 while either view will do.' : 'It is 3 of 8 while either view will do.'}</strong>{' '}
+          {count === '6' ? 'Two cameras cover 3 of their own 4 combinations, which gives 6 of 8. The hub is down in half of those.' : 'The hub alone wipes out four, and losing both paths takes one more.'} Now choose what the task needs, choose the gate, and break things.
+        </p>
+      )}
       <div className="lab-grid">
         <Choice label="The task needs" value={need} options={[{ id: 'either', name: 'Either view' }, { id: 'both', name: 'Both views' }]} onPick={(id) => onChange({ need: id, ...hide })} />
         <Choice label="Your gate above A down, B down" value={gate} options={[{ id: 'and', name: 'AND' }, { id: 'or', name: 'OR' }]} onPick={(id) => onChange({ gate: id, ...hide })} />
@@ -205,7 +217,7 @@ export default function Lab({ value, onChange }: LabProps) {
       <div className="lab-row" role="group" aria-label="Inject faults">
         <span style={{ fontSize: 13 }}>Inject faults</span>
         {(['H', 'A', 'B'] as const).map((k) => (
-          <button key={k} type="button" aria-pressed={down[k]} onClick={() => onChange({ [k]: !down[k] })}>{k === 'H' ? 'Hub' : `Camera path ${k}`} {down[k] ? 'down' : 'up'}</button>
+          <button key={k} type="button" aria-pressed={down[k]} onClick={() => onChange({ [k]: !down[k] })}>{k === 'H' ? 'Hub' : `Path ${k}, ${k === 'A' ? 'wrist' : 'overhead'},`} {down[k] ? 'down' : 'up'}</button>
         ))}
       </div>
 
@@ -241,7 +253,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <button type="button" style={{ marginTop: 10 }} aria-expanded={cutsShown} onClick={() => onChange({ cuts: !cutsShown })}>{cutsShown ? 'Hide the cuts' : picks.length ? 'Check my cuts' : 'Reveal the cuts'}</button>
         {cutsShown && (
           <div role="status" style={{ marginTop: 10 }}>
-            <p><strong>{picks.length ? (matched ? 'Exactly right. ' : 'Not quite. ') : ''}</strong>The minimal cuts of this tree are <strong>{list(treeCuts)}</strong>. {treeCuts.filter((c) => c.length === 1).length === 1 ? 'One is a single point of failure.' : `${treeCuts.filter((c) => c.length === 1).length} are single points of failure.`}</p>
+            <p><strong>{picks.length ? (matched ? 'Exactly right. ' : 'Not quite. ') : ''}</strong>The minimal cuts of this tree are <strong>{list(treeCuts)}</strong>. {treeCuts.filter((c) => c.length === 1).length === 1 ? 'One is a single point of failure.' : `All ${treeCuts.length} are single points of failure.`}</p>
             {!matched && oversized && <p>{show(oversized)} does cause the loss, but a smaller set inside it already does.</p>}
             {!matched && tooSmall && <p>{show(tooSmall)} leaves the tree’s top event false.</p>}
             {!right && <p>These belong to a tree that does not match the task. The task itself has {list(taskCuts)}.</p>}
@@ -254,7 +266,8 @@ export default function Lab({ value, onChange }: LabProps) {
         <p style={{ marginBottom: 8 }}>
           {misses.length === 0
             ? 'The tree and the success diagram agree on every row. One is the negative of the other.'
-            : <><strong>{misses.length} rows disagree.</strong> Falsifying test: fail only camera {misses[0].A ? 'A' : 'B'}, with everything else up. The tree says {treeLost(misses[0], gate) ? 'lost' : 'kept'} and the task says {taskLost(misses[0], need) ? 'lost' : 'kept'}, so the gate is wrong.</>}
+            : <><strong>{misses.length} rows disagree.</strong> Falsifying test: fail only path {misses[0].A ? 'A' : 'B'}, with everything else up. The tree says {treeLost(misses[0], gate) ? 'lost' : 'kept'} and the task says {taskLost(misses[0], need) ? 'lost' : 'kept'}, so the gate is wrong.</>}{' '}
+          The task keeps its view in <strong>{kept} of 8</strong>.
         </p>
         <div className="lab-scroll">
           <table style={{ overflowWrap: 'normal' }}>

@@ -67,8 +67,8 @@
       "id": "c04-running-take",
       "concept": "Removing a single point of failure",
       "difficulty": "exam",
-      "prompt": "Two cameras share one hub, and the task accepts either view. The requirement is that no single hub outage may interrupt a take in progress. Each option costs the same. Which one meets the requirement?",
-      "explanation": "With separate hubs and supplies, losing one hub leaves a complete path through the other. A spare hub on the shelf rescues the next take, after someone fits it. A third camera and a tougher hub leave {hub} as an order-one cut, though the tougher hub may fail less often.",
+      "prompt": "Two cameras have separate hubs, and the task accepts either view. Both hubs plug into one power adapter. No single adapter failure may interrupt a take in progress. Each option costs the same. Which one meets the requirement?",
+      "explanation": "With separate adapters, losing one leaves a complete path through the other hub. A spare adapter on the shelf rescues the next take, after someone fits it. A third chain on the old adapter and a tougher adapter both leave {adapter} as an order-one cut, though the tougher one may fail less often.",
       "sourceRefs": [
         "SRT3 §4.7",
         "/chapter/04#success-paths"
@@ -76,19 +76,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Add a third camera to a free port on the existing hub"
+          "text": "Add a third camera and hub, powered by the same adapter"
         },
         {
           "id": "b",
-          "text": "Keep a tested spare hub on a shelf beside the station"
+          "text": "Keep a tested spare adapter on a shelf beside the station"
         },
         {
           "id": "c",
-          "text": "Replace the hub with a tougher one rated for vibration"
+          "text": "Replace the adapter with a tougher one rated for heat"
         },
         {
           "id": "d",
-          "text": "Move one camera to a second hub with its own supply"
+          "text": "Power one of the hubs from a second, separate adapter"
         }
       ],
       "answerMode": "single",
@@ -340,7 +340,7 @@
     {
       "id": "c04-policy-change",
       "scenario": "The policy that wants depth",
-      "setup": "Station 2 has one hub and two camera paths, A and B. Until today either view was enough. The new policy computes depth and needs both views at once. A status light shows whether the hub has power and has no role in delivering video.",
+      "setup": "Station 2 has one hub and three camera paths. Path A watches the wrist, and paths B and C watch the table from opposite sides. Until today any one view was enough. The new policy computes depth and needs A together with at least one of B and C. A status light shows whether the hub has power and has no role in delivering video.",
       "concept": "Structure follows the task",
       "difficulty": "exam",
       "sourceRefs": [
@@ -353,7 +353,7 @@
           "concept": "Single points of failure",
           "difficulty": "foundation",
           "prompt": "Under the new policy, which items are single points of failure for delivering the required views? Select all that apply.",
-          "explanation": "Both views must arrive through the hub, so losing any of the three stops the function. The parts are the same as yesterday and the requirement changed. A dead status light may delay a repair and never interrupts the video.",
+          "explanation": "Every view arrives through the hub, and the policy cannot run without A. Path B is covered by C, so losing it alone is survivable. It would join the list if the policy insisted on B. A dead status light may delay a repair and never interrupts the video.",
           "sourceRefs": [
             "SRT3 §4.7",
             "/chapter/04#success-paths"
@@ -379,16 +379,15 @@
           "answerMode": "multiple",
           "correctOptionIds": [
             "a",
-            "b",
-            "d"
+            "b"
           ]
         },
         {
           "id": "c04-policy-third",
           "concept": "Partial redundancy",
           "difficulty": "exam",
-          "prompt": "A third camera is added on the same hub, and the policy is retrained to accept **any two** of the three views. What does this achieve?",
-          "explanation": "Any one camera can now be lost, so the cameras stop being order-one cuts and pairs of them take that role. Every view still needs the hub. Three cameras help only because the policy accepts any two. If it insisted on A and B, the third would add nothing.",
+          "prompt": "The policy is retrained to accept **any two** of the three views. The wiring stays the same. What does this achieve?",
+          "explanation": "Any one camera can now be lost, including A, so no camera is an order-one cut and every pair of cameras is an order-two cut. Every view still needs the hub. The gain came from the requirement alone, since no part was added.",
           "sourceRefs": [
             "SRT3 §4.6",
             "/chapter/04#bigger-structures"
@@ -400,7 +399,7 @@
             },
             {
               "id": "b",
-              "text": "Nothing changes, since the policy still needs two views"
+              "text": "Nothing changes, since the policy needed two views before as well"
             },
             {
               "id": "c",

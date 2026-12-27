@@ -129,8 +129,8 @@
       "id": "c03-night-shift",
       "concept": "Correlation and cause",
       "difficulty": "challenge",
-      "prompt": "Dropouts hit 10 of 50 night shifts and 4 of 50 day shifts. All rack work happens at night, and all table work happens by day. Which next step best tells you what to fix?",
-      "explanation": "Shift and task are perfectly tangled, so this record cannot separate them. Running both tasks on both shifts breaks the link. Retraining the night crew would be right if the crew were already known to matter. A larger sample with the same tangled schedule only makes the ambiguous gap more precise.",
+      "prompt": "Dropouts hit 10 of 50 takes on the new wrist mount and 4 of 50 on the old one. Every new mount went to a rig that folds heavy coats, and every old mount stayed on a rig that folds shirts. Which next step best tells you what to fix?",
+      "explanation": "Mount and garment are perfectly tangled, so this record cannot separate them. Folding both garments on both mounts breaks the link. Refitting the old mount would be right if the mount were already known to matter. A larger sample with the same tangled assignment only makes the ambiguous gap more precise.",
       "sourceRefs": [
         "SRT3 §3.5",
         "/chapter/03#ask-why-carefully"
@@ -138,19 +138,19 @@
       "options": [
         {
           "id": "a",
-          "text": "Retrain the night crew, whose dropout rate is 2.5 times higher"
+          "text": "Refit the old mount, since the new one drops out 2.5 times as often"
         },
         {
           "id": "b",
-          "text": "Collect another 100 shifts under the current work schedule"
+          "text": "Collect another 100 takes with the current mounts and garments"
         },
         {
           "id": "c",
-          "text": "Inspect the night rigs, since they have the worse hardware"
+          "text": "Reject the coat rigs' cameras, since they are the worse units"
         },
         {
           "id": "d",
-          "text": "Schedule both kinds of task on both shifts, then compare"
+          "text": "Fold both kinds of garment on both mounts, then compare"
         }
       ],
       "answerMode": "single",
@@ -496,7 +496,7 @@
     {
       "id": "c03-empty-command",
       "scenario": "Two rigs, one bug",
-      "setup": "A parser crashes whenever an episode contains an empty gripper command. This occurs in 1 of every 250 episodes, independently, on every rig. Rig A runs 50 episodes a day and Rig B runs 10. Both use the same software version.",
+      "setup": "A recorder crashes whenever a garment arrives without a tag number. This occurs in 1 of every 250 episodes, independently, on every rig. Rig A runs 50 episodes a day and Rig B runs 10. Both use the same software version.",
       "concept": "Triggers and exposure",
       "difficulty": "exam",
       "sourceRefs": [
@@ -524,7 +524,7 @@
           "concept": "Failure counts and workload",
           "difficulty": "challenge",
           "prompt": "After 30 days Rig A has 7 crashes and Rig B has 1. The floor lead wants to replace Rig A's computer. What do you recommend?",
-          "explanation": "The model expects 1,500/250 = 6 crashes on Rig A and 300/250 = 1.2 on Rig B, so the counts match one shared bug under different workloads. A new computer would run the same parser. Shifting episodes to Rig B moves the crashes with them. A crash rate per episode that differed clearly between rigs would reopen the hardware question.",
+          "explanation": "The model expects 1,500/250 = 6 crashes on Rig A and 300/250 = 1.2 on Rig B, so the counts match one shared bug under different workloads. A new computer would run the same recorder software. Shifting episodes to Rig B moves the crashes with them. A crash rate per episode that differed clearly between rigs would reopen the hardware question.",
           "sourceRefs": [
             "SRT3 §3.6",
             "/chapter/03#kinds-of-failure"
@@ -532,7 +532,7 @@
           "options": [
             {
               "id": "a",
-              "text": "Fix the parser on both rigs, since both crash as often per episode as expected"
+              "text": "Fix the recorder on both rigs, since both crash as often per episode as expected"
             },
             {
               "id": "b",

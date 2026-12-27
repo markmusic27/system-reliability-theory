@@ -13,55 +13,60 @@ const CASES: Case[] = [
   {
     id: '1', answer: 'feedback',
     rows: [[0, 0, 0, 0, 0, 0, 0], [50, 2, 1, 0, 0, 1, 1], [100, 4, 1, 50, 0, 2, 3], [150, 6, 1, 100, 0, 3, 5]],
-    story: 'The wrist kept moving to 5° while the display repeated one old sample. The neighbor kept reporting, so the trouble sits in this joint’s feedback or its own path. Encoder, connector, wire and node firmware are all still possible.',
+    story: 'The wrist kept moving to 5° while the display repeated one old sample. The neighbor kept reporting, so the trouble sits in the wrist’s feedback or its own path. Encoder, connector, wire and node firmware are all still possible.',
   },
   {
     id: '2', answer: 'motion',
     rows: [[0, 0, 0, 0, 0, 0, 0], [50, 2, 1, 0, 0, 1, 1], [100, 4, 1, 0, 0, 2, 1], [150, 6, 1, 0, 0, 3, 1]],
-    story: 'The display was telling the truth. Fresh samples kept saying 1° because the wrist stayed at 1°. Motor, driver, brake, jam and an active limit are all still possible. The encoder is the one part with good evidence behind it.',
+    story: 'The display was telling the truth. Fresh samples kept saying 1°, and the video agrees that the wrist stayed there. Motor, driver, brake, jam and an active limit are all still possible. The encoder is the one part with good evidence behind it.',
   },
   {
     id: '3', answer: 'shared',
     rows: [[0, 0, 0, 0, 0, 0, 0], [50, 2, 1, 0, 0, 1, 1], [100, 4, 1, 50, 50, 2, 3], [150, 6, 1, 100, 100, 3, 5]],
-    story: 'Two nodes went quiet together while the host kept running. One shared path explains both more simply than two dead encoders. Bus wiring, shared power, the adapter and the logger that collects the messages are all still possible.',
+    story: 'Two joints went quiet together while the host kept running. One shared path explains both more simply than two dead encoders. Bus wiring, shared power, the adapter and the logger that collects the messages are all still possible.',
   },
 ];
 
 const CAUSES: { id: Cause; name: string; short: string }[] = [
   { id: 'command', name: 'No motion was commanded', short: 'No command' },
-  { id: 'motion', name: 'The joint is not moving', short: 'Joint still' },
-  { id: 'feedback', name: 'This joint’s feedback or its path', short: 'This feedback' },
-  { id: 'shared', name: 'A path shared by several nodes', short: 'Shared path' },
+  { id: 'motion', name: 'The wrist is not moving', short: 'Wrist still' },
+  { id: 'feedback', name: 'The wrist’s feedback or its path', short: 'Wrist feedback' },
+  { id: 'shared', name: 'A path shared by several joints', short: 'Shared path' },
   { id: 'host', name: 'The host stopped', short: 'Host stopped' },
 ];
 
 type TraceId = 'c' | 'f' | 'n' | 'k' | 'v' | 'h';
 type Trace = { id: TraceId; name: string; unit: string; max: number; read: (r: Row) => number; beat?: boolean };
-const DISPLAY = { name: 'Displayed joint angle', unit: '°', max: 6, read: (r: Row) => r[2] };
+const DISPLAY = { name: 'Displayed wrist angle', unit: '°', max: 6, read: (r: Row) => r[2] };
 const TRACES: Trace[] = [
   { id: 'c', name: 'Commanded angle', unit: '°', max: 6, read: (r) => r[1] },
-  { id: 'f', name: 'Age of this joint’s sample', unit: ' ms', max: 100, read: (r) => r[3] },
+  { id: 'f', name: 'Age of wrist sample', unit: ' ms', max: 100, read: (r) => r[3] },
   { id: 'n', name: 'Age of neighbor’s sample', unit: ' ms', max: 100, read: (r) => r[4] },
   { id: 'k', name: 'Camera frame counter', unit: '', max: 6, read: (r) => r[5] },
   { id: 'v', name: 'Wrist angle seen on video', unit: '°', max: 6, read: (r) => r[6] },
   { id: 'h', name: 'Host heartbeat', unit: '', max: 1, read: () => 1, beat: true },
 ];
 
-/** What each trace shows, in words, and which explanations it removes in this toy model. */
-function finding(trace: TraceId, rows: Row[]): { text: string; out: Cause[] } {
+/**
+ * What each trace shows, in words, and which explanations it removes in this toy model.
+ * A stuck encoder also reports on time, so fresh samples clear the feedback only once
+ * the video agrees with them.
+ */
+function finding(trace: TraceId, rows: Row[], opened: string): { text: string; out: Cause[] } {
   const last = rows[rows.length - 1];
+  const agrees = opened.includes('f') && opened.includes('v') && last[3] === 0 && last[6] === last[2];
   switch (trace) {
     case 'c': return { text: 'Motion was requested, up to 6°.', out: ['command'] };
     case 'f': return last[3] > 0
       ? { text: 'The same sample is repeating. It is 100 ms old.', out: ['command', 'motion'] }
-      : { text: 'Every sample is new. The flat value is a fresh reading.', out: ['feedback', 'shared', 'host'] };
+      : { text: `Every sample is new.${agrees ? ' The video agrees with the reading.' : ' The path works, but a stuck encoder can also report on time.'}`, out: agrees ? ['shared', 'host', 'feedback'] : ['shared', 'host'] };
     case 'n': return last[4] > 0
       ? { text: 'The neighbor went quiet at the same moment.', out: ['command', 'motion', 'feedback'] }
       : { text: 'The neighbor still reports on time.', out: ['shared', 'host'] };
     case 'k': return { text: 'New frames keep arriving, so the video is live.', out: ['host'] };
     case 'v': return last[6] > 1
       ? { text: 'The wrist kept moving, from 1° to 5°.', out: ['command', 'motion'] }
-      : { text: 'The wrist stays at 1°. A still wrist fits several stories.', out: [] };
+      : { text: agrees ? 'The wrist stays at 1°, just as the fresh samples say.' : 'The wrist stays at 1°. A still wrist fits several stories.', out: agrees ? ['feedback'] : [] };
     case 'h': return { text: 'The host never missed a beat.', out: ['host'] };
   }
 }
@@ -116,7 +121,7 @@ function Strip({ trace, rows, compare, at }: { trace: Omit<Trace, 'id'>; rows: R
               {rows.map((r, i) => (
                 <g key={r[0]}>
                   <circle cx={x(r[0])} cy={y(trace.read(r))} r={i === at ? 5.5 : 3.5} fill={TEAL} stroke="var(--background)" strokeWidth={1.5} />
-                  <text x={x(r[0]) + (i === 0 ? -4 : i === at ? -6 : -3)} y={y(trace.read(r)) - 8} textAnchor={i === 0 ? 'start' : 'end'} fill={FG} style={{ ...mono, fontWeight: i === at ? 700 : 400 }}>{show(r)}</text>
+                  <text x={x(r[0]) + (i === 0 ? -4 : i === at ? -6 : -3)} y={y(trace.read(r)) - 8} textAnchor={i === 0 ? 'start' : 'end'} fill={FG} stroke="var(--card)" strokeWidth={5} paintOrder="stroke" style={{ ...mono, fontWeight: i === at ? 700 : 400 }}>{show(r)}</text>
                 </g>
               ))}
             </>
@@ -140,7 +145,7 @@ function Station({ left, row, opened }: { left: Cause[]; row: Row; opened: strin
   const quiet = (known: boolean, age: number) => (!known ? 'not checked' : age > 0 ? `${age} ms old` : 'fresh');
   return (
     <svg viewBox="0 0 340 208" width="100%" style={{ maxWidth: 520 }} role="img"
-      aria-label={`Station sketch. Still possible: ${CAUSES.filter((c) => on(c.id)).map((c) => c.name.toLowerCase()).join('; ')}. This joint’s sample is ${quiet(opened.includes('f'), row[3])}, neighbor’s sample is ${quiet(opened.includes('n'), row[4])}.`}>
+      aria-label={`Station sketch. Still possible: ${CAUSES.filter((c) => on(c.id)).map((c) => c.name.toLowerCase()).join('; ')}. The wrist’s sample is ${quiet(opened.includes('f'), row[3])}, neighbor’s sample is ${quiet(opened.includes('n'), row[4])}.`}>
       <rect x={6} y={56} width={76} height={62} {...paint('host')} />
       {label(44, 83, 'Host', 'host')}
       <text x={44} y={101} textAnchor="middle" fill={on('command') ? FG : MUTED} style={{ ...ui, fontSize: 11 }}>{on('command') ? 'sent a move?' : 'sent a move'}</text>
@@ -149,7 +154,7 @@ function Station({ left, row, opened }: { left: Cause[]; row: Row; opened: strin
       <path d="M212,87 V48 H238 M212,87 V146 H238" fill="none" stroke="var(--border-hover)" strokeWidth={3} />
       <path d="M212,87 V48 H238" fill="none" stroke={on('feedback') ? TEAL : 'none'} strokeWidth={5} />
       <rect x={238} y={22} width={96} height={52} {...paint('feedback')} />
-      {label(286, 43, 'This joint', 'feedback')}
+      {label(286, 43, 'Wrist joint', 'feedback')}
       <text x={286} y={61} textAnchor="middle" fill={opened.includes('f') && row[3] > 0 ? RED : MUTED} style={mono}>{quiet(opened.includes('f'), row[3])}</text>
       <rect x={238} y={122} width={96} height={48} fill="var(--background)" stroke="var(--border-hover)" strokeWidth={1.5} />
       <text x={286} y={142} textAnchor="middle" fill={FG} style={ui}>Neighbor</text>
@@ -185,35 +190,39 @@ export default function Lab({ value, onChange }: LabProps) {
 
   const ruledOut = new Map<Cause, TraceId>();
   for (const id of opened) {
-    for (const cause of finding(id as TraceId, current.rows).out) if (!ruledOut.has(cause)) ruledOut.set(cause, id as TraceId);
+    for (const cause of finding(id as TraceId, current.rows, opened).out) if (!ruledOut.has(cause)) ruledOut.set(cause, id as TraceId);
   }
   const left = CAUSES.map((c) => c.id).filter((c) => !ruledOut.has(c));
   const settled = left.length === 1;
   const blocked = CAUSES.find((c) => c.id === call && ruledOut.has(c.id));
   const nameOf = (id: TraceId | undefined) => TRACES.find((t) => t.id === id)?.name.toLowerCase() ?? '';
+  const reason = (cause: Cause) => {
+    const by = ruledOut.get(cause);
+    return cause === 'feedback' && by !== 'n' ? 'the fresh samples and the video together' : nameOf(by);
+  };
 
   const verdict = call === 'solder'
     ? <><strong>These traces cannot show that.</strong> They locate silence or stillness. Solder is one mechanism among several, and it needs a physical inspection.</>
     : blocked
-      ? <><strong>Your own evidence argues against it.</strong> Look again at {nameOf(ruledOut.get(blocked.id))}.</>
+      ? <><strong>Your own evidence argues against it.</strong> Look again at {reason(blocked.id)}.</>
       : !settled
         ? <><strong>Possible, and not yet earned.</strong> {left.length} explanations still fit the {opened.length + 1} {opened.length === 0 ? 'trace' : 'traces'} you have. Open one that would split them.</>
         : <><strong>Supported, with {opened.length} {opened.length === 1 ? 'trace' : 'traces'} opened.</strong> {current.story}</>;
 
   const solved = CASES.filter((c) => {
-    const out = new Set([...readOpen(c.id)].flatMap((id) => finding(id as TraceId, c.rows).out));
+    const out = new Set([...readOpen(c.id)].flatMap((id) => finding(id as TraceId, c.rows, readOpen(c.id)).out));
     return CAUSES.filter((k) => !out.has(k.id)).length === 1 && value[`call${c.id}`] === c.answer;
   }).length;
 
   return (
     <div className="lab-stack">
       <div role="group" aria-labelledby={groupId}>
-        <div id={groupId} style={{ fontSize: 13, marginBottom: 5 }}>Three stalled-joint reports. The operator saw the same screen each time.</div>
+        <div id={groupId} style={{ fontSize: 13, marginBottom: 5 }}>Three reports of a stalled wrist. The operator saw the same screen each time.</div>
         <div className="lab-row">
           {CASES.map((c) => <button key={c.id} type="button" aria-pressed={c.id === current.id} onClick={() => onChange({ incident: c.id })}>Incident {c.id}</button>)}
         </div>
       </div>
-      <p>The display froze at 1°. Pick the trace that would split the remaining explanations, then the next. Two are enough if you choose well.</p>
+      <p>The display froze at 1°. Pick the trace that would split the remaining explanations, then the next. Two or three are enough if you choose well.</p>
 
       <label><input type="checkbox" checked={compare} onChange={(e) => onChange({ compare: e.target.checked })} />Overlay a known-good run, dashed</label>
 
@@ -234,7 +243,7 @@ export default function Lab({ value, onChange }: LabProps) {
         const t = TRACES.find((v) => v.id === id)!;
         return (
           <div key={id}>
-            <div style={{ fontSize: 13 }}><strong>{t.name}.</strong> {finding(t.id, current.rows).text}</div>
+            <div style={{ fontSize: 13 }}><strong>{t.name}.</strong> {finding(t.id, current.rows, opened).text}</div>
             <Strip trace={t} rows={current.rows} compare={compare} at={at} />
           </div>
         );
@@ -260,7 +269,7 @@ export default function Lab({ value, onChange }: LabProps) {
               return (
                 <li key={c.id} style={{ padding: '6px 0', borderBottom: `1px solid ${LINE}`, color: by ? MUTED : FG }}>
                   <span style={{ textDecoration: by ? 'line-through' : undefined, fontWeight: by ? 400 : 600 }}>{c.name}</span>
-                  <div className="lab-hint">{by ? `Does not fit ${nameOf(by)}` : 'Still fits'}</div>
+                  <div className="lab-hint">{by ? `Does not fit ${reason(c.id)}` : 'Still fits'}</div>
                 </li>
               );
             })}
@@ -283,7 +292,7 @@ export default function Lab({ value, onChange }: LabProps) {
           <div className="lab-scroll">
             <table style={{ overflowWrap: 'normal' }}>
               <caption className="lab-hint" style={{ textAlign: 'left' }}>Every trace at 150 ms</caption>
-              <thead><tr><th scope="col">Run</th><th scope="col">Command</th><th scope="col">Display</th><th scope="col">Joint age</th><th scope="col">Neighbor age</th><th scope="col">Wrist on video</th></tr></thead>
+              <thead><tr><th scope="col">Run</th><th scope="col">Command</th><th scope="col">Display</th><th scope="col">Wrist age</th><th scope="col">Neighbor age</th><th scope="col">Wrist on video</th></tr></thead>
               <tbody>{[{ name: 'Known good', r: GOOD[3] }, ...CASES.map((c) => ({ name: `Incident ${c.id}`, r: c.rows[3] }))].map(({ name, r }) => (
                 <tr key={name}><th scope="row">{name}</th><td>{r[1]}°</td><td>{r[2]}°</td><td>{r[3]} ms</td><td>{r[4]} ms</td><td>{r[6]}°</td></tr>
               ))}</tbody>
