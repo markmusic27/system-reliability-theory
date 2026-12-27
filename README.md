@@ -1,0 +1,54 @@
+# Reliability Engineering
+
+A private, self-study course on the reliability of robot fleets. It has 16 chapters, each with a short lesson, an interactive lab and a quiz. The study calendar runs from December 26, 2026 to January 5, 2027.
+
+There is no account or server database. Reading position, notes, lab settings and quiz attempts are saved only in the browser that made them.
+
+## Run it
+
+Needs Node 22.18 or later.
+
+```sh
+npm install
+npm run dev
+```
+
+The dev server listens on [127.0.0.1:3247](http://127.0.0.1:3247).
+
+| Command | What it does |
+| --- | --- |
+| `npm run build` | Production build. `npm start` serves it on the same port. |
+| `npm test` | Calendar, quiz engine and content tests. Fails while any chapter is missing or broken. |
+| `npm run verify:content` | One line per chapter, then each problem. Exits non-zero on a failure. |
+| `npm run lint`, `npm run typecheck` | ESLint and TypeScript. |
+
+To check one chapter, run `npm run verify:content -- --chapter 05`. Add `--strict` to treat warnings as failures.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `content/NN/lesson.json` | Lesson text for chapter NN, in Markdown with KaTeX math |
+| `content/NN/quiz.json` | Quiz bank for chapter NN |
+| `src/labs/NN.tsx` | Interactive lab for chapter NN, registered in `src/labs/index.tsx` |
+| `src/data/catalog.json` | Chapter titles, dates and book section numbers |
+| `src/data/quiz-schema.ts` | Quiz bank types |
+| `src/lib/` | Lesson types, content loading, calendar, saved progress and the seeded quiz engine |
+| `src/app/`, `src/components/` | Pages and shared interface |
+| `scripts/`, `test/` | Content verifier and tests |
+
+## Add or edit a chapter
+
+1. For a new chapter, add its entry to `src/data/catalog.json` and its lab to `src/labs/index.tsx`. The calendar tests expect 16 chapters over 11 dates, so update them too.
+2. Write `content/NN/lesson.json` with a hook, a prediction, 4–6 sections, a debrief, a decision and a model answer. Each section has a stable kebab-case `id` and the book sections it draws on. `labAfter` names the section the lab follows.
+3. Write `content/NN/quiz.json` with 12 standalone questions (6 single, 3 multiple, 3 numeric) and 3 bundles of 2 parts. IDs start with `cNN-`. Each `sourceRefs` is `["SRT3 §x.y", "/chapter/NN#section-id"]`, where SRT3 is *System Reliability Theory*, third edition.
+4. Write `src/labs/NN.tsx` as a client component with a default export that takes `value` and `onChange` (`LabProps` in `src/lib/types.ts`).
+5. Run `npm run verify:content -- --chapter NN`, then `npm test`.
+
+Use `$...$` for inline math and, in lessons only, `$$...$$` for display math. Write a literal dollar sign as `\$`. Raw HTML is not rendered.
+
+Keep existing section and question IDs when editing. Quiz links and saved attempts refer to them.
+
+## Privacy
+
+The textbook PDF, planning files and any real names stay out of the repository. `.gitignore` excludes the PDF and planning files, and the verifier scans `content/` and `src/` for known private strings. All cases, people and figures in the course are fictional.
