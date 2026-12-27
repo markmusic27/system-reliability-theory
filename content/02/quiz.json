@@ -37,7 +37,7 @@
       "concept": "Performance requirement",
       "difficulty": "foundation",
       "prompt": "You are asking for bids on a gripper camera link. The rig will do rack work, and you want wired and wireless proposals judged by one test. Which line belongs in the request?",
-      "explanation": "The third line gives a function, a limit, a duration and the real motion, and any technology can attempt it. The parked test is just as measurable and would suit a fixed camera, but it leaves out the motion that threatens this link. The cable line picks the solution, and 'robustly' gives a tester nothing to check.",
+      "explanation": "The third line gives a function, limits on timing and content, a duration and the real motion, and any technology can attempt it. The parked test is just as measurable and would suit a fixed camera, but it leaves out the motion that threatens this link. The cable line picks the solution, and 'robustly' gives a tester nothing to check.",
       "sourceRefs": [
         "SRT3 §2.5",
         "/chapter/02#name-the-job"
@@ -53,11 +53,11 @@
         },
         {
           "id": "c",
-          "text": "Deliver frames within 50 ms through 1,000 rack cycles at production payload"
+          "text": "Deliver frames with a readable tag within 50 ms over 1,000 loaded rack cycles"
         },
         {
           "id": "d",
-          "text": "Deliver frames within 50 ms for eight hours with the arm parked at home"
+          "text": "Deliver frames with a readable tag within 50 ms for eight hours, arm parked at home"
         }
       ],
       "answerMode": "single",
@@ -188,6 +188,68 @@
       "correctOptionId": "b"
     },
     {
+      "id": "c02-copied-wiring",
+      "concept": "Function before wiring",
+      "difficulty": "exam",
+      "prompt": "One supply $P$ feeds two light panels wired in a chain. Power passes through panel 1 to panel 2 even when panel 1 is dead. Controller $C_1$ drives only panel $L_1$, and $C_2$ drives only $L_2$. Either panel lights the scene well enough. Which diagram fits the function *light the scene*?",
+      "explanation": "The supply is always needed, and each panel needs its own controller, so each row is a pair. The single series copies the wiring and claims that one dead panel darkens the scene. The third drawing lets $C_1$ stand in for $C_2$, so it would pass with only $C_1$ and $L_2$ working. The last says that power alone gives light.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#build-the-diagram"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "$P$, $C_1$, $L_1$, $C_2$ and $L_2$ in one series"
+        },
+        {
+          "id": "b",
+          "text": "$P$ in series with two parallel rows, $C_1$–$L_1$ and $C_2$–$L_2$"
+        },
+        {
+          "id": "c",
+          "text": "$P$ in series with $C_1$ or $C_2$, in series with $L_1$ or $L_2$"
+        },
+        {
+          "id": "d",
+          "text": "Three parallel rows, $P$ and $C_1$–$L_1$ and $C_2$–$L_2$"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "b"
+    },
+    {
+      "id": "c02-repair-tree",
+      "concept": "Function tree",
+      "difficulty": "exam",
+      "prompt": "A tree for *pick one folded shirt* has two branches. **Hold the shirt** contains *make vacuum* and *seal on the fabric*. **Reach the shirt** contains *move the arm* and *vent the cups at the bin*. The arm is told where the shirt lies by a camera that appears nowhere in the tree. Placing the shirt has a separate tree. Which edit repairs this one?",
+      "explanation": "Ask why the cups vent at the bin. The answer is to let go of the shirt, which belongs to placing. Then ask how the arm reaches the shirt. It needs a location, and no function supplies one. *Use the camera* names a resource, and it sits above functions it only supports. Sealing on the fabric has a clear why, since the cups cannot hold without it.",
+      "sourceRefs": [
+        "SRT3 §2.5",
+        "/chapter/02#build-the-worksheet"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "Move *make vacuum* under **Reach the shirt** and add *drive the pump*"
+        },
+        {
+          "id": "b",
+          "text": "Delete *seal on the fabric* and add *vent the cups* under **Hold the shirt**"
+        },
+        {
+          "id": "c",
+          "text": "Add *use the camera* above both branches and keep the rest as it is"
+        },
+        {
+          "id": "d",
+          "text": "Move *vent the cups* to the placing tree and add *locate the shirt* under **Reach**"
+        }
+      ],
+      "answerMode": "single",
+      "correctOptionId": "d"
+    },
+    {
       "id": "c02-new-duty",
       "concept": "Operating context",
       "difficulty": "foundation",
@@ -292,6 +354,75 @@
       ]
     },
     {
+      "id": "c02-down-sets",
+      "concept": "Testing a diagram",
+      "difficulty": "exam",
+      "prompt": "A take needs power $p$, any two of views $a$, $b$, $c$, and either disk $d$ or $e$. Select every set of failed blocks that stops the take.",
+      "explanation": "Losing $b$ and $c$ leaves one view where two are needed. Losing both disks leaves nowhere to record. With $a$ and $d$ down, $\\{p,b,c,e\\}$ still crosses, and with $c$ and $e$ down, $\\{p,a,b,d\\}$ does. Those losses hit different groups, and each group can spare one block.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#build-the-diagram"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "$\\{b,c\\}$"
+        },
+        {
+          "id": "b",
+          "text": "$\\{a,d\\}$"
+        },
+        {
+          "id": "c",
+          "text": "$\\{d,e\\}$"
+        },
+        {
+          "id": "d",
+          "text": "$\\{c,e\\}$"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "c02-quiet-rows",
+      "concept": "Hidden and evident failures",
+      "difficulty": "challenge",
+      "prompt": "A rig records overnight with nobody present. Its only monitor raises an alarm when the frame *count* falls behind. Select every failure that would stay hidden through a normal night.",
+      "explanation": "The monitor counts frames and looks at nothing else. A frozen image and a covered tag both keep the count right, even though the stream runs all night. The clutch is needed only in an overload, so its loss stays silent until a test. Lost frames are the one failure that this alarm sees. A check on image content would make the first and last evident.",
+      "sourceRefs": [
+        "SRT3 §2.5",
+        "/chapter/02#functions-you-forget"
+      ],
+      "options": [
+        {
+          "id": "a",
+          "text": "The camera repeats its last image at the full frame rate"
+        },
+        {
+          "id": "b",
+          "text": "The cable opens and frames stop arriving at the host"
+        },
+        {
+          "id": "c",
+          "text": "The overload clutch has seized and no overload occurs"
+        },
+        {
+          "id": "d",
+          "text": "The reference tag is covered while frames keep arriving"
+        }
+      ],
+      "answerMode": "multiple",
+      "correctOptionIds": [
+        "a",
+        "c",
+        "d"
+      ]
+    },
+    {
       "id": "c02-window",
       "concept": "Common feasible range",
       "difficulty": "foundation",
@@ -326,7 +457,7 @@
       "concept": "Voted structure",
       "difficulty": "challenge",
       "prompt": "A rig locates itself while it can see at least three of its five wall tags. A new shelf permanently hides one tag. What is the smallest number of further tag losses that stops localization?",
-      "explanation": "Four tags remain and three are needed. One further loss leaves three, and the second leaves two, which stops the function. Three losses would be right for the original five visible tags. The shelf has already used one of them.",
+      "explanation": "Four tags remain and three are needed. One further loss leaves three, and the second leaves two, which stops the function. Three losses would be right for the original five visible tags, since $n-k+1=5-3+1=3$. The shelf has already used one of them.",
       "sourceRefs": [
         "SRT3 §2.8",
         "/chapter/02#draw-the-success-path"
@@ -335,6 +466,111 @@
       "correctAnswer": 2,
       "answerLabel": "tags",
       "tolerance": 0.001
+    },
+    {
+      "id": "c02-live-paths",
+      "concept": "Counting paths",
+      "difficulty": "exam",
+      "prompt": "A take needs the supply, the host, any two of four views and any one of three disks. One view and one disk are down. How many different paths, meaning smallest sets of working blocks that complete the take, remain?",
+      "explanation": "Three working views give $3$ pairs, and two working disks give $2$ choices. The supply and host appear in every path. That leaves $1\\times1\\times3\\times2=6$ paths. With everything working there would be $6\\times3=18$.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#build-the-diagram"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 6,
+      "answerLabel": "paths",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c02-vote-chance",
+      "concept": "Chance of a vote",
+      "difficulty": "exam",
+      "prompt": "A pose estimate needs any two of three tags. Each tag is readable with probability 0.8, independently. What is the probability that the estimate is available?",
+      "explanation": "Exactly two readable: $3\\times0.8^2\\times0.2=0.384$. All three: $0.8^3=0.512$. The sum is $0.896$. Treating the three pairs as independent rows gives $1-(1-0.64)^3=0.953$, which counts the same tags as if they were separate parts.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#build-the-diagram"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.896,
+      "answerLabel": "probability",
+      "tolerance": 0.002
+    },
+    {
+      "id": "c02-third-latch",
+      "concept": "Redundancy against a function",
+      "difficulty": "exam",
+      "prompt": "A guard door has two latches on one edge. Either latch keeps it shut, and all of them must release before it opens. Each releases on command with probability 0.98, independently. By how many percentage points does the chance of opening on command fall when a third identical latch is added?",
+      "explanation": "Opening needs every latch, so it is a series. Two latches give $0.98^2=0.9604$ and three give $0.98^3=0.9412$. The difference is $0.0192$, or $1.92$ percentage points. The third latch does help the other function, *keep the door shut*, which is a parallel structure.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#build-the-diagram"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 1.92,
+      "answerLabel": "percentage points",
+      "tolerance": 0.03
+    },
+    {
+      "id": "c02-failing-count",
+      "concept": "Working and failing counts",
+      "difficulty": "foundation",
+      "prompt": "A gripper specification says that the grip is lost when any 3 of its 8 suction cups fail. Written as a $k$-out-of-$n$ structure that counts *working* cups, what is $k$?",
+      "explanation": "A $k$-out-of-$n$ structure fails when $n-k+1$ blocks are down. Setting $8-k+1=3$ gives $k=6$. As a check, two failures leave 6 cups and the grip holds, and the third leaves 5 and loses it. Subtracting 3 from 8 gives 5, a count at which the grip has already gone.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#draw-the-success-path"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 6,
+      "answerLabel": "cups",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c02-most-down",
+      "concept": "Tolerated losses",
+      "difficulty": "challenge",
+      "prompt": "An inspection needs one supply, at least three of five lamps, at least two of four views and at least one of three disks. That makes 13 blocks. What is the largest number of blocks that can be down at the same moment while the inspection still succeeds?",
+      "explanation": "The smallest working set is $1+3+2+1=7$ blocks, so $13-7=6$ can be down. They are two lamps, two views and two disks. This is the luckiest pattern. The wrong single failure, the supply, stops everything.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#build-the-diagram"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 6,
+      "answerLabel": "blocks",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c02-lost-frames",
+      "concept": "Checking a criterion",
+      "difficulty": "exam",
+      "prompt": "A camera sends evenly spaced frames at 25 per second. The requirement allows no gap longer than 150 ms between frames that arrive. What is the largest number of consecutive frames that can be lost without breaking it?",
+      "explanation": "Frames leave every $1000/25=40$ ms. Losing two in a row leaves a gap of $3\\times40=120$ ms, which passes. Losing three leaves $4\\times40=160$ ms, which fails. Dividing 150 by 40 gives 3 whole periods, and three periods contain only two missing frames.",
+      "sourceRefs": [
+        "SRT3 §2.5",
+        "/chapter/02#name-the-job"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 2,
+      "answerLabel": "frames",
+      "tolerance": 0.001
+    },
+    {
+      "id": "c02-nested-chance",
+      "concept": "Chance through a nested diagram",
+      "difficulty": "exam",
+      "prompt": "Locating a bin needs controller $r$ and either a camera $w$ with its light $l$, or a depth sensor $o$. The blocks are independent, with probabilities of working $r=0.98$, $w=0.90$, $l=0.95$ and $o=0.80$. What is the probability that the bin is located?",
+      "explanation": "Start inside. The camera row works with probability $0.90\\times0.95=0.855$. The parallel group fails with probability $(1-0.855)(1-0.80)=0.029$, so it works with $0.971$. In series with the controller, $0.98\\times0.971=0.952$.",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#build-the-diagram"
+      ],
+      "answerMode": "numeric",
+      "correctAnswer": 0.952,
+      "answerLabel": "probability",
+      "tolerance": 0.002
     }
   ],
   "bundles": [
@@ -547,6 +783,124 @@
           ],
           "answerMode": "single",
           "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c02-lift-tickets",
+      "scenario": "The ticket tree",
+      "setup": "The lift module of Rig 08 is broken down as follows, with tickets from 2,500 station hours. Each failure was logged once.\n\n| Number | Item | Own tickets |\n| --- | --- | ---: |\n| 1.2 | Lift module | 2 |\n| 1.2.1 | Motor | 3 |\n| 1.2.2 | Brake assembly | 1 |\n| 1.2.2.1 | Brake pad | 4 |\n| 1.2.2.2 | Brake coil | 1 |\n| 1.2.3 | Height sensor | 4 |\n| 1.3 | Bin tray | 5 |\n\nThe floor restores service by exchanging the whole lift module. The workshop overhauls the brake assembly as one unit and has no separate task for the pad or the coil.",
+      "concept": "System breakdown",
+      "difficulty": "exam",
+      "sourceRefs": [
+        "SRT3 §2.2",
+        "/chapter/02#number-the-parts"
+      ],
+      "parts": [
+        {
+          "id": "c02-lift-rate",
+          "concept": "Rolling up failures",
+          "difficulty": "exam",
+          "prompt": "How many failures per 1,000 station hours belong to the lift module?",
+          "explanation": "The module's total is its own tickets plus everything numbered beneath it: $2+3+1+4+1+4=15$. Dividing by $2.5$ thousand hours gives $6.0$. The bin tray is 1.3, a neighbor, so its five tickets stay out. Counting only the two tickets logged at 1.2 gives 0.8 and hides most of the trouble.",
+          "sourceRefs": [
+            "SRT3 §2.2",
+            "/chapter/02#number-the-parts"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 6,
+          "answerLabel": "failures per 1,000 station hours",
+          "tolerance": 0.01
+        },
+        {
+          "id": "c02-lift-marks",
+          "concept": "LRU and maintainable item",
+          "difficulty": "exam",
+          "prompt": "Follow the brake branch. Which pair of marks fits the way this rig is maintained?",
+          "explanation": "The floor exchanges 1.2, so that is the LRU. The deepest item on this branch with a task of its own is the brake assembly, 1.2.2. The pad collects the most tickets on the branch, which makes it tempting, and it would become the maintainable item if the workshop started replacing pads separately.",
+          "sourceRefs": [
+            "SRT3 §2.2",
+            "/chapter/02#number-the-parts"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "LRU at the brake assembly, lowest maintainable item at the brake pad"
+            },
+            {
+              "id": "b",
+              "text": "LRU at the lift module, lowest maintainable item at the brake pad"
+            },
+            {
+              "id": "c",
+              "text": "LRU at the lift module, lowest maintainable item at the brake assembly"
+            },
+            {
+              "id": "d",
+              "text": "LRU at the brake assembly, lowest maintainable item at the lift module"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "c"
+        }
+      ]
+    },
+    {
+      "id": "c02-inspect-build",
+      "scenario": "Build it, then spend once",
+      "setup": "An inspection succeeds when the supply works, the host works, at least two of three views work, and at least one of two disks works. Independent probabilities of working are supply 0.99, host 0.98, each view 0.90 and each disk 0.95. Any spare runs alongside the original and has the same probability.",
+      "concept": "Diagram from a function",
+      "difficulty": "challenge",
+      "sourceRefs": [
+        "SRT3 §2.8",
+        "/chapter/02#build-the-diagram"
+      ],
+      "parts": [
+        {
+          "id": "c02-inspect-chance",
+          "concept": "Chance through a diagram",
+          "difficulty": "exam",
+          "prompt": "What percentage of inspections succeed?",
+          "explanation": "Draw four stages in series. Views: $3\\times0.9^2\\times0.1+0.9^3=0.972$. Disks: $1-0.05^2=0.9975$. Then $0.99\\times0.98\\times0.972\\times0.9975=0.941$, or 94.1%. Requiring all three views would use $0.729$ for that stage and give 70.6%.",
+          "sourceRefs": [
+            "SRT3 §2.8",
+            "/chapter/02#build-the-diagram"
+          ],
+          "answerMode": "numeric",
+          "correctAnswer": 94.1,
+          "answerLabel": "%",
+          "tolerance": 0.2
+        },
+        {
+          "id": "c02-inspect-spend",
+          "concept": "Where to put the spare",
+          "difficulty": "challenge",
+          "prompt": "You can buy one block. A fourth view would make that stage two-out-of-four. Which purchase raises the success rate most?",
+          "explanation": "Only one stage changes, so compare each stage before and after. Views go from $0.972$ to $1-(0.1^4+4\\times0.9\\times0.1^3)=0.9963$, a gain of about 2.5%. The host goes from $0.98$ to $0.9996$, about 2.0%. The supply gains about 1.0% and the disks 0.24%. The host is a tempting choice as a single point of failure, but the vote is the weaker stage here.",
+          "sourceRefs": [
+            "SRT3 §2.8",
+            "/chapter/02#build-the-diagram"
+          ],
+          "options": [
+            {
+              "id": "a",
+              "text": "A fourth view"
+            },
+            {
+              "id": "b",
+              "text": "A second host"
+            },
+            {
+              "id": "c",
+              "text": "A second supply"
+            },
+            {
+              "id": "d",
+              "text": "A third disk"
+            }
+          ],
+          "answerMode": "single",
+          "correctOptionId": "a"
         }
       ]
     }
