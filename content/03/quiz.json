@@ -513,7 +513,7 @@
       "id": "c03-lucky-replay",
       "concept": "Testing a bug fix",
       "difficulty": "challenge",
-      "prompt": "A freeze is triggered by a duplicate tag number, which appears at random in 1 of every 80 episodes. After a patch, someone replays 100 ordinary episodes without a freeze and calls the bug fixed. If the patch did nothing, what is the probability of getting 100 clean episodes anyway? Enter a percentage from 0 to 100.",
+      "prompt": "A freeze is triggered by a duplicate tag number, which appears at random in 1 of every 80 episodes. After a patch, someone replays 100 ordinary episodes without a freeze and calls the bug fixed. If the patch did nothing, what is the probability of getting 100 clean episodes anyway? Enter a percentage from 0 to 100, to one decimal place.",
       "explanation": "Each episode misses the trigger with probability 79/80. All 100 miss it with probability $(79/80)^{100}=0.284$, or 28.4%. The clean replay is weak evidence. Feeding the patched software a duplicate tag on purpose tests the fix directly in one episode.",
       "sourceRefs": [
         "SRT3 §3.6",
@@ -647,8 +647,8 @@
           "id": "c03-zoom-recur",
           "concept": "Correcting root causes",
           "difficulty": "exam",
-          "prompt": "Which actions could reduce recurrence across the other rigs? Select all that apply.",
-          "explanation": "A specified clip position removes the harmful bend, and an acceptance sweep catches builds that still have it. Checking the 25 rigs finds existing cases. Replacing this one harness restores one arm and leaves the shared build sheet as it was.",
+          "prompt": "Which actions could reduce recurrence on the 25 other rigs or on rigs built later? Select all that apply.",
+          "explanation": "A specified clip position keeps the harmful bend out of future builds, and an acceptance sweep catches any that still have it. Checking the 25 rigs finds existing cases. Replacing this one harness restores one arm and leaves the shared build sheet as it was.",
           "sourceRefs": [
             "SRT3 §3.7",
             "/chapter/03#ask-why-carefully"
@@ -695,7 +695,7 @@
           "id": "c03-empty-day",
           "concept": "Trigger probability",
           "difficulty": "exam",
-          "prompt": "What is the probability that Rig A crashes at least once in a day? Enter a percentage from 0 to 100.",
+          "prompt": "What is the probability that Rig A crashes at least once in a day? Enter a percentage from 0 to 100, to one decimal place.",
           "explanation": "The chance of no trigger is $(249/250)^{50}=81.8\\%$, so at least one crash has probability 18.2%. Adding 50 × 0.4% gives 20%, which is the expected number of crashes per day and slightly overstates the chance of at least one.",
           "sourceRefs": [
             "SRT3 §3.6",

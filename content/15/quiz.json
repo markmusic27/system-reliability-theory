@@ -37,7 +37,7 @@
       "concept": "Likelihood and posterior",
       "difficulty": "exam",
       "prompt": "A plot of the likelihood for three passes in four trials has 26% of its area above $p=0.8$ after someone rescales the area to one. When does that 26% equal the posterior probability that $p>0.8$?",
-      "explanation": "Rescaling the likelihood alone gives the posterior exactly when the prior density is constant in $p$. Another prior reweights the curve before normalization. More trials change the likelihood itself, and choosing the maximum discards the distribution.",
+      "explanation": "Rescaling the likelihood alone gives the posterior exactly when the prior density is constant in $p$. Another prior reweights the curve before normalization. Fixing the number of trials, the place where the curve peaks and the source of the parts don't remove the prior.",
       "sourceRefs": [
         "SRT3 §15.2",
         "/chapter/15#evidence-with-weight"
@@ -693,7 +693,7 @@
             "/chapter/15#limit-the-rate"
           ],
           "answerMode": "numeric",
-          "correctAnswer": 9.991987,
+          "correctAnswer": 9.99375,
           "answerLabel": "stops per 1,000 h",
           "tolerance": 0.05
         },
