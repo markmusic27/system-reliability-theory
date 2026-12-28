@@ -421,7 +421,7 @@
       "id": "c16-spread-size",
       "concept": "Spread between groups",
       "difficulty": "challenge",
-      "prompt": "Five task groups each logged 0.4 thousand hours. The pooled rate is 8 failures per 1,000 hours, and the merge test gave $X^2=14$. Estimate the standard deviation of the rate between groups, per 1,000 hours.",
+      "prompt": "Five task groups each logged 0.4 thousand hours. The pooled rate is 8 failures per 1,000 hours, and the merge test gave $X^2=14$. Use $\\hat\\tau^2=\\hat\\lambda\\,[X^2-(m-1)]/(S_1-S_2/S_1)$, where $m$ is the number of groups, $S_1$ is the sum of the exposures and $S_2$ is the sum of their squares. Estimate the standard deviation of the rate between groups, per 1,000 hours.",
       "explanation": "Here $S_1=5\\times0.4=2$ and $S_2=5\\times0.4^2=0.8$, so $S_1-S_2/S_1=1.6$. The excess is $14-(5-1)=10$. Then $\\hat\\tau^2=8\\times10/1.6=50$ and $\\hat\\tau=7.07$ per 1,000 h. The spread is nearly as large as the mean, so a pooled interval would mislead. Stopping at 50 reports a variance.",
       "sourceRefs": [
         "SRT3 §16.5",
