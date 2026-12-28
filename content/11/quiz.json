@@ -595,13 +595,13 @@
           "concept": "Mean outage",
           "difficulty": "exam",
           "prompt": "What is the mean length of an outage?",
-          "explanation": "Unavailability is frequency times mean duration. So the mean outage is $0.05/0.0023=21.7$ hours. The outages take 50 hours in every 1,000, spread over 2.3 events.",
+          "explanation": "Unavailability is frequency times mean duration. So the mean outage is $0.05/0.0023=21.74$ hours. The outages take 50 hours in every 1,000, spread over 2.3 events.",
           "sourceRefs": [
             "SRT3 §11.3",
             "/chapter/11#floor-to-matrix"
           ],
           "answerMode": "numeric",
-          "correctAnswer": 21.7,
+          "correctAnswer": 21.74,
           "answerLabel": "hours",
           "tolerance": 0.3
         }
@@ -609,7 +609,7 @@
     },
     {
       "id": "c11-scrap",
-      "scenario": "Fifteen days to the truck",
+      "scenario": "The truck comes on day 15",
       "setup": "Two stations and one validated spare start healthy. Failed arms are scrap. Failures occur at the start of days 3, 7 and 12. Swaps are instant. Two new arms arrive together at the start of day 15 and none fail afterward. The replay ends at the start of day 20.",
       "concept": "Dated failures and deliveries",
       "difficulty": "challenge",
