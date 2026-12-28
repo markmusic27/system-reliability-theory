@@ -367,6 +367,7 @@ export default function Lab({ value, onChange }: LabProps) {
   const outage = Math.max(fit, need - warning);
   const best = board.reduce((a, b) => (b.s.perHour < a.s.perHour ? b : a));
   const cond = board[3].s;
+  const picked = board.find((p) => p.key === bet)?.s.perHour.toFixed(2);
   const h = (v: number) => `${v} h`;
 
   return (
@@ -424,7 +425,7 @@ export default function Lab({ value, onChange }: LabProps) {
       {bet && (
         <>
           <p role="status"><strong>
-            {best.name} is cheapest at {best.s.perHour.toFixed(2)} points per scheduled hour. {bet === best.key ? 'You called it.' : `Your pick costs ${board.find((p) => p.key === bet)?.s.perHour.toFixed(2)}.`}
+            {best.name} is cheapest at {best.s.perHour.toFixed(2)} points per scheduled hour. {bet === best.key ? 'You called it.' : picked === best.s.perHour.toFixed(2) ? 'Your pick ties it to two decimals.' : `Your pick costs ${picked}.`}
           </strong></p>
           <div className="lab-scroll">
             <table style={{ minWidth: 580 }}>

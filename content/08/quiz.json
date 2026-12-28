@@ -295,14 +295,14 @@
       "id": "c08-shock-pair",
       "concept": "Common shock model",
       "difficulty": "foundation",
-      "prompt": "A voltage sag happens in 2% of shifts and always takes out both cameras. In shifts without a sag, each camera fails independently with probability 0.05. In what percentage of shifts are both cameras lost?",
-      "explanation": "Both are lost with probability 0.02 + 0.98 × 0.05² = 0.02245, or 2.245%. The sag supplies nearly all of it. The residual term is weighted by 0.98 because the 5% applies only to shifts without a sag.",
+      "prompt": "A voltage sag happens in 3% of shifts and always takes out both cameras. In shifts without a sag, each camera fails independently with probability 0.10. In what percentage of shifts are both cameras lost?",
+      "explanation": "Both are lost with probability 0.03 + 0.97 × 0.10² = 0.0397, or 3.97%. The sag supplies about three quarters of it. The residual term is weighted by 0.97 because the 10% applies only to shifts without a sag. Leaving out that weight gives 4.00%.",
       "sourceRefs": [
         "SRT3 §8.1",
         "/chapter/08#shared-shock"
       ],
       "answerMode": "numeric",
-      "correctAnswer": 2.245,
+      "correctAnswer": 3.97,
       "answerLabel": "percent",
       "tolerance": 0.01
     },
@@ -319,7 +319,7 @@
       "answerMode": "numeric",
       "correctAnswer": 14.81,
       "answerLabel": "percent",
-      "tolerance": 0.1
+      "tolerance": 0.2
     },
     {
       "id": "c08-coincidences",
@@ -334,7 +334,7 @@
       "answerMode": "numeric",
       "correctAnswer": 0.675,
       "answerLabel": "shifts",
-      "tolerance": 0.005
+      "tolerance": 0.03
     },
     {
       "id": "c08-trio-shift",

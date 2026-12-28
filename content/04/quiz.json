@@ -192,7 +192,7 @@
       "concept": "Completing a worksheet row",
       "difficulty": "exam",
       "prompt": "A worksheet row reads: function \"hold 50 N of grip until release\", failure mode \"hose rubs on the elbow cover\", detection \"alarm at 40 N\", station effect \"take lost\". Which correction does the row need most?",
-      "explanation": "A failure mode states how the function is lost, so it should read \"grip below 50 N before release\". Rubbing on the cover is the cause and belongs in the next column. With the mode written properly, the alarm also looks wrong, because at 40 N the function is already gone. Raising the trip point would help, and lowering it to 20 N would make the warning later still.",
+      "explanation": "A failure mode states how the function is lost, so it should read \"grip below 50 N before release\". Rubbing on the cover is the cause and belongs under that heading. With the mode written properly, the alarm also looks wrong, because at 40 N the function is already gone. Raising the trip point would help, and lowering it to 20 N would make the warning later still.",
       "sourceRefs": [
         "SRT3 §4.2",
         "/chapter/04#one-part-at-a-time"
@@ -460,7 +460,7 @@
       "answerMode": "numeric",
       "correctAnswer": 61.6,
       "answerLabel": "percent",
-      "tolerance": 0.1
+      "tolerance": 0.5
     },
     {
       "id": "c04-rerate-row",
@@ -505,7 +505,7 @@
       "answerMode": "numeric",
       "correctAnswer": 1.728,
       "answerLabel": "garments per year",
-      "tolerance": 0.02
+      "tolerance": 0.03
     },
     {
       "id": "c04-bridge-pivot",
@@ -625,7 +625,7 @@
           ],
           "answerMode": "numeric",
           "correctAnswer": 1,
-          "answerLabel": "events",
+          "answerLabel": "event(s)",
           "tolerance": 0
         },
         {

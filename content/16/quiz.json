@@ -335,7 +335,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Mode is loss of grip on the garment"
+          "text": "Mode is loss of grip on the towel"
         },
         {
           "id": "b",
@@ -376,7 +376,7 @@
       "id": "c16-reaching-rate",
       "concept": "Events over exposure",
       "difficulty": "exam",
-      "prompt": "Four stations each run fifteen 8-hour shifts. Their arms are powered for 75% of scheduled time. The log holds nine dropout tickets, and two of them repeat incidents that already have a ticket. What is the dropout rate per 1,000 powered hours?",
+      "prompt": "Four stations each run fifteen 8-hour shifts. Their arms are powered for 75% of scheduled time. The log holds nine dropout tickets, and two of them repeat incidents that already have a ticket. What is the dropout rate per 1,000 powered hours, to one decimal place?",
       "explanation": "There are $9-2=7$ distinct incidents. Powered exposure is $4\\times15\\times8\\times0.75=360$ hours. The rate is $7/360\\times1000=19.4$. Using scheduled hours gives 14.6, a valid number with a different unit, and keeping the duplicates gives 25.",
       "sourceRefs": [
         "SRT3 §16.5",
@@ -391,7 +391,7 @@
       "id": "c16-board-forecast",
       "concept": "Parts stress and parts count",
       "difficulty": "exam",
-      "prompt": "A joint board stops if either of its two motor drivers or its encoder chip fails. Each driver has a base rate of 1.5 per million hours, a quality factor of 2 and an environment factor of 3. The encoder chip is already predicted at 4 per million hours for this use. With independent constant rates, what is the predicted board rate per million hours?",
+      "prompt": "A joint board stops if either of its two motor drivers or its encoder chip fails. Each driver has a base rate of 1.5 per million hours, a quality factor of 2 and an environment factor of 3. The encoder chip is already predicted at 4 per million hours for this use. With independent constant rates, the rates of parts that are all needed add. What is the predicted board rate per million hours?",
       "explanation": "Each driver comes to $1.5\\times2\\times3=9$. All three parts are needed, so their rates add to $9+9+4=22$ per million hours. The factors apply once to each driver. The encoder chip figure already includes its adjustment.",
       "sourceRefs": [
         "SRT3 §16.3",
@@ -406,7 +406,7 @@
       "id": "c16-interval-top",
       "concept": "Interval for a rate",
       "difficulty": "exam",
-      "prompt": "A log holds 5 encoder dropouts in 800 powered hours. The 95% chi-square points are 18.31 on 10 degrees of freedom and 21.03 on 12. What is the upper end of the 90% interval, per 1,000 powered hours?",
+      "prompt": "A log holds 5 encoder dropouts in 800 powered hours. The 95% chi-square points are 18.31 on 10 degrees of freedom and 21.03 on 12. What is the upper end of the 90% interval, per 1,000 powered hours, to one decimal place?",
       "explanation": "The upper limit uses $2n+2=12$ degrees of freedom, so it is $21.03/(2\\times800)=0.01314$ per hour, or 13.1 per 1,000 h. The estimate itself is 6.25. Using 10 degrees of freedom gives 11.4, which makes the interval too short.",
       "sourceRefs": [
         "SRT3 §16.5",
@@ -421,7 +421,7 @@
       "id": "c16-spread-size",
       "concept": "Spread between groups",
       "difficulty": "challenge",
-      "prompt": "Five task groups each logged 0.4 thousand hours. The pooled rate is 8 failures per 1,000 hours, and the merge test gave $X^2=14$. Use $\\hat\\tau^2=\\hat\\lambda\\,[X^2-(m-1)]/(S_1-S_2/S_1)$, where $m$ is the number of groups, $S_1$ is the sum of the exposures and $S_2$ is the sum of their squares. Estimate the standard deviation of the rate between groups, per 1,000 hours.",
+      "prompt": "Five task groups each logged 0.4 thousand hours. The pooled rate is 8 failures per 1,000 hours, and the merge test gave $X^2=14$. Use $\\hat\\tau^2=\\hat\\lambda\\,[X^2-(m-1)]/(S_1-S_2/S_1)$, where $m$ is the number of groups, $S_1$ is the sum of the exposures and $S_2$ is the sum of their squares. Estimate the standard deviation of the rate between groups, per 1,000 hours, to one decimal place.",
       "explanation": "Here $S_1=5\\times0.4=2$ and $S_2=5\\times0.4^2=0.8$, so $S_1-S_2/S_1=1.6$. The excess is $14-(5-1)=10$. Then $\\hat\\tau^2=8\\times10/1.6=50$ and $\\hat\\tau=7.07$ per 1,000 h. The spread is nearly as large as the mean, so a pooled interval would mislead. Stopping at 50 reports a variance.",
       "sourceRefs": [
         "SRT3 §16.5",
@@ -645,7 +645,7 @@
           "id": "c16-project-flip",
           "concept": "Break-even probability",
           "difficulty": "exam",
-          "prompt": "At what probability of a joint outage do the two projects save the same expected time? Enter a percentage from 0 to 100.",
+          "prompt": "At what probability of a joint outage do the two projects save the same expected time? Enter a percentage from 0 to 100, to one decimal place.",
           "explanation": "Project R saves $0.60\\times10\\times20=120$ minutes. Project S saves $480-30=450$ minutes when an outage happens. They tie at $120/450=26.7\\%$. Dividing by 480 forgets the 30 minutes that S still loses.",
           "sourceRefs": [
             "SRT3 §16.6",
@@ -763,7 +763,7 @@
           "id": "c16-route-chance",
           "concept": "Unequal exposure",
           "difficulty": "challenge",
-          "prompt": "If the route changed nothing, what is the chance that one or fewer of the 6 incidents would fall after it? Enter a percentage from 0 to 100.",
+          "prompt": "If the route changed nothing, what is the chance that one or fewer of the 6 incidents would fall after it? Enter a percentage from 0 to 100, to one decimal place.",
           "explanation": "The time after the change holds $8/12=2/3$ of the exposure. The chance is $(1/3)^6+6(2/3)(1/3)^5=1/729+12/729=13/729=1.8\\%$. Treating the two sides as equal gives $7/64=10.9\\%$, which ignores the longer follow-up.",
           "sourceRefs": [
             "SRT3 §16.5",
@@ -779,7 +779,7 @@
           "concept": "Fair comparison",
           "difficulty": "challenge",
           "prompt": "Suppose the before-and-after test comes out strongly in favor of the route. You then learn more about those 12 weeks. Select every finding that would stop you from crediting the route.",
-          "explanation": "Moving the rack task away removes the hardest duty, so incidents would drop with any route. A new rule that glitches cleared by a restart need no ticket lowers the count without changing the cable. A new wrist lot is harmless if the lot was already mixed evenly on both sides, and a repainted floor has no path to the cable.",
+          "explanation": "Moving the rack task away removes the hardest duty, so incidents would drop with any route. A new rule that glitches cleared by a restart need no ticket lowers the count without changing the cable. Two harness lots are harmless when they are mixed evenly on both sides, and a repainted floor has no path to the cable.",
           "sourceRefs": [
             "SRT3 §16.5",
             "/chapter/16#close-the-loop"

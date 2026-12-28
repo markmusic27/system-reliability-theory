@@ -295,7 +295,7 @@ export default function Lab({ value, onChange }: LabProps) {
           value={guess} options={[{ id: 'third', name: 'Third camera, same hub' }, { id: 'hub', name: 'Second hub for camera B' }]} onPick={(id) => onChange({ guess: id })} />
         {guess && (
           <>
-            <div className="lab-grid">
+            <div className="lab-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,200px),1fr))' }}>
               {DESIGNS.map((d) => {
                 const cuts = minimalCuts([...d.parts], designLost(d.paths, need));
                 const n = cuts.filter((c) => c.length === 1).length;

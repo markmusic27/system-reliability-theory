@@ -501,7 +501,7 @@
           "id": "c12-empty-shelf",
           "concept": "Making an infeasible plan work",
           "difficulty": "challenge",
-          "prompt": "The shelf turns out to be empty. A replacement ordered when the alarm rings arrives 24 h later, and a technician will be there to receive and fit it. Select every single change that would prevent a seizure in service.",
+          "prompt": "The shelf turns out to be empty. A replacement ordered when the alarm rings arrives 24 h later, and a technician will be there to receive and fit it. Select every change that would prevent a seizure in service by itself.",
           "explanation": "The original plan needs 26 h and the running deadline is 12 h away. An alarm 16 h earlier gives 28 h, which is enough. Parking the joint stops the running clock, at the price of lost production. A 30 min fit still needs 24.5 h, and fewer false alarms leave this true alarm just as late.",
           "sourceRefs": [
             "SRT3 §12.5",

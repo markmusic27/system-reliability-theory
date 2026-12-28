@@ -226,7 +226,7 @@
       "id": "c06-build-simulator",
       "concept": "Choosing simulation",
       "difficulty": "exam",
-      "prompt": "Building a next-event simulation takes a week. Select every question that calls for one more than for a one-line calculation.",
+      "prompt": "Building a next-event simulation takes a week. Select every question that needs one rather than a one-line calculation.",
       "explanation": "Dates, queues, working hours, ages and allocation rules make what happens next depend on the state of the whole fleet. A simulator can follow that history. The branch question is a product and a sum. Long-run readiness of one arm in independent cycles is $\\text{MUT}/(\\text{MUT}+\\text{MDT})$ for any duration shapes with finite means.",
       "sourceRefs": [
         "SRT3 §6.10",
