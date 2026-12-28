@@ -339,7 +339,7 @@
       "id": "c10-shape-fit",
       "concept": "Fitting a power law",
       "difficulty": "exam",
-      "prompt": "An arm was watched from new to exactly 1,000 operating hours on one task, with incidents at 300, 550, 760 and 900 h. Fit a power law for the expected cumulative count. What is the estimated shape $\\hat\\beta$?",
+      "prompt": "An arm was watched from new to exactly 1,000 operating hours on one task, with incidents at 300, 550, 760 and 900 h. Fit a power law for the expected cumulative count. What is the estimated shape $\\hat\\beta$? Give two decimals.",
       "explanation": "The logs of $1000/s_i$ are 1.204, 0.598, 0.274 and 0.105, which sum to 2.182. So $Z=4.363$ and $\\hat\\beta=2n/Z=8/4.363=1.83$. Four incidents leave a very wide interval around that estimate, from about 0.5 to 4.0.",
       "sourceRefs": [
         "SRT3 §10.4",
@@ -369,7 +369,7 @@
       "id": "c10-pooled-u",
       "concept": "Pooling two arms",
       "difficulty": "challenge",
-      "prompt": "Two comparable arms were logged from new. Arm P ran 500 h with 4 incidents whose times sum to 1,350 h. Arm R ran 800 h with 5 incidents whose times sum to 3,100 h. What is the pooled Laplace statistic $U$?",
+      "prompt": "Two comparable arms were logged from new. Arm P ran 500 h with 4 incidents whose times sum to 1,350 h. Arm R ran 800 h with 5 incidents whose times sum to 3,100 h. What is the pooled Laplace statistic $U$? Give two decimals.",
       "explanation": "The midpoint sums are $4(250)+5(400)=3{,}000$, so the excess is $4{,}450-3{,}000=1{,}450$. The variance is $(4\\times500^2+5\\times800^2)/12=350{,}000$, with square root 591.6. So $U=1450/591.6=2.45$, which passes 1.96.",
       "sourceRefs": [
         "SRT3 §10.4",
@@ -621,7 +621,7 @@
           "id": "c10-late-u",
           "concept": "Laplace statistic",
           "difficulty": "exam",
-          "prompt": "Using all six logged incidents, what is the Laplace statistic $U$?",
+          "prompt": "Using all six logged incidents, what is the Laplace statistic $U$? Give two decimals.",
           "explanation": "Use $U=(\\bar S-t_0/2)/(t_0/\\sqrt{12n})$ with $t_0=900$ and $n=6$. The mean time is 4,250/6 = 708.3 h, which is 258.3 h past the midpoint. The standard error is $900/\\sqrt{72}=106.1$ h, so $U=2.44$. A steady rate would rarely push the incidents this late, provided the six are separate events.",
           "sourceRefs": [
             "SRT3 §10.4",
@@ -668,7 +668,7 @@
     {
       "id": "c10-raw-log",
       "scenario": "Six tickets, one export",
-      "setup": "Arm 17 was logged from new to exactly 1,000 operating hours on one task. Tickets were opened at 240, 480, 481, 700, 860 and 950 h. The notes say the 481 h ticket was a return visit for the 480 h fault, before the arm had passed acceptance. Your rule counts one incident until acceptance passes. The 2.5% and 97.5% points of chi-square are 3.25 and 20.48 on 10 degrees of freedom, and 4.40 and 23.34 on 12.",
+      "setup": "Arm 71 was logged from new to exactly 1,000 operating hours on one task. Tickets were opened at 240, 480, 481, 700, 860 and 950 h. The notes say the 481 h ticket was a return visit for the 480 h fault, before the arm had passed acceptance. Your rule counts one incident until acceptance passes. The 2.5% and 97.5% points of chi-square are 3.25 and 20.48 on 10 degrees of freedom, and 4.40 and 23.34 on 12.",
       "concept": "From a raw log to a verdict",
       "difficulty": "challenge",
       "sourceRefs": [
@@ -680,7 +680,7 @@
           "id": "c10-raw-z",
           "concept": "Shape from a raw log",
           "difficulty": "challenge",
-          "prompt": "Apply the merging rule, then fit a power law. What is the estimated shape $\\hat\\beta$?",
+          "prompt": "Apply the merging rule, then fit a power law. What is the estimated shape $\\hat\\beta$? Give two decimals.",
           "explanation": "Merging leaves five incidents, at 240, 480, 700, 860 and 950 h. The logs of $1000/s_i$ are 1.427, 0.734, 0.357, 0.151 and 0.051, which sum to 2.720. So $Z=5.44$ and $\\hat\\beta=10/5.44=1.84$. Leaving the return visit in would give 1.74 and count one fault twice.",
           "sourceRefs": [
             "SRT3 §10.4",

@@ -388,7 +388,7 @@
       "id": "c01-mission-odds",
       "concept": "Equal availability, different missions",
       "difficulty": "challenge",
-      "prompt": "Two rigs both show 96% average availability. Rig A has mean uptime 48 h and mean downtime 2 h. Rig B has mean uptime 6 h and mean downtime 15 min. Assume constant failure rates. By how many percentage points does Rig A's chance of an uninterrupted 3-hour run exceed Rig B's?",
+      "prompt": "Two rigs both show 96% average availability. Rig A has mean uptime 48 h and mean downtime 2 h. Rig B has mean uptime 6 h and mean downtime 15 min. Assume constant failure rates. By how many percentage points does Rig A's chance of an uninterrupted 3-hour run exceed Rig B's? Answer to one decimal place.",
       "explanation": "Rig A finishes with probability $e^{-3/48}\\approx0.9394$ and Rig B with $e^{-3/6}\\approx0.6065$. The gap is about 33.3 percentage points. Availability cannot show it, because Rig B hides frequent failures behind quick repairs.",
       "sourceRefs": [
         "SRT3 §1.4",
@@ -418,7 +418,7 @@
       "id": "c01-margin",
       "concept": "Margin in standard deviations",
       "difficulty": "foundation",
-      "prompt": "A connector's grip has mean 47 N and standard deviation 6 N. The peak tug has mean 27 N and standard deviation 2.5 N. Grip and tug are independent. How many standard deviations of margin separate the average connector from letting go?",
+      "prompt": "A connector's grip has mean 47 N and standard deviation 6 N. The peak tug has mean 27 N and standard deviation 2.5 N. Grip and tug are independent. The connector lets go when the margin, grip minus tug, falls below zero. How many standard deviations of the margin lie between its mean and zero? Answer to two decimal places.",
       "explanation": "The mean margin is $47-27=20$ N. Its standard deviation is $\\sqrt{6^2+2.5^2}=6.5$ N, so the answer is $20/6.5\\approx3.08$. Adding the two deviations to get 8.5 N gives 2.35 and overstates the spread of independent quantities.",
       "sourceRefs": [
         "SRT3 §1.5",
@@ -614,7 +614,7 @@
           "id": "c01-deadline",
           "concept": "On-time delivery rate",
           "difficulty": "exam",
-          "prompt": "Next month the lab books 48 overnight copies, each due by 17:00. It finishes 39 on time and 6 late, and it cancels 3. What percentage was delivered on time, counted against everything promised?",
+          "prompt": "Next month the lab books 48 overnight copies, each due by 17:00. It finishes 39 on time and 6 late, and it cancels 3. What percentage was delivered on time, counted against everything promised? Answer to one decimal place or more.",
           "explanation": "All 48 booked copies were promised, so the rate is $39/48=81.25\\%$. Dividing by the 45 that finished gives 86.7% and rewards the lab for cancelling. That ratio would answer a narrower question about copies that were completed.",
           "sourceRefs": [
             "SRT3 §1.4",
@@ -642,7 +642,7 @@
           "id": "c01-proof-predict",
           "concept": "Predicted mission survival",
           "difficulty": "exam",
-          "prompt": "Assume a constant failure rate. What percentage of 30-minute takes does the log predict will finish?",
+          "prompt": "Assume a constant failure rate. What percentage of 30-minute takes does the log predict will finish? Answer to one decimal place.",
           "explanation": "Mean uptime is $120/8=15$ h and a take lasts 0.5 h, so $R=e^{-0.5/15}\\approx0.967$, or 96.7%. The prediction clears 0.95, but only narrowly. A station at 0.967 would pass 59 clean takes about 14% of the time, so a larger plan that allows some breaks would suit it better. Entering 30 for the take length mixes minutes with hours.",
           "sourceRefs": [
             "SRT3 §1.4",
