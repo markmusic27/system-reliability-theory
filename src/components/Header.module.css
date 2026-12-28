@@ -111,9 +111,6 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease;
 }
 
 .control:hover {
@@ -196,7 +193,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .control,
   .markSpare {
     transition: none;
   }

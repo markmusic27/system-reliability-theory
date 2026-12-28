@@ -1227,7 +1227,7 @@
   {
     "term": "P–F interval",
     "short": "",
-    "definition": "The warning window from the first detectable sign of a fault to the functional failure. Perfect checks must be spaced no further apart than this window minus the response time.",
+    "definition": "The warning window from the first detectable sign of a fault to the functional failure. For perfect checks to catch every fault in time, space them no further apart than this window minus the response time.",
     "chapter": 12,
     "section": "12.3"
   },

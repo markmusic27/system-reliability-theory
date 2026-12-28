@@ -252,9 +252,10 @@ function parseNumericToken(token: string) {
 }
 
 /** Accepts "2", "-1/3", "1.5, -0.4", "[1.5 -0.4]", and "(1.5; -0.4)". */
-export function parseNumericQuizAnswer(value: string): number[] | null {
+export function parseNumericQuizAnswer(value: string, answerLabel?: string): number[] | null {
   if (typeof value !== "string") return null;
-  const normalized = value.trim();
+  const percent = answerLabel === "percent" || answerLabel === "%";
+  const normalized = percent ? value.trim().replace(/\s*%$/, "") : value.trim();
   if (!normalized || normalized.length > MAX_NUMERIC_RESPONSE_LENGTH) return null;
   const unwrapped = normalized
     .replace(/^[[(<{]\s*/, "")
@@ -276,18 +277,21 @@ export function formatNumericQuizAnswer(answer: number | readonly number[]) {
 export function isNumericQuizAnswerCorrect(
   question: Pick<
     Extract<LectureQuizQuestion, { answerMode: "numeric" }>,
-    "correctAnswer" | "tolerance"
+    "correctAnswer" | "tolerance" | "answerLabel"
   >,
   value: string,
 ) {
-  const parsed = parseNumericQuizAnswer(value);
+  const parsed = parseNumericQuizAnswer(value, question.answerLabel);
   if (!parsed) return false;
   const expected = expectedNumericAnswers(question.correctAnswer);
   if (parsed.length !== expected.length) return false;
   const tolerance = question.tolerance ?? DEFAULT_NUMERIC_TOLERANCE;
-  return expected.every(
-    (target, index) => Math.abs(parsed[index] - target) <= tolerance,
-  );
+  return expected.every((target, index) => {
+    const actual = parsed[index];
+    if (tolerance === 0) return actual === target;
+    const roundoff = Number.EPSILON * Math.max(Math.abs(actual), Math.abs(target), tolerance);
+    return Math.abs(actual - target) <= tolerance + roundoff;
+  });
 }
 
 /** FNV-1a over UTF-16 code units, kept unsigned for cross-runtime stability. */

@@ -315,6 +315,15 @@ export default function Lab({ value, onChange }: LabProps) {
   const expectedReady = fail + rescue * Math.max(0, SHIFT - fail - delay);
   const kept = (swapped: boolean) => shiftTakes(fail, delay, budget, swapped, take).filter((t) => t.done).length;
   const pc = (v: number) => `${Math.round(v * 100)}%`;
+  function shiftOutcome() {
+    if (!compatible) return 'The spare fails the checklist, so the station stays down.';
+    if (rescue === 0) return 'The spare never takes over at these odds, so it buys nothing.';
+    if (fail + delay >= SHIFT) return 'The shift ends before recording can resume.';
+    if (kept(true) === kept(false)) return 'The station can come back up, but too little time remains to finish another take.';
+    if (fail % take === 0) return `The failure falls between takes. A successful swap lets the next take start at minute ${fail + delay}.`;
+    return pauseOk ? 'This swap can save the current take and the rest of the shift.'
+      : 'This spare cannot save the interrupted take. Its value is the next one.';
+  }
 
   return (
     <div className="lab-stack">
@@ -419,13 +428,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <div className="lab-stat"><div>Save this take</div><div className="lab-value">{(100 * takeSuccess).toFixed(1)}%</div><div className="lab-hint">{!compatible ? 'no usable spare, so only the main unit counts' : pauseOk ? 'pause fits the budget' : 'the pause ends the take, so only the main unit counts'}</div></div>
         <div className="lab-stat"><div>Station time recovered</div><div className="lab-value">{(expectedReady - fail).toFixed(1)} min</div><div className="lab-hint">expected, given this failure</div></div>
       </div>
-      <p role="status"><strong>
-        {!compatible ? 'An incompatible part recovers neither this take nor the next one.'
-          : rescue === 0 ? 'The spare never takes over at these odds, so it buys nothing.'
-            : pauseOk ? 'This swap can save the current take and the rest of the shift.'
-              : fail + delay >= SHIFT ? 'The swap ends after the shift does. It buys nothing today.'
-                : 'This spare cannot save the interrupted take. Its value is the next one.'}
-      </strong></p>
+      <p role="status"><strong>{shiftOutcome()}</strong></p>
       <div className="lab-row">
         <button type="button" onClick={() => onChange({ delay: 0 })}>Try a running standby · 0 min</button>
         <button type="button" onClick={() => onChange({ delay: 12, pauseBudget: 0 })}>Manual swap · 12 min</button>

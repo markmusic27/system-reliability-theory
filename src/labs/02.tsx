@@ -179,12 +179,16 @@ function Ranges({ limits, base, length, window: win, edge }: { limits: Range[]; 
               {r[1] >= r[0]
                 ? <rect x={x(r[0])} y={y} width={Math.max(3, x(r[1]) - x(r[0]))} height={22} fill={state === 'fits' ? TEAL : 'var(--border-hover)'} />
                 : <text x={x(r[0]) + 4} y={y + 15} fill={RED} style={ui}>none</text>}
-              <text x={x(r[0]) - 4} y={y + 15} textAnchor="end" fill={FG} style={mono}>{cm(r[0])}</text>
-              {r[1] >= r[0] && <text x={x(r[1]) + 4} y={y + 15} fill={FG} style={mono}>{cm(r[1])}</text>}
             </g>
           );
         })}
         <line x1={x(length)} x2={x(length)} y1={20} y2={158} stroke={FG} strokeWidth={2} />
+        {limits.map(([low, high], index) => (
+          <g key={POSES[index]} transform={`translate(0 ${49 + index * 40})`} fill={FG} stroke="var(--card)" strokeWidth={5} paintOrder="stroke" style={mono}>
+            <text x={x(low) - 4} textAnchor="end">{cm(low)}</text>
+            {high >= low && <text x={x(high) + 4}>{cm(high)}</text>}
+          </g>
+        ))}
         <path d={`M${x(length) - 6},166 h12 l-6,-8 z`} fill={FG} />
         {[6, 9, 12, 15, 18].map((v) => <text key={v} x={x(v)} y={180} textAnchor="middle" fill={MUTED} style={mono}>{v}</text>)}
         <text x={4} y={180} fill={MUTED} style={ui}>cm</text>

@@ -83,15 +83,15 @@ function cleanNumeric(value: string, answer: number | readonly number[]) {
 }
 
 /** Text that isn't yet the number, or count of numbers, asked for. */
-function isUnreadable(answer: number | readonly number[], value: string) {
-  return parseNumericQuizAnswer(value)?.length !== answerSize(answer)
+function isUnreadable(question: Extract<QuizSessionQuestion, {answerMode: 'numeric'}>, value: string) {
+  return parseNumericQuizAnswer(value, question.answerLabel)?.length !== answerSize(question.correctAnswer)
 }
 
 function isResolved(question: QuizSessionQuestion, response?: QuizSessionResponse) {
   if (!response) return false
   if (response.kind === 'skipped') return true
   return isNumericAnswerQuestion(question)
-    ? response.numericValue !== undefined && !isUnreadable(question.correctAnswer, response.numericValue)
+    ? response.numericValue !== undefined && !isUnreadable(question, response.numericValue)
     : !!response.optionIds?.length
 }
 
@@ -276,7 +276,7 @@ export default function Quiz({chapter, banks}: Props) {
       // Saved numbers are trimmed. Keep the spaces while someone is typing.
       const draft = drafts[name]
       const typed = numeric && draft !== undefined && cleanNumeric(draft, question.correctAnswer).trim() === stored ? draft : stored
-      const unreadable = numeric && !!stored && isUnreadable(question.correctAnswer, stored)
+      const unreadable = numeric && !!stored && isUnreadable(question, stored)
       const part = bundle ? BUNDLE_PART_LABELS[bundle.partIndex] : null
       const field = 'q-' + number
 
@@ -325,7 +325,7 @@ export default function Quiz({chapter, banks}: Props) {
               }}/>
             {question.answerLabel && <span className={s.unit}><Markdown inline>{question.answerLabel}</Markdown></span>}
           </div>
-          {unreadable && !submitted && <p id={field + '-error'} className={s.error}>{parseNumericQuizAnswer(stored)
+          {unreadable && !submitted && <p id={field + '-error'} className={s.error}>{parseNumericQuizAnswer(stored, question.answerLabel)
             ? 'Enter ' + numericPlaceholder(question.correctAnswer) + '.' : 'That isn’t a number yet. Leave out units and symbols.'}</p>}
           {submitted && <p className={s.accepted}>Correct answer: <b>{shownAnswer(question.correctAnswer)}</b> {question.answerLabel && <Markdown inline>{question.answerLabel}</Markdown>}
             {!!question.tolerance && <> · within ±{question.tolerance}</>}</p>}

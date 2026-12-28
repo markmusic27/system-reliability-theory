@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { Element, Root } from 'hast'
 import ReactMarkdown, { type Components } from 'react-markdown'
 import remarkMath from 'remark-math'
 import remarkGfm from 'remark-gfm'
@@ -33,6 +34,27 @@ export function displayMath(source: string) {
     .join('')
 }
 
+function keepMathPunctuation() {
+  function group(parent: Root | Element) {
+    parent.children.forEach((node, index) => {
+      if (node.type !== 'element') return
+      if (node.tagName !== 'code') return group(node)
+      const classes = node.properties.className
+      if (!Array.isArray(classes) || !classes.includes('math-inline')) return
+      const next = parent.children[index + 1]
+      if (next?.type !== 'text') return
+      const punctuation = next.value.match(/^[.,!?]+(?=\s|$)/)?.[0]
+      if (!punctuation) return
+      next.value = next.value.slice(punctuation.length)
+      parent.children[index] = {
+        type: 'element', tagName: 'span', properties: {className: ['math-with-punctuation']},
+        children: [node, {type: 'text', value: punctuation}],
+      }
+    })
+  }
+  return group
+}
+
 export default function Markdown({ children, inline = false }: { children: string; inline?: boolean }) {
   const Wrapper = inline ? 'span' : 'div'
   return (
@@ -40,7 +62,7 @@ export default function Markdown({ children, inline = false }: { children: strin
       <ReactMarkdown
         skipHtml
         remarkPlugins={[remarkGfm, remarkMath]}
-        rehypePlugins={[[rehypeKatex, { strict: false, trust: false, throwOnError: false }]]}
+        rehypePlugins={[keepMathPunctuation, [rehypeKatex, { strict: false, trust: false, throwOnError: false }]]}
         components={inline ? inlineComponents : blockComponents}
       >
         {inline ? children : displayMath(children)}
