@@ -495,7 +495,7 @@
       "answerMode": "numeric",
       "correctAnswer": 0.896,
       "answerLabel": "probability",
-      "tolerance": 0.002
+      "tolerance": 0.005
     },
     {
       "id": "c02-third-latch",
@@ -570,7 +570,7 @@
       "answerMode": "numeric",
       "correctAnswer": 0.952,
       "answerLabel": "probability",
-      "tolerance": 0.002
+      "tolerance": 0.003
     }
   ],
   "bundles": [

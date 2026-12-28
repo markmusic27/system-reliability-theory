@@ -334,7 +334,7 @@ export default function Lab({ value, onChange }: LabProps) {
       <div className="lab-stack">
         <div>
           <h3>What about the pose between the poses?</h3>
-          <p>So far you have three photographs. Route B with 11 cm passes every one of them.</p>
+          <p>So far you have three photographs. With no rack, route B at 11 cm passes every one of them.</p>
         </div>
         <div className="lab-row">
           <button type="button" aria-expanded={swept} onClick={() => onChange({ swept: !swept })}>{swept ? 'Hide the full sweep' : 'Run the full sweep'}</button>
