@@ -12,11 +12,11 @@ const THEME_KEY = "reliability.theme";
 type Theme = "light" | "dark";
 
 function currentTheme(): Theme {
-  return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }
 
 function serverTheme(): Theme {
-  return "light";
+  return "dark";
 }
 
 function applyTheme(theme: Theme) {
@@ -39,7 +39,7 @@ function ThemeToggle() {
   useEffect(() => {
     const followOtherTabs = (event: StorageEvent) => {
       if (event.key !== THEME_KEY && event.key !== null) return;
-      applyTheme(event.newValue === "dark" ? "dark" : "light");
+      applyTheme(event.newValue === "light" ? "light" : "dark");
     };
     window.addEventListener("storage", followOtherTabs);
     return () => window.removeEventListener("storage", followOtherTabs);

@@ -25,9 +25,10 @@ export const metadata: Metadata = {
   description:'Sixteen field lessons in the reliability of robot fleets.',
   robots:{index:false,follow:false},
 }
-const theme = `try{document.documentElement.dataset.theme=localStorage.getItem("reliability.theme")==="dark"?"dark":"light"}catch{}`
+// Dark unless the reader has switched to light.
+const theme = `var t="dark";try{if(localStorage.getItem("reliability.theme")==="light")t="light"}catch{}document.documentElement.dataset.theme=t`
 export default function RootLayout({children}:{children:React.ReactNode}){
-  return <html lang="en" suppressHydrationWarning className={[exposure.variable, GeistMono.variable, GeistSans.variable].join(' ')}>
+  return <html lang="en" data-theme="dark" suppressHydrationWarning className={[exposure.variable, GeistMono.variable, GeistSans.variable].join(' ')}>
     <head>
       <script dangerouslySetInnerHTML={{__html:theme}} />
     </head>
