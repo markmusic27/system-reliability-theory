@@ -1,5 +1,19 @@
 [
   {
+    "term": "Absorbing state",
+    "short": "",
+    "definition": "A state the model never leaves once it enters. Making every failed state absorbing turns an availability model into one for the time to first outage.",
+    "chapter": 11,
+    "section": "11.5"
+  },
+  {
+    "term": "Accelerated failure time model",
+    "short": "AFT",
+    "definition": "A model in which harsher conditions speed up the clock, so every percentile of life shrinks by the same factor.",
+    "chapter": 5,
+    "section": "5.6"
+  },
+  {
     "term": "Accelerated testing",
     "short": "",
     "definition": "Running parts under harsher heat, load or cycling so failures show up sooner, then using a model to translate the result back to normal duty. It only helps if the stress triggers the same failure mechanism.",
@@ -7,11 +21,46 @@
     "section": "5.6"
   },
   {
+    "term": "Achieved reliability",
+    "short": "",
+    "definition": "What an item actually delivered over a period that has already ended. It is a fact about the past, while a claim about the next period is a prediction and needs probability.",
+    "chapter": 1,
+    "section": "1.1"
+  },
+  {
+    "term": "Active redundancy",
+    "short": "",
+    "definition": "Redundancy in which the alternatives all run at the same time, so no changeover is needed when one is lost.",
+    "chapter": 2,
+    "section": "2.8"
+  },
+  {
     "term": "Age replacement",
     "short": "",
     "definition": "Swapping a part when it reaches a set age, or when it fails if that comes first. It pays only when the part wears out and an unplanned failure costs more than a planned swap.",
     "chapter": 12,
     "section": "12.3"
+  },
+  {
+    "term": "Alarm line",
+    "short": "",
+    "definition": "The measured condition at which work is triggered. A low line discards healthy life, a high line risks failure during the response, and slower logistics push it lower.",
+    "chapter": 12,
+    "section": "12.5"
+  },
+  {
+    "term": "Alpha-factor model",
+    "short": "",
+    "definition": "A shared-cause model built from the fractions of failure events that take out one, two or more items.",
+    "chapter": 8,
+    "section": "8.8"
+  },
+  {
+    "term": "Arrhenius model",
+    "short": "",
+    "definition": "A rule for how absolute temperature speeds some chemical degradation, governed by an activation energy. It applies only to mechanisms that heat actually drives.",
+    "chapter": 5,
+    "section": "5.6"
   },
   {
     "term": "As bad as old",
@@ -28,11 +77,60 @@
     "section": "10.3"
   },
   {
+    "term": "Assurance",
+    "short": "",
+    "definition": "The posterior probability that a requirement is met, such as the chance that mission success is at least 0.80. A mean exactly at the target can carry an assurance close to a coin toss.",
+    "chapter": 15,
+    "section": "15.4"
+  },
+  {
     "term": "Availability",
     "short": "$A(t)$",
     "definition": "The probability that an item can do its job at a given moment. The long-run version is the share of time it is ready, and it depends on both how often it fails and how long it stays down.",
     "chapter": 1,
     "section": "1.3"
+  },
+  {
+    "term": "Average availability",
+    "short": "$A_{\\text{avg}}$",
+    "definition": "The expected share of a stated period in which an item is ready. Over a shift or other short window it is also called interval availability.",
+    "chapter": 1,
+    "section": "1.4"
+  },
+  {
+    "term": "B10",
+    "short": "$t_{0.10}$",
+    "definition": "The age by which 10% of units have failed, also called the B10 life. For a Weibull life with shape $\\beta$ and scale $\\theta$ it is $\\theta(-\\ln 0.9)^{1/\\beta}$.",
+    "chapter": 5,
+    "section": "5.4"
+  },
+  {
+    "term": "Barlow–Proschan importance",
+    "short": "$I_{BP}$",
+    "definition": "The share of system failures that a component causes by being the one that fails last. For a repaired system it is the component’s share of all stops.",
+    "chapter": 7,
+    "section": "7.10"
+  },
+  {
+    "term": "Barrier",
+    "short": "",
+    "definition": "Anything meant to stop or soften the consequences of an initiating event, such as an alarm, an automatic stop, a procedure or a tray under the arm.",
+    "chapter": 4,
+    "section": "4.4"
+  },
+  {
+    "term": "Basic event",
+    "short": "",
+    "definition": "An event at the bottom of a fault tree that is not developed further, such as a part failing within its rating.",
+    "chapter": 4,
+    "section": "4.3"
+  },
+  {
+    "term": "Basic parameter model",
+    "short": "",
+    "definition": "A shared-cause model that gives each multiplicity its own probability. It is flexible and needs a lot of data.",
+    "chapter": 8,
+    "section": "8.6"
   },
   {
     "term": "Bathtub curve",
@@ -44,7 +142,7 @@
   {
     "term": "Bayes’ formula",
     "short": "",
-    "definition": "The rule for updating a belief with evidence: weight each candidate explanation by how well it predicted what you saw, then rescale so the weights sum to one.",
+    "definition": "The rule for updating a belief with evidence: multiply each explanation’s prior probability by how well it predicted what you saw, then rescale so the results sum to one.",
     "chapter": 15,
     "section": "15.1"
   },
@@ -56,6 +154,13 @@
     "section": "4.8"
   },
   {
+    "term": "Beta-binomial distribution",
+    "short": "",
+    "definition": "The distribution of future failures in a set number of missions when the success chance has a beta posterior. It spreads wider than a binomial because the chance itself is uncertain.",
+    "chapter": 15,
+    "section": "15.5"
+  },
+  {
     "term": "Beta-factor model",
     "short": "$\\beta$",
     "definition": "A simple shared-cause model in which a fraction $\\beta$ of each channel’s failures takes out every channel in the group. With rate $\\lambda$, the shared part is $\\beta\\lambda$.",
@@ -63,11 +168,39 @@
     "section": "8.7"
   },
   {
+    "term": "Binary decision diagram",
+    "short": "BDD",
+    "definition": "A graph that evaluates a fault tree exactly by splitting on one component at a time and merging identical branches, without listing cut sets.",
+    "chapter": 6,
+    "section": "6.7"
+  },
+  {
+    "term": "Binomial distribution",
+    "short": "",
+    "definition": "The distribution of the number of failures among a fixed number of independent trials that share one failure probability.",
+    "chapter": 5,
+    "section": "5.8"
+  },
+  {
+    "term": "Binomial failure rate model",
+    "short": "BFR",
+    "definition": "A model in which shocks arrive at a steady rate and each shock fails every item independently with the same probability.",
+    "chapter": 8,
+    "section": "8.8"
+  },
+  {
     "term": "Birnbaum importance",
-    "short": "$I^B$",
+    "short": "$I_B$",
     "definition": "How much system reliability changes per unit change in one component’s reliability. It is also the probability that the system is in a state where that component decides the outcome.",
     "chapter": 7,
     "section": "7.4"
+  },
+  {
+    "term": "Block replacement",
+    "short": "",
+    "definition": "Replacing items on fixed dates whatever their age. It wastes some nearly new parts but can save trips when one visit covers many rigs.",
+    "chapter": 12,
+    "section": "12.3"
   },
   {
     "term": "Boundary conditions",
@@ -79,7 +212,7 @@
   {
     "term": "Burn-in",
     "short": "",
-    "definition": "Operating new units before deployment to expose weak ones. It helps only if the failure rate falls with age; otherwise it spends useful life.",
+    "definition": "Operating new units before deployment to expose weak ones. It helps only if the failure rate falls with age, and otherwise it spends useful life.",
     "chapter": 5,
     "section": "5.3"
   },
@@ -91,11 +224,46 @@
     "section": "8.3"
   },
   {
+    "term": "Catastrophic failure",
+    "short": "",
+    "definition": "A failure that is both sudden and complete, whether or not anyone is hurt.",
+    "chapter": 3,
+    "section": "3.6"
+  },
+  {
+    "term": "Cause and effect diagram",
+    "short": "",
+    "definition": "A picture with the failure at the head and families of possible causes as ribs, also called a fishbone or Ishikawa diagram. Fill in every rib before judging any of them.",
+    "chapter": 3,
+    "section": "3.7"
+  },
+  {
     "term": "Censoring",
     "short": "",
     "definition": "Knowing only part of a lifetime, for example that an arm was still working at 600 hours when the study ended. Dropping such units makes the fleet look worse than it is.",
     "chapter": 14,
     "section": "14.2"
+  },
+  {
+    "term": "C-factor model",
+    "short": "",
+    "definition": "A shared-cause model that sets the shared rate as a multiple of the individual rate. Reducing the shared part lowers the total, whereas the beta-factor model holds the total fixed.",
+    "chapter": 8,
+    "section": "8.7"
+  },
+  {
+    "term": "Coefficient of variation",
+    "short": "CV",
+    "definition": "The standard deviation divided by the mean. Exponential gaps give about 1, and a value well above 1 suggests clustered failures.",
+    "chapter": 10,
+    "section": "10.6"
+  },
+  {
+    "term": "Coherent structure",
+    "short": "",
+    "definition": "A structure in which every component matters and repairing a component can never make the system worse.",
+    "chapter": 4,
+    "section": "4.7"
   },
   {
     "term": "Cold standby",
@@ -107,9 +275,58 @@
   {
     "term": "Common-cause failure",
     "short": "CCF",
-    "definition": "Several items failing within a short window because of one shared cause, such as a power rail, firmware release or bad calibration. It is the usual reason that redundancy delivers less than the independent calculation promises.",
+    "definition": "Two or more items in a failed state at the same time because of one shared cause, enough to defeat the function. The failures can begin days apart.",
     "chapter": 8,
     "section": "8.4"
+  },
+  {
+    "term": "Common-cause group",
+    "short": "",
+    "definition": "A set of items that share a coupling factor and could therefore be lost together to one cause.",
+    "chapter": 8,
+    "section": "8.4"
+  },
+  {
+    "term": "Common-mode failure",
+    "short": "",
+    "definition": "A common-cause failure in which the items also fail in the same way, such as two cameras frozen by one driver bug.",
+    "chapter": 8,
+    "section": "8.2"
+  },
+  {
+    "term": "Competing modes",
+    "short": "",
+    "definition": "Different ways to fail where the first to strike hides when the others would have come. Treating the others as censored is reasonable only if the mechanisms are independent.",
+    "chapter": 14,
+    "section": "14.2"
+  },
+  {
+    "term": "Complex system",
+    "short": "",
+    "definition": "A system whose overall behavior cannot be predicted by studying the parts and combining the results. A complicated system, by contrast, has many parts but yields to that approach.",
+    "chapter": 2,
+    "section": "2.7"
+  },
+  {
+    "term": "Compound Poisson process",
+    "short": "",
+    "definition": "A steady stream of events in which each event also carries a random size, such as minutes lost, and the sizes are added up.",
+    "chapter": 10,
+    "section": "10.2"
+  },
+  {
+    "term": "Condition monitoring",
+    "short": "",
+    "definition": "Watching signs of an item’s state, such as vibration, temperature, debris or performance. It is worth doing when a change tells someone to act.",
+    "chapter": 9,
+    "section": "9.3"
+  },
+  {
+    "term": "Conditional intensity",
+    "short": "$w_C(t)$",
+    "definition": "The rate of the next event at a given moment, given everything that has happened so far. Different repair models change it in different ways.",
+    "chapter": 10,
+    "section": "10.1"
   },
   {
     "term": "Condition-based maintenance",
@@ -126,6 +343,13 @@
     "section": "14.4"
   },
   {
+    "term": "Confounder",
+    "short": "",
+    "definition": "A factor linked to both the suspected cause and the outcome, which can create or hide a difference between groups. If one lot does all the rack work, the task may explain its failures.",
+    "chapter": 8,
+    "section": "8.4"
+  },
+  {
     "term": "Conjugate prior",
     "short": "",
     "definition": "A prior whose family survives the update, so the posterior has the same form with new parameters. A beta prior with binomial data, or a gamma prior with failure counts over exposure, needs only addition.",
@@ -140,11 +364,39 @@
     "section": "9.3"
   },
   {
+    "term": "Counting process",
+    "short": "$N(t)$",
+    "definition": "A model of the number of events up to each moment, drawn as a staircase that rises by one at each event. The bend of the staircase shows whether events are speeding up.",
+    "chapter": 10,
+    "section": "10.1"
+  },
+  {
+    "term": "Coupling factor",
+    "short": "",
+    "definition": "The property that lets one cause reach several items, such as a shared supply, firmware version, installer or location.",
+    "chapter": 8,
+    "section": "8.4"
+  },
+  {
+    "term": "Covariate",
+    "short": "",
+    "definition": "A recorded condition that may shift a unit’s lifetime distribution, such as payload, temperature, cable route or production lot.",
+    "chapter": 5,
+    "section": "5.6"
+  },
+  {
     "term": "Cox model",
     "short": "",
     "definition": "A regression for lifetimes that estimates how covariates, such as cable route or payload, multiply the failure rate without specifying the baseline rate’s shape.",
     "chapter": 14,
     "section": "14.8"
+  },
+  {
+    "term": "Credible improvement",
+    "short": "",
+    "definition": "The gain in system reliability from an upgrade someone can actually offer, equal to Birnbaum importance times the change in the component’s reliability.",
+    "chapter": 7,
+    "section": "7.5"
   },
   {
     "term": "Credible interval",
@@ -154,11 +406,46 @@
     "section": "15.4"
   },
   {
+    "term": "Critical component",
+    "short": "",
+    "definition": "A component whose condition decides the outcome, given the present states of all the others. If it works the system works, and if it fails the system fails.",
+    "chapter": 7,
+    "section": "7.2"
+  },
+  {
+    "term": "Criticality importance",
+    "short": "$I_{CR}$",
+    "definition": "The probability that a component is failed and critical, given that the system has failed. It helps choose where to look first during an outage.",
+    "chapter": 7,
+    "section": "7.6"
+  },
+  {
     "term": "Cumulative hazard",
     "short": "$Z(t)$",
     "definition": "The failure rate added up over age, $Z(t)=\\int_0^t z(u)\\,du$. Survival follows from it as $R(t)=e^{-Z(t)}$.",
     "chapter": 5,
     "section": "5.3"
+  },
+  {
+    "term": "Dangerous detected failure",
+    "short": "DD",
+    "definition": "A fault that disables a protective function but is flagged at once by diagnostics, so people can isolate the equipment while it is restored.",
+    "chapter": 13,
+    "section": "13.2"
+  },
+  {
+    "term": "Dangerous failure frequency per hour",
+    "short": "PFH",
+    "definition": "The average rate at which a protective function is lost dangerously, used when demands are frequent. For one channel it is about the dangerous undetected rate.",
+    "chapter": 13,
+    "section": "13.7"
+  },
+  {
+    "term": "Dangerous undetected failure",
+    "short": "DU",
+    "definition": "A fault that disables a protective function while nothing reports it. It stays until a proof test or a real demand reveals it.",
+    "chapter": 13,
+    "section": "13.2"
   },
   {
     "term": "Data dossier",
@@ -168,11 +455,53 @@
     "section": "16.6"
   },
   {
+    "term": "Degraded failure",
+    "short": "",
+    "definition": "A failure that is both gradual and partial, such as grip force sinking slowly past its limit. In chapter 16’s failure log, the word marks an item that has drifted out of tolerance.",
+    "chapter": 3,
+    "section": "3.6"
+  },
+  {
+    "term": "Delay-time model",
+    "short": "",
+    "definition": "A model in which a detectable defect appears first and the failure follows after a delay. It is used to choose how often to inspect.",
+    "chapter": 12,
+    "section": "12.3"
+  },
+  {
+    "term": "Demonstration test",
+    "short": "",
+    "definition": "A trial designed to show a stated reliability at a stated confidence. A plan that allows no failures needs $n\\ge\\ln(1-C)/\\ln R$ clean runs for target $R$ and confidence $C$.",
+    "chapter": 1,
+    "section": "1.4"
+  },
+  {
+    "term": "Dependability",
+    "short": "",
+    "definition": "An umbrella term for reliability, maintainability and availability, sometimes with safety and security added.",
+    "chapter": 1,
+    "section": "1.3"
+  },
+  {
     "term": "Diagnostic coverage",
     "short": "DC",
     "definition": "The share of dangerous failures, usually by rate, that automatic self-tests can reveal. The remainder waits for a proof test or a real demand.",
     "chapter": 13,
     "section": "13.4"
+  },
+  {
+    "term": "Differential importance metric",
+    "short": "DIM",
+    "definition": "The share of a small change in system risk that comes from one component when all inputs move slightly. Shares add across components, but they depend on whether the changes are equal in size or in percentage.",
+    "chapter": 7,
+    "section": "7.8"
+  },
+  {
+    "term": "Discounted prior",
+    "short": "",
+    "definition": "A prior that counts each old observation as only a fraction of a new one. The weight expresses how far the old evidence transfers to the new item.",
+    "chapter": 15,
+    "section": "15.3"
   },
   {
     "term": "Downtime",
@@ -182,9 +511,30 @@
     "section": "9.4"
   },
   {
+    "term": "Embedded chain",
+    "short": "",
+    "definition": "The sequence of states a process visits, with the time spent in each one stripped out.",
+    "chapter": 11,
+    "section": "11.2"
+  },
+  {
+    "term": "Embedded item",
+    "short": "",
+    "definition": "An item in which hardware and software act together to perform a function, such as a smart camera. A study should keep both inside the boundary.",
+    "chapter": 2,
+    "section": "2.2"
+  },
+  {
+    "term": "Error factor",
+    "short": "$k$",
+    "definition": "A way to state the spread of a lognormal quantity with median $m$. The range from $m/k$ to $mk$ holds 90% of the probability.",
+    "chapter": 5,
+    "section": "5.4"
+  },
+  {
     "term": "Event tree",
     "short": "ETA",
-    "definition": "A diagram that starts at one initiating event and branches on whether each barrier works. Each path ends in an outcome whose frequency can be calculated.",
+    "definition": "A diagram that starts at one initiating event and branches on whether each barrier works and on conditions that change the outcome, such as a payload in the gripper. Each path ends in an outcome whose frequency can be calculated.",
     "chapter": 4,
     "section": "4.4"
   },
@@ -207,7 +557,7 @@
     "short": "",
     "definition": "Describes a design whose failures lead to a predefined safe state, such as a brake that clamps when power is lost. Safe for people may still mean the station is down.",
     "chapter": 3,
-    "section": "3.6"
+    "section": "3.1"
   },
   {
     "term": "Failure",
@@ -215,6 +565,27 @@
     "definition": "The event in which an item stops being able to do what is required of it. It happens at a moment and leaves the item with a fault.",
     "chapter": 3,
     "section": "3.2"
+  },
+  {
+    "term": "Failure cause",
+    "short": "",
+    "definition": "The circumstances that led to a failure, in design, manufacture, installation, use or maintenance. A mechanism is one kind of cause.",
+    "chapter": 3,
+    "section": "3.5"
+  },
+  {
+    "term": "Failure effect",
+    "short": "",
+    "definition": "What a failure does, stated for a named level. The local effect sits at the item, the next higher effect above it, and the end effect at the whole system.",
+    "chapter": 3,
+    "section": "3.5"
+  },
+  {
+    "term": "Failure frequency",
+    "short": "$w$",
+    "definition": "The expected number of failures per unit of time, such as per scheduled hour. It counts how often trouble arrives and says nothing about how long each outage lasts.",
+    "chapter": 1,
+    "section": "1.4"
   },
   {
     "term": "Failure mechanism",
@@ -259,9 +630,16 @@
     "section": "16.2"
   },
   {
+    "term": "False trip (spurious trip)",
+    "short": "",
+    "definition": "A protective action with no real demand behind it, also called a false stop. It may be safe, yet it costs uptime and tempts people to bypass the protection.",
+    "chapter": 13,
+    "section": "13.4"
+  },
+  {
     "term": "Fault",
     "short": "",
-    "definition": "The state of being unable to perform a required function. It lasts from the failure until the function is restored, and it can stay hidden.",
+    "definition": "The state of being unable to perform a required function, which lasts until the function is restored and can stay hidden. It usually follows a failure, but a design, code or installation mistake can plant one with no failure before it.",
     "chapter": 3,
     "section": "3.3"
   },
@@ -280,11 +658,39 @@
     "section": "2.5"
   },
   {
+    "term": "Function tree",
+    "short": "",
+    "definition": "A diagram that splits a top function into the subfunctions that achieve it. Reading down answers how, and reading up answers why.",
+    "chapter": 2,
+    "section": "2.5"
+  },
+  {
+    "term": "Functional failure",
+    "short": "",
+    "definition": "The loss of a required function, or performance outside its stated limit. RCM lists these first and then asks which failure modes could cause them.",
+    "chapter": 9,
+    "section": "9.5"
+  },
+  {
     "term": "Fussell–Vesely importance",
-    "short": "$I^{FV}$",
+    "short": "$I_{FV}$",
     "definition": "Given that the system has failed, the probability that at least one failed minimal cut set contains the component. It shows how much of the current risk involves that item.",
     "chapter": 7,
     "section": "7.7"
+  },
+  {
+    "term": "Gamma distribution",
+    "short": "",
+    "definition": "A distribution for positive quantities that includes the waiting time until the $r$th event in a steady-rate process. Chapter 15 uses it as a prior for a failure rate.",
+    "chapter": 5,
+    "section": "5.4"
+  },
+  {
+    "term": "Gamma process",
+    "short": "",
+    "definition": "A model of damage that only ever grows, in independent gamma-distributed steps.",
+    "chapter": 12,
+    "section": "12.4"
   },
   {
     "term": "Generic data",
@@ -294,11 +700,39 @@
     "section": "16.2"
   },
   {
+    "term": "Greenwood’s formula",
+    "short": "",
+    "definition": "An estimate of the variance of a Kaplan–Meier curve at a chosen age, built from the failures and the number at risk at each step.",
+    "chapter": 14,
+    "section": "14.5"
+  },
+  {
+    "term": "Handbook prediction",
+    "short": "",
+    "definition": "A forecast of failure rate made by multiplying a base rate by factors for quality, environment and load. It mostly covers failures that begin inside the part.",
+    "chapter": 16,
+    "section": "16.3"
+  },
+  {
+    "term": "Hazard ratio",
+    "short": "$\\psi$",
+    "definition": "The factor by which a covariate multiplies the failure rate at every age. A ratio of 2 squares the survival probability and does not simply double the chance of failure.",
+    "chapter": 14,
+    "section": "14.8"
+  },
+  {
     "term": "Hidden failure",
     "short": "",
-    "definition": "A failure nobody notices during normal operation because the function is only needed occasionally. A test or a real demand reveals it.",
+    "definition": "A failure nobody notices during normal work, often because the function is only needed occasionally. A constantly running function can also fail unnoticed when nothing checks it.",
     "chapter": 13,
     "section": "13.2"
+  },
+  {
+    "term": "Hierarchical model",
+    "short": "",
+    "definition": "A model with levels, such as missions within motors and motors within lots, in which groups borrow information through a shared population.",
+    "chapter": 15,
+    "section": "15.6"
   },
   {
     "term": "Homogeneous Poisson process",
@@ -308,11 +742,46 @@
     "section": "10.2"
   },
   {
+    "term": "Hot spare",
+    "short": "",
+    "definition": "A spare that runs beside the main item and can fail at the same pace. A warm spare falls between hot and cold.",
+    "chapter": 6,
+    "section": "6.4"
+  },
+  {
     "term": "Imperfect repair",
     "short": "",
-    "definition": "A repair whose result lies between as bad as old and as good as new, for example replacing one worn joint in a high-mileage arm.",
+    "definition": "A repair whose result lies between as bad as old and as good as new, for example replacing one worn joint in a high-mileage arm. Some texts also count a repair that leaves the item worse than before.",
     "chapter": 10,
     "section": "10.5"
+  },
+  {
+    "term": "Improper prior",
+    "short": "",
+    "definition": "A prior whose total area is infinite, such as one that is flat over every positive rate. It is usable only if the posterior still has finite area.",
+    "chapter": 15,
+    "section": "15.3"
+  },
+  {
+    "term": "Improvement potential",
+    "short": "$I_{IP}$",
+    "definition": "The gain in system reliability if one component became perfect. It is the ceiling on what any upgrade of that component can buy.",
+    "chapter": 7,
+    "section": "7.5"
+  },
+  {
+    "term": "Incipient failure",
+    "short": "",
+    "definition": "A flaw that has not yet cost the function but will grow if ignored, such as a worn latch that still holds.",
+    "chapter": 16,
+    "section": "16.2"
+  },
+  {
+    "term": "Indenture level",
+    "short": "",
+    "definition": "The depth of an item in the system breakdown structure, counting the whole system as level 1.",
+    "chapter": 2,
+    "section": "2.2"
   },
   {
     "term": "Independence",
@@ -320,6 +789,48 @@
     "definition": "Two events are independent when learning that one occurred does not change the probability of the other. Multiplying failure probabilities relies on it.",
     "chapter": 8,
     "section": "8.1"
+  },
+  {
+    "term": "Informative censoring",
+    "short": "",
+    "definition": "Censoring that carries a hint about the coming failure, as when operators pull the arms that sound rough. Ordinary survival estimates are then biased, and more data of the same kind does not help.",
+    "chapter": 14,
+    "section": "14.2"
+  },
+  {
+    "term": "Informative prior",
+    "short": "",
+    "definition": "A prior that contributes knowledge strong enough to matter to the answer. A weakly informative prior only rules out silly regions and leaves ordinary results to the data.",
+    "chapter": 15,
+    "section": "15.3"
+  },
+  {
+    "term": "Inherent reliability",
+    "short": "",
+    "definition": "The reliability a design promises under the conditions its specification assumed. The reliability seen on the floor can differ because loads, handling and maintenance differ.",
+    "chapter": 1,
+    "section": "1.3"
+  },
+  {
+    "term": "Initiating event",
+    "short": "",
+    "definition": "The first deviation from normal that calls for a response. It is the starting point of an event tree.",
+    "chapter": 4,
+    "section": "4.4"
+  },
+  {
+    "term": "Inspection paradox",
+    "short": "",
+    "definition": "The effect that a unit found at a random moment tends to have a longer life than average, because long lives cover more of the calendar.",
+    "chapter": 10,
+    "section": "10.3"
+  },
+  {
+    "term": "Intermittent failure",
+    "short": "",
+    "definition": "A failure that clears by itself within moments. A failure that stays until someone acts is called extended.",
+    "chapter": 3,
+    "section": "3.6"
   },
   {
     "term": "Kaplan–Meier estimator",
@@ -336,11 +847,60 @@
     "section": "2.8"
   },
   {
+    "term": "Laplace test",
+    "short": "$U$",
+    "definition": "A trend test that compares the average failure time with the midpoint of the observation window, in standard errors. A large positive value means failures are bunching toward the end.",
+    "chapter": 10,
+    "section": "10.4"
+  },
+  {
+    "term": "Late entry",
+    "short": "",
+    "definition": "A unit that comes under observation when it already has some age. It counts as at risk only from that age, because an earlier failure would never have been seen.",
+    "chapter": 14,
+    "section": "14.2"
+  },
+  {
+    "term": "Least replaceable unit",
+    "short": "LRU",
+    "definition": "The item the floor exchanges as a whole to restore service, such as a complete wrist module.",
+    "chapter": 2,
+    "section": "2.2"
+  },
+  {
+    "term": "Lethal shock",
+    "short": "",
+    "definition": "A shock that always takes out every item in the group, so its whole rate adds to the group’s failure rate.",
+    "chapter": 8,
+    "section": "8.8"
+  },
+  {
+    "term": "Lewis–Robinson test",
+    "short": "",
+    "definition": "The Laplace test statistic divided by the coefficient of variation of the gaps, so that clustering alone is less likely to look like a trend.",
+    "chapter": 10,
+    "section": "10.4"
+  },
+  {
     "term": "Likelihood",
     "short": "",
     "definition": "How probable the observed data would be under each candidate parameter value. It compares values of the parameter and is not itself a probability distribution over them.",
     "chapter": 14,
     "section": "14.4"
+  },
+  {
+    "term": "Load and strength",
+    "short": "",
+    "definition": "A physical view of failure in which an item fails the first time the load on it exceeds the strength it has at that moment. Strength can fade with wear while loads vary from use to use.",
+    "chapter": 1,
+    "section": "1.5"
+  },
+  {
+    "term": "Load sharing",
+    "short": "",
+    "definition": "An arrangement in which items split the work, so a survivor carries more and may fail faster once its partner is lost.",
+    "chapter": 11,
+    "section": "11.6"
   },
   {
     "term": "Lognormal distribution",
@@ -350,6 +910,20 @@
     "section": "5.4"
   },
   {
+    "term": "Loss function",
+    "short": "",
+    "definition": "A statement of what each size and direction of error costs. It decides which summary to report, such as the mean for squared error or the median for absolute error.",
+    "chapter": 15,
+    "section": "15.4"
+  },
+  {
+    "term": "Low-demand mode",
+    "short": "",
+    "definition": "Use of a safety function no more than about once a year, judged by its average probability of failure on demand. More frequent use is judged by dangerous failures per hour.",
+    "chapter": 13,
+    "section": "13.7"
+  },
+  {
     "term": "Maintainability",
     "short": "",
     "definition": "How readily an item can be restored to a required state within a given time, with stated skills, tools and procedures. It is designed in through access, connectors and diagnostics.",
@@ -357,9 +931,44 @@
     "section": "9.2"
   },
   {
+    "term": "Maintainability demonstration",
+    "short": "",
+    "definition": "A trial in which representative technicians repair seeded faults under the real procedure while the full job is timed. A pass rule set beforehand turns the times into a claim with stated confidence.",
+    "chapter": 9,
+    "section": "9.2"
+  },
+  {
+    "term": "Maintainable item",
+    "short": "",
+    "definition": "The deepest item in a breakdown that has a maintenance task of its own. Chapter 9 uses the phrase more loosely, for the smallest unit swapped on the floor.",
+    "chapter": 2,
+    "section": "2.2"
+  },
+  {
+    "term": "Maintenance support",
+    "short": "",
+    "definition": "The people, workshop, tools, spare parts and procedures that stand behind the repair work. A quick-release harness with no replacement in the building is a support problem.",
+    "chapter": 1,
+    "section": "1.3"
+  },
+  {
+    "term": "Markov chain Monte Carlo",
+    "short": "MCMC",
+    "definition": "A simulation method that draws samples from a posterior distribution too awkward to calculate directly. Chains that agree support the computation and do not validate the model.",
+    "chapter": 15,
+    "section": "15.7"
+  },
+  {
     "term": "Markov process",
     "short": "",
     "definition": "A model that moves among states at given rates, where the next move depends only on the present state. It suits systems with repair, queues and standby units.",
+    "chapter": 11,
+    "section": "11.2"
+  },
+  {
+    "term": "Markov property",
+    "short": "",
+    "definition": "The requirement that, given the present state, the past adds nothing to the forecast. It can often be met by putting more information into the state.",
     "chapter": 11,
     "section": "11.2"
   },
@@ -378,9 +987,16 @@
     "section": "5.3"
   },
   {
+    "term": "Mean stay (sojourn time)",
+    "short": "$\\theta_j$",
+    "definition": "The average time spent in a state on each visit. In a Markov process it is one over the total rate of leaving.",
+    "chapter": 11,
+    "section": "11.3"
+  },
+  {
     "term": "Mean time between failures",
     "short": "MTBF",
-    "definition": "The average time from one failure to the next for a repaired item, which includes downtime: MTBF = MUT + MDT. Many reports leave the downtime out, so check the definition used.",
+    "definition": "The average time from one failure to the next for a repaired item, which includes downtime: MTBF = MUT + MDT. Many reports divide operating hours by failures and leave downtime out, and on an aging item that average describes no particular age.",
     "chapter": 9,
     "section": "9.4"
   },
@@ -392,9 +1008,16 @@
     "section": "5.3"
   },
   {
+    "term": "Mean time to first system failure",
+    "short": "",
+    "definition": "The average time from a stated start until the system first fails, with component repairs allowed along the way. It can differ from the average time between later failures.",
+    "chapter": 11,
+    "section": "11.5"
+  },
+  {
     "term": "Mean time to repair",
     "short": "MTTR",
-    "definition": "The average time spent on the repair itself. It excludes waiting unless the report says otherwise, so it can be far shorter than the mean downtime.",
+    "definition": "The average time spent on the active repair, which can be far shorter than the mean downtime. Some standards use the same letters for mean time to restoration, waiting included, so ask which clock a report uses.",
     "chapter": 9,
     "section": "9.4"
   },
@@ -402,15 +1025,36 @@
     "term": "Mean uptime",
     "short": "MUT",
     "definition": "The average length of a working period between a restoration and the next failure. With mean downtime it gives long-run availability, MUT / (MUT + MDT).",
-    "chapter": 6,
-    "section": "6.5"
+    "chapter": 1,
+    "section": "1.4"
+  },
+  {
+    "term": "Memoryless property",
+    "short": "",
+    "definition": "The feature of an exponential life that a working unit’s age says nothing about its remaining life. Replacing such a unit early gains nothing.",
+    "chapter": 5,
+    "section": "5.4"
+  },
+  {
+    "term": "Merge test",
+    "short": "",
+    "definition": "A check on whether several groups could share one failure rate, comparing each group’s failures with the number expected under the pooled rate. A large chi-square total says the groups should not be merged.",
+    "chapter": 16,
+    "section": "16.5"
+  },
+  {
+    "term": "Military Handbook test",
+    "short": "$Z$",
+    "definition": "A trend test that uses the sum $Z=2\\sum\\ln(t_0/s_i)$ over the failure times $s_i$ in a window of length $t_0$. A value below the chi-square range on $2n$ degrees of freedom points to deterioration.",
+    "chapter": 10,
+    "section": "10.4"
   },
   {
     "term": "Minimal cut set",
     "short": "",
     "definition": "A smallest group of components whose joint failure brings the system down. Restore any one of them and that route to failure is broken.",
     "chapter": 4,
-    "section": "4.7"
+    "section": "4.3"
   },
   {
     "term": "Minimal path set",
@@ -427,11 +1071,53 @@
     "section": "10.4"
   },
   {
+    "term": "Mixed lot (mixed population)",
+    "short": "",
+    "definition": "A group containing different kinds of units, such as weak and strong arms. Its overall failure rate can fall with age because the weak ones leave first, even when no single unit improves.",
+    "chapter": 5,
+    "section": "5.3"
+  },
+  {
+    "term": "Module",
+    "short": "",
+    "definition": "A group of components that affects the system only through its own single working or failed state, so it can be analyzed once and carried as one block.",
+    "chapter": 4,
+    "section": "4.7"
+  },
+  {
     "term": "Monte Carlo simulation",
     "short": "",
     "definition": "Running a random model many times and summarizing the results. More runs reduce sampling noise but cannot repair a wrong assumption.",
     "chapter": 6,
     "section": "6.10"
+  },
+  {
+    "term": "Multiphase Markov process",
+    "short": "",
+    "definition": "A model that uses a different rate matrix in each phase, such as day and night, and passes the state probabilities from one phase to the next. An inspection can reset them at a phase boundary.",
+    "chapter": 11,
+    "section": "11.11"
+  },
+  {
+    "term": "Multiple Greek letter model",
+    "short": "MGL",
+    "definition": "A shared-cause model that extends the beta factor with further conditional chances, such as $\\gamma$, the chance that a third item is down given that a failed item already has company.",
+    "chapter": 8,
+    "section": "8.8"
+  },
+  {
+    "term": "Multiplicity",
+    "short": "",
+    "definition": "The number of items lost together in one failure event. It matters when a group can survive losing some of its members but not all.",
+    "chapter": 8,
+    "section": "8.5"
+  },
+  {
+    "term": "Negative binomial distribution",
+    "short": "",
+    "definition": "The distribution of a future failure count when the rate has a gamma posterior. Its variance exceeds its mean, so spares planned from a plain Poisson count can fall short.",
+    "chapter": 15,
+    "section": "15.5"
   },
   {
     "term": "Nelson–Aalen estimator",
@@ -441,11 +1127,39 @@
     "section": "14.6"
   },
   {
+    "term": "Next-event simulation",
+    "short": "",
+    "definition": "A simulation that jumps the clock from one event to the next, updates the state and schedules what follows. It can include queues, stock, crews and aging that defeat a formula.",
+    "chapter": 6,
+    "section": "6.10"
+  },
+  {
     "term": "Nonhomogeneous Poisson process",
     "short": "NHPP",
     "definition": "A model for repeated failures whose rate changes with time while counts in separate intervals stay independent. It fits a repaired system that is aging or improving.",
     "chapter": 10,
     "section": "10.4"
+  },
+  {
+    "term": "On-condition task",
+    "short": "",
+    "definition": "A check for a measurable warning, followed by work only when a defined limit is crossed. It needs a reasonably consistent time from the warning to the failure.",
+    "chapter": 9,
+    "section": "9.5"
+  },
+  {
+    "term": "On-time performance",
+    "short": "",
+    "definition": "The share of booked starts that began within an allowed delay, which airlines call dispatch reliability. Cancelled starts stay in the denominator.",
+    "chapter": 1,
+    "section": "1.4"
+  },
+  {
+    "term": "Operating context",
+    "short": "",
+    "definition": "The conditions in which an item must work, including its loads, surroundings, usage pattern and maintenance. Change the context and old reliability figures may no longer apply.",
+    "chapter": 1,
+    "section": "1.1"
   },
   {
     "term": "Operational availability",
@@ -455,6 +1169,13 @@
     "section": "6.5"
   },
   {
+    "term": "Opportunistic maintenance",
+    "short": "",
+    "definition": "Planned work done during a stop that was happening anyway. The saved setup is paid for with the unused life of parts replaced early.",
+    "chapter": 12,
+    "section": "12.6"
+  },
+  {
     "term": "Overall equipment effectiveness",
     "short": "OEE",
     "definition": "Availability times performance rate times quality rate. It exposes losses from slow running and rejected output that uptime alone hides.",
@@ -462,11 +1183,88 @@
     "section": "9.6"
   },
   {
+    "term": "Parallel structure",
+    "short": "",
+    "definition": "A system that works as long as at least one of its components works. With independent components, $R_S=1-\\prod_i(1-R_i)$.",
+    "chapter": 2,
+    "section": "2.8"
+  },
+  {
+    "term": "Partial likelihood",
+    "short": "",
+    "definition": "The product, over failures, of the failed unit’s weight divided by the total weight at risk at that moment. It lets the Cox model estimate hazard ratios without knowing the baseline rate.",
+    "chapter": 14,
+    "section": "14.8"
+  },
+  {
+    "term": "Partial test",
+    "short": "",
+    "definition": "A proof test that can reveal only some of the dangerous faults. The rest keep hiding until a full test, and they can dominate the risk.",
+    "chapter": 13,
+    "section": "13.4"
+  },
+  {
+    "term": "Parts count method",
+    "short": "",
+    "definition": "A prediction that adds the constant failure rates of all components. It is exact for independent parts in series and gives an upper bound on the failure rate when there is redundancy.",
+    "chapter": 16,
+    "section": "16.3"
+  },
+  {
+    "term": "Perfect repair",
+    "short": "",
+    "definition": "A repair that makes the repaired item statistically like new. Everything around it keeps its age.",
+    "chapter": 9,
+    "section": "9.3"
+  },
+  {
+    "term": "Performance requirement",
+    "short": "",
+    "definition": "A measurable limit attached to a function, precise enough for a stranger to check. Without one, nobody can say on which day a slow decline became a failure.",
+    "chapter": 2,
+    "section": "2.5"
+  },
+  {
     "term": "P–F interval",
     "short": "",
-    "definition": "The time between a developing problem becoming detectable and the functional failure. Inspections must come more often than this, with enough time left to respond.",
+    "definition": "The warning window from the first detectable sign of a fault to the functional failure. Perfect checks must be spaced no further apart than this window minus the response time.",
     "chapter": 12,
     "section": "12.3"
+  },
+  {
+    "term": "Piecewise deterministic Markov process",
+    "short": "PDMP",
+    "definition": "A model that stores running clocks, such as each arm’s age, next to the discrete state so that the present again contains all that matters.",
+    "chapter": 11,
+    "section": "11.12"
+  },
+  {
+    "term": "Pivotal decomposition",
+    "short": "",
+    "definition": "Splitting a system on one component by analyzing it once with the component working and once with it failed. The two results are weighted by the component’s probabilities and added.",
+    "chapter": 4,
+    "section": "4.7"
+  },
+  {
+    "term": "Planned downtime",
+    "short": "",
+    "definition": "Time out of service that was scheduled, whether long ahead or a day before. Unplanned downtime comes from failures and outside events such as a power cut.",
+    "chapter": 9,
+    "section": "9.4"
+  },
+  {
+    "term": "Poisson distribution",
+    "short": "",
+    "definition": "The distribution of a count of independent events that arrive at a steady rate. Its mean and variance are equal.",
+    "chapter": 5,
+    "section": "5.8"
+  },
+  {
+    "term": "Positive dependence",
+    "short": "",
+    "definition": "A relationship in which one failure makes another more likely. It weakens redundancy because the backup tends to be lost when it is needed.",
+    "chapter": 8,
+    "section": "8.2"
   },
   {
     "term": "Posterior distribution",
@@ -476,11 +1274,25 @@
     "section": "15.2"
   },
   {
+    "term": "Power law (failure process)",
+    "short": "",
+    "definition": "A changing-rate Poisson process with expected count $W(t)=\\lambda t^{\\beta}$. The item deteriorates when $\\beta$ is above 1 and improves when it is below 1.",
+    "chapter": 10,
+    "section": "10.4"
+  },
+  {
     "term": "Predictive distribution",
     "short": "",
     "definition": "The probability of future observations after averaging over what is still unknown about the parameters. Use it to ask how the next 20 missions might go.",
     "chapter": 15,
     "section": "15.5"
+  },
+  {
+    "term": "Predictive maintenance",
+    "short": "PdM",
+    "definition": "Maintenance that forecasts when an item will fail and places the work before that date.",
+    "chapter": 9,
+    "section": "9.3"
   },
   {
     "term": "Preventive maintenance",
@@ -497,11 +1309,32 @@
     "section": "15.2"
   },
   {
+    "term": "Prior sensitivity check",
+    "short": "",
+    "definition": "Repeating an analysis under several defensible priors to see whether the decision changes. If it flips, more data is worth buying.",
+    "chapter": 15,
+    "section": "15.3"
+  },
+  {
+    "term": "Probability density",
+    "short": "$f(t)$",
+    "definition": "How failures of a whole starting population are spread over age. Over a short step, $f(t)\\,\\Delta t$ is the chance that a new unit fails in that window, whereas the failure rate looks only at survivors.",
+    "chapter": 5,
+    "section": "5.3"
+  },
+  {
     "term": "Probability of failure on demand",
     "short": "PFD",
     "definition": "The chance that a protective function is unable to act when called. For one channel with undetected dangerous rate $\\lambda_{DU}$ tested every $\\tau$, the average is about $\\lambda_{DU}\\tau/2$ when $\\lambda_{DU}\\tau$ is small.",
     "chapter": 13,
     "section": "13.3"
+  },
+  {
+    "term": "Profile likelihood",
+    "short": "",
+    "definition": "The likelihood of one parameter after the others have been refitted at each of its values. Values where twice the log-likelihood drop stays below 3.84 form an approximate 95% interval.",
+    "chapter": 14,
+    "section": "14.4"
   },
   {
     "term": "Proof test",
@@ -518,11 +1351,39 @@
     "section": "14.8"
   },
   {
+    "term": "Proximate cause",
+    "short": "",
+    "definition": "The condition present immediately before a failure. Fixing only this one usually lets the failure return.",
+    "chapter": 3,
+    "section": "3.5"
+  },
+  {
+    "term": "Random hardware failure",
+    "short": "",
+    "definition": "A failure from aging or breakage while the item is used as intended, also called a primary failure. Replacing the item is a sensible response.",
+    "chapter": 3,
+    "section": "3.6"
+  },
+  {
+    "term": "Rare-event approximation",
+    "short": "",
+    "definition": "Adding the probabilities of the minimal cut sets to estimate system failure probability. It counts overlaps more than once, so it errs high, and it works well only when the probabilities are small.",
+    "chapter": 6,
+    "section": "6.7"
+  },
+  {
     "term": "Rate of occurrence of failures",
     "short": "ROCOF",
     "definition": "The expected number of failures per unit time of a repairable system at a given time. It describes a sequence of failures, whereas the hazard rate describes one unit’s first failure.",
     "chapter": 10,
     "section": "10.1"
+  },
+  {
+    "term": "Recoverability",
+    "short": "",
+    "definition": "The ability of an item to return to service after a failure without a repair, as when a host restarts and passes its checks.",
+    "chapter": 1,
+    "section": "1.3"
   },
   {
     "term": "Redundancy",
@@ -567,6 +1428,13 @@
     "section": "10.3"
   },
   {
+    "term": "Renewal reward theorem",
+    "short": "",
+    "definition": "The rule that long-run cost per hour equals the average cost of a cycle divided by the average length of a cycle, when each cycle starts afresh.",
+    "chapter": 12,
+    "section": "12.3"
+  },
+  {
     "term": "Repairable item",
     "short": "",
     "definition": "An item that is restored after failure and studied through many up and down periods. The order of its failures carries information.",
@@ -574,16 +1442,37 @@
     "section": "6.5"
   },
   {
+    "term": "Response time",
+    "short": "",
+    "definition": "The time from a warning to the finished fix, including noticing, deciding, getting the part and fitting it. The warning window has to be longer than this.",
+    "chapter": 12,
+    "section": "12.3"
+  },
+  {
     "term": "Risk achievement worth",
     "short": "RAW",
-    "definition": "How many times larger system risk becomes if a component is assumed failed. A high value marks something that must be protected while another item is out for service.",
+    "definition": "How many times larger the system failure probability becomes if this component is known to be out. A high value marks a part to protect and to keep in service.",
     "chapter": 7,
     "section": "7.9"
   },
   {
+    "term": "Risk matrix",
+    "short": "",
+    "definition": "A grid agreed in advance that turns a severity class and an occurrence class into a response, such as accept, review or act.",
+    "chapter": 4,
+    "section": "4.2"
+  },
+  {
+    "term": "Risk priority number",
+    "short": "RPN",
+    "definition": "The product of severity, occurrence and detection scores in some FMEAs. The scores are only ordered labels, so ratios between products mean nothing.",
+    "chapter": 4,
+    "section": "4.2"
+  },
+  {
     "term": "Risk reduction worth",
     "short": "RRW",
-    "definition": "How many times smaller system risk would become if a component never failed. It bounds what improving that component can achieve.",
+    "definition": "How many times smaller the system failure probability would become if this component never failed. A high value marks a part worth improving, and the ratio caps what that improvement can achieve.",
     "chapter": 7,
     "section": "7.9"
   },
@@ -602,11 +1491,25 @@
     "section": "3.5"
   },
   {
-    "term": "Safety instrumented system",
-    "short": "SIS",
-    "definition": "A protective system of sensors, logic and final elements that brings equipment to a safe state when a dangerous condition is detected.",
-    "chapter": 13,
-    "section": "13.2"
+    "term": "Root cause analysis",
+    "short": "RCA",
+    "definition": "A structured investigation that moves from a stated failure through evidence and repeated “why” questions to actions, then watches whether the failure returns.",
+    "chapter": 3,
+    "section": "3.7"
+  },
+  {
+    "term": "Run to failure",
+    "short": "",
+    "definition": "A deliberate choice to do no preventive work and repair on failure. It fits when the consequence is tolerable and no applicable task is worth its cost.",
+    "chapter": 9,
+    "section": "9.5"
+  },
+  {
+    "term": "Safety",
+    "short": "",
+    "definition": "Freedom from unacceptable risk of harm. An arm that freezes harmlessly every hour is safe and unreliable.",
+    "chapter": 1,
+    "section": "1.3"
   },
   {
     "term": "Safety integrity level",
@@ -616,6 +1519,55 @@
     "section": "13.7"
   },
   {
+    "term": "Safety unavailability",
+    "short": "",
+    "definition": "The total chance that a protective function is not available, from hidden faults, known repairs, planned tests and systematic faults. A PFD often covers only the first of these.",
+    "chapter": 13,
+    "section": "13.4"
+  },
+  {
+    "term": "Safety-instrumented system",
+    "short": "SIS",
+    "definition": "A protective system of sensors, logic and final elements that brings equipment to a safe state when a dangerous condition is detected.",
+    "chapter": 13,
+    "section": "13.2"
+  },
+  {
+    "term": "Scheduled function test",
+    "short": "",
+    "definition": "A planned check that a hidden function still works, such as asking a backup recorder to record.",
+    "chapter": 9,
+    "section": "9.5"
+  },
+  {
+    "term": "Scheduled overhaul",
+    "short": "",
+    "definition": "Reworking an item at a set age to restore it, used when its failure rate climbs from a known age. If rework cannot restore the item, scheduled replacement takes its place.",
+    "chapter": 9,
+    "section": "9.5"
+  },
+  {
+    "term": "Secondary failure",
+    "short": "",
+    "definition": "A failure caused by loads or conditions beyond those the item was meant for. Removing the overload or adding margin helps more than fitting an identical part.",
+    "chapter": 3,
+    "section": "3.6"
+  },
+  {
+    "term": "Security",
+    "short": "",
+    "definition": "Protection against deliberate hostile action, in which someone exploits a weakness in the system.",
+    "chapter": 1,
+    "section": "1.3"
+  },
+  {
+    "term": "Semi-Markov process",
+    "short": "",
+    "definition": "A model that keeps memoryless choices between states but lets the time spent in a state follow any distribution.",
+    "chapter": 11,
+    "section": "11.10"
+  },
+  {
     "term": "Series structure",
     "short": "",
     "definition": "A system that works only if every component works. With independent components, $R_S=\\prod_i R_i$, so each added part lowers reliability.",
@@ -623,25 +1575,39 @@
     "section": "2.8"
   },
   {
+    "term": "Shock model",
+    "short": "",
+    "definition": "A model in which damage arrives in jumps at random moments. The item fails when the total passes a limit, or when a single shock is large enough.",
+    "chapter": 12,
+    "section": "12.4"
+  },
+  {
     "term": "Single point of failure",
     "short": "SPOF",
     "definition": "A component whose failure alone brings down the function. It is a minimal cut set of size one.",
     "chapter": 4,
-    "section": "4.7"
-  },
-  {
-    "term": "Spurious trip",
-    "short": "",
-    "definition": "A protective action with no real demand behind it. It may be safe, yet it costs uptime and tempts people to bypass the protection.",
-    "chapter": 13,
-    "section": "13.4"
+    "section": "4.3"
   },
   {
     "term": "Staggered testing",
     "short": "",
-    "definition": "Testing redundant channels at different times so they are not all at their longest untested age together. It also shortens the time a shared fault can stay hidden.",
+    "definition": "Testing redundant channels at different times so they are not all at their longest untested age together. It also shortens the time a shared fault hides, but only when a test of either channel exposes the fault and both channels are then restored.",
     "chapter": 13,
     "section": "13.3"
+  },
+  {
+    "term": "Standard error",
+    "short": "",
+    "definition": "The typical size of the random error in an estimate, such as a simulated average. For $n$ independent runs it shrinks with $\\sqrt n$, so halving it takes four times the runs.",
+    "chapter": 6,
+    "section": "6.10"
+  },
+  {
+    "term": "Standby redundancy",
+    "short": "",
+    "definition": "Redundancy in which a spare waits until the main item fails. It helps only if the loss is detected and the changeover works.",
+    "chapter": 2,
+    "section": "2.8"
   },
   {
     "term": "Steady state",
@@ -651,11 +1617,39 @@
     "section": "11.3"
   },
   {
+    "term": "Stress-life exponent",
+    "short": "$b$",
+    "definition": "The power $b$ in the fatigue rule $N s^b=c$, which links the number of cycles to failure $N$ to stress $s$. With $b=5$, cutting stress by 20% roughly triples life.",
+    "chapter": 5,
+    "section": "5.4"
+  },
+  {
+    "term": "Structural importance",
+    "short": "$I_\\phi$",
+    "definition": "The share of the other components’ state combinations in which a component is critical. It uses only the wiring, before anyone has a failure rate.",
+    "chapter": 7,
+    "section": "7.3"
+  },
+  {
+    "term": "Structure function",
+    "short": "$\\phi$",
+    "definition": "A function of the component states that equals 1 when the system works and 0 when it does not.",
+    "chapter": 4,
+    "section": "4.6"
+  },
+  {
     "term": "Survivor function",
     "short": "$R(t)$",
-    "definition": "The probability that an item is still working beyond age $t$, assuming it was working at time zero.",
+    "definition": "The probability that an item is still working beyond age $t$, assuming it was working at time zero. Chapters 5, 6 and 12 write the same curve as $S(t)$.",
     "chapter": 5,
     "section": "5.3"
+  },
+  {
+    "term": "System breakdown structure",
+    "short": "",
+    "definition": "A numbered tree that divides a system into smaller items, each listed under its parent. It gives every failure one home in the log.",
+    "chapter": 2,
+    "section": "2.2"
   },
   {
     "term": "Systematic failure",
@@ -665,6 +1659,20 @@
     "section": "3.6"
   },
   {
+    "term": "Tight coupling",
+    "short": "",
+    "definition": "A property of systems whose steps follow quickly with no slack, so nobody can intervene between one failure and the next. Buffers, limits and separate breakers loosen it.",
+    "chapter": 8,
+    "section": "8.3"
+  },
+  {
+    "term": "TOP event",
+    "short": "",
+    "definition": "The one unwanted state a fault tree explains. It should say what happens, where and under which conditions.",
+    "chapter": 4,
+    "section": "4.3"
+  },
+  {
     "term": "Total productive maintenance",
     "short": "TPM",
     "definition": "A program that gives operators ownership of routine care and targets every loss, including short stops, slow running and rejects.",
@@ -672,16 +1680,58 @@
     "section": "9.6"
   },
   {
+    "term": "Total time on test",
+    "short": "TTT",
+    "definition": "The operating time accumulated by all units up to a given age. Plotted as a share against the share failed, it bows above the diagonal for wear-out and sags below it for early failures.",
+    "chapter": 14,
+    "section": "14.7"
+  },
+  {
+    "term": "Transition rate matrix",
+    "short": "$A$",
+    "definition": "A table of the rates of moving from each state to each other state. Each diagonal entry is minus the sum of the rest of its row, so every row sums to zero.",
+    "chapter": 11,
+    "section": "11.2"
+  },
+  {
     "term": "Trend test",
     "short": "",
-    "definition": "A check on whether failures of a repairable system are bunching up or spreading out over time. Do it before pooling the gaps between failures as identical lifetimes.",
+    "definition": "A check on whether failures of a repairable system are bunching up or spreading out over time, done before pooling the gaps as identical lifetimes. Clustered failures alone can also trigger a rejection, with no aging behind it.",
     "chapter": 10,
     "section": "10.4"
   },
   {
+    "term": "Trend-renewal process",
+    "short": "",
+    "definition": "A model that stretches time to remove a trend and then treats the gaps as a renewal process. It contains both the renewal process and the changing-rate Poisson process as special cases.",
+    "chapter": 10,
+    "section": "10.5"
+  },
+  {
+    "term": "Upper bound approximation",
+    "short": "",
+    "definition": "The estimate $1-\\prod_j(1-Q_j)$ of system failure probability from the minimal cut set probabilities $Q_j$. It never exceeds the simple sum and stays on the high side when cut sets share independent items.",
+    "chapter": 6,
+    "section": "6.7"
+  },
+  {
+    "term": "Virtual age",
+    "short": "",
+    "definition": "An effective age used to describe repair. Each repair winds it back by some fraction, and the item then carries the failure rate of that age.",
+    "chapter": 10,
+    "section": "10.5"
+  },
+  {
+    "term": "Visit frequency",
+    "short": "$\\nu_j$",
+    "definition": "How often a process enters a state per unit of time in the long run. Multiplied by the mean stay, it gives the share of time spent there.",
+    "chapter": 11,
+    "section": "11.3"
+  },
+  {
     "term": "Voted structure",
     "short": "",
-    "definition": "A system that compares several channels and acts when enough of them agree. The vote trades missed demands against false trips.",
+    "definition": "Another name for a $k$-out-of-$n$ structure, which works while at least $k$ of its $n$ channels work. One use is comparing sensors and acting when enough of them agree, which trades missed demands against false trips.",
     "chapter": 2,
     "section": "2.8"
   },
@@ -695,7 +1745,7 @@
   {
     "term": "Weibull distribution",
     "short": "",
-    "definition": "A flexible lifetime model whose shape parameter decides whether the failure rate falls (below 1), stays constant (equal to 1) or rises (above 1).",
+    "definition": "A flexible lifetime model whose shape parameter decides whether the failure rate falls (below 1), stays constant (equal to 1) or rises (above 1). Chapter 5 writes the shape as $\\beta$ and chapter 14 as $\\alpha$.",
     "chapter": 5,
     "section": "5.4"
   }
