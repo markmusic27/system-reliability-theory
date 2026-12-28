@@ -226,7 +226,7 @@
       "concept": "Reading a credible interval",
       "difficulty": "exam",
       "prompt": "Under a stated model and prior, the equal-tail 90% credible interval for mission success is 0.62 to 0.94. Select every sentence supported by that result.",
-      "explanation": "Equal tails put 5% posterior probability below 0.62 and 90% between the limits. Both statements depend on the model and prior. The success fraction in a future batch has added sampling variation. Coverage over repeated experiments at a fixed true value is a separate property that must be checked.",
+      "explanation": "Equal tails put 5% posterior probability below 0.62 and 90% between the limits. These probabilities depend on the model and prior. The success fraction in a future batch has added sampling variation. Coverage over repeated experiments at a fixed true value is a separate property that must be checked.",
       "sourceRefs": [
         "SRT3 §15.4",
         "/chapter/15#the-next-missions"
@@ -674,7 +674,7 @@
     {
       "id": "c15-elbow-log",
       "scenario": "The elbow motors run on",
-      "setup": "An elbow motor's stop rate has a Gamma prior with shape 2 and exposure 300 h. Two motors stopped after 60 h and 140 h, one was repaired and stopped again after 100 h more, and one motor is still running at 200 h. Duty is steady, and a repaired motor has the same rate.",
+      "setup": "An elbow motor's stop rate has a Gamma prior with shape 2 and exposure 300 h. Two motors stopped after 60 h and 140 h, one of the two was repaired and stopped again after 100 h more, and a third motor has run 200 h without stopping. Duty is steady, and a repaired motor has the same rate.",
       "concept": "From a log to a shelf",
       "difficulty": "challenge",
       "sourceRefs": [
@@ -687,7 +687,7 @@
           "concept": "Upper limit on a rate",
           "difficulty": "exam",
           "prompt": "Update the prior with the whole log. The 90% chi-square point on 10 degrees of freedom is 15.99. What is the 90% upper limit on the stop rate, in stops per 1,000 hours?",
-          "explanation": "The log holds 3 stops over $60+140+100+200=500$ h, including the motor still running. The posterior is Gamma(5, 800 h). The limit is $15.99/(2\\times800)=0.00999$ per hour, or 10.0 per 1,000 h. The posterior mean is $5/800$, or 6.25 per 1,000 h. Leaving out the running motor would give 13.3.",
+          "explanation": "The log holds 3 stops over $60+140+100+200=500$ h, including the third motor. The posterior is Gamma(5, 800 h). The limit is $15.99/(2\\times800)=0.00999$ per hour, or 10.0 per 1,000 h. The posterior mean is $5/800$, or 6.25 per 1,000 h. Leaving out the third motor would give 13.3.",
           "sourceRefs": [
             "SRT3 §15.4",
             "/chapter/15#limit-the-rate"
@@ -701,7 +701,7 @@
           "id": "c15-elbow-spares",
           "concept": "Predictive spares count",
           "difficulty": "challenge",
-          "prompt": "Use the posterior from the whole log. The motors will run 200 h more, and each stop uses one spare. What is the smallest number of spares that covers demand with at least 95% predictive probability?",
+          "prompt": "Use the posterior from the whole log. Together the motors will run 200 h more in total, and each stop uses one spare. What is the smallest number of spares that covers demand with at least 95% predictive probability?",
           "explanation": "The posterior is Gamma(5, 800 h), so $r=800/1000=0.8$. The probabilities for 0 to 4 stops are 0.328, 0.328, 0.197, 0.092 and 0.037. Three spares reach 0.944 and four reach 0.980, so the answer is 4. A Poisson count with the same mean of 1.25 reaches 0.962 at three, because it treats the rate as known.",
           "sourceRefs": [
             "SRT3 §15.5",

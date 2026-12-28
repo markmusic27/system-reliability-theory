@@ -241,11 +241,11 @@ function TransferChart({ mean, weight, flip }: { mean: (w: number) => number; we
   return (
     <div ref={ref} style={box}>
       <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img"
-        aria-label={`Mean success for Revision C rises from ${mean(0).toFixed(3)} with no old data to ${mean(1).toFixed(3)} with all of it. ${flip === null ? 'It never crosses the release line.' : `It crosses 0.80 at a weight of ${flip.toFixed(2)}.`} Your weight is ${weight.toFixed(2)}.`}>
+        aria-label={`Mean success for Revision C rises from ${mean(0).toFixed(3)} with no old data to ${mean(1).toFixed(3)} with all of it. ${flip === null ? 'It never crosses the pilot line.' : `It crosses 0.80 at a weight of ${flip.toFixed(2)}.`} Your weight is ${weight.toFixed(2)}.`}>
         <text x={2} y={13} fill={FG} style={ui}>Posterior mean for Revision C</text>
         <rect x={left} y={top} width={right - left} height={Math.max(0, y(TARGET) - top)} fill={TEAL} fillOpacity={0.1} />
         <line x1={left} x2={right} y1={y(TARGET)} y2={y(TARGET)} stroke={TEAL} strokeDasharray="5 4" />
-        <text x={right - 3} y={y(TARGET) + 14} textAnchor="end" fill={FG} style={mono}>release line 0.80</text>
+        <text x={right - 3} y={y(TARGET) + 14} textAnchor="end" fill={FG} style={mono}>pilot line 0.80</text>
         {[lo, hi].map((v) => <text key={v} x={left - 5} y={y(v) + 4} textAnchor="end" fill={MUTED} style={mono}>{v.toFixed(2)}</text>)}
         <path d={d} fill="none" stroke={TEAL} strokeWidth={2.5} />
         {flip !== null && <>
@@ -357,7 +357,7 @@ export default function Lab({ value, onChange }: LabProps) {
       </>}
 
       <h3>Counterfactual: borrow from the old gearbox</h3>
-      <p>Revision B passed 45 missions and failed 5. Revision C has a redesigned gearbox. How many new missions is one old mission worth? The pilot releases at a mean of 0.80 or better.</p>
+      <p>Revision B passed 45 missions and failed 5. Revision C has a redesigned gearbox. How many new missions is one old mission worth? The pilot rule asks for a mean of 0.80 or better.</p>
       <Slider label="Transfer weight" shown={w.toFixed(2)} value={w} min={0} max={1} step={0.02} onChange={(v) => onChange({ transfer: Math.round(v * 100) / 100 })} />
       <TransferChart mean={meanAt} weight={w} flip={flip} />
       <p role="status"><strong>{release ? 'Meets the pilot rule' : 'Misses the pilot rule'}, mean {mean.toFixed(3)}.</strong> {flip !== null
@@ -383,7 +383,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <p>The mean demand is identical. In a bad lot, the failures arrive together and the replacements are suspect too.</p>
       </>}
       <p className="lab-hint">
-        Assumes missions are exchangeable and independent once p is fixed. No aging, motor-to-motor spread or change of duty. Suppliers, counts and the release rule are invented,
+        Assumes missions are exchangeable and independent once p is fixed. No aging, motor-to-motor spread or change of duty. Suppliers, counts and the pilot rule are invented,
         and hours of running would need a rate model instead.
       </p>
     </div>
