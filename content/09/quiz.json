@@ -34,7 +34,7 @@
     },
     {
       "id": "c09-swap-level",
-      "concept": "Choosing the replaceable unit",
+      "concept": "Choosing the least replaceable unit",
       "difficulty": "exam",
       "prompt": "Encoder and cable faults look identical on the rig, and telling them apart takes 50 min. Replacing either part then takes 8 min. A stocked wrist module containing both swaps in 12 min. Every route needs the same 6 min acceptance. Stations are losing takes and the bench has spare capacity. What should technicians replace on the floor?",
       "explanation": "The module restores service in 12 + 6 = 18 min. Diagnosing first takes 50 + 8 + 6 = 64 min. The failed module can be diagnosed on the bench while the station runs. Part-level replacement would make more sense if a test separated the two faults in a couple of minutes, or if modules were scarce.",
