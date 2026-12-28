@@ -5,6 +5,8 @@ export interface Practice {
   id: string
   prompt: string
   solution: string
+  /** Extra work outside the lesson's planned time. */
+  optional?: boolean
 }
 
 export interface Section {

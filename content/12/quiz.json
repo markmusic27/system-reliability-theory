@@ -536,7 +536,7 @@
     {
       "id": "c12-matched-past",
       "scenario": "What happened to joints like this one",
-      "setup": "A joint shows 15% excess current. In 200 comparable past joints that reached 15% and kept running, 1 failed within 2 h, 70 failed within 24 h, and the mean time to failure was 34 h. A planned swap costs 30 station-minutes and a failure costs 240.",
+      "setup": "A joint shows 15% excess current. In 200 comparable past joints that reached 15% and kept running, 1 failed within 2 h, 70 failed within 24 h, and the mean time to failure was 34 h. A planned swap costs 30 station-minutes and a failure costs 240. Treat the 240 as including all downtime.",
       "concept": "Using a remaining-life distribution",
       "difficulty": "challenge",
       "sourceRefs": [

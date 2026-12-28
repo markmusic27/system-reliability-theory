@@ -38,6 +38,8 @@
 .math summary::-webkit-details-marker,.practice summary::-webkit-details-marker,.forecast summary::-webkit-details-marker,.source summary::-webkit-details-marker,.mobile summary::-webkit-details-marker{display:none}
 .practice{border:1px solid var(--border);border-left:2px solid var(--link);background:var(--card);margin-top:26px;padding:17px 20px 0;font-size:16px}
 .practice>div:first-child{color:var(--link);margin-bottom:8px}
+.practice[data-optional]{border-left:1px solid var(--border);background:none}
+.practice[data-optional]>div:first-child{color:var(--muted-foreground)}
 .practice details{border-top:1px solid var(--border);margin:16px -20px 0;padding:0 20px}
 .practice details[open]{background:var(--muted);padding-bottom:18px}
 .pause{display:flex;align-items:center;gap:16px;margin-top:46px;font:12.5px/1.5 var(--font-ui);color:var(--muted-foreground);text-align:center}

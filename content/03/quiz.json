@@ -37,7 +37,7 @@
       "concept": "Failure modes",
       "difficulty": "foundation",
       "prompt": "You will count tickets on two harness revisions this month. No failed harness has been opened yet. Which ticket wording gives a count you can defend?",
-      "explanation": "A mode describes the lost function as seen from outside, so it stays true after the teardown. The other three name a suspected part, mechanism or culprit. Each might prove right, and each would make the comparison depend on who wrote the ticket.",
+      "explanation": "A mode describes the lost function as seen from outside, so it stays true after the teardown. Wording that blames the encoder, conductor fatigue or the clip names a suspected part, mechanism or cause. Each might prove right, and each would make the comparison depend on who wrote the ticket.",
       "sourceRefs": [
         "SRT3 §3.4",
         "/chapter/03#mode-cause-effect"
@@ -483,7 +483,7 @@
       "id": "c03-watch-days",
       "concept": "Sizing a watch period",
       "difficulty": "exam",
-      "prompt": "A connector fault caused 0.6 dropouts per rig-month before a fix. The fix is now on 18 similar rigs that run every day. How many days without a dropout, across all 18, bring the probability of that silence down to 5% if the fix did nothing? Use a constant rate and a 30-day month.",
+      "prompt": "A connector fault caused 0.6 dropouts per rig-month before a fix. The fix is now on 18 similar rigs that run every day. How many days without a dropout, across all 18, bring the probability of that silence down to 5% if the fix did nothing? Use a constant rate and a 30-day month. Give one decimal place.",
       "explanation": "Solve $e^{-0.6T}=0.05$, which gives $T=\\ln 20/0.6\\approx3/0.6=5$ rig-months. Spread over 18 rigs that is 5/18 = 0.278 months, or 8.3 days. A single rig would need five months, which is why the fix is watched on every rig that has it.",
       "sourceRefs": [
         "SRT3 §3.7",
@@ -789,8 +789,8 @@
           "id": "c03-fishbone-first",
           "concept": "Choosing the first check",
           "difficulty": "exam",
-          "prompt": "Two candidates remain: the motor lead opens when twisted, or the driver on the gripper board sometimes gives no output. A lead check takes 5 minutes and a board swap takes 2 hours. The arm is isolated under the approved procedure. What do you do first?",
-          "explanation": "The lead is the likelier candidate, since every failure came with the wrist turned, and it is also the easier one to check. An open that appears with the twist confirms it, and steady continuity shifts suspicion to the driver. A board swap costs two hours and disturbs the lead's connector. Re-reading the supply repeats evidence already in hand. A stationary check at home pose skips the condition that triggers the failure.",
+          "prompt": "You have time for one job before the next review. The arm is isolated and its wrist brake is released under the approved procedure. A wiring measurement takes 5 minutes and a gripper board swap takes 2 hours. What do you do first?",
+          "explanation": "A command and a supply with no motor current leave the motor lead or the driver on the gripper board. The lead is likelier, since every failure came with the wrist turned, and it is also easier to check. An open that appears with the twist confirms it, and steady continuity shifts suspicion to the driver. A board swap costs two hours and disturbs the lead's connector. Re-reading the supply repeats evidence already in hand. A stationary check at home pose skips the condition that triggers the failure.",
           "sourceRefs": [
             "SRT3 §3.7",
             "/chapter/03#run-the-investigation"

@@ -643,7 +643,7 @@
           "concept": "Predicted mission survival",
           "difficulty": "exam",
           "prompt": "Assume a constant failure rate. What percentage of 30-minute takes does the log predict will finish?",
-          "explanation": "Mean uptime is $120/8=15$ h and a take lasts 0.5 h, so $R=e^{-0.5/15}\\approx0.967$, or 96.7%. The prediction clears 0.95, which makes a test worthwhile. Entering 30 for the take length mixes minutes with hours.",
+          "explanation": "Mean uptime is $120/8=15$ h and a take lasts 0.5 h, so $R=e^{-0.5/15}\\approx0.967$, or 96.7%. The prediction clears 0.95, but only narrowly. A station at 0.967 would pass 59 clean takes about 14% of the time, so a larger plan that allows some breaks would suit it better. Entering 30 for the take length mixes minutes with hours.",
           "sourceRefs": [
             "SRT3 §1.4",
             "/chapter/01#six-numbers"

@@ -350,7 +350,7 @@
       "answerMode": "numeric",
       "correctAnswer": 0.423,
       "answerLabel": "failures per 1,000 h",
-      "tolerance": 0.003
+      "tolerance": 0.004
     },
     {
       "id": "c05-age-band",
@@ -425,7 +425,7 @@
       "answerMode": "numeric",
       "correctAnswer": 25.3,
       "answerLabel": "hours",
-      "tolerance": 0.3
+      "tolerance": 0.35
     }
   ],
   "bundles": [
@@ -518,7 +518,7 @@
           "id": "c05-scale-flip",
           "concept": "Shape and policy",
           "difficulty": "challenge",
-          "prompt": "New evidence supports β = 0.5 with the same 100 h scale. Compare the 60 h survivor with an unused connector for the same 20 h run. Which choice has the better modeled odds?",
+          "prompt": "New evidence supports β = 0.5 with the same 100 h scale. Compare the 60 h survivor with an unused connector for the same 20 h run. Which connector has the better modeled odds?",
           "explanation": "At β = 0.5 the survivor's failure probability is 1 − exp[−(√0.8 − √0.6)] = 11.3%. A new connector's is 1 − exp(−√0.2) = 36.1%. The scale fixes survival at 100 h for a new unit. It does not make the two next-run risks equal.",
           "sourceRefs": [
             "SRT3 §5.4",

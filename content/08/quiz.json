@@ -341,7 +341,7 @@
       "concept": "Beta factor in a voted group",
       "difficulty": "challenge",
       "prompt": "Three identical cameras feed a task that needs any two views. Each camera has a total failure rate of 0.005 per hour, and the beta factor is 0.08. All three start a 10-hour shift working and nothing is repaired. What is the probability that the group fails the task before the shift ends? Enter a percentage from 0 to 100.",
-      "explanation": "The individual part is $x=0.92\\times0.005\\times10=0.046$ and the shared part is $0.08\\times0.05=0.004$. Survival is $e^{-0.004}(3e^{-0.092}-2e^{-0.138})=0.99015$, so failure is 0.985%. The quick sum $0.004+3\\times0.046^2$ gives 1.03% and is also accepted. Setting beta to zero gives about 0.70% and misses the shared path.",
+      "explanation": "The individual part is $x=0.92\\times0.005\\times10=0.046$ and the shared part is $0.08\\times0.05=0.004$. Survival is $e^{-0.004}(3e^{-0.092}-2e^{-0.138})=0.99015$, so failure is 0.985%. The quick sum $0.004+3\\times0.046^2$ gives 1.03% and is also accepted. Setting beta to zero gives about 0.69% and misses the shared path.",
       "sourceRefs": [
         "SRT3 §8.7",
         "/chapter/08#beta-budget"
@@ -424,7 +424,7 @@
       "answerMode": "numeric",
       "correctAnswer": 149,
       "answerLabel": "shifts",
-      "tolerance": 1
+      "tolerance": 0
     }
   ],
   "bundles": [

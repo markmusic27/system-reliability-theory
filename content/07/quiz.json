@@ -341,7 +341,7 @@
       "concept": "Criticality from a structure",
       "difficulty": "exam",
       "prompt": "A rig needs its hub and at least one of two cameras. Per shift the hub works with probability 0.97, Camera A with 0.90 and Camera B with 0.80, all independent. What is the criticality importance of Camera A? Enter a percentage from 0 to 100.",
-      "explanation": "System reliability is 0.97 × (1 − 0.10 × 0.20) = 0.9506, so failure is 0.0494. Camera A is critical when the hub is up and B is down, 0.97 × 0.20 = 0.194. Multiply by A's failure probability of 0.10 to get 0.0194. The share is 0.0194/0.0494 = 39.3%. Leaving out A's own failure probability gives the share for a part that has already failed, which is a different question.",
+      "explanation": "System reliability is 0.97 × (1 − 0.10 × 0.20) = 0.9506, so failure is 0.0494. Camera A is critical when the hub is up and B is down, 0.97 × 0.20 = 0.194. Multiply by A's failure probability of 0.10 to get 0.0194. The share is 0.0194/0.0494 = 39.3%. Leaving out A's own failure probability gives 0.194/0.0494, or 393%, which cannot be a probability.",
       "sourceRefs": [
         "SRT3 §7.6",
         "/chapter/07#who-broke-it"
@@ -400,7 +400,7 @@
       "id": "c07-repair-minutes",
       "concept": "Minutes from faster repair",
       "difficulty": "exam",
-      "prompt": "A gripper cell needs both its drive and its jaw. The drive averages 190 h up and 10 h down. The jaw has availability 0.97. A service kit halves the drive's mean downtime. How many station-minutes does the kit recover over 500 calendar hours?",
+      "prompt": "A gripper cell needs both its drive and its jaw. The drive averages 190 h up and 10 h down. The jaw has availability 0.97. They fail and are repaired independently. A service kit halves the drive's mean downtime. How many station-minutes does the kit recover over 500 calendar hours?",
       "explanation": "The drive's availability rises from 190/200 = 0.95 to 190/195 = 0.97436, a step of 0.02436. The drive is critical when the jaw is up, so the station gains 0.97 × 0.02436 = 0.02363. Over 500 × 60 = 30,000 minutes that is 709 minutes. Assuming availability rises to exactly 0.975 gives 728, because the shorter repair also shortens the whole cycle.",
       "sourceRefs": [
         "SRT3 §7.1",
@@ -409,7 +409,7 @@
       "answerMode": "numeric",
       "correctAnswer": 708.8,
       "answerLabel": "station-minutes",
-      "tolerance": 5
+      "tolerance": 12
     }
   ],
   "bundles": [
@@ -488,7 +488,7 @@
           "concept": "Fussell–Vesely importance",
           "difficulty": "exam",
           "prompt": "Using the additive approximation, what is the Fussell–Vesely importance of A? Enter a percentage from 0 to 100.",
-          "explanation": "The cut sets have probabilities 0.004, 0.001 and 0.002, a total of 0.007. A appears in the last two, which sum to 0.003. The share is 0.003/0.007 = 42.9%. Counting how many cut sets contain A would give two of three and ignore how likely each one is.",
+          "explanation": "The cut sets have probabilities 0.004, 0.001 and 0.002, a total of 0.007. A appears in {A, B} and {A, D}, which sum to 0.003. The share is 0.003/0.007 = 42.9%. Counting how many cut sets contain A would give two of three and ignore how likely each one is.",
           "sourceRefs": [
             "SRT3 §7.7",
             "/chapter/07#rank-a-network"

@@ -164,7 +164,7 @@
       "explanation": "Launch losses include the healthy start and the way a repair queue builds. Removing that transient changes the question. The other three procedures aim at long-run behavior, which a two-week launch may never reach.",
       "sourceRefs": [
         "SRT3 §11.13",
-        "/chapter/11#memory-and-calendars"
+        "/chapter/11#simulate-the-race"
       ],
       "options": [
         {
@@ -226,7 +226,7 @@
       "id": "c11-merge",
       "concept": "Lumping states",
       "difficulty": "exam",
-      "prompt": "Arms A and B normally follow the same rates. You want to merge “only A down” with “only B down”. Select every fact that would force you to keep them separate.",
+      "prompt": "Arms 7 and 12 normally follow the same rates. You want to merge “only arm 7 down” with “only arm 12 down”. Select every fact that would force you to keep them separate.",
       "explanation": "States can be merged when their future rates match. A different failure or repair rate breaks that symmetry. A label or shared receipt alone changes no rate. A shared purchase could motivate a common-cause model, which would still treat the arms symmetrically.",
       "sourceRefs": [
         "SRT3 §11.2",
@@ -235,19 +235,19 @@
       "options": [
         {
           "id": "a",
-          "text": "A carries a heavier tool and fails more often than B"
+          "text": "Arm 7 carries a heavier tool and fails more often than arm 12"
         },
         {
           "id": "b",
-          "text": "A and B have different serial numbers on their labels"
+          "text": "Arms 7 and 12 have different serial numbers on their labels"
         },
         {
           "id": "c",
-          "text": "B takes three times as long to repair as A"
+          "text": "Arm 12 takes three times as long to repair as arm 7"
         },
         {
           "id": "d",
-          "text": "A and B were purchased on the same delivery order"
+          "text": "Arms 7 and 12 were purchased on the same delivery order"
         }
       ],
       "answerMode": "multiple",
@@ -472,8 +472,8 @@
           "id": "c11-paired",
           "concept": "Full-capacity service",
           "difficulty": "exam",
-          "prompt": "The second client’s demonstrations need both stations at once. Two upgrades cost the same. A gives 91.5% average station readiness and both stations ready 84% of the time. B gives 91% and 88%. Which should this client’s work favor?",
-          "explanation": "Paired work happens only when both stations run, so 88% beats 84%. A wins for solo work. The ranking changed because the service changed, with the same floor and the same upgrades.",
+          "prompt": "The second client’s demonstrations need both stations at once. Two upgrades cost the same. The red plan gives 91.5% average station readiness and both stations ready 84% of the time. The blue plan gives 91% and 88%. Which should this client’s work favor?",
+          "explanation": "Paired work happens only when both stations run, so 88% beats 84%. The red plan wins for solo work. The ranking changed because the service changed, with the same floor and the same upgrades.",
           "sourceRefs": [
             "SRT3 §11.3",
             "/chapter/11#long-run-balance"
@@ -481,19 +481,19 @@
           "options": [
             {
               "id": "a",
-              "text": "A, because it produces more ready station-hours overall"
+              "text": "Red, because it produces more ready station-hours overall"
             },
             {
               "id": "b",
-              "text": "A, because average readiness already includes paired time"
+              "text": "Red, because average readiness already includes paired time"
             },
             {
               "id": "c",
-              "text": "B, because both stations are ready for more of the time"
+              "text": "Blue, because both stations are ready for more of the time"
             },
             {
               "id": "d",
-              "text": "B, because a higher average would mean fewer repairs"
+              "text": "Blue, because a higher average would mean fewer repairs"
             }
           ],
           "answerMode": "single",

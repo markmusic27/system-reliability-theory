@@ -49,6 +49,31 @@ const TEXT_FILES = new Set([
   ".json", ".md", ".mdx", ".ts", ".tsx", ".js", ".mjs", ".css", ".svg", ".html", ".txt",
 ]);
 
+// Options are shuffled for every attempt, so text may not point at one by its
+// letter or place. Letters are upper case or in brackets, since "choice a" and
+// "answer a question" are ordinary prose, and places need "the", since "a third
+// option" and "their first choice" are too.
+const OPTION = "(?:option|choice|answer|alternative|distractor)s?";
+const PLACE = "(?:first|second|third|fourth|last|final|top|bottom)";
+const OPTION_POINTERS = [
+  new RegExp(String.raw`\b${OPTION}\s+(?:\([A-Da-d]\)|[A-D]\b)`, "gi"),
+  /\b(?:option|choice)s?\s+(?:[1-4]\b(?![.,]\d|\s*%)|(?:one|two|three|four)\b)/gi,
+  new RegExp(String.raw`\bthe\s+${PLACE}(?:(?:\s*,\s*|\s+and\s+|\s*,\s*and\s+|\s+or\s+)${PLACE})*(?:\s+(?:two|three))?(?:\s+listed)?\s+${OPTION}\b`, "gi"),
+  /\b(?:all|none|any|both|neither|either)\s+of\s+the\s+above\b/gi,
+];
+
+/** Phrases in quiz text that stop making sense once the options are shuffled. */
+export function findOptionPointers(text) {
+  const plain = text
+    .replace(/\$([A-D])\$/g, "$1")
+    .replace(/(?<!\\)\$[^$]*\$/g, "$")
+    .replace(/[*_`]/g, "");
+  return OPTION_POINTERS.flatMap((pattern) => plain.match(pattern) ?? []).filter(
+    // The first pattern ignores case for its noun, so drop bare lower-case letters here.
+    (phrase) => !/\s[a-d]$/.test(phrase),
+  );
+}
+
 const isObject = (value) =>
   Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const isText = (value) => typeof value === "string" && value.trim() !== "";
@@ -151,7 +176,7 @@ export function checkMarkdown(text, where, report, { prose = false, inline = fal
   for (const text of semicolons) report.warn(`${where}: semicolon in prose near ${excerpt(text)}`);
 }
 
-/** Returns the usable section ids, the body word count and the exercise count. */
+/** Returns the usable section ids, the body word count and the exercise counts. */
 export function checkLesson(lesson, chapter, report) {
   for (const field of LESSON_TEXT) {
     if (isText(lesson[field])) {
@@ -169,6 +194,8 @@ export function checkLesson(lesson, chapter, report) {
   const ids = new Set();
   const practiceIds = new Set();
   const anchors = [];
+  let exercises = 0;
+  let optional = 0;
   let count = 0;
 
   function checkPractice(section, where) {
@@ -178,6 +205,7 @@ export function checkLesson(lesson, chapter, report) {
       return;
     }
     section.practice.forEach((item, index) => {
+      exercises += 1;
       if (!isObject(item)) {
         report.fail(`${where}: practice ${index + 1} is not an object`);
         return;
@@ -190,6 +218,10 @@ export function checkLesson(lesson, chapter, report) {
       } else {
         practiceIds.add(item.id);
         anchors.push({ where: itemWhere, id: `${section.id}-${item.id}` });
+      }
+      if (item.optional === true) optional += 1;
+      else if (item.optional !== undefined && item.optional !== false) {
+        report.fail(`${itemWhere}: optional must be true or false`);
       }
       for (const field of ["prompt", "solution"]) {
         if (isText(item[field])) checkMarkdown(item[field], `${itemWhere} ${field}`, report, { prose: true });
@@ -250,8 +282,10 @@ export function checkLesson(lesson, chapter, report) {
   if (count < MIN_WORDS || count > MAX_WORDS) {
     report.warn(`section bodies have ${count} words, target is ${MIN_WORDS} to ${MAX_WORDS}`);
   }
-  const exercises = sections.reduce((sum, section) => sum + list(section?.practice).length, 0);
-  return { sectionIds: ids, words: count, exercises };
+  if (exercises > 0 && optional === exercises) {
+    report.fail(`all ${exercises} exercises are optional, needs at least one required`);
+  }
+  return { sectionIds: ids, words: count, exercises, optional };
 }
 
 /** `sectionIds` is null when the lesson is unavailable, so anchors stay unchecked. */
@@ -286,6 +320,13 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
     }
   }
 
+  function checkPointers(text, where) {
+    if (!isText(text)) return;
+    for (const phrase of findOptionPointers(text)) {
+      report.fail(`${where}: "${phrase}" points at an option by letter or place, but options are shuffled`);
+    }
+  }
+
   function warnDisplayMath(text, where) {
     if (isText(text) && text.includes("$$")) report.warn(`${where}: use $ instead of $$ in a quiz`);
   }
@@ -294,6 +335,8 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
     checkItem(question, where);
     warnDisplayMath(question.prompt, `${where} prompt`);
     warnDisplayMath(question.explanation, `${where} explanation`);
+    checkPointers(question.prompt, `${where} prompt`);
+    checkPointers(question.explanation, `${where} explanation`);
     if (isText(question.prompt)) checkMarkdown(question.prompt, `${where} prompt`, report);
     else report.fail(`${where}: prompt is empty`);
     const explanation = isText(question.explanation) ? question.explanation.trim() : "";
@@ -336,6 +379,7 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
     options.forEach((option) => {
       const optionWhere = `${where} option ${option?.id}`;
       warnDisplayMath(option?.text, optionWhere);
+      checkPointers(option?.text, optionWhere);
       checkMarkdown(option?.text, optionWhere, report, { inline: true });
     });
 
@@ -391,6 +435,7 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
     const where = label(bundle, `bundle ${index + 1}`);
     checkItem(bundle, where);
     for (const field of ["scenario", "setup"]) {
+      checkPointers(bundle[field], `${where} ${field}`);
       if (isText(bundle[field])) checkMarkdown(bundle[field], `${where} ${field}`, report);
       else report.fail(`${where}: ${field} is empty`);
     }
@@ -467,7 +512,7 @@ export function verifyChapter(chapter, root = ROOT) {
   else report.fail(`src/labs/${chapter.nn}.tsx is missing`);
 
   scanFiles([...filesUnder(folder), ...(hasLab ? [labFile] : [])], root, report);
-  return { nn: chapter.nn, words: checked?.words ?? null, exercises: checked?.exercises ?? 0, ...report };
+  return { nn: chapter.nn, words: checked?.words ?? null, exercises: checked?.exercises ?? 0, optional: checked?.optional ?? 0, ...report };
 }
 
 /** Private-string scan of everything in content/ and src/ outside the chapters. */
@@ -510,9 +555,9 @@ function main(args) {
   const broken = ({ failures, warnings }) =>
     failures.length > 0 || (strict && warnings.length > 0);
   for (const result of results) {
-    const { nn, words: count, exercises, failures, warnings } = result;
+    const { nn, words: count, exercises, optional, failures, warnings } = result;
     const name = nn === "shared" ? "shared files" : `chapter ${nn}`;
-    const size = count === null ? "" : `, ${count} words, ${exercises} exercises`;
+    const size = count === null ? "" : `, ${count} words, ${exercises} exercises (${optional} optional)`;
     console.log(
       `${broken(result) ? "FAIL" : "ok  "} ${name}: ${failures.length} failures, ${warnings.length} warnings${size}`,
     );

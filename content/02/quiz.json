@@ -37,7 +37,7 @@
       "concept": "Performance requirement",
       "difficulty": "foundation",
       "prompt": "You are asking for bids on a gripper camera link. The rig will do rack work, and you want wired and wireless proposals judged by one test. Which line belongs in the request?",
-      "explanation": "The third line gives a function, limits on timing and content, a duration and the real motion, and any technology can attempt it. The parked test is just as measurable and would suit a fixed camera, but it leaves out the motion that threatens this link. The cable line picks the solution, and 'robustly' gives a tester nothing to check.",
+      "explanation": "The rack-cycle line gives a function, limits on timing and content, a duration and the real motion, and any technology can attempt it. The parked test is just as measurable and would suit a fixed camera, but it leaves out the motion that threatens this link. The cable line picks the solution, and 'robustly' gives a tester nothing to check.",
       "sourceRefs": [
         "SRT3 §2.5",
         "/chapter/02#name-the-job"
@@ -192,7 +192,7 @@
       "concept": "Function before wiring",
       "difficulty": "exam",
       "prompt": "One supply $P$ feeds two light panels wired in a chain. Power passes through panel 1 to panel 2 even when panel 1 is dead. Controller $C_1$ drives only panel $L_1$, and $C_2$ drives only $L_2$. Either panel lights the scene well enough. Which diagram fits the function *light the scene*?",
-      "explanation": "The supply is always needed, and each panel needs its own controller, so each row is a pair. The single series copies the wiring and claims that one dead panel darkens the scene. The third drawing lets $C_1$ stand in for $C_2$, so it would pass with only $C_1$ and $L_2$ working. The last says that power alone gives light.",
+      "explanation": "The supply is always needed, and each panel needs its own controller, so each row is a pair. The single series copies the wiring and claims that one dead panel darkens the scene. The drawing that pairs either controller with either panel lets $C_1$ stand in for $C_2$, so it would pass with only $C_1$ and $L_2$ working. The three-row drawing says that power alone gives light.",
       "sourceRefs": [
         "SRT3 §2.8",
         "/chapter/02#build-the-diagram"
@@ -392,7 +392,7 @@
       "concept": "Hidden and evident failures",
       "difficulty": "challenge",
       "prompt": "A rig records overnight with nobody present. Its only monitor raises an alarm when the frame *count* falls behind. Select every failure that would stay hidden through a normal night.",
-      "explanation": "The monitor counts frames and looks at nothing else. A frozen image and a covered tag both keep the count right, even though the stream runs all night. The clutch is needed only in an overload, so its loss stays silent until a test. Lost frames are the one failure that this alarm sees. A check on image content would make the first and last evident.",
+      "explanation": "The monitor counts frames and looks at nothing else. A frozen image and a covered tag both keep the count right, even though the stream runs all night. The clutch is needed only in an overload, so its loss stays silent until a test. Lost frames are the one failure that this alarm sees. A check that the image changes would expose the frozen image, and a tag check would expose the covered tag.",
       "sourceRefs": [
         "SRT3 §2.5",
         "/chapter/02#functions-you-forget"

@@ -161,7 +161,7 @@
       "concept": "Mission length and redundancy",
       "difficulty": "challenge",
       "prompt": "A 2-out-of-3 camera set has a mean time to failure of 83 h. One such camera has 100 h. Hazards are constant and failures independent. The set is inspected and restored to three working cameras before every 10 h mission. A manager proposes using one camera because its mean life is longer. What is best for the mission?",
-      "explanation": "One camera survives 10 h with probability $e^{-0.1}=90.5\\%$. The set survives with probability $3e^{-0.2}-2e^{-0.3}=97.5\\%$. Its mean is lower because after one failure it needs both survivors, so it wears out at twice the rate. Restoring the set before every mission stops it from lingering in that weakened state. For missions beyond about 69 h without restoration, one camera would win. Three units do produce more repair work, which is a separate cost.",
+      "explanation": "One camera survives 10 h with probability $e^{-0.1}=90.5\\%$. The set survives with probability $3e^{-0.2}-2e^{-0.3}=97.5\\%$. Its mean is lower because after one failure it needs both survivors, so the next failure, which ends the function, arrives at twice one camera's rate. Restoring the set before every mission stops it from lingering in that weakened state. For missions beyond about 69 h without restoration, one camera would win. Three units do produce more repair work, which is a separate cost.",
       "sourceRefs": [
         "SRT3 §6.3",
         "/chapter/06#success-paths"
@@ -230,7 +230,7 @@
       "explanation": "Dates, queues, working hours, ages and allocation rules make what happens next depend on the state of the whole fleet. A simulator can follow that history. The branch question is a product and a sum. Long-run readiness of one arm in independent cycles is $\\text{MUT}/(\\text{MUT}+\\text{MDT})$ for any duration shapes with finite means.",
       "sourceRefs": [
         "SRT3 §6.10",
-        "/chapter/06#trials"
+        "/chapter/06#run-the-log"
       ],
       "options": [
         {
@@ -400,16 +400,16 @@
       "id": "c06-blackout-rate",
       "concept": "TOP event frequency",
       "difficulty": "challenge",
-      "prompt": "A station goes blind if its hub is down, or if both cameras are down. The hub runs 1,995 h and is down 5 h on average. Each camera runs 285 h and is down 15 h. All three are independent. How many times does the station go blind per 1,000 h?",
-      "explanation": "The hub has $q=0.0025$ and $w=1/2000=0.0005$. Each camera has $q=0.05$ and $w=1/300$. The pair begins at $2\\times0.05/300=0.000333$ per hour. Then $w_{\\text{top}}=0.0005(1-0.0025)+0.000333(1-0.0025)=0.000831$, or 0.83 per 1,000 h. Here the pair's $Q$ is also $0.05^2=0.0025$, so both corrections match.",
+      "prompt": "An old station goes blind if its hub is down, or if both cameras are down. The hub runs 180 h and is down 20 h on average. Each camera runs 80 h and is down 20 h. All three are independent. How many times does the station go blind per 1,000 h? Count a new blackout only when the station could see just before.",
+      "explanation": "The hub has $q=0.1$ and $w=1/200=0.005$. Each camera has $q=0.2$ and $w=1/100=0.01$. The pair begins at $2\\times0.01\\times0.2=0.004$ per hour and has $Q=0.2^2=0.04$. Each cut counts only while the other is absent, so $w_{\\text{top}}=0.005(0.96)+0.004(0.9)=0.0084$, or 8.4 per 1,000 h. Adding 5 and 4 gives 9.0, which counts failures that strike while the station is already blind.",
       "sourceRefs": [
         "SRT3 §6.7",
         "/chapter/06#outages-from-cuts"
       ],
       "answerMode": "numeric",
-      "correctAnswer": 0.83,
+      "correctAnswer": 8.4,
       "answerLabel": "per 1,000 h",
-      "tolerance": 0.01
+      "tolerance": 0.1
     },
     {
       "id": "c06-hub-blame",
@@ -533,7 +533,7 @@
           "concept": "A newly found single cut",
           "difficulty": "exam",
           "prompt": "Now include the bracket. Which single change removes the most time without a view?",
-          "explanation": "Separate brackets remove about 0.9 percentage points, even if each new bracket still slips 1% of the time, because one slip now costs one view. A third camera on the old bracket removes about 0.33 points. Halving the controller removes 0.2, and halving one camera removes 0.18. The third camera would beat those last two and still leaves the largest cut in place.",
+          "explanation": "Separate brackets remove about 0.9 percentage points, even if each new bracket still slips 1% of the time, because one slip now costs one view. A third camera on the old bracket removes about 0.33 points. Halving the controller removes 0.2, and halving one camera removes 0.18. The third camera beats both halvings, yet it leaves the bracket, the largest cut, in place.",
           "sourceRefs": [
             "SRT3 §6.7",
             "/chapter/06#cut-sets"

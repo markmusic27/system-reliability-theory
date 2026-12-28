@@ -153,10 +153,11 @@ export default function Reader({chapter:c,lesson}:Props) {
             <h2><a href={'#'+sec.id}>{sec.title}</a></h2>
             <Markdown>{sec.body}</Markdown>
             {sec.math&&<details className={s.math}><summary>Show the math</summary><Markdown>{sec.math}</Markdown></details>}
-            {sec.practice?.map((item,i,all)=>{
+            {sec.practice?.map((item,_,all)=>{
               const id=sec.id+'-'+item.id
-              return <div key={item.id} id={id} role="group" aria-labelledby={id+'-label'} className={s.practice}>
-                <div id={id+'-label'} className="kicker">Work it yourself{all.length>1&&` · ${i+1} of ${all.length}`}</div>
+              const kind=all.filter(x=>!x.optional===!item.optional)
+              return <div key={item.id} id={id} role="group" aria-labelledby={id+'-label'} className={s.practice} data-optional={item.optional||undefined}>
+                <div id={id+'-label'} className="kicker">{item.optional?'Optional practice':'Work it yourself'}{kind.length>1&&` · ${kind.indexOf(item)+1} of ${kind.length}`}</div>
                 <Markdown>{item.prompt}</Markdown>
                 <details><summary>Show a worked solution</summary><Markdown>{item.solution}</Markdown></details>
               </div>

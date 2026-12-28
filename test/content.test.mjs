@@ -8,6 +8,7 @@ import {
   checkMarkdown,
   checkQuiz,
   createReport,
+  findOptionPointers,
   findPrivateStrings,
   verifyChapter,
   verifyShared,
@@ -134,6 +135,8 @@ for (const [name, change, expected] of [
   ["an exercise that shares a section's page id", (lesson) => (lesson.sections[1].id = "part-1-try-1"), /also a section id/],
   ["an empty exercise prompt", (lesson) => (lesson.sections[0].practice[0].prompt = ""), /try-1: prompt is empty/],
   ["a missing exercise solution", (lesson) => delete lesson.sections[0].practice[0].solution, /try-1: solution is empty/],
+  ["an optional flag that is not a boolean", (lesson) => (lesson.sections[0].practice[0].optional = "yes"), /try-1: optional must be true or false/],
+  ["exercises that are all optional", (lesson) => lesson.sections.forEach((section) => (section.practice[0].optional = true)), /all 4 exercises are optional/],
   ["broken math in a solution", (lesson) => (lesson.sections[0].practice[0].solution = "$\\frac{1$"), /try-1 solution: KaTeX error/],
 ]) {
   test(`the lesson check catches ${name}`, () => {
@@ -152,6 +155,57 @@ test("practice and pauseAfter are optional, and exercises stay out of the word c
   assert.deepEqual(report.failures, []);
   assert.equal(bare.exercises, 0);
   assert.equal(bare.words, full.words);
+});
+
+test("optional exercises are counted beside the required ones", () => {
+  const lesson = makeLesson();
+  lesson.sections[0].practice[0].optional = false;
+  lesson.sections[1].practice[0].optional = true;
+  const report = createReport();
+  const { exercises, optional } = checkLesson(lesson, chapter, report);
+  assert.deepEqual({ exercises, optional, failures: report.failures }, { exercises: 4, optional: 1, failures: [] });
+});
+
+for (const text of [
+  "Option B ignores repair.",
+  "Both options A and C hold.",
+  "Pick **option** *B* here.",
+  "Compare choice (c) with the rest.",
+  "Then answer D would be right.",
+  "This is why option $B$ fails.",
+  "The first option ignores repair.",
+  "The last two options swap the rates.",
+  "The second and third choices agree.",
+  "Option 2 counts calendar time.",
+  "All of the above",
+]) {
+  test(`the quiz check catches the option pointer in "${text}"`, () => {
+    assert.equal(findOptionPointers(text).length, 1);
+  });
+}
+
+test("option pointers are caught in every quiz field", () => {
+  const { failures } = quizReport((quiz) => {
+    quiz.questions[0].prompt = "Is option B right?";
+    quiz.questions[0].explanation += "Option B is right.";
+    quiz.questions[0].options[0].text = "Same as option B";
+    quiz.bundles[0].setup = "Read option B.";
+  });
+  assert.equal(failures.filter((failure) => failure.includes("options are shuffled")).length, 4);
+});
+
+test("ordinary uses of option, choice, answer and first pass", () => {
+  for (const text of [
+    "Each option costs the same, so the cheapest option is the first repair.",
+    "The first failure comes at hour 3 and a second later.",
+    "It was a choice a technician could defend, and a third option would be to wait.",
+    "Cameras were their first choice. This would answer a question about rig A.",
+    "Rigs A and B failed first. The answer is 4, not $A=0.9$. The other options ignore repair.",
+    "The options are a spare, a mount or both. The last two shifts had no failures.",
+    "Use your answer from part (a). An option 12 minutes slower still works.",
+  ]) {
+    assert.deepEqual(findOptionPointers(text), [], text);
+  }
 });
 
 test("a bank may hold more than the minimum", () => {

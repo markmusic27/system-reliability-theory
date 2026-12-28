@@ -192,7 +192,7 @@
       "concept": "Where to spend in a loop",
       "difficulty": "challenge",
       "prompt": "A stop loop is tested every 1,000 hours. Its 2oo3 sensors have $\\lambda\\tau=0.01$ and $\\beta=0.1$. Its logic has a PFD of 0.0001. Its single contactor has $\\lambda\\tau=0.005$. Which change lowers the loop PFD the most?",
-      "explanation": "The sensors give $(0.009)^2+0.1(0.01)/2=0.00058$, the logic 0.0001 and the contactor 0.0025, for a loop of 0.0032. A 1oo2 contactor pair gives $(0.0045)^2/3+0.1(0.005)/2=0.00026$, so the loop falls to 0.0009. Testing every 500 hours roughly halves the loop, to 0.0016. The two sensor changes leave the contactor's 0.0025 in place.",
+      "explanation": "The sensors give $(0.009)^2+0.1(0.01)/2=0.00058$, the logic 0.0001 and the contactor 0.0025, for a loop of 0.0032. A 1oo2 contactor pair gives $(0.0045)^2/3+0.1(0.005)/2=0.00026$, so the loop falls to 0.0009. Testing every 500 hours roughly halves the loop, to 0.0016. Adding a fourth sensor or choosing a better sensor type leaves the contactor's 0.0025 in place.",
       "sourceRefs": [
         "SRT3 §13.3",
         "/chapter/13#size-the-loop"
@@ -433,8 +433,8 @@
       "id": "c13-loop-sum",
       "concept": "Loop PFD",
       "difficulty": "exam",
-      "prompt": "A stop loop is tested every 3,000 hours. Its 2oo3 sensors each have a dangerous undetected rate of $5\\times10^{-6}$ per hour, with a shared fraction of 0.08. Its logic has a PFD of 0.00015. Its single contactor has a dangerous undetected rate of $1\\times10^{-6}$ per hour. What is the average PFD of the loop? Enter a percentage from 0 to 100.",
-      "explanation": "For the sensors $\\lambda\\tau=0.015$. The independent part is $(0.92\\times0.015)^2=0.00019$ and the shared part is $0.08\\times0.015/2=0.00060$. The contactor gives $0.003/2=0.00150$. With the logic, the sum is $0.00019+0.00060+0.00015+0.00150=0.00244$, or 0.244%.",
+      "prompt": "A stop loop is tested every 3,000 hours. Its 2oo3 sensors each have a dangerous undetected rate of $5\\times10^{-6}$ per hour, with a shared fraction of 0.08. Its logic has a PFD of 0.00015. Its single contactor has a dangerous undetected rate of $1\\times10^{-6}$ per hour. What is the average PFD of the loop? Enter a percentage from 0 to 100, to three decimal places.",
+      "explanation": "For the sensors $\\lambda\\tau=0.015$. The independent part is $(0.92\\times0.015)^2=0.00019$ and the shared part is $0.08\\times0.015/2=0.00060$. The contactor gives $0.003/2=0.00150$. With the logic, the sum is $0.00019+0.00060+0.00015+0.00150=0.00244$, or 0.244%. Leaving out the $0.92$ would give 0.248%.",
       "sourceRefs": [
         "SRT3 §13.3",
         "/chapter/13#size-the-loop"
@@ -442,7 +442,7 @@
       "answerMode": "numeric",
       "correctAnswer": 0.244,
       "answerLabel": "percent",
-      "tolerance": 0.004
+      "tolerance": 0.002
     },
     {
       "id": "c13-false-stop-count",
@@ -506,7 +506,7 @@
           "id": "c13-twin-pfd",
           "concept": "Beta-factor estimate",
           "difficulty": "exam",
-          "prompt": "Using the small-risk beta-factor approximation, what is the average PFD of the pair? Enter a percentage from 0 to 100.",
+          "prompt": "Using the small-risk beta-factor approximation, what is the average PFD of the pair? Enter a percentage from 0 to 100, to three decimal places.",
           "explanation": "The independent part is $[(0.95)(0.02)]^2/3=0.00012$ and the shared part is $0.05(0.02)/2=0.00050$. The total is 0.00062, or 0.062%. Leaving out the shared part gives about 0.013%, which is nearly five times too optimistic.",
           "sourceRefs": [
             "SRT3 §13.5",
@@ -515,7 +515,7 @@
           "answerMode": "numeric",
           "correctAnswer": 0.062,
           "answerLabel": "percent",
-          "tolerance": 0.0015
+          "tolerance": 0.001
         },
         {
           "id": "c13-twin-fix",

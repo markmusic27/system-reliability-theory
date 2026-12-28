@@ -191,7 +191,7 @@
       "id": "c09-sort-four",
       "concept": "Ordered task selection",
       "difficulty": "exam",
-      "prompt": "Sort four failures with RCM's ordered questions. (1) A gear set wears out near a known age, most sets reach it, and rework restores it. (2) A sealed belt wears out near a known age, most belts reach it, it cannot be reworked, and a break wrecks the arm. (3) A backup hub can die unnoticed at a flat rate. (4) A joint's backlash grows measurably for weeks before it fails. Which list gives the tasks in order?",
+      "prompt": "Sort four failures with RCM's ordered questions. (1) A gear set gives no measurable warning but wears out near a known age, most sets reach it, and rework restores it. (2) A sealed belt also gives no warning and wears out near a known age, most belts reach it, it cannot be reworked, and a break wrecks the arm. (3) A backup hub can die unnoticed at a flat rate. (4) A joint's backlash grows measurably for weeks before it fails. Which list gives the tasks in order?",
       "explanation": "Failure 1 ages and rework restores it, so it gets an overhaul. Failure 2 ages, cannot be restored and has major consequences, so it gets a replacement. Failure 3 is hidden with no wear-out age, so someone must ask it to work. Failure 4 gives a measurable warning, which is the first question in the order.",
       "sourceRefs": [
         "SRT3 §9.5",
@@ -483,7 +483,7 @@
       "concept": "Repair order",
       "difficulty": "exam",
       "prompt": "A task needs any two of three camera views, and all three cameras are down. Repairs take 15, 40 and 90 minutes. One technician does one repair at a time and can choose the order. What is the shortest possible time until the task can restart, in minutes?",
-      "explanation": "The task restarts when two views work. Repair the two quickest cameras first, which takes 15 + 40 = 55 minutes. The 90-minute camera can be repaired after service returns. Starting with it could stretch the outage to 105 minutes.",
+      "explanation": "The task restarts when two views work. Repair the two quickest cameras first, which takes 15 + 40 = 55 minutes. The 90-minute camera can be repaired after service returns. Starting with it makes the outage 105 or 130 minutes.",
       "sourceRefs": [
         "SRT3 §9.4",
         "/chapter/09#waiting-tail"
