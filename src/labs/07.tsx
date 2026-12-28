@@ -256,7 +256,7 @@ export default function Lab({ value, onChange }: LabProps) {
       <TicketsVersusLosses rel={base} parts={parts} task={task} revealed={pick !== undefined} />
       <p className="lab-hint">
         Expected failures in 100 shifts.
-        {pick && ` Red marks failures that decide the shift, because everything else it needed was working.${task === 'either' ? ' When both cameras fail, each one counts it.' : ''}`}
+        {pick && ` Red marks failures that decide the shift, because the view would have survived if that part had worked.${task === 'either' ? ' When both cameras fail, each one counts it.' : ''}`}
       </p>
 
       <fieldset>

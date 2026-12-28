@@ -304,7 +304,7 @@
       "answerMode": "numeric",
       "correctAnswer": 0.976,
       "answerLabel": "percentage points",
-      "tolerance": 0.003
+      "tolerance": 0.005
     },
     {
       "id": "c07-perfect-part",
@@ -379,7 +379,7 @@
       "answerMode": "numeric",
       "correctAnswer": 2.375,
       "answerLabel": "percentage points",
-      "tolerance": 0.01
+      "tolerance": 0.03
     },
     {
       "id": "c07-stop-interval",
@@ -394,7 +394,7 @@
       "answerMode": "numeric",
       "correctAnswer": 177.8,
       "answerLabel": "hours",
-      "tolerance": 1
+      "tolerance": 2
     },
     {
       "id": "c07-repair-minutes",
@@ -614,7 +614,7 @@
           "answerMode": "numeric",
           "correctAnswer": 1.62,
           "answerLabel": "missions per 1,000",
-          "tolerance": 0.02
+          "tolerance": 0.03
         },
         {
           "id": "c07-patch-rank",
