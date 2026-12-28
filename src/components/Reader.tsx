@@ -5,6 +5,7 @@ import {useRouter} from 'next/navigation'
 import {saveRecord, useCourse} from '@/lib/progress'
 import {QUIZ_MINUTES, QUIZ_SESSION_QUESTION_COUNT} from '@/lib/quiz-session'
 import type {Chapter, Lesson, LabState} from '@/lib/types'
+import {covers} from '@/lib/covers'
 import {labs} from '@/labs'
 import Markdown from './Markdown'
 import s from './Reader.module.css'
@@ -38,6 +39,7 @@ export default function Reader({chapter:c,lesson}:Props) {
   const held=useRef<{node:Element,top:number}|null>(null)
   const article=useRef<HTMLElement>(null)
   const Lab=labs[c.nn]
+  const cover=covers[c.nn]
   const nav=useMemo(()=>[
     {id:'case',title:'The incident'},
     ...lesson.sections.flatMap(sec=>[
@@ -50,7 +52,7 @@ export default function Reader({chapter:c,lesson}:Props) {
     if(!ready||restored.current)return
     restored.current=true
     const hash=location.hash.slice(1)
-    const target=hash||(rec.done?'':rec.block)
+    const target=hash||(rec.done||rec.block==='case'?'':rec.block)
     const source=readBack()
     saveRecord(c.id,{opened:true},!source)
     if(target && document.getElementById(target)) {
@@ -132,13 +134,16 @@ export default function Reader({chapter:c,lesson}:Props) {
         </button>
       </div>
     </div>
+    <header className={s.cover}>
+      <div className={s.photo} aria-hidden="true" style={cover&&{backgroundImage:`url("/photographs/chapters/${c.nn}.jpg")`,backgroundPosition:cover.focus,filter:cover.dim?`brightness(${cover.dim})`:undefined}}/>
+      <p className={s.coverMeta}>Chapter {c.nn} / 16<span aria-hidden="true"> · </span><span>{c.minutes-QUIZ_MINUTES} min lesson, {QUIZ_MINUTES} min quiz</span></p>
+      <h1>{c.title}</h1>
+    </header>
     <div className={s.layout}>
       <aside className={s.rail}><nav aria-label="In this chapter"><div className="kicker">In this chapter</div>{contents}</nav></aside>
       <article ref={article} className={s.article}>
         <details className={s.mobile}><summary>In this chapter</summary><nav aria-label="Sections">{contents}</nav></details>
         <section id="case" className={s.case}>
-          <div className={s.lead}><span className="kicker">Chapter {c.nn} / 16</span><span className="detail">{c.minutes-QUIZ_MINUTES} min lesson · {QUIZ_MINUTES} min quiz</span></div>
-          <h1>{c.title}</h1>
           <div className={s.hook}><Markdown>{lesson.hook}</Markdown></div>
           <div className={s.prediction}>
             <label htmlFor="prediction" className="kicker">Your first call</label>
@@ -192,6 +197,7 @@ export default function Reader({chapter:c,lesson}:Props) {
         </div>
         <details className={s.source} id="source" open={showSource} onToggle={e=>setShowSource(e.currentTarget.open)}>
           <summary>Source & references</summary>
+          {cover&&<p>Cover: <a href={cover.href} target="_blank" rel="noreferrer">{cover.title}</a>. {cover.credit}.</p>}
           <p>Rausand, Barros & Høyland, <i>System Reliability Theory</i>, 3rd ed. · Chapter {c.number}, {c.sourceTitle}, pp. {c.range.join('–')}. The cases and data here are fictional.</p>
           {lesson.sections.map(sec=><div key={sec.id}><a href={'#'+sec.id}>{sec.title}</a> · {sec.refs.map(ref=>'§'+ref.replace(/^§\s*/, '')).join(', ')}</div>)}
         </details>

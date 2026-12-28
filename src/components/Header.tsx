@@ -2,15 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useSyncExternalStore } from "react";
-
-import catalog from "@/data/catalog.json";
-import { formatDay } from "@/lib/plan";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 import styles from "./Header.module.css";
+import Mark from "./Mark";
 
 const THEME_KEY = "reliability.theme";
-const TERM = `${formatDay(catalog[0].date)} – ${formatDay(catalog[catalog.length - 1].date)}`;
 
 type Theme = "light" | "dark";
 
@@ -78,32 +75,65 @@ function ThemeToggle() {
   );
 }
 
-function FlightMark() {
-  return (
-    <svg className={styles.mark} viewBox="0 0 48 48" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="2.9" strokeLinejoin="round" strokeLinecap="round">
-        <circle cx="24" cy="24" r="22.25" />
-        <path d="M6.5 27 22.7 14.4Q24 13.4 25.3 14.4L41.5 27 38 30 32 25.5 28 28.5 26 27 24 28.5 22 27 20 28.5 16 25.5 10 30Z" />
-      </g>
-    </svg>
-  );
+/**
+ * The same bar on every page. On the home page it floats over the dark cover,
+ * takes the page's colors once the cover has passed, and steps aside while
+ * reading down. Everywhere, the mark gives way to the course name on scroll.
+ */
+function useBarScroll(home: boolean) {
+  const [state, setState] = useState({ past: false, away: false, named: false });
+
+  useEffect(() => {
+    let last = window.scrollY;
+    const read = () => {
+      const y = window.scrollY;
+      const past = !home || y > window.innerHeight - 68;
+      const named = y > (home ? window.innerHeight * 0.4 : 48);
+      const moved = y - last;
+      last = y;
+      if (home) document.documentElement.toggleAttribute("data-past-cover", past);
+      setState((prev) => {
+        const away = !home || y < 160 ? false : moved > 4 ? true : moved < -4 ? false : prev.away;
+        return prev.past === past && prev.away === away && prev.named === named
+          ? prev
+          : { past, away, named };
+      });
+    };
+    const frame = requestAnimationFrame(read);
+    window.addEventListener("scroll", read, { passive: true });
+    window.addEventListener("resize", read);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", read);
+      window.removeEventListener("resize", read);
+      document.documentElement.removeAttribute("data-past-cover");
+    };
+  }, [home]);
+
+  return state;
 }
 
 export default function Header() {
   const pathname = usePathname() ?? "/";
+  const home = pathname === "/";
+  const { past, away, named } = useBarScroll(home);
   // The lesson and quiz pin their own bar at 52px, directly under this one.
   const compact = pathname.startsWith("/chapter/");
   const onQuiz = pathname === "/review" || pathname.startsWith("/review/");
   const onLibrary = pathname === "/library" || pathname.startsWith("/library/");
 
   return (
-    <header className={`${styles.header} ${compact ? styles.compact : ""}`}>
+    <header
+      className={[
+        styles.header,
+        compact ? styles.compact : "",
+        home ? styles.floating : "",
+        home && !past ? styles.overCover : "",
+        away ? styles.away : "",
+        named ? styles.named : "",
+      ].join(" ")}
+    >
       <div className={styles.rail}>
-        <Link href="/" className={styles.brand} aria-label="System Reliability Theory home">
-          <FlightMark />
-          <span className={styles.name}>System Reliability Theory</span>
-          <span className={styles.term}>{TERM}</span>
-        </Link>
         <nav className={styles.nav} aria-label="Course">
           <Link
             href="/review"
@@ -117,8 +147,6 @@ export default function Header() {
             </svg>
             <span className={styles.label}>Quiz</span>
           </Link>
-          <ThemeToggle />
-          <span className={styles.divider} aria-hidden="true" />
           <Link
             href="/library"
             className={styles.control}
@@ -132,6 +160,15 @@ export default function Header() {
             <span className={styles.label}>Course content</span>
           </Link>
         </nav>
+        <Link href="/" className={styles.center} aria-label="System Reliability Theory home">
+          <Mark className={styles.mark} />
+          <span className={styles.wordmark} aria-hidden="true">
+            System Reliability Theory
+          </span>
+        </Link>
+        <div className={styles.side}>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

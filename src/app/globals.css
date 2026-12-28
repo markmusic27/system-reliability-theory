@@ -24,6 +24,8 @@
   --destructive:#a63342;
   --danger-bg:#fff2f4;
   --shadow:0 8px 40px #0001;
+  --cover:#0b0b0a;
+  --cover-radius:12px;
   color-scheme:light;
 }
 :root[data-theme="dark"]{
@@ -49,6 +51,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body,h1,h2,h3,h4,h5,p,ul,ol,figure,blockquote,fieldset,legend,pre,dl,dd{margin:0;padding:0}
 html{background:var(--background);scroll-padding-top:76px;accent-color:var(--link)}
+/* Pulling down past the top of the home page shows more of the cover, not the page. */
+html:has([data-cover]):not([data-past-cover]){background:var(--cover)}
 body{color:var(--foreground);background:var(--background);font:16px/1.6 var(--font-serif-stack);min-height:100vh;font-synthesis:none;font-kerning:normal}
 h1,h2,h3,h4{letter-spacing:-.018em;line-height:1.16;text-wrap:pretty}
 a{color:inherit;text-decoration:none}

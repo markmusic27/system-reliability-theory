@@ -57,17 +57,28 @@ Each attempt draws 14 questions from the bank, planned at 30 minutes. A chapter 
 
 ## Cover
 
-The cover cycles through seven locally stored photographs, one every eight seconds. Reduced motion keeps the sunrise still. The quotation comes from [Richard Feynman’s appendix to the Rogers Commission report](https://www.nasa.gov/history/rogersrep/v2appf.htm).
+The home page opens on a dark cover with one photograph, an [orbital sunrise](https://images.nasa.gov/details/iss073e1068530) taken from the International Space Station (NASA), stored in `public/photographs/`. The title is blended against it, so the letters invert where the light crosses them. The page takes the chosen theme below the cover. Each lesson opens on a shorter cover with a photograph of its own, listed in `src/lib/covers.ts` and credited under the lesson’s sources. A cover’s lower corners are square at the top of the page and round slightly as it scrolls. The quotation at the foot comes from [Richard Feynman’s appendix to the Rogers Commission report](https://www.nasa.gov/history/rogersrep/v2appf.htm).
 
-| Photograph | Credit |
-| --- | --- |
-| [Orbital sunrise](https://images.nasa.gov/details/iss073e1068530) | NASA |
-| [B-2 Spirit](https://commons.wikimedia.org/wiki/File:B2PlanView.jpg) | U.S. Air Force, Staff Sgt. Bennie J. Davis III |
-| [Falcon 9, Crew-13](https://images.nasa.gov/details/KSC-20261001-PH-KLS01_0009) | NASA, Kim Shiflett |
-| [Canadarm2 and Cygnus](https://images.nasa.gov/details/iss071e418233) | NASA |
-| [Robonaut 2](https://images.nasa.gov/details/NHQ202410240004) | NASA, Keegan Barber |
-| [Curiosity at Buckskin](https://images.nasa.gov/details/PIA19808) | NASA/JPL-Caltech/MSSS |
-| [Hubble before deployment](https://images.nasa.gov/details/s31-10-018) | NASA |
+| Chapter | Photograph | Credit |
+| --- | --- | --- |
+| 01 | [Aurora over the southern Indian Ocean](https://images.nasa.gov/details/iss040e117958) | NASA |
+| 02 | [A Hitachi HD61700 microprocessor, top metal layer](https://commons.wikimedia.org/wiki/File:Hitachi_HD61700_microprocessor_top_metal_die_shot.jpg) | Piotr433, CC0 |
+| 03 | [A B-2 Spirit under a tanker’s boom](https://commons.wikimedia.org/wiki/File:2nd_Air_Refueling_Squadron_refuels_B-2%27s_161110-F-GV347-141.jpg) | U.S. Air Force, Senior Airman Keith James |
+| 04 | [Inside the WEST tokamak](https://commons.wikimedia.org/wiki/File:Int%C3%A9rieur_Tokamak_WEST.jpg) | Christophe Roux, IRFM, CC BY 4.0 |
+| 05 | [Mitochondria in cone photoreceptors](https://commons.wikimedia.org/wiki/File:Cone_mitochrondia.png) | NIH Image Gallery |
+| 06 | [A Dragon cargo ship berthed to the station](https://images.nasa.gov/details/iss043e125565) | NASA |
+| 07 | [Station solar arrays over the limb](https://images.nasa.gov/details/iss056e097867) | NASA |
+| 08 | [A fruit fly retina under the microscope](https://commons.wikimedia.org/wiki/File:Degenerating-drosophila-retina.jpg) | Guillaume Thuery, CC BY-SA 4.0 |
+| 09 | [Dextre and Canadarm2 over city lights](https://images.nasa.gov/details/iss030e048067) | NASA |
+| 10 | [A deuterium plasma in the TFTR tokamak](https://commons.wikimedia.org/wiki/File:U.S._Department_of_Energy_-_Science_-_114_036_002_(14281232250).jpg) | U.S. Department of Energy |
+| 11 | [Orion with the Moon and a crescent Earth](https://images.nasa.gov/details/art002e009567) | NASA |
+| 12 | [An SR-71 Blackbird over snow-covered mountains](https://commons.wikimedia.org/wiki/File:Lockheed_SR-71_Blackbird.jpg) | U.S. Air Force, Judson Brohmer |
+| 13 | [A shuttle launch at night](https://images.nasa.gov/details/KSC-00pp1806) | NASA |
+| 14 | [Microplastics inside a cell](https://commons.wikimedia.org/wiki/File:Microplastics_that_have_penetrated_inside_cells.png) | Denis Karimov and Iana Valova, CC BY 4.0 |
+| 15 | [The Moon above the atmosphere](https://images.nasa.gov/details/iss055e000034) | NASA |
+| 16 | [Aurora and city lights over the Midwest](https://images.nasa.gov/details/iss029e012564) | NASA |
+
+The mark is $R(t)$, the survivor function, drawn from KaTeX’s glyph outlines in `src/components/Mark.tsx` and `src/app/icon.svg`. Every page shares one bar: course links on the left, the mark in the middle, which gives way to the course name on scroll, and the theme switch on the right. On the home page it floats over the cover and hides while scrolling down.
 
 ## Privacy
 

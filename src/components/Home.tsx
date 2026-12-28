@@ -3,12 +3,14 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
+import catalog from "@/data/catalog.json";
+import { formatDay } from "@/lib/plan";
 import { useCourse } from "@/lib/progress";
 import { QUIZ_MINUTES, QUIZ_SESSION_QUESTION_COUNT } from "@/lib/quiz-session";
 
 import styles from "./Home.module.css";
 
-const photographs = ["sunrise", "b-2", "falcon-9", "canadarm2", "robonaut", "curiosity", "hubble"];
+const TERM = `${formatDay(catalog[0].date)} – ${formatDay(catalog[catalog.length - 1].date)}`;
 
 type Course = ReturnType<typeof useCourse>;
 type Chapter = Course["chapters"][number];
@@ -83,6 +85,46 @@ function Icon({ name, className }: { name: keyof typeof ICONS; className?: strin
     <svg className={cx(styles.icon, className)} viewBox="0 0 16 16" aria-hidden="true">
       <path d={ICONS[name]} />
     </svg>
+  );
+}
+
+/* ---- Cover ---- */
+
+function Cover({ course }: { course: Course }) {
+  const { next, ready } = course;
+  const entries = [
+    { label: "Continue learning", href: ready && next ? next.href : "#continue" },
+    { label: "Syllabus", href: "#days" },
+    { label: "Quiz", href: "/review" },
+    { label: "Course content", href: "/library" },
+  ];
+
+  return (
+    <section className={styles.cover} aria-labelledby="course-title" data-cover>
+      <div className={styles.photo} aria-hidden="true" />
+      <p className={styles.term}>{TERM}</p>
+      <h1 id="course-title" className={styles.title}>
+        <span className={styles.line}>System Reliability</span>{" "}
+        <span className={styles.line}>
+          <i>Theory</i>
+        </span>
+      </h1>
+      <nav className={styles.contents} aria-label="Contents">
+        <ol className={styles.index}>
+          {entries.map((entry, index) => (
+            <li key={entry.label}>
+              <Link href={entry.href}>
+                <span className={styles.num} aria-hidden="true">
+                  [{index + 1}]
+                </span>
+                <span className={styles.dots} aria-hidden="true" />
+                <span>{entry.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </section>
   );
 }
 
@@ -361,7 +403,7 @@ function Syllabus({ course }: { course: Course }) {
   const calendar = [...new Set(chapters.map((chapter) => chapter.date))];
 
   return (
-    <section aria-labelledby="days-heading">
+    <section id="days" aria-labelledby="days-heading">
       <div className={styles.syllabusHead}>
         <div>
           <p className={styles.sectionLabel}>Syllabus</p>
@@ -398,40 +440,41 @@ export default function Home() {
   const course = useCourse();
 
   return (
-    <main className={styles.page}>
-      <section className={styles.intro} aria-labelledby="course-title">
-        <div className={styles.cover}>
-          <div className={styles.backdrop} aria-hidden="true">
-            {photographs.map((name, index) => (
-              <div key={name} className={styles.plate} data-photo={name}
-                style={{
-                  backgroundImage: `url("/photographs/${name}.jpg")`,
-                  animationDelay: `${(index - photographs.length) * 8}s`,
-                }}
-              />
-            ))}
-          </div>
-          <h1 id="course-title" className={styles.title}>System Reliability <i>Theory</i></h1>
-        </div>
-        <figure className={styles.quote}>
-          <blockquote>
-            “For a successful technology, reality must take precedence over public relations, for nature cannot be fooled.”
-          </blockquote>
-          <figcaption>
-            <a href="https://www.nasa.gov/history/rogersrep/v2appf.htm" target="_blank" rel="noreferrer">
-              Richard P. Feynman, 1986
+    <main>
+      <Cover course={course} />
+      <div className={styles.page}>
+        <section id="continue" className={styles.continue} aria-labelledby="continue-heading">
+          <p className={styles.sectionLabel}>Up next</p>
+          <h2 id="continue-heading" className={styles.continueTitle}>
+            Continue learning
+          </h2>
+          <UpNext course={course} />
+        </section>
+        <Syllabus course={course} />
+        <footer className={styles.colophon}>
+          <figure className={styles.quote}>
+            <blockquote>
+              “For a successful technology, reality must take precedence over public relations, for
+              nature cannot be fooled.”
+            </blockquote>
+            <figcaption>
+              <a
+                href="https://www.nasa.gov/history/rogersrep/v2appf.htm"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Richard P. Feynman, 1986
+              </a>
+            </figcaption>
+          </figure>
+          <p className={styles.credit}>
+            Cover: sunrise from the International Space Station,{" "}
+            <a href="https://images.nasa.gov/details/iss073e1068530" target="_blank" rel="noreferrer">
+              NASA
             </a>
-          </figcaption>
-        </figure>
-      </section>
-      <section className={styles.continue} aria-labelledby="continue-heading">
-        <p className={styles.sectionLabel}>Up next</p>
-        <h2 id="continue-heading" className={styles.continueTitle}>
-          Continue learning
-        </h2>
-        <UpNext course={course} />
-      </section>
-      <Syllabus course={course} />
+          </p>
+        </footer>
+      </div>
     </main>
   );
 }

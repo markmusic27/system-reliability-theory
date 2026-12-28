@@ -1,76 +1,88 @@
+/* One bar for every page: links on the left, the mark in the middle, the theme on the right. */
 .header {
   position: sticky;
   top: 0;
   z-index: 50;
-  /* Includes the border, so a bar pinned below meets it exactly. */
+  /* A bar pinned below meets this height exactly. */
   height: 60px;
-  border-bottom: 1px solid var(--border);
   background: var(--background);
+  color: var(--foreground);
+  transition:
+    transform 300ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
-/* Same width and padding as the page below, so the mark meets the title. */
 .rail {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  max-width: 1180px;
   height: 100%;
-  margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 clamp(16px, 4.2vw, 64px);
 }
 
 .compact {
   height: 52px;
 }
 
-.compact .rail {
-  max-width: 1540px;
-}
-
-.brand {
-  display: inline-flex;
-  flex-shrink: 0;
+.nav {
+  display: flex;
   align-items: center;
-  gap: 10px;
-  color: var(--foreground);
-  text-decoration: none;
+  gap: 6px;
 }
 
-.brand:focus-visible {
-  outline: 1px solid var(--link);
-  outline-offset: 4px;
+.side {
+  display: flex;
+  justify-self: end;
+}
+
+/* ---- The mark, and the name it gives way to on scroll ---- */
+
+.center {
+  display: grid;
+  place-items: center;
+  padding: 6px 10px;
+  color: inherit;
+}
+
+.center:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+}
+
+.center > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
 }
 
 .mark {
-  flex-shrink: 0;
-  width: 30px;
-  height: 30px;
+  width: auto;
+  height: 22px;
 }
 
-.name {
-  font-size: clamp(13px, 3.3vw, 17px);
+.wordmark {
+  font-size: clamp(13px, 3.6vw, 17px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
-}
-
-.term {
-  display: none;
-  padding-left: 12px;
-  border-left: 1px solid var(--border);
-  color: var(--muted-foreground);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 16px;
   white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px);
 }
 
-.nav {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
+.named .mark {
+  opacity: 0;
+  transform: translateY(-6px);
 }
+
+.named .wordmark {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Pills ---- */
 
 .control {
   display: inline-flex;
@@ -126,22 +138,47 @@
   display: block;
 }
 
-.label,
-.divider {
+.label {
   display: none;
 }
 
-@media (min-width: 640px) {
-  .rail {
-    padding: 0 32px;
-  }
+/* ---- Home: floating over the cover ---- */
 
+.floating {
+  position: fixed;
+  right: 0;
+  left: 0;
+  height: 68px;
+}
+
+.overCover {
+  background: transparent;
+  color: #faf9f5;
+}
+
+.overCover .control {
+  border-color: rgb(250 249 245 / 0.16);
+  background: rgb(28 28 26 / 0.72);
+  color: #faf9f5;
+  backdrop-filter: blur(14px);
+}
+
+.overCover .control:hover {
+  background: rgb(52 52 49 / 0.82);
+}
+
+.overCover .control:focus-visible {
+  border-color: #faf9f5;
+  outline-color: #faf9f5;
+}
+
+.away:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
+@media (min-width: 640px) {
   .compact .rail {
     padding: 0 20px;
-  }
-
-  .brand {
-    gap: 12px;
   }
 
   .label {
@@ -154,30 +191,10 @@
 
   .control:not(.square) {
     width: auto;
-    padding: 0 8px;
+    padding: 0 12px;
   }
-
-  .divider {
-    display: block;
-    width: 1px;
-    height: 16px;
-    margin: 0 2px;
-    background: var(--border);
-  }
-}
-
-@media (min-width: 1024px) {
-  .header:not(.compact) .rail {
-    padding: 0 48px;
-  }
-}
-
-@media (min-width: 800px) {
-  .term { display: block }
 }
 
 @media (max-width: 380px) {
-  .brand { gap: 5px }
   .nav { gap: 4px }
-  .name { max-width: 110px; line-height: 1.1 }
 }
