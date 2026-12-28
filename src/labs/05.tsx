@@ -191,7 +191,7 @@ function RiskByAge({ age, lines, label, max }: {
             return (
               <g key={l.name}>
                 <circle cx={x(age)} cy={y(v)} r={5} fill={l.color} stroke="var(--background)" strokeWidth={2} />
-                <text x={x(age) + (age > 140 ? -9 : 9)} y={y(v) + (low ? 18 : -9)} textAnchor={age > 140 ? 'end' : 'start'} fill={FG} style={{ ...mono, fontWeight: 700 }}>{pct(v)}</text>
+                <text x={x(age) + (age > 140 ? -9 : 9)} y={y(v) + (low ? 18 : -9)} textAnchor={age > 140 ? 'end' : 'start'} fill={FG} stroke="var(--background)" strokeWidth={4} paintOrder="stroke" style={{ ...mono, fontWeight: 700 }}>{pct(v)}</text>
               </g>
             );
           })}

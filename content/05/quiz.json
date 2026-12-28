@@ -326,7 +326,7 @@
       "id": "c05-twenty-boots",
       "concept": "Counts and repeated demands",
       "difficulty": "foundation",
-      "prompt": "Each boot of a camera succeeds independently with probability 0.98. A demonstration needs 20 successful boots in a row. What is the chance of completing it? Enter a percentage from 0 to 100.",
+      "prompt": "Each boot of a camera succeeds independently with probability 0.98. A demonstration needs 20 successful boots in a row. What is the chance of completing it? Enter a percentage to one decimal place.",
       "explanation": "All 20 must succeed, so 0.98²⁰ = 66.8%. The expected number of failed boots is only 0.4, yet one or more failures occur in about a third of demonstrations. Heat buildup or a shared fault would challenge independence.",
       "sourceRefs": [
         "SRT3 §5.8",
@@ -503,7 +503,7 @@
           "id": "c05-scale-wear",
           "concept": "Conditional Weibull risk",
           "difficulty": "exam",
-          "prompt": "With β = 2, what is the probability that this connector fails during those 20 h? Enter a percentage from 0 to 100.",
+          "prompt": "With β = 2, what is the probability that this connector fails during those 20 h? Enter a percentage to one decimal place.",
           "explanation": "The extra cumulative hazard is 0.8² − 0.6² = 0.28. Failure probability is 1 − e^−0.28 = 24.4%. A new connector's 20 h risk would be only 1 − e^−0.04 = 3.9%.",
           "sourceRefs": [
             "SRT3 §5.4",
@@ -625,7 +625,7 @@
           "id": "c05-budget-now",
           "concept": "Rates in series",
           "difficulty": "foundation",
-          "prompt": "What is the probability that the station finishes the campaign without a failure? Enter a percentage from 0 to 100.",
+          "prompt": "What is the probability that the station finishes the campaign without a failure? Enter a percentage to one decimal place.",
           "explanation": "Rates add for parts that must all survive, giving 0.0009 per hour. Survival is $e^{-0.0009(60)}=e^{-0.054}=94.7\\%$. Using only the worst part's rate would give 96.5% and hide the other two.",
           "sourceRefs": [
             "SRT3 §5.4",
@@ -676,7 +676,7 @@
           ],
           "answerMode": "numeric",
           "correctAnswer": 4,
-          "answerLabel": "exponent",
+          "answerLabel": "exponent (no unit)",
           "tolerance": 0.05
         },
         {
