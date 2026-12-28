@@ -52,7 +52,7 @@
 .option:has(input:focus-visible){outline:2px solid var(--link);outline-offset:2px}
 .option[data-locked]{cursor:default}
 .option[data-locked]:not([data-state]):hover{border-color:var(--border);background:var(--card)}
-.option[data-state=right]{border-color:var(--link);background:var(--accent-bg);color:var(--foreground)}
+.option[data-state=right]{--link:var(--success);border-color:var(--link);background:var(--success-bg);color:var(--foreground)}
 .option[data-state=wrong]{border-color:var(--destructive);background:var(--danger-bg);color:var(--foreground)}
 .option :global(.prose){line-height:inherit}
 .marker{display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--border-hover);background:var(--card);color:var(--muted-foreground);font:600 11px/1 var(--font-ui)}
@@ -69,7 +69,7 @@
 .entry input::placeholder{color:var(--muted-foreground);font-size:14px}
 .entry input:disabled{opacity:1;color:var(--foreground);-webkit-text-fill-color:currentColor}
 .entry input[data-state]{border-style:solid}
-.entry input[data-state=right]{border-color:var(--link);background:var(--accent-bg)}
+.entry input[data-state=right]{border-color:var(--success);background:var(--success-bg)}
 .entry input[data-state=wrong]{border-color:var(--destructive);background:var(--danger-bg)}
 .unit{flex-shrink:0;max-width:45%;font:13px/1.4 var(--font-ui);color:var(--muted-foreground)}
 .error,.accepted{margin-top:9px;font:12px/1.5 var(--font-ui)}
@@ -80,6 +80,7 @@
 
 .feedback{margin-top:18px;padding:14px 18px;border-left:2px solid var(--link);background:var(--accent-bg);color:var(--secondary-foreground);font-size:16px}
 .feedback[data-state=wrong]{border-color:var(--destructive);background:var(--danger-bg)}
+.feedback[data-state=right]{--link:var(--success);border-color:var(--success);background:var(--success-bg)}
 .outcome{margin-bottom:5px;font:600 13px/1.5 var(--font-ui);color:var(--link)}
 .feedback[data-state=wrong] .outcome{color:var(--destructive)}
 .feedback>a{margin-top:12px}

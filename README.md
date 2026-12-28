@@ -1,4 +1,4 @@
-# Reliability Engineering
+# System Reliability Theory
 
 A private, self-study course on the reliability of robot fleets. It has 16 chapters, each with a lesson, exercises to work by hand, an interactive lab and a quiz. The study calendar runs from December 27, 2026 to January 5, 2027.
 
@@ -55,6 +55,20 @@ Keep existing section and question IDs when editing. Quiz links and saved attemp
 
 Each attempt draws 14 questions from the bank, planned at 30 minutes. A chapter quiz asks 4 review questions from finished chapters, then 10 from its own chapter, or 14 from its own chapter when there is nothing to review. About 40% are numeric and 20% select-all. These numbers are constants at the top of `src/lib/quiz-session.ts`. Changing the session length replaces unfinished drafts and keeps checked scores.
 
+## Cover
+
+The cover cycles through seven locally stored photographs, one every eight seconds. Reduced motion keeps the sunrise still. The quotation comes from [Richard Feynman’s appendix to the Rogers Commission report](https://www.nasa.gov/history/rogersrep/v2appf.htm).
+
+| Photograph | Credit |
+| --- | --- |
+| [Orbital sunrise](https://images.nasa.gov/details/iss073e1068530) | NASA |
+| [B-2 Spirit](https://commons.wikimedia.org/wiki/File:B2PlanView.jpg) | U.S. Air Force, Staff Sgt. Bennie J. Davis III |
+| [Falcon 9, Crew-13](https://images.nasa.gov/details/KSC-20261001-PH-KLS01_0009) | NASA, Kim Shiflett |
+| [Canadarm2 and Cygnus](https://images.nasa.gov/details/iss071e418233) | NASA |
+| [Robonaut 2](https://images.nasa.gov/details/NHQ202410240004) | NASA, Keegan Barber |
+| [Curiosity at Buckskin](https://images.nasa.gov/details/PIA19808) | NASA/JPL-Caltech/MSSS |
+| [Hubble before deployment](https://images.nasa.gov/details/s31-10-018) | NASA |
+
 ## Privacy
 
-The textbook PDF, planning files and any real names stay out of the repository. `.gitignore` excludes the PDF and planning files, and the verifier scans `content/` and `src/` for known private strings. All cases, people and figures in the course are fictional.
+The textbook PDF, planning files and private names stay out of the repository. `.gitignore` excludes the PDF and planning files, and the verifier scans `content/` and `src/` for known private strings. The cases, people and measurements in the exercises are fictional.

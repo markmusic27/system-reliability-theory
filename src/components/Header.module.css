@@ -42,31 +42,12 @@
 
 .mark {
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  overflow: visible;
-}
-
-.markSpare {
-  fill: none;
-  stroke: var(--link);
-  stroke-width: 1;
-  transition: transform 150ms ease;
-}
-
-.markModule {
-  fill: var(--link);
-  stroke: var(--background);
-  stroke-width: 1;
-  paint-order: stroke;
-}
-
-.brand:hover .markSpare {
-  transform: translate(1px, -1px);
+  width: 30px;
+  height: 30px;
 }
 
 .name {
-  font-size: 15px;
+  font-size: clamp(13px, 3.3vw, 17px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -101,7 +82,7 @@
   height: 32px;
   padding: 0;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: 32px;
   background: var(--card);
   color: var(--foreground);
   font-family: var(--font-ui);
@@ -163,7 +144,6 @@
     gap: 12px;
   }
 
-  .term,
   .label {
     display: block;
   }
@@ -192,8 +172,12 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .markSpare {
-    transition: none;
-  }
+@media (min-width: 800px) {
+  .term { display: block }
+}
+
+@media (max-width: 380px) {
+  .brand { gap: 5px }
+  .nav { gap: 4px }
+  .name { max-width: 110px; line-height: 1.1 }
 }

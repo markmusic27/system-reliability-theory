@@ -11,21 +11,8 @@ import styles from "./Header.module.css";
 
 const THEME_KEY = "reliability.theme";
 const TERM = `${formatDay(catalog[0].date)} – ${formatDay(catalog[catalog.length - 1].date)}`;
-const DARK_QUERY = "(prefers-color-scheme: dark)";
 
 type Theme = "light" | "dark";
-
-function isTheme(value: unknown): value is Theme {
-  return value === "light" || value === "dark";
-}
-
-function readSavedTheme() {
-  try {
-    return window.localStorage.getItem(THEME_KEY);
-  } catch {
-    return null;
-  }
-}
 
 function currentTheme(): Theme {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
@@ -53,21 +40,12 @@ function ThemeToggle() {
   const dark = theme === "dark";
 
   useEffect(() => {
-    const system = window.matchMedia(DARK_QUERY);
-    const followSystem = () => {
-      if (!isTheme(readSavedTheme())) applyTheme(system.matches ? "dark" : "light");
-    };
     const followOtherTabs = (event: StorageEvent) => {
       if (event.key !== THEME_KEY && event.key !== null) return;
-      if (isTheme(event.newValue)) applyTheme(event.newValue);
-      else followSystem();
+      applyTheme(event.newValue === "dark" ? "dark" : "light");
     };
-    system.addEventListener("change", followSystem);
     window.addEventListener("storage", followOtherTabs);
-    return () => {
-      system.removeEventListener("change", followSystem);
-      window.removeEventListener("storage", followOtherTabs);
-    };
+    return () => window.removeEventListener("storage", followOtherTabs);
   }, []);
 
   function toggle() {
@@ -100,12 +78,13 @@ function ThemeToggle() {
   );
 }
 
-/** The installed module, with a validated spare standing just behind it. */
-function ModuleMark() {
+function FlightMark() {
   return (
-    <svg className={styles.mark} viewBox="0 0 14 14" aria-hidden="true">
-      <path className={styles.markSpare} d="M5.5 1.5h7v7h-7z" />
-      <path className={styles.markModule} d="M1 5h8v8H1z" />
+    <svg className={styles.mark} viewBox="0 0 48 48" aria-hidden="true">
+      <g fill="none" stroke="currentColor" strokeWidth="2.9" strokeLinejoin="round" strokeLinecap="round">
+        <circle cx="24" cy="24" r="22.25" />
+        <path d="M6.5 27 22.7 14.4Q24 13.4 25.3 14.4L41.5 27 38 30 32 25.5 28 28.5 26 27 24 28.5 22 27 20 28.5 16 25.5 10 30Z" />
+      </g>
     </svg>
   );
 }
@@ -120,9 +99,9 @@ export default function Header() {
   return (
     <header className={`${styles.header} ${compact ? styles.compact : ""}`}>
       <div className={styles.rail}>
-        <Link href="/" className={styles.brand} aria-label="Reliability Engineering home">
-          <ModuleMark />
-          <span className={styles.name}>Reliability</span>
+        <Link href="/" className={styles.brand} aria-label="System Reliability Theory home">
+          <FlightMark />
+          <span className={styles.name}>System Reliability Theory</span>
           <span className={styles.term}>{TERM}</span>
         </Link>
         <nav className={styles.nav} aria-label="Course">

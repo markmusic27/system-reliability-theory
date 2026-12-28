@@ -3,11 +3,12 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 
-import { formatDay } from "@/lib/plan";
 import { useCourse } from "@/lib/progress";
 import { QUIZ_MINUTES, QUIZ_SESSION_QUESTION_COUNT } from "@/lib/quiz-session";
 
 import styles from "./Home.module.css";
+
+const photographs = ["sunrise", "b-2", "falcon-9", "canadarm2", "robonaut", "curiosity", "hubble"];
 
 type Course = ReturnType<typeof useCourse>;
 type Chapter = Course["chapters"][number];
@@ -68,16 +69,6 @@ function stepsDone(chapters: readonly Chapter[]) {
   );
 }
 
-function minutesLeft(chapters: readonly Chapter[]) {
-  return chapters.reduce(
-    (sum, chapter) =>
-      sum +
-      (chapter.done ? 0 : lessonMinutes(chapter)) +
-      (chapter.quizDone ? 0 : QUIZ_MINUTES),
-    0,
-  );
-}
-
 const ICONS = {
   lesson: "M3.75 2.25h8.5v11.5h-8.5zM6 5.25h4M6 8h4M6 10.75h2.25",
   quiz: "M5.75 1.75h8.5v8.5h-4v4h-8.5v-8.5h4zM5.75 5.75h8.5M5.75 5.75v8.5M10 1.75v8.5M1.75 10H10",
@@ -92,305 +83,6 @@ function Icon({ name, className }: { name: keyof typeof ICONS; className?: strin
     <svg className={cx(styles.icon, className)} viewBox="0 0 16 16" aria-hidden="true">
       <path d={ICONS[name]} />
     </svg>
-  );
-}
-
-/* ---- The first shift ---- */
-
-const SHIFT_MINUTES = 480;
-const HIGH = 13;
-const LOW = 37;
-const TRACK_HEIGHT = 50;
-
-type TraceState = "ready" | "down" | "rejected" | "idle";
-
-type Trace = {
-  name: string;
-  note: string;
-  tone: "down" | "rejected";
-  total: number;
-  description: string;
-  segments: ReadonlyArray<{ from: number; to: number; state: TraceState }>;
-  label: { at: number; text: string; tone: "ready" | "down" };
-};
-
-/** Minutes after 08:00. Ready segments add up to each row's total. */
-const TRACES: readonly Trace[] = [
-  {
-    name: "Original arm",
-    note: "camera lost 09:00",
-    tone: "down",
-    total: 60,
-    description:
-      "Ready from 08:00 until the wrist camera is lost at 09:00. Down for the rest of the shift with no part available.",
-    segments: [
-      { from: 0, to: 60, state: "ready" },
-      { from: 60, to: 480, state: "down" },
-    ],
-    label: { at: 72, text: "no part today", tone: "down" },
-  },
-  {
-    name: "Station",
-    note: "down 12 min",
-    tone: "down",
-    total: 468,
-    description:
-      "Ready from 08:00 to 09:00. Down for 12 minutes while a spare arm is fitted and validated. Ready from 09:12 to 16:00.",
-    segments: [
-      { from: 0, to: 60, state: "ready" },
-      { from: 60, to: 72, state: "down" },
-      { from: 72, to: 480, state: "ready" },
-    ],
-    label: { at: 84, text: "spare validated 09:12", tone: "ready" },
-  },
-  {
-    name: "Accepted data",
-    note: "30 min rejected",
-    tone: "rejected",
-    total: 438,
-    description:
-      "Nothing recorded from 09:00 to 09:12. Recording from 14:00 to 14:30 was later rejected. The rest was accepted.",
-    segments: [
-      { from: 0, to: 60, state: "ready" },
-      { from: 60, to: 72, state: "idle" },
-      { from: 72, to: 360, state: "ready" },
-      { from: 360, to: 390, state: "rejected" },
-      { from: 390, to: 480, state: "ready" },
-    ],
-    label: { at: 84, text: "recording", tone: "ready" },
-  },
-];
-
-const HOURS = [
-  { at: 0, text: "08" },
-  { at: 60, text: "09" },
-  { at: 240, text: "12" },
-  { at: 360, text: "14" },
-  { at: 480, text: "16" },
-] as const;
-
-const STATE_CLASS: Record<TraceState, string | undefined> = {
-  ready: styles.ready,
-  down: styles.down,
-  rejected: styles.rejected,
-  idle: styles.idle,
-};
-
-function position(minute: number) {
-  return `${(minute / SHIFT_MINUTES) * 100}%`;
-}
-
-function TraceTrack({ trace, failure }: { trace: Trace; failure: boolean }) {
-  return (
-    <svg className={styles.track} width="100%" height={TRACK_HEIGHT} aria-hidden="true">
-      {HOURS.slice(1, -1).map((hour) => (
-        <line
-          key={hour.at}
-          className={cx(styles.guide, hour.at === 60 && styles.guideFailure)}
-          x1={position(hour.at)}
-          x2={position(hour.at)}
-          y1="0"
-          y2="100%"
-        />
-      ))}
-      {trace.segments.map(({ from, to, state }) => {
-        const y = state === "ready" ? HIGH : LOW;
-        return (
-          <g key={from} className={STATE_CLASS[state]}>
-            <rect
-              className={styles.area}
-              x={position(from)}
-              y={HIGH}
-              width={position(to - from)}
-              height={LOW - HIGH}
-              fill={state === "rejected" ? "url(#shift-rejected)" : undefined}
-            />
-            <line
-              className={styles.level}
-              x1={position(from)}
-              x2={position(to)}
-              y1={y}
-              y2={y}
-            />
-          </g>
-        );
-      })}
-      {trace.segments.slice(1).map(({ from }) => (
-        <line
-          key={from}
-          className={styles.edge}
-          x1={position(from)}
-          x2={position(from)}
-          y1={HIGH - 1}
-          y2={LOW + 1}
-        />
-      ))}
-      <text
-        className={cx(
-          styles.traceLabel,
-          trace.label.tone === "down" && styles.traceLabelDown,
-        )}
-        x={position(trace.label.at)}
-        y="29"
-      >
-        {trace.label.text}
-      </text>
-      {failure ? (
-        <svg className={styles.failure} x={position(60)} y={HIGH}>
-          <circle className={styles.failureDisc} r="7" />
-          <path className={styles.failureCross} d="m-3-3 6 6m0-6-6 6" />
-        </svg>
-      ) : null}
-    </svg>
-  );
-}
-
-function FirstShift() {
-  return (
-    <figure className={styles.shift} aria-labelledby="shift-title">
-      <svg className={styles.defs} width="0" height="0" aria-hidden="true" focusable="false">
-        <defs>
-          <pattern
-            id="shift-rejected"
-            width="5"
-            height="5"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(45)"
-          >
-            <line className={styles.hatch} x1="0" x2="0" y1="0" y2="5" />
-          </pattern>
-        </defs>
-      </svg>
-      <p id="shift-title" className={styles.shiftTitle}>
-        The arm never came back. The station lost 12 minutes.
-      </p>
-      <ul className={styles.traces}>
-        {TRACES.map((trace, index) => (
-          <li key={trace.name} className={styles.trace}>
-            <p className={styles.traceName}>
-              {trace.name}
-              <span
-                className={cx(
-                  styles.traceNote,
-                  trace.tone === "down" ? styles.noteDown : styles.noteRejected,
-                )}
-              >
-                {trace.note}
-              </span>
-            </p>
-            <TraceTrack trace={trace} failure={index === 0} />
-            <p className={styles.traceTotal}>
-              {trace.total}
-              <span>/{SHIFT_MINUTES}</span>
-              <span className={styles.srOnly}> minutes. {trace.description}</span>
-            </p>
-          </li>
-        ))}
-      </ul>
-      <div className={styles.axis} aria-hidden="true">
-        <div className={styles.hours}>
-          {HOURS.map((hour) => (
-            <span
-              key={hour.at}
-              className={cx(hour.at === 60 && styles.hourFailure)}
-              style={{ left: position(hour.at) }}
-            >
-              {hour.text}
-              <span className={styles.hourMinutes}>:00</span>
-            </span>
-          ))}
-        </div>
-        <span className={styles.unit}>min</span>
-      </div>
-      <figcaption className={styles.caption}>(Rig 07, one simulated shift, 08:00–16:00)</figcaption>
-    </figure>
-  );
-}
-
-/* ---- Progress ---- */
-
-function PaceLine({ course, complete }: { course: Course; complete: boolean }) {
-  const { chapters, days, today, ready } = course;
-  const first = days[0];
-  const last = days[days.length - 1];
-  const day = days.find((item) => item.date === today);
-  let label = "Today";
-  let value = "–";
-
-  if (ready && complete) {
-    label = "Remaining";
-    value = "Nothing";
-  } else if (ready && day) {
-    const planned = chapters.filter((chapter) => day.chapters.includes(chapter.id));
-    const left = planned.length * 2 - stepsDone(planned);
-    value = left
-      ? `${plural(left, "step")} · ${formatMinutes(minutesLeft(planned))}`
-      : planned.length
-        ? "Done"
-        : "Nothing planned";
-  } else if (ready && first && today < first.date) {
-    label = "Starts";
-    value = formatDate(first.date);
-  } else if (ready && last && today > last.date) {
-    label = "Remaining";
-    value = `${plural(chapters.length * 2 - stepsDone(chapters), "step")} · ${formatMinutes(minutesLeft(chapters))}`;
-  } else if (ready) {
-    value = "Nothing planned";
-  }
-
-  return (
-    <p className={styles.pace}>
-      <span>{label}</span>
-      <span className={styles.paceValue}>{value}</span>
-    </p>
-  );
-}
-
-function CourseProgress({ course, complete }: { course: Course; complete: boolean }) {
-  const { chapters, today, ready, extra } = course;
-  const deadline = chapters[chapters.length - 1]?.date ?? today;
-  const total = chapters.length * 2;
-  const steps = stepsDone(chapters);
-  const finished = chapters.filter((chapter) => chapter.done && chapter.quizDone).length;
-
-  return (
-    <div className={styles.progress}>
-      <div className={styles.progressTop}>
-        <div>
-          <p className={styles.progressTitle}>Course progress</p>
-          <p className={styles.progressNote}>
-            {ready ? finished : "–"} of {chapters.length} chapters complete
-          </p>
-        </div>
-        <p className={styles.progressCount}>
-          {ready ? steps : "–"}
-          <span>/{total}</span>
-          <span className={styles.srOnly}> steps</span>
-        </p>
-      </div>
-      <div
-        className={styles.bar}
-        role="progressbar"
-        aria-label="Course progress"
-        aria-valuemin={0}
-        aria-valuemax={total}
-        aria-valuenow={ready ? steps : undefined}
-        aria-valuetext={ready ? `${steps} of ${total} steps` : undefined}
-      >
-        <span style={{ width: `${ready && total ? (steps / total) * 100 : 0}%` }} />
-      </div>
-      <PaceLine course={course} complete={complete} />
-      {ready && extra > 0 ? (
-        <p className={styles.extra}>
-          <Icon name="alert" />
-          <span>
-            {today > deadline
-              ? `${plural(extra, "chapter")} still open after ${formatDay(deadline)}`
-              : `${plural(extra, "extra session")} needed to finish by ${formatDay(deadline)}`}
-          </span>
-        </p>
-      ) : null}
-    </div>
   );
 }
 
@@ -704,18 +396,33 @@ function Syllabus({ course }: { course: Course }) {
 
 export default function Home() {
   const course = useCourse();
-  const complete =
-    course.chapters.length > 0 &&
-    course.chapters.every((chapter) => chapter.done && chapter.quizDone);
 
   return (
     <main className={styles.page}>
-      <section className={styles.intro}>
-        <div className={styles.introMain}>
-          <h1 className={styles.title}>Reliability Engineering</h1>
-          <FirstShift />
+      <section className={styles.intro} aria-labelledby="course-title">
+        <div className={styles.cover}>
+          <div className={styles.backdrop} aria-hidden="true">
+            {photographs.map((name, index) => (
+              <div key={name} className={styles.plate} data-photo={name}
+                style={{
+                  backgroundImage: `url("/photographs/${name}.jpg")`,
+                  animationDelay: `${(index - photographs.length) * 8}s`,
+                }}
+              />
+            ))}
+          </div>
+          <h1 id="course-title" className={styles.title}>System Reliability <i>Theory</i></h1>
         </div>
-        <CourseProgress course={course} complete={complete} />
+        <figure className={styles.quote}>
+          <blockquote>
+            “For a successful technology, reality must take precedence over public relations, for nature cannot be fooled.”
+          </blockquote>
+          <figcaption>
+            <a href="https://www.nasa.gov/history/rogersrep/v2appf.htm" target="_blank" rel="noreferrer">
+              Richard P. Feynman, 1986
+            </a>
+          </figcaption>
+        </figure>
       </section>
       <section className={styles.continue} aria-labelledby="continue-heading">
         <p className={styles.sectionLabel}>Up next</p>

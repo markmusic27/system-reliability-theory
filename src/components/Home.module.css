@@ -24,328 +24,130 @@
   stroke-width: 1.35;
 }
 
-/* ---- Title and progress ---- */
+/* ---- Cover ---- */
 
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 40px;
-  padding: 48px 0 44px;
+  gap: 18px;
+  padding: 0 0 40px;
   border-bottom: 1px solid var(--border);
 }
 
-.introMain {
-  min-width: 0;
+.cover {
+  grid-column: 1 / -1;
+  position: relative;
+  isolation: isolate;
+  margin-inline: calc(50% - 50vw);
+  padding: clamp(36px, 5vw, 64px) 16px 0;
+  min-height: clamp(290px, 35vw, 480px);
+  overflow: clip;
+}
+
+.backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  filter: grayscale(1);
+  mask-image: linear-gradient(transparent 4%, #0001 27%, #0002 36%, #000a 57%, #000c 68%, transparent 100%);
+}
+
+.plate {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0;
+  animation: drift 56s linear infinite;
+}
+
+.plate[data-photo="sunrise"] { background-position: 20% 39% }
+.plate[data-photo="b-2"] { rotate: 180deg }
+.plate[data-photo="falcon-9"] { background-position: 50% 35%; filter: contrast(1.35) brightness(.84) }
+.plate[data-photo="robonaut"] { background-position: 66% 30% }
+.plate[data-photo="curiosity"] { background-position: 56% 43% }
+
+@keyframes drift {
+  0% { opacity: 1; transform: scale(1.01) }
+  11% { opacity: 1; transform: scale(1.04) }
+  14.286% { opacity: 0; transform: scale(1.05) }
+  96.714% { opacity: 0; transform: scale(1) }
+  100% { opacity: 1; transform: scale(1.01) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate { animation: none }
+  .plate:not(:first-child) { display: none }
+  .plate:first-child { opacity: 1 }
 }
 
 .title {
-  max-width: 768px;
-  font-size: clamp(2rem, 4vw, 2.65rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  margin-inline: auto;
+  max-width: 100%;
+  text-align: center;
+  font-size: clamp(38px, 7.1vw, 78px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.055em;
 }
 
-.progress {
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-
-.progressTop {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.progressTitle {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-}
-
-.progressNote {
-  margin-top: 4px;
-  color: var(--muted-foreground);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.progressCount {
-  font-family: var(--font-mono);
-  font-size: 20px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 28px;
-  letter-spacing: -0.04em;
-}
-
-.progressCount > span:not(.srOnly) {
-  color: var(--muted-foreground);
-  font-size: 12px;
+.title i {
   font-weight: 400;
 }
 
-.bar {
-  height: 2px;
-  margin-top: 16px;
-  overflow: hidden;
-  background: var(--border);
+.quote {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.bar > span {
-  display: block;
-  height: 100%;
-  background: var(--link);
-  transition: width 500ms ease-out;
-}
-
-.pace {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 12px;
-  color: var(--muted-foreground);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-.paceValue {
-  color: var(--foreground);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
-}
-
-.extra {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
-  color: var(--warning);
-  font-size: 12px;
-  line-height: 16px;
-}
-
-/* ---- The first shift, drawn as a timing diagram ---- */
-
-.shift {
-  position: relative;
-  max-width: 672px;
-  margin-top: 24px;
-  padding-left: 20px;
-  border-left: 2px solid var(--link);
-}
-
-.defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.shiftTitle {
-  color: var(--secondary-foreground);
-  font-size: 16px;
+.quote blockquote {
+  font-size: clamp(19px, 2.2vw, 26px);
   font-style: italic;
-  line-height: 28px;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
   text-wrap: balance;
 }
 
-.traces {
-  margin: 12px 0 0;
-  padding: 0;
-  border-top: 1px solid var(--border);
-  list-style: none;
-}
-
-.trace {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 12px;
-  align-items: baseline;
-  padding-top: 8px;
-  border-bottom: 1px solid var(--border);
-}
-
-.traceName {
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 20px;
-  letter-spacing: -0.01em;
-}
-
-.traceNote {
-  margin-left: 8px;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: 0;
-  white-space: nowrap;
-}
-
-.noteDown {
-  color: var(--destructive);
-}
-
-.noteRejected {
-  color: var(--warning);
-}
-
-.traceTotal {
-  position: relative;
-  font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 20px;
-  letter-spacing: -0.04em;
-  text-align: right;
-}
-
-.traceTotal > span:not(.srOnly) {
+.quote figcaption {
+  margin-top: 13px;
   color: var(--muted-foreground);
-  font-size: 10px;
-  font-weight: 400;
+  font: 11px/1.5 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
 }
 
-.track {
-  display: block;
-  grid-row: 2;
-  grid-column: 1 / -1;
-  overflow: visible;
+.quote a:hover {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-.guide {
-  stroke: var(--border);
-  stroke-width: 1;
-}
-
-.guideFailure {
-  stroke: var(--destructive);
-  stroke-dasharray: 2 3;
-  opacity: 0.55;
-}
-
-.level {
-  stroke-width: 2;
-}
-
-.ready .area {
-  fill: color-mix(in srgb, var(--link) 9%, transparent);
-}
-
-.ready .level,
-.edge {
-  stroke: var(--link);
-}
-
-.edge {
-  stroke-width: 1.25;
-}
-
-.down .area {
-  fill: color-mix(in srgb, var(--destructive) 7%, transparent);
-}
-
-.down .level {
-  stroke: var(--destructive);
-}
-
-.rejected .level,
-.hatch {
-  stroke: var(--warning);
-}
-
-.hatch {
-  stroke-width: 1.5;
-  opacity: 0.55;
-}
-
-.idle .area {
-  fill: none;
-}
-
-.idle .level {
-  stroke: var(--muted-foreground);
-}
-
-.traceLabel {
-  fill: var(--link);
-  font-family: var(--font-mono);
-  font-size: 10px;
-}
-
-.traceLabelDown {
-  fill: var(--destructive);
-}
-
-/* Browsers clip a nested svg unless a stylesheet says otherwise. */
-.failure {
-  overflow: visible;
-}
-
-.failureDisc {
-  fill: var(--background);
-  stroke: var(--destructive);
-  stroke-width: 1.25;
-}
-
-.failureCross {
-  fill: none;
-  stroke: var(--destructive);
-  stroke-width: 1.5;
-}
-
-.axis {
-  position: relative;
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-variant-numeric: tabular-nums;
-  line-height: 14px;
-}
-
-.hours {
-  position: relative;
-  height: 14px;
-  margin-top: 6px;
-}
-
-.hours > span {
-  position: absolute;
-  transform: translateX(-50%);
-}
-
-.hours > span:first-child {
-  transform: none;
-}
-
-.hours > span:last-child {
-  transform: translateX(-100%);
-}
-
-.hours > .hourFailure {
-  color: var(--destructive);
-}
-
-.unit {
-  display: none;
-}
-
-/* 08:00 and 09:00 would touch on a phone. */
-@media (max-width: 479.98px) {
-  .hourMinutes {
-    display: none;
+@media (max-width: 600px) {
+  .cover { min-height: max(275px, 70vw) }
+  .title { font-size: clamp(34px, 10.8vw, 58px) }
+  .title i { display: block }
+  .backdrop { mask-image: linear-gradient(transparent 14%, #0001 40%, #000b 64%, #000a 73%, transparent 100%) }
+  .plate[data-photo="b-2"] {
+    inset: auto 0 3%;
+    height: 44vw;
+    mask-image: linear-gradient(transparent, black 16%, black 80%, transparent);
   }
-}
-
-.caption {
-  margin-top: 6px;
-  color: var(--muted-foreground);
-  font-size: 14px;
-  line-height: 20px;
+  .plate[data-photo="falcon-9"] {
+    top: 26%;
+    background-position: 50% 44%;
+    mask-image: linear-gradient(transparent, black 24%);
+  }
+  .plate[data-photo="robonaut"] {
+    top: 29%;
+    background-position: 50% 18%;
+    mask-image: linear-gradient(transparent, black 18%);
+  }
+  .plate[data-photo="curiosity"] { top: 13% }
+  .plate[data-photo="canadarm2"] { top: 10% }
+  .plate[data-photo="sunrise"] { background-position: 10% 40% }
 }
 
 /* ---- Up next ---- */
@@ -748,53 +550,6 @@
     padding-left: 32px;
   }
 
-  .intro {
-    padding-top: 64px;
-  }
-
-  .shiftTitle {
-    font-size: 18px;
-  }
-
-  /* One line per clock, so the 09:00 guide runs unbroken down all three. */
-  .trace {
-    grid-template-columns: 120px minmax(0, 1fr) 58px;
-    align-items: center;
-    padding-top: 0;
-  }
-
-  .traceNote {
-    display: block;
-    margin-left: 0;
-    line-height: 14px;
-  }
-
-  .track {
-    grid-row: 1;
-    grid-column: 2;
-  }
-
-  .traceTotal {
-    grid-column: 3;
-  }
-
-  .axis {
-    display: grid;
-    grid-template-columns: 120px minmax(0, 1fr) 58px;
-    column-gap: 12px;
-    margin-top: 6px;
-  }
-
-  .hours {
-    grid-column: 2;
-    margin-top: 0;
-  }
-
-  .unit {
-    display: block;
-    text-align: right;
-  }
-
   .continue {
     padding: 56px 0;
   }
@@ -845,20 +600,8 @@
     padding-left: 48px;
   }
 
-  .intro {
-    grid-template-columns: minmax(0, 1fr) 280px;
-    align-items: end;
-    padding-bottom: 56px;
-  }
-
   .nextMain {
     min-height: 128px;
-  }
-
-  .progress {
-    padding: 0 0 4px 28px;
-    border-top: 0;
-    border-left: 1px solid var(--border);
   }
 }
 
@@ -869,7 +612,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bar > span,
   .next,
   .nextIcon,
   .nextButton,

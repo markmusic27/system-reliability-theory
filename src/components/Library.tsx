@@ -268,7 +268,7 @@ function Notebook({ course }: { course: Course }) {
     download(
       `reliability-notes-${today}.md`,
       "text/markdown;charset=utf-8",
-      `${["# Reliability Engineering notebook", ...body].join("\n\n")}\n`,
+      `${["# System Reliability Theory notebook", ...body].join("\n\n")}\n`,
     );
   }
 
