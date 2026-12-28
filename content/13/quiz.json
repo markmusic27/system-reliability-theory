@@ -515,7 +515,7 @@
           "answerMode": "numeric",
           "correctAnswer": 0.062,
           "answerLabel": "percent",
-          "tolerance": 0.001
+          "tolerance": 0.0005
         },
         {
           "id": "c13-twin-fix",
