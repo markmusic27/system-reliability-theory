@@ -26,7 +26,7 @@ export default async function LoginPage({
     <main className={styles.cover}>
       <div className={styles.photo} aria-hidden="true" />
       <Mark className={styles.mark} />
-      <p className={styles.term}>Course follows Rausand, Barros & Høyland’s textbook</p>
+      <p className={styles.term}>Follows Rausand, Barros & Høyland’s textbook on</p>
       <h1 className={styles.title}>
         <span className={styles.line}>System Reliability</span>{" "}
         <span className={styles.line}>
