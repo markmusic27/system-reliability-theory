@@ -15,6 +15,8 @@
     "verify:content": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/verify-content.mjs"
   },
   "dependencies": {
+    "@supabase/ssr": "0.12.6",
+    "@supabase/supabase-js": "2.115.0",
     "geist": "1.7.2",
     "katex": "0.16.47",
     "next": "16.3.3",

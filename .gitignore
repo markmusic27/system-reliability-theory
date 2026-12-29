@@ -6,6 +6,7 @@
 /verify.mjs
 *.pdf
 .env*
+!.env.example
 .data/
 .tmp/
 .DS_Store

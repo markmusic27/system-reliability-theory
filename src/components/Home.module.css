@@ -239,6 +239,16 @@
   opacity: 0.8;
 }
 
+.signOut {
+  margin-top: 18px;
+  color: var(--muted-foreground);
+  font: 10px/1.5 var(--font-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.signOut:hover,
 .colophon a:hover {
   color: var(--foreground);
   text-decoration: underline;

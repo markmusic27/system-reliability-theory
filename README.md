@@ -2,7 +2,7 @@
 
 A private, self-study course on the reliability of robot fleets. It has 16 chapters, each with a lesson, exercises to work by hand, an interactive lab and a quiz. The study calendar runs from December 27, 2026 to January 5, 2027.
 
-There is no account or server database. Reading position, notes, lab settings and quiz attempts are saved only in the browser that made them.
+A deployment is closed to everyone but the Google accounts listed in `ALLOWED_EMAILS`. There is no server database: reading position, notes, lab settings and quiz attempts are saved only in the browser that made them.
 
 ## Run it
 
@@ -23,6 +23,12 @@ The dev server listens on [127.0.0.1:3247](http://127.0.0.1:3247).
 | `npm run lint`, `npm run typecheck` | ESLint and TypeScript. |
 
 To check one chapter, run `npm run verify:content -- --chapter 05`. Add `--strict` to treat warnings as failures.
+
+## Sign-in
+
+`src/proxy.ts` turns every request away to `/login` unless it carries a Supabase session from a Google sign-in whose email is in `ALLOWED_EMAILS`. Only the login page, its photograph, style sheets, fonts and the icon are open. Local development (`npm run dev`) skips the check unless `REQUIRE_SIGN_IN=1`.
+
+A deployment needs four variables, listed in `.env.example`: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `ALLOWED_EMAILS` and `SITE_URL`. In the Supabase project, Google must be enabled as a provider and `<SITE_URL>/auth/callback` added to the allowed redirect URLs.
 
 ## Layout
 
@@ -77,6 +83,8 @@ The home page opens on a dark cover with one photograph, an [orbital sunrise](ht
 | 14 | [Microplastics inside a cell](https://commons.wikimedia.org/wiki/File:Microplastics_that_have_penetrated_inside_cells.png) | Denis Karimov and Iana Valova, CC BY 4.0 |
 | 15 | [The Moon above the atmosphere](https://images.nasa.gov/details/iss055e000034) | NASA |
 | 16 | [Aurora and city lights over the Midwest](https://images.nasa.gov/details/iss029e012564) | NASA |
+
+The login page uses [Earth setting behind the Moon](https://images.nasa.gov/details/art002e009288), seen from Orion (NASA).
 
 The mark is $R(t)$, the survivor function, drawn from KaTeX’s glyph outlines in `src/components/Mark.tsx` and `src/app/icon.svg`. Every page shares one bar: course links on the left, the mark in the middle, which gives way to the course name on scroll, and the theme switch on the right. On the home page it floats over the cover and hides while scrolling down.
 

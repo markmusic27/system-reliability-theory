@@ -110,8 +110,10 @@
   background: var(--secondary);
 }
 
+/* The current page is a quiet fill, not a heavy outline. */
 .control[aria-current="page"] {
-  border-color: var(--link);
+  border-color: var(--border-hover);
+  background: var(--secondary);
 }
 
 .control:focus-visible {

@@ -1,0 +1,122 @@
+/* The home page's cover with another photograph: Earth setting behind the Moon, from Orion. */
+.cover {
+  position: relative;
+  z-index: 0;
+  display: grid;
+  grid-template-rows: 68px minmax(24px, 0.8fr) auto auto minmax(36px, 0.7fr) auto minmax(40px, 0.6fr);
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-height: 100svh;
+  padding: 0 16px;
+  overflow: clip;
+  background: var(--cover);
+  color: #faf9f5;
+}
+
+.photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("/photographs/login.jpg") 62% 58% / cover no-repeat;
+  animation: dawn 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes dawn {
+  from {
+    opacity: 0;
+    transform: scale(1.035);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.mark {
+  grid-row: 1;
+  align-self: center;
+  width: auto;
+  height: 22px;
+}
+
+.term {
+  grid-row: 3;
+  margin-bottom: clamp(14px, 2.4vh, 26px);
+  font: 500 12px/1 var(--font-ui);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+/* Difference against the photograph: the letters turn where the Earth crosses them. */
+.title {
+  grid-row: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  color: #fff;
+  font-size: clamp(32px, 9.4vw, 136px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+  mix-blend-mode: difference;
+}
+
+.line {
+  display: block;
+  animation: rise 560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.line + .line {
+  align-self: flex-end;
+  animation-delay: 190ms;
+}
+
+.title i {
+  font-weight: 400;
+}
+
+.entry {
+  grid-row: 6;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
+}
+
+.message {
+  font: 13px/1.5 var(--font-ui);
+  color: #f3c9a8;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 20px;
+  border: 1px solid rgb(250 249 245 / 0.16);
+  border-radius: 40px;
+  background: #faf9f5;
+  color: #141413;
+  font: 500 14px/1 var(--font-ui);
+  transition: background-color 150ms ease;
+}
+
+.button:hover {
+  background: #fff;
+}
+
+.button:focus-visible {
+  outline: 2px solid #faf9f5;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .title { font-size: clamp(32px, 10.6vw, 76px) }
+}

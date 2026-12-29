@@ -473,6 +473,13 @@ export default function Home() {
               NASA
             </a>
           </p>
+          {process.env.NODE_ENV === "production" ? (
+            <form action="/auth/logout" method="post">
+              <button type="submit" className={styles.signOut}>
+                Sign out
+              </button>
+            </form>
+          ) : null}
         </footer>
       </div>
     </main>

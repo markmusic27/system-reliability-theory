@@ -122,6 +122,9 @@ export default function Header() {
   const onQuiz = pathname === "/review" || pathname.startsWith("/review/");
   const onLibrary = pathname === "/library" || pathname.startsWith("/library/");
 
+  // The login page is a cover of its own.
+  if (pathname === "/login") return null;
+
   return (
     <header
       className={[
