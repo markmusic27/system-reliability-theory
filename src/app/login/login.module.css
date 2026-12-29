@@ -96,7 +96,7 @@
   color: #f3c9a8;
 }
 
-/* The nav's pill, a size up, in a cool white lit from above like the Earth. */
+/* The nav's pill, a size up, in white, shaded inside with the moon's own grey. */
 .entry a.button {
   position: relative;
   width: auto;
@@ -104,20 +104,17 @@
   padding: 0 20px;
   border: 0;
   border-radius: 40px;
-  background: linear-gradient(#fff, #dfe6f0);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 6px 20px rgb(0 0 0 / 0.28);
+  background: #fff;
+  box-shadow: inset 0 -7px 12px -6px rgb(94 86 79 / 0.3);
   color: #15181d;
   backdrop-filter: none;
   /* Keeps the glow above the fill. */
   isolation: isolate;
   overflow: hidden;
   font-size: 14px;
-  transition: box-shadow 450ms ease;
 }
 
-/* On hover, earthlight comes up over the pill's lower edge. */
+/* On hover, that grey comes up from the pill's lower edge. */
 .entry a.button::before {
   content: "";
   position: absolute;
@@ -125,8 +122,8 @@
   inset: 0;
   background: radial-gradient(
     72% 110% at 50% 118%,
-    rgb(88 146 232 / 0.75),
-    rgb(142 184 244 / 0.42) 46%,
+    rgb(94 86 79 / 0.6),
+    rgb(94 86 79 / 0.3) 46%,
     transparent 100%
   );
   opacity: 0;
@@ -137,10 +134,7 @@
 }
 
 .entry a.button:hover {
-  background: linear-gradient(#fff, #dfe6f0);
-  box-shadow:
-    inset 0 1px 0 #fff,
-    0 6px 22px rgb(150 190 250 / 0.14);
+  background: #fff;
 }
 
 .entry a.button:focus-visible {
