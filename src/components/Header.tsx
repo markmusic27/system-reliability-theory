@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 import type { Reader } from "@/lib/auth";
 
@@ -38,6 +38,27 @@ function subscribeToTheme(notify: () => void) {
 function Account() {
   const [reader, setReader] = useState<Reader | null>();
   const [broken, setBroken] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const pressOutside = (event: PointerEvent) => {
+      if (!menu.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      button.current?.focus();
+    };
+    document.addEventListener("pointerdown", pressOutside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", pressOutside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
 
   useEffect(() => {
     let live = true;
@@ -68,21 +89,44 @@ function Account() {
   }
 
   return (
-    <span
-      className={`${styles.control} ${styles.account} ${styles.reader}`}
-      role="img"
-      aria-label={`Signed in as ${reader.name}`}
-      title={`Signed in as ${reader.email}`}
+    <div
+      ref={menu}
+      className={`${styles.account} ${styles.menu}`}
+      onBlur={(event) => {
+        // Tabbing past the last item closes it.
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
     >
-      {reader.picture && !broken ? (
-        // A 20px picture from Google's own CDN; nothing for next/image to gain.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className={styles.picture} src={reader.picture} alt="" onError={() => setBroken(true)} />
-      ) : (
-        <span className={styles.picture}>{reader.name.charAt(0).toUpperCase()}</span>
-      )}
-      <span className={styles.label}>{reader.name}</span>
-    </span>
+      <button
+        ref={button}
+        type="button"
+        className={`${styles.control} ${styles.reader}`}
+        onClick={() => setOpen(!open)}
+        aria-label={`Account: ${reader.name}`}
+        aria-expanded={open}
+        aria-controls="account-menu"
+      >
+        {reader.picture && !broken ? (
+          // A small picture from Google's own CDN; nothing for next/image to gain.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img className={styles.picture} src={reader.picture} alt="" onError={() => setBroken(true)} />
+        ) : (
+          <span className={styles.picture}>{reader.name.charAt(0).toUpperCase()}</span>
+        )}
+        <span className={styles.label}>{reader.name}</span>
+      </button>
+      <div id="account-menu" className={styles.panel} hidden={!open}>
+        <p className={styles.email}>{reader.email}</p>
+        <form action="/auth/logout" method="post">
+          <button type="submit" className={styles.item}>
+            <svg className={styles.icon} viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M6.25 1.75h-4.5v12.5h4.5M10.5 4.75 13.75 8l-3.25 3.25M13.75 8h-8" />
+            </svg>
+            Sign out
+          </button>
+        </form>
+      </div>
+    </div>
   );
 }
 
