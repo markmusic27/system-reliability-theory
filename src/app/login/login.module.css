@@ -102,9 +102,9 @@
   width: auto;
   height: 40px;
   padding: 0 20px;
-  border-color: #0e0e0d;
+  border-color: #1c1c1a;
   border-radius: 40px;
-  background: #0e0e0d;
+  background: #1c1c1a;
   backdrop-filter: none;
   /* Keeps the glow above the fill. */
   isolation: isolate;
@@ -136,7 +136,7 @@
 
 .entry a.button:hover {
   border-color: rgb(214 228 250 / 0.42);
-  background: #0e0e0d;
+  background: #1c1c1a;
 }
 
 .entry a.button:is(:hover, :focus-visible)::before {
