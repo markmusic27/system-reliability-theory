@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { isEmailAllowed } from "@/lib/allowed-emails";
-import { isGoogleClaims, signInRequired, supabaseEnvironment } from "@/lib/auth";
+import { isGoogleClaims, signInRequired, siteOrigin, supabaseEnvironment } from "@/lib/auth";
 
 const OPEN_PATHS = new Set(["/login", "/auth/login", "/auth/callback", "/auth/logout"]);
 /** Vercel serves the build's files from an extra `immutable` folder. */
@@ -57,7 +57,7 @@ export async function proxy(request: NextRequest) {
 
   const denied = pathname.startsWith("/_next/")
     ? NextResponse.json({ error: "authentication_required" }, { status: 401 })
-    : NextResponse.redirect(new URL("/login", request.url), 303);
+    : NextResponse.redirect(new URL("/login", siteOrigin(request.url)), 303);
   for (const cookie of response.cookies.getAll()) denied.cookies.set(cookie);
   return keepPrivate(denied);
 }

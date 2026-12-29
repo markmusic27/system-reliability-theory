@@ -1,8 +1,8 @@
 import type { User } from "@supabase/supabase-js";
 
-/** Sign-in guards every deployment. Local development stays open unless REQUIRE_SIGN_IN=1. */
+/** Sign-in guards every copy of the site. Only `npm run dev` can be opened up, with SKIP_SIGN_IN=1. */
 export function signInRequired() {
-  return process.env.NODE_ENV === "production" || process.env.REQUIRE_SIGN_IN === "1";
+  return process.env.NODE_ENV === "production" || process.env.SKIP_SIGN_IN !== "1";
 }
 
 export function supabaseEnvironment() {

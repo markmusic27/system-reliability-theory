@@ -26,7 +26,7 @@ To check one chapter, run `npm run verify:content -- --chapter 05`. Add `--stric
 
 ## Sign-in
 
-`src/proxy.ts` turns every request away to `/login` unless it carries a Supabase session from a Google sign-in whose email is in `ALLOWED_EMAILS`. Only the login page, its photograph, style sheets, fonts and the icon are open. Local development (`npm run dev`) skips the check unless `REQUIRE_SIGN_IN=1`.
+`src/proxy.ts` turns every request away to `/login` unless it carries a Supabase session from a Google sign-in whose email is in `ALLOWED_EMAILS`. Only the login page, its photograph, style sheets, fonts and the icon are open. Local development (`npm run dev`) checks too, so it needs the same variables in `.env.local`, with `SITE_URL=http://127.0.0.1:3247`; `SKIP_SIGN_IN=1` opens it up and does nothing in a production build.
 
 A deployment needs four variables, listed in `.env.example`: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `ALLOWED_EMAILS` and `SITE_URL`. In the Supabase project, Google must be enabled as a provider and `<SITE_URL>/auth/callback` added to the allowed redirect URLs.
 
