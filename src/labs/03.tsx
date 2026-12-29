@@ -66,7 +66,7 @@ function finding(trace: TraceId, rows: Row[], opened: string): { text: string; o
     case 'k': return { text: 'New frames keep arriving, so the video is live.', out: ['host'] };
     case 'v': return last[6] > 1
       ? { text: 'The wrist kept moving, from 1° to 5°.', out: ['command', 'motion'] }
-      : { text: agrees ? 'The wrist stays at 1°, just as the fresh samples say.' : 'The wrist stays at 1°. A still wrist fits several stories.', out: agrees ? ['feedback'] : [] };
+      : { text: agrees ? 'The wrist stays at 1°, just as the fresh samples say.' : 'The wrist stays at 1°. A still wrist fits several explanations.', out: agrees ? ['feedback'] : [] };
     case 'h': return { text: 'The host never missed a beat.', out: ['host'] };
   }
 }
