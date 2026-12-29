@@ -147,8 +147,9 @@
 
 /* ---- Who is signed in ---- */
 
+/* No forwards fill: a finished opacity animation would still cut the blurs inside off from the page. */
 .account {
-  animation: arrive 240ms ease both;
+  animation: arrive 240ms ease;
 }
 
 @keyframes arrive {
@@ -169,11 +170,12 @@
   padding: 5px;
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: var(--card);
+  background: color-mix(in srgb, var(--card) 76%, transparent);
+  backdrop-filter: blur(18px);
   color: var(--foreground);
   box-shadow: var(--shadow);
   font-family: var(--font-ui);
-  animation: arrive 140ms ease both;
+  animation: arrive 140ms ease;
 }
 
 .email {
@@ -248,7 +250,7 @@
 
 .overCover .panel {
   border-color: rgb(250 249 245 / 0.16);
-  background: rgb(28 28 26 / 0.94);
+  background: rgb(28 28 26 / 0.66);
   color: #faf9f5;
 }
 
