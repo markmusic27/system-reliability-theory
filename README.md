@@ -1,6 +1,6 @@
 # System Reliability Theory
 
-A private, self-study course on the reliability of robot fleets. It has 16 chapters, each with a lesson, exercises to work by hand, an interactive lab and a quiz. The study calendar runs from December 27, 2026 to January 5, 2027.
+A private, self-study course on the reliability of robot fleets. It has 16 chapters, each with a lesson, exercises to work by hand, an interactive lab and a quiz. The study calendar runs from December 27, 2026 to January 6, 2027.
 
 A deployment is closed to everyone but the Google accounts listed in `ALLOWED_EMAILS`. There is no server database: reading position, notes, lab settings and quiz attempts are saved only in the browser that made them.
 
@@ -45,7 +45,7 @@ A deployment needs four variables, listed in `.env.example`: `SUPABASE_URL`, `SU
 
 ## Add or edit a chapter
 
-1. For a new chapter, add its entry to `src/data/catalog.json` and its lab to `src/labs/index.tsx`. The calendar tests expect 16 chapters over 10 dates, so update them too.
+1. For a new chapter, add its entry to `src/data/catalog.json` and its lab to `src/labs/index.tsx`. The calendar tests expect 16 chapters over 11 dates, so update them too.
 2. Write `content/NN/lesson.json` with a hook, a prediction, 4–10 sections, a debrief, a decision and a model answer. Each section has a stable kebab-case `id` and the book sections it draws on. `labAfter` names the section the lab follows. Section bodies should total 1,400–4,800 words.
    - A section may have `practice`, a list of exercises such as `{"id": "find-mttf", "prompt": "...", "solution": "..."}`. Each appears after the section as "Work it yourself", with the solution hidden behind a toggle. IDs are kebab-case and unique within the lesson. An exercise links as `#section-id-practice-id`. Add `"optional": true` for extra work outside the lesson's planned time. It shows as "Optional practice", and at least one exercise must stay required.
    - `pauseAfter` is optional. It names the section after which the reader marks a good place to stop. If the lab follows that section, the marker comes after the lab.
