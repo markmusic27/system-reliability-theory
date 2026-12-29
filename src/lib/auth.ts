@@ -53,6 +53,22 @@ export function isGoogleClaims(
   );
 }
 
+export type Reader = { name: string; email: string; picture: string | null };
+
+/** The name and picture Google gave, from claims `isGoogleClaims` has passed. */
+export function readerFromClaims(claims: { email?: unknown; user_metadata?: unknown }): Reader {
+  const metadata = (claims.user_metadata ?? {}) as Record<string, unknown>;
+  const text = (...values: unknown[]) =>
+    values.find((value): value is string => typeof value === "string" && value.trim() !== "")?.trim();
+  const email = text(claims.email) ?? "";
+  const picture = text(metadata.avatar_url, metadata.picture);
+  return {
+    name: text(metadata.full_name, metadata.name) ?? email,
+    email,
+    picture: picture?.startsWith("https://") ? picture : null,
+  };
+}
+
 export function isConfirmedGoogleUser(user: User | null | undefined) {
   return Boolean(
     user &&

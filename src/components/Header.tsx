@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
+import type { Reader } from "@/lib/auth";
+
 import styles from "./Header.module.css";
 import Mark from "./Mark";
 
@@ -30,6 +32,58 @@ function subscribeToTheme(notify: () => void) {
     attributeFilter: ["data-theme"],
   });
   return () => observer.disconnect();
+}
+
+/** Who is signed in, or a way to. It sits left of the theme switch, so nothing shifts when it arrives. */
+function Account() {
+  const [reader, setReader] = useState<Reader | null>();
+  const [broken, setBroken] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    fetch("/auth/session")
+      .then((response) => response.json() as Promise<{ reader: Reader | null }>)
+      .then(
+        (session) => live && setReader(session.reader),
+        // Offline, say: better to show nothing than the wrong answer.
+        () => {},
+      );
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  if (reader === undefined) return null;
+
+  if (!reader) {
+    return (
+      <a href="/login" className={`${styles.control} ${styles.account}`} aria-label="Sign in" title="Not signed in">
+        <svg className={styles.icon} viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="5.25" r="3" />
+          <path d="M2.25 14.25a5.75 5.75 0 0 1 11.5 0" />
+        </svg>
+        <span className={styles.label}>Sign in</span>
+      </a>
+    );
+  }
+
+  return (
+    <span
+      className={`${styles.control} ${styles.account} ${styles.reader}`}
+      role="img"
+      aria-label={`Signed in as ${reader.name}`}
+      title={`Signed in as ${reader.email}`}
+    >
+      {reader.picture && !broken ? (
+        // A 20px picture from Google's own CDN; nothing for next/image to gain.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className={styles.picture} src={reader.picture} alt="" onError={() => setBroken(true)} />
+      ) : (
+        <span className={styles.picture}>{reader.name.charAt(0).toUpperCase()}</span>
+      )}
+      <span className={styles.label}>{reader.name}</span>
+    </span>
+  );
 }
 
 function ThemeToggle() {
@@ -170,6 +224,7 @@ export default function Header() {
           </span>
         </Link>
         <div className={styles.side}>
+          <Account />
           <ThemeToggle />
         </div>
       </div>

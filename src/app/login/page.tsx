@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import nav from "@/components/Header.module.css";
 import Mark from "@/components/Mark";
 
 import styles from "./login.module.css";
@@ -25,21 +26,21 @@ export default async function LoginPage({
     <main className={styles.cover}>
       <div className={styles.photo} aria-hidden="true" />
       <Mark className={styles.mark} />
-      <p className={styles.term}>Private course</p>
+      <p className={styles.term}>Course follows Rausand, Barros & Høyland’s textbook</p>
       <h1 className={styles.title}>
         <span className={styles.line}>System Reliability</span>{" "}
         <span className={styles.line}>
           <i>Theory</i>
         </span>
       </h1>
-      <div className={styles.entry}>
+      <div className={`${styles.entry} ${nav.overCover}`}>
         {message ? (
           <p className={styles.message} role="alert">
             {message}
           </p>
         ) : null}
-        {/* A plain link, so signing in needs no script. */}
-        <a className={styles.button} href="/auth/login">
+        {/* The home cover's nav pill. A plain link, so signing in needs no script. */}
+        <a className={`${nav.control} ${styles.button}`} href="/auth/login">
           Continue with Google
         </a>
       </div>

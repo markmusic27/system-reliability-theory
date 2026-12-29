@@ -33,6 +33,7 @@
 
 .side {
   display: flex;
+  gap: 6px;
   justify-self: end;
 }
 
@@ -106,7 +107,7 @@
   cursor: pointer;
 }
 
-.control:hover {
+.control:not(.reader):hover {
   background: var(--secondary);
 }
 
@@ -144,6 +145,36 @@
   display: none;
 }
 
+/* ---- Who is signed in ---- */
+
+.account {
+  animation: arrive 240ms ease both;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+/* It only tells; there is nothing to press. */
+.reader {
+  cursor: default;
+}
+
+.picture {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--foreground);
+  font-size: 11px;
+  object-fit: cover;
+}
+
 /* ---- Home: floating over the cover ---- */
 
 .floating {
@@ -165,7 +196,7 @@
   backdrop-filter: blur(14px);
 }
 
-.overCover .control:hover {
+.overCover .control:not(.reader):hover {
   background: rgb(52 52 49 / 0.82);
 }
 
@@ -187,13 +218,18 @@
     display: block;
   }
 
-  .nav {
+  .nav,
+  .side {
     gap: 8px;
   }
 
   .control:not(.square) {
     width: auto;
     padding: 0 12px;
+  }
+
+  .control.reader:not(.square) {
+    padding-left: 5px;
   }
 }
 

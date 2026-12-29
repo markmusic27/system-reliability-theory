@@ -44,10 +44,12 @@
 
 .term {
   grid-row: 3;
+  color: #787671;
   margin-bottom: clamp(14px, 2.4vh, 26px);
-  font: 500 12px/1 var(--font-ui);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font: 400 14px/1.4 var(--font-ui);
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-wrap: balance;
   animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
 }
 
@@ -82,12 +84,12 @@
   font-weight: 400;
 }
 
+/* No entrance here: an opacity animation on a parent stops the button's blur from seeing the photograph. */
 .entry {
   grid-row: 6;
   display: grid;
   justify-items: center;
   gap: 14px;
-  animation: rise 500ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
 }
 
 .message {
@@ -95,26 +97,47 @@
   color: #f3c9a8;
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
+/* The nav's pill, a size up. */
+.entry a.button {
+  position: relative;
+  width: auto;
   height: 40px;
   padding: 0 20px;
-  border: 1px solid rgb(250 249 245 / 0.16);
   border-radius: 40px;
-  background: #faf9f5;
-  color: #141413;
-  font: 500 14px/1 var(--font-ui);
-  transition: background-color 150ms ease;
+  overflow: hidden;
+  font-size: 14px;
+  transition:
+    background-color 450ms ease,
+    border-color 450ms ease;
 }
 
-.button:hover {
-  background: #fff;
+/* On hover, earthlight comes up over the pill's lower edge. */
+.entry a.button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(
+    72% 110% at 50% 118%,
+    rgb(226 238 255 / 0.62),
+    rgb(124 164 220 / 0.3) 46%,
+    transparent 100%
+  );
+  opacity: 0;
+  transform: translateY(60%);
+  transition:
+    opacity 450ms ease,
+    transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.button:focus-visible {
-  outline: 2px solid #faf9f5;
-  outline-offset: 3px;
+.entry a.button:hover {
+  border-color: rgb(214 228 250 / 0.42);
+  background: rgb(28 28 26 / 0.72);
+}
+
+.entry a.button:is(:hover, :focus-visible)::before {
+  opacity: 1;
+  transform: none;
 }
 
 @media (max-width: 600px) {

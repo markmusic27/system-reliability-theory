@@ -5,11 +5,12 @@ import { isEmailAllowed } from "@/lib/allowed-emails";
 import { isGoogleClaims, signInRequired, supabaseEnvironment } from "@/lib/auth";
 
 const OPEN_PATHS = new Set(["/login", "/auth/login", "/auth/callback", "/auth/logout"]);
-const CHUNKS = "/_next/static/chunks/";
+/** Vercel serves the build's files from an extra `immutable` folder. */
+const STYLE_SHEET = /^\/_next\/static\/(?:immutable\/)?chunks\/.+\.css$/u;
 
 /** Lessons and quiz banks ship in script chunks, so only style sheets are open. */
 function isStyleSheet(pathname: string) {
-  return pathname.startsWith(CHUNKS) && pathname.endsWith(".css");
+  return STYLE_SHEET.test(pathname);
 }
 
 function keepPrivate(response: NextResponse) {
@@ -64,6 +65,6 @@ export async function proxy(request: NextRequest) {
 export const config = {
   // Open: style sheets, fonts, the icon and the login photograph. Everything else needs the session.
   matcher: [
-    "/((?!_next/static/css|_next/static/media|_next/image|favicon.ico|icon.svg|fonts/|photographs/login\\.jpg$).*)",
+    "/((?!_next/static/css|_next/static/media|_next/static/immutable/media|favicon.ico|icon.svg|fonts/|photographs/login\\.jpg$).*)",
   ],
 };
