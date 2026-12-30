@@ -274,11 +274,38 @@
   color: var(--link);
 }
 
-.entry p {
+.entry > p {
   max-width: 720px;
   margin-top: 2px;
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+.note {
+  max-width: 720px;
+  margin-top: 2px;
+}
+
+/* Single line breaks show as typed, as they do in the notes editor. */
+.note :is(p, li) {
+  white-space: pre-line;
+}
+
+.note :is(h1, h2) {
+  padding-top: 0.4em;
+  font-size: 1.2em;
+  font-weight: 700;
+}
+
+.note :is(h1, h2) + *,
+.note * + :is(h1, h2) {
+  margin-top: 0.6em;
+}
+
+.note hr {
+  margin-block: 1em;
+  border: 0;
+  border-top: 1px solid var(--border);
 }
 
 /* ---- Glossary ---- */

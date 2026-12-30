@@ -79,9 +79,7 @@
 .source div{padding:5px 0}
 .source a{color:var(--link)}
 .sheet{width:var(--sheet);position:fixed;right:0;top:var(--page-top);bottom:0;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--border);padding:14px 16px 16px 18px;background:var(--card);z-index:35}
-.sheet h2{font:600 13px/1.4 var(--font-ui);letter-spacing:0;color:var(--muted-foreground)}
-.sheet textarea{flex:1;border:0;background:none;padding:0;resize:none;min-height:100px;font-size:15px;line-height:1.6}
-.sheet textarea:focus{outline:0}
+.sheet>h2{font:600 13px/1.4 var(--font-ui);letter-spacing:0;color:var(--muted-foreground)}
 .resize{touch-action:none;position:absolute;top:0;bottom:0;left:-4px;width:9px;cursor:ew-resize}
 .resize:hover{background:var(--border)}
 /* With notes open the lesson moves left of the sheet, and the chapter's contents step aside. */

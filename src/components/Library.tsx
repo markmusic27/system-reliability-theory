@@ -4,6 +4,7 @@ import Link from "next/link";
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, KeyboardEvent } from "react";
 
+import { noteForReading } from "@/lib/math";
 import { empty, formatDay } from "@/lib/plan";
 import { parseStudy, replaceStudy, useCourse } from "@/lib/progress";
 import type { ChapterRecord, StudyData } from "@/lib/types";
@@ -300,7 +301,14 @@ function Notebook({ course }: { course: Course }) {
                   <h4 className="kicker">
                     <Link href={`/chapter/${chapter.nn}${entry.anchor}`}>{entry.title}</Link>
                   </h4>
-                  <p>{entry.text}</p>
+                  {/* Chapter notes are written in Markdown; predictions and decisions are plain text. */}
+                  {entry.key === "note" ? (
+                    <div className={styles.note}>
+                      <Markdown>{noteForReading(entry.text)}</Markdown>
+                    </div>
+                  ) : (
+                    <p>{entry.text}</p>
+                  )}
                 </div>
               ))}
             </div>

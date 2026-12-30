@@ -1,6 +1,7 @@
 'use client'
 import {useEffect, useLayoutEffect, useRef, useState, useMemo, useSyncExternalStore, Fragment} from 'react'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import {useRouter} from 'next/navigation'
 import {saveRecord, useCourse} from '@/lib/progress'
 import {QUIZ_MINUTES, QUIZ_SESSION_QUESTION_COUNT} from '@/lib/quiz-session'
@@ -9,6 +10,10 @@ import {covers} from '@/lib/covers'
 import {labs} from '@/labs'
 import Markdown from './Markdown'
 import s from './Reader.module.css'
+
+// The editor loads with the notes, so lessons stay light for readers who never open them.
+const loadEditor=()=>import('./NotesEditor')
+const NotesEditor=dynamic(loadEditor,{ssr:false})
 
 type Props = {chapter:Chapter,lesson:Lesson}
 const blank:LabState={}
@@ -34,8 +39,6 @@ export default function Reader({chapter:c,lesson}:Props) {
   const returnTo=useSyncExternalStore(noop,readBack,()=>'')
   const [showSource,setShowSource]=useState(false)
   const toggleRef=useRef<HTMLButtonElement>(null)
-  const noteRef=useRef<HTMLTextAreaElement>(null)
-  const caret=useRef<number|null>(null)
   const caretKey='reliability.caret.'+c.id
   const restored=useRef(false)
   const held=useRef<{node:Element,top:number}|null>(null)
@@ -96,31 +99,19 @@ export default function Reader({chapter:c,lesson}:Props) {
   },[notes])
   function openNotes(){holdPlace();setNotes(true)}
   // Focus would otherwise fall back to the top of the page with the sheet.
-  function closeNotes(){if(noteRef.current)keepCaret(noteRef.current);holdPlace();setNotes(false);toggleRef.current?.focus({preventScroll:true})}
+  function closeNotes(){holdPlace();setNotes(false);toggleRef.current?.focus({preventScroll:true})}
   useEffect(()=>{
     function keys(e:KeyboardEvent){
-      if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey)return
-      if(e.key==='Escape' && notes){closeNotes();return}
+      if(e.altKey||e.metaKey||e.ctrlKey)return
+      // The editor marks every Escape as handled, so one typed in the notes still closes them.
+      if(e.key==='Escape'&&notes&&(!e.defaultPrevented||(e.target as Element)?.closest?.('#notes'))){closeNotes();return}
+      if(e.defaultPrevented)return
       if((e.target as HTMLElement)?.closest('input,select,textarea,button[role="slider"],[contenteditable="true"]'))return
       if(e.key.toLowerCase()==='n'&&!e.repeat){e.preventDefault();if(notes)closeNotes();else openNotes()}
     }
     document.addEventListener('keydown',keys)
     return ()=>document.removeEventListener('keydown',keys)
   })
-  // Opening the notes returns the caret to where it was left, or to the end the first time.
-  useEffect(()=>{
-    const box=noteRef.current
-    if(!notes||!box)return
-    let at=caret.current
-    if(at===null){try{const kept=sessionStorage.getItem(caretKey);if(kept!==null)at=Number(kept)}catch{/* start from the end */}}
-    at=Math.min(at===null||Number.isNaN(at)?box.value.length:at,box.value.length)
-    box.setSelectionRange(at,at)
-    box.focus({preventScroll:true})
-  },[notes,caretKey])
-  function keepCaret(box:HTMLTextAreaElement){
-    caret.current=box.selectionStart
-    try{sessionStorage.setItem(caretKey,String(box.selectionStart))}catch{/* kept for this visit only */}
-  }
   // The column beside it keeps at least 420px, as the stylesheet does.
   const setNoteSize=(n:number)=>setWidth(Math.max(295,Math.min(530,window.innerWidth-420,n)))
   const toggle=()=>notes?closeNotes():openNotes()
@@ -144,7 +135,7 @@ export default function Reader({chapter:c,lesson}:Props) {
         <Link className={s.back} href={returnTo||'/'}>← {returnTo?'Back to quiz':'Syllabus'}</Link>
         <span className={s.divider}/>
         <span className={s.chapter}>Ch. {c.nn}</span><span className={s.topic}>{c.topic}</span>
-        <button ref={toggleRef} type="button" aria-expanded={notes} aria-controls="notes" onClick={toggle} className={'ui-button quiet '+s.toggle}>
+        <button ref={toggleRef} type="button" aria-expanded={notes} aria-controls="notes" onClick={toggle} onPointerEnter={loadEditor} onFocus={loadEditor} className={'ui-button quiet '+s.toggle}>
           <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><rect x="3" y="2" width="14" height="16"/><path d="M6 6h8M6 10h8M6 14h4"/></svg>
           Notes <kbd>N</kbd>
         </button>
@@ -224,7 +215,8 @@ export default function Reader({chapter:c,lesson}:Props) {
         onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)) setNoteSize(window.innerWidth-e.clientX)}}
         onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setNoteSize(width+(e.key==='ArrowLeft'?15:-15))}}}/>
       <h2 id="notes-title">Chapter {Number(c.nn)} Notes</h2>
-      <textarea ref={noteRef} aria-labelledby="notes-title" value={rec.note??''} onChange={e=>{keepCaret(e.currentTarget);saveRecord(c.id,{note:e.target.value})}} onSelect={e=>keepCaret(e.currentTarget)} onBlur={e=>keepCaret(e.currentTarget)} placeholder="Keep a question or a design idea here…" disabled={!ready}/>
+      {/* The editor keeps the caret where it was left, in session storage under caretKey, and puts it back on opening. */}
+      <NotesEditor value={rec.note??''} ready={ready} caretKey={caretKey} labelledBy="notes-title" onChange={note=>saveRecord(c.id,{note})} placeholder="Keep a question or a design idea here…"/>
     </aside>}
   </main>
 }
