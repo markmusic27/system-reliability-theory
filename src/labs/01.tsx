@@ -21,7 +21,7 @@ const clip = (list: Span[], a: number, b: number) =>
 /** Registration takes the last ten minutes of an exchange, less when the whole exchange is short. */
 const videoAfter = (swap: number) => Math.max(1, swap - REGISTER);
 
-/** One shift. The station records whenever it is ready; review rejects one window after 14:00. */
+/** One shift. The station records whenever it is ready; review rejects one window after 2:00 PM. */
 function replay({ part, spare, swap, reject, second }: Setup) {
   const back = spare ? FAIL + swap : part ? PART_BACK : null;
   const hit = second && back !== null;
@@ -46,8 +46,12 @@ function replay({ part, spare, swap, reject, second }: Setup) {
 
 const num = (v: unknown, fallback: number, lo: number, hi: number) =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : fallback;
-const clock = (m: number) =>
-  `${String(8 + Math.floor(m / 60)).padStart(2, '0')}:${String(Math.round(m % 60)).padStart(2, '0')}`;
+/** Minutes since the 8:00 AM shift start, as a 12-hour clock time such as "9:12 AM". */
+const clock = (m: number) => {
+  const mins = Math.round(m);
+  const hour = 8 + Math.floor(mins / 60);
+  return `${hour % 12 || 12}:${String(mins % 60).padStart(2, '0')} ${hour < 12 ? 'AM' : 'PM'}`;
+};
 const inside = (list: Span[], t: number) => list.some(([a, b]) => t >= a && (t < b || (b === SHIFT && t === SHIFT)));
 
 const mono = { fontFamily: 'var(--font-mono)', fontSize: 11 } as const;
@@ -137,7 +141,7 @@ function Timeline({ run, t, reject }: { run: ReturnType<typeof replay>; t: numbe
   return (
     <div ref={ref} style={box}>
       <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img"
-        aria-label={`Shift timeline 08:00 to 16:00. ${lanes.map((l) => `${l.name}: ${l.min} minutes, ${say(l.list)}.`).join(' ')} Rejected recording: ${say(run.rejected)}.`}>
+        aria-label={`Shift timeline 8:00 AM to 4:00 PM. ${lanes.map((l) => `${l.name}: ${l.min} minutes, ${say(l.list)}.`).join(' ')} Rejected recording: ${say(run.rejected)}.`}>
         <defs>
           <pattern id={hatch} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill="var(--background)" />
@@ -163,7 +167,7 @@ function Timeline({ run, t, reject }: { run: ReturnType<typeof replay>; t: numbe
             ))}
           </g>
         ))}
-        {(w > 520 ? [0, 60, 120, 180, 240, 300, 360, 420, 480] : [0, 120, 240, 360, 480]).map((m) => (
+        {(w > 640 ? [0, 60, 120, 180, 240, 300, 360, 420, 480] : w > 340 ? [0, 120, 240, 360, 480] : [0, 240, 480]).map((m) => (
           <g key={m}>
             <line x1={x(m)} x2={x(m)} y1={184} y2={189} stroke={MUTED} />
             <text x={x(m)} y={203} textAnchor={m === 0 ? 'start' : m === SHIFT ? 'end' : 'middle'} fill={MUTED} style={mono}>{clock(m)}</text>
@@ -254,7 +258,7 @@ export default function Lab({ value, onChange }: LabProps) {
     { name: 'Halve the exchange time', next: { ...setup, swap: swap / 2 }, on: true },
     { name: 'Prevent the labeling error', next: { ...setup, reject: 0 }, on: true },
     { name: 'Stock a validated spare', next: { ...setup, spare: true }, on: !spare },
-    { name: 'Get the part by 13:00', next: { ...setup, part: true }, on: !part },
+    { name: 'Get the part by 1:00 PM', next: { ...setup, part: true }, on: !part },
   ].filter((f) => f.on).map((f) => {
     const after = replay(f.next);
     return { name: f.name, station: after.stationMin - run.stationMin, accepted: after.acceptedMin - run.acceptedMin };
@@ -266,7 +270,7 @@ export default function Lab({ value, onChange }: LabProps) {
 
   return (
     <div className="lab-stack">
-      <Choice label="Make a call first. The spare is fitted at 09:12. If the original arm also comes back at 13:00, which totals grow?"
+      <Choice label="Make a call first. The spare is fitted at 9:12 AM. If the original arm also comes back at 1:00 PM, which totals grow?"
         value={guess} options={[...GUESSES]}
         onPick={(id) => onChange({ guess: id, part: true, spare: true, swap: 12, reject: 30, second: false })} />
       {guess && (
@@ -278,7 +282,7 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <div className="lab-grid">
         <Choice label="Original arm" value={part ? 'yes' : 'no'}
-          options={[{ id: 'no', name: 'No part today' }, { id: 'yes', name: 'Back at 13:00' }]}
+          options={[{ id: 'no', name: 'No part today' }, { id: 'yes', name: 'Back at 1:00 PM' }]}
           onPick={(id) => onChange({ part: id === 'yes' })} />
         <Choice label="Validated spare" value={spare ? 'yes' : 'no'}
           options={[{ id: 'yes', name: 'On the shelf' }, { id: 'no', name: 'None' }]}
@@ -286,7 +290,7 @@ export default function Lab({ value, onChange }: LabProps) {
       </div>
       <div className="lab-grid">
         <Slider label="Exchange through calibration" shown={`${swap} min`} value={swap} min={3} max={60} step={1} onChange={(v) => onChange({ swap: v })} />
-        <Slider label="Review rejects from 14:00" shown={`${reject} min`} value={reject} min={0} max={90} step={5} onChange={(v) => onChange({ reject: v })} />
+        <Slider label="Review rejects from 2:00 PM" shown={`${reject} min`} value={reject} min={0} max={90} step={5} onChange={(v) => onChange({ reject: v })} />
       </div>
 
       <div className="lab-grid" aria-live="polite">
@@ -338,14 +342,14 @@ export default function Lab({ value, onChange }: LabProps) {
 
       <div>
         <h3>What was the repaired arm for?</h3>
-        <label><input type="checkbox" checked={second} onChange={(e) => onChange({ second: e.target.checked, ...(e.target.checked ? { t: SECOND + 40 } : {}) })} />Fail the running arm at 15:00</label>
+        <label><input type="checkbox" checked={second} onChange={(e) => onChange({ second: e.target.checked, ...(e.target.checked ? { t: SECOND + 40 } : {}) })} />Fail the running arm at 3:00 PM</label>
         {second && (
           <p role="status">
             {!run.hit
-              ? 'The station was already dark at 15:00. There was no running arm to lose.'
+              ? 'The station was already dark at 3:00 PM. There was no running arm to lose.'
               : run.covered
                 ? <>The original is ready, so it goes back on in {swap} minutes. Station ready is <strong>{run.stationMin}</strong>. Without that repair it would be {replay({ ...setup, part: false }).stationMin}.</>
-                : <>Nothing is left on the shelf. The station stays dark until 16:00 and ends at <strong>{run.stationMin}</strong> minutes{spare ? <>. With the original repaired at 13:00 it would be {replay({ ...setup, part: true }).stationMin}</> : null}.</>}
+                : <>Nothing is left on the shelf. The station stays dark until 4:00 PM and ends at <strong>{run.stationMin}</strong> minutes{spare ? <>. With the original repaired at 1:00 PM it would be {replay({ ...setup, part: true }).stationMin}</> : null}.</>}
           </p>
         )}
       </div>
@@ -354,7 +358,7 @@ export default function Lab({ value, onChange }: LabProps) {
         <summary>Compare all four situations as a table</summary>
         <div className="lab-scroll">
           <table style={{ overflowWrap: 'normal' }}>
-            <thead><tr><th scope="col">Spare</th><th scope="col">Original at 13:00</th><th scope="col">Arm ready</th><th scope="col">Station ready</th><th scope="col">Accepted</th></tr></thead>
+            <thead><tr><th scope="col">Spare</th><th scope="col">Original at 1:00 PM</th><th scope="col">Arm ready</th><th scope="col">Station ready</th><th scope="col">Accepted</th></tr></thead>
             <tbody>{rows.map(({ s, p, r }) => {
               const here = s === spare && p === part;
               return (
@@ -366,7 +370,7 @@ export default function Lab({ value, onChange }: LabProps) {
           </table>
         </div>
       </details>
-      <p className="lab-hint">Assumes failure at 09:00, a compatible spare, no idle time while ready, and a 13:00 return that already includes refitting and checks. Simulated shift, minutes.</p>
+      <p className="lab-hint">Assumes failure at 9:00 AM, a compatible spare, no idle time while ready, and a 1:00 PM return that already includes refitting and checks. Simulated shift, minutes.</p>
     </div>
   );
 }

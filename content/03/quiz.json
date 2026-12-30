@@ -423,7 +423,7 @@
       "id": "c03-true-age",
       "concept": "Sample freshness",
       "difficulty": "exam",
-      "prompt": "A joint node's clock runs 0.15 s ahead of the host clock. Its last sample is stamped 10:14:02.50 by the node. The host clock now reads 10:14:05.10. How old is that sample, in seconds?",
+      "prompt": "A joint node's clock runs 0.15 s ahead of the host clock. Its last sample is stamped 10:14:02.50 AM by the node. The host clock now reads 10:14:05.10 AM. How old is that sample, in seconds?",
       "explanation": "On the host clock the sample was taken at 02.50 − 0.15 = 02.35 s. Its age is 5.10 − 2.35 = 2.75 s. Subtracting the raw stamps gives 2.60 s and hides the clock offset.",
       "sourceRefs": [
         "SRT3 §3.7",
@@ -453,7 +453,7 @@
       "id": "c03-suspect-takes",
       "concept": "Bounding a hidden fault",
       "difficulty": "exam",
-      "prompt": "Back-to-back 10-minute episodes start at 09:00. Joint tracking was verified good at 09:24 and found bad at 11:06. The onset time is unknown. How many episodes overlap the suspect window and need review?",
+      "prompt": "Back-to-back 10-minute episodes start at 9:00 AM. Joint tracking was verified good at 9:24 AM and found bad at 11:06 AM. The onset time is unknown. How many episodes overlap the suspect window and need review?",
       "explanation": "The window runs from minute 24 to minute 126. The first affected episode covers minutes 20–30 and the last covers 120–130. That is episodes 3 through 13, or 11 episodes. Reviewing only the episode in which the fault was noticed assumes it began at discovery.",
       "sourceRefs": [
         "SRT3 §3.2",

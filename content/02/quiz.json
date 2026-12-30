@@ -714,7 +714,7 @@
     {
       "id": "c02-night",
       "scenario": "The mode nobody ordered",
-      "setup": "A smart camera has a night mode that no task uses. After 18:00 the aisle lights dim, night mode switches on by itself and the rate falls from 30 to 15 frames per second. The task needs at least 25. The camera board and cable pass every electrical test. With night mode forced off in the same dim light, the rate stays at 30 and the images remain usable.",
+      "setup": "A smart camera has a night mode that no task uses. After 6:00 PM the aisle lights dim, night mode switches on by itself and the rate falls from 30 to 15 frames per second. The task needs at least 25. The camera board and cable pass every electrical test. With night mode forced off in the same dim light, the rate stays at 30 and the images remain usable.",
       "concept": "Superfluous functions",
       "difficulty": "exam",
       "sourceRefs": [
@@ -778,7 +778,7 @@
             },
             {
               "id": "d",
-              "text": "Repeat the electrical tests on the board and cable at 18:00"
+              "text": "Repeat the electrical tests on the board and cable at 6:00 PM"
             }
           ],
           "answerMode": "single",

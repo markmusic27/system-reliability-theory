@@ -67,7 +67,7 @@
       "id": "c08-two-drivers",
       "concept": "Cascading failures",
       "difficulty": "exam",
-      "prompt": "Two motor drivers share a payload. Driver 1 fails at 10:02. Driver 2's current jumps at once to 140% of its rating, and it trips at 10:09. The input supply stays flat throughout. Which change best targets this sequence?",
+      "prompt": "Two motor drivers share a payload. Driver 1 fails at 10:02 AM. Driver 2's current jumps at once to 140% of its rating, and it trips at 10:09 AM. The input supply stays flat throughout. Which change best targets this sequence?",
       "explanation": "The second failure followed the overload created by the first. Cutting the load keeps the survivor inside its rating. Separate supplies would be the right fix for a shared sag, and the flat supply trace argues against that. Different lots address a hidden common defect, which this trace does not suggest.",
       "sourceRefs": [
         "SRT3 §8.3",
