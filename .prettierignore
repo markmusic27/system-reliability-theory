@@ -1,0 +1,10 @@
+# Lessons, quiz banks and the catalog keep their own layout.
+content/
+src/data/
+public/
+*.md
+package-lock.json
+.next/
+.tmp/
+.data/
+next-env.d.ts

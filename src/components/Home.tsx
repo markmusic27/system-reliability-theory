@@ -214,11 +214,20 @@ function UpNext({ course }: { course: Course }) {
 /** Hardware from the cases, drawn on a 24 unit grid. */
 const STICKERS = [
   // Wrist camera
-  <path key="camera" d="M3.5 7.5h4l1.5-2.5h6l1.5 2.5h4v11h-17zM12 9.5a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z" />,
+  <path
+    key="camera"
+    d="M3.5 7.5h4l1.5-2.5h6l1.5 2.5h4v11h-17zM12 9.5a3.25 3.25 0 1 0 0 6.5 3.25 3.25 0 0 0 0-6.5Z"
+  />,
   // Encoder disc
-  <path key="encoder" d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 9.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18" />,
+  <path
+    key="encoder"
+    d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17ZM12 9.75a2.25 2.25 0 1 0 0 4.5 2.25 2.25 0 0 0 0-4.5ZM12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"
+  />,
   // Arm
-  <path key="arm" d="M4 20.5h8M6 20.5v-4h4v4M8 16.5 6.5 9l8-4.5M14.5 4.5l4 3.5M18.5 8v3.5M18.5 8H22M6.5 7.25a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Z" />,
+  <path
+    key="arm"
+    d="M4 20.5h8M6 20.5v-4h4v4M8 16.5 6.5 9l8-4.5M14.5 4.5l4 3.5M18.5 8v3.5M18.5 8H22M6.5 7.25a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Z"
+  />,
   // Cable and connectors
   <path key="cable" d="M3 4.5h5v5H3zM16 14.5h5v5h-5zM8 7h5.5a3 3 0 0 1 0 6h-4a2 2 0 0 0 0 4H16" />,
   // Module and spare
@@ -375,8 +384,8 @@ function DayCard({
         <p>{chapters.map((chapter) => DECISIONS[chapter.id] ?? chapter.topic).join(" ")}</p>
         <p className={styles.cardTime}>
           {formatMinutes(minutes)} · {formatMinutes(lessons)} lesson
-          {chapters.length === 1 ? "" : "s"} + {formatMinutes(chapters.length * QUIZ_MINUTES)}{" "}
-          quiz{chapters.length === 1 ? "" : "zes"}
+          {chapters.length === 1 ? "" : "s"} + {formatMinutes(chapters.length * QUIZ_MINUTES)} quiz
+          {chapters.length === 1 ? "" : "zes"}
         </p>
         {unplaced ? (
           <p className={styles.cardUnplaced}>
@@ -469,7 +478,11 @@ export default function Home() {
           </figure>
           <p className={styles.credit}>
             Cover: sunrise from the International Space Station,{" "}
-            <a href="https://images.nasa.gov/details/iss073e1068530" target="_blank" rel="noreferrer">
+            <a
+              href="https://images.nasa.gov/details/iss073e1068530"
+              target="_blank"
+              rel="noreferrer"
+            >
               NASA
             </a>
           </p>

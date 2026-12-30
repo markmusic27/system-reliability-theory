@@ -24,6 +24,9 @@ export async function GET(request: Request) {
     if (error || !data.url) throw new Error("Sign-in could not start.");
     return NextResponse.redirect(data.url, { status: 303, headers });
   } catch {
-    return NextResponse.redirect(new URL("/login?error=configuration", origin), { status: 303, headers });
+    return NextResponse.redirect(new URL("/login?error=configuration", origin), {
+      status: 303,
+      headers,
+    });
   }
 }

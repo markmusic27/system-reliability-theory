@@ -22,18 +22,23 @@ import {
 const SEEDS = 100;
 
 test("numeric grading includes decimal endpoints without relaxing exact answers", () => {
-  assert.ok(isNumericQuizAnswerCorrect({ correctAnswer: [1.83, 3.52], tolerance: 0.03 }, "1.8, 3.55"));
+  assert.ok(
+    isNumericQuizAnswerCorrect({ correctAnswer: [1.83, 3.52], tolerance: 0.03 }, "1.8, 3.55"),
+  );
   assert.ok(isNumericQuizAnswerCorrect({ correctAnswer: 3.52, tolerance: 0.02 }, "3.5"));
   assert.ok(!isNumericQuizAnswerCorrect({ correctAnswer: 3.52, tolerance: 0.02 }, "3.499999"));
   assert.ok(!isNumericQuizAnswerCorrect({ correctAnswer: 0.062, tolerance: 0.0005 }, "0.063"));
-  assert.ok(!isNumericQuizAnswerCorrect({ correctAnswer: 149, tolerance: 0 }, "149.00000000000003"));
+  assert.ok(
+    !isNumericQuizAnswerCorrect({ correctAnswer: 149, tolerance: 0 }, "149.00000000000003"),
+  );
 });
 
 test("only percentage questions allow a trailing percent sign, with no rescaling", () => {
   const question = { correctAnswer: 75, tolerance: 0, answerLabel: "percent" };
   for (const input of ["75", "75%", "75 %"]) assert.ok(isNumericQuizAnswerCorrect(question, input));
   assert.ok(isNumericQuizAnswerCorrect({ ...question, answerLabel: "%" }, "75%"));
-  for (const input of ["0.75%", "75%%", "%75"]) assert.ok(!isNumericQuizAnswerCorrect(question, input));
+  for (const input of ["0.75%", "75%%", "%75"])
+    assert.ok(!isNumericQuizAnswerCorrect(question, input));
   for (const answerLabel of [undefined, "percentage points", "hours"]) {
     assert.ok(!isNumericQuizAnswerCorrect({ ...question, answerLabel }, "75%"));
   }

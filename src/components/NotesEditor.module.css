@@ -1,43 +1,176 @@
 /* The note fills the sheet below its title and scrolls on its own, like the text area it replaced. */
-.box{flex:1;min-height:100px;overflow-y:auto;display:flex;flex-direction:column;margin-right:-8px;padding-right:8px;overscroll-behavior:contain}
-.editor{flex:1;outline:0;font:15px/1.6 var(--font-serif-stack);color:var(--foreground);overflow-wrap:anywhere;padding-bottom:24px;caret-color:var(--link)}
-.editor[aria-readonly="true"]{color:var(--muted-foreground)}
-.editor>*+*{margin-top:.7em}
-.editor :is(h1,h2,h3){font-family:var(--font-serif-stack);font-weight:600;letter-spacing:-.015em;line-height:1.25;color:var(--foreground)}
-.editor h1{font-size:23px}
-.editor h2{font-size:19px}
-.editor h3{font-size:16.5px}
-.editor>:is(h1,h2,h3):not(:first-child){margin-top:1.15em}
-.editor :is(h1,h2,h3)+*{margin-top:.4em}
-.editor :is(ul,ol){padding-left:1.4em}
-.editor ul{list-style:disc}
-.editor ol{list-style:decimal}
-.editor ul ul{list-style:circle}
-.editor li::marker{color:var(--muted-foreground)}
-.editor li+li,.editor li>*+*{margin-top:.25em}
-.editor ul[data-type="taskList"]{list-style:none;padding-left:.2em}
-.editor ul[data-type="taskList"] li{display:flex;gap:.55em;align-items:baseline}
-.editor ul[data-type="taskList"] li>label{flex:none;user-select:none}
-.editor ul[data-type="taskList"] li>div{flex:1;min-width:0}
-.editor ul[data-type="taskList"] input{accent-color:var(--link);translate:0 1px}
-.editor li[data-checked="true"]>div{color:var(--muted-foreground);text-decoration:line-through}
-.editor blockquote{padding-left:14px;border-left:2px solid var(--link);color:var(--secondary-foreground)}
-.editor code{font:.84em/1.5 var(--font-mono);padding:1px 4px;background:var(--secondary)}
-.editor pre{padding:10px 12px;background:var(--secondary);overflow-x:auto;white-space:pre;font:12.5px/1.55 var(--font-mono)}
-.editor pre code{padding:0;background:none;font:inherit}
-.editor hr{border:0;border-top:1px solid var(--border);margin-block:1.1em}
-.editor hr:global(.ProseMirror-selectednode){border-top-color:var(--link)}
-.editor a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
-.editor s{color:var(--muted-foreground)}
+.box {
+  flex: 1;
+  min-height: 100px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  margin-right: -8px;
+  padding-right: 8px;
+  overscroll-behavior: contain;
+}
+.editor {
+  flex: 1;
+  outline: 0;
+  font: 15px/1.6 var(--font-serif-stack);
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+  padding-bottom: 24px;
+  caret-color: var(--link);
+}
+.editor[aria-readonly="true"] {
+  color: var(--muted-foreground);
+}
+.editor > * + * {
+  margin-top: 0.7em;
+}
+.editor :is(h1, h2, h3) {
+  font-family: var(--font-serif-stack);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--foreground);
+}
+.editor h1 {
+  font-size: 23px;
+}
+.editor h2 {
+  font-size: 19px;
+}
+.editor h3 {
+  font-size: 16.5px;
+}
+.editor > :is(h1, h2, h3):not(:first-child) {
+  margin-top: 1.15em;
+}
+.editor :is(h1, h2, h3) + * {
+  margin-top: 0.4em;
+}
+.editor :is(ul, ol) {
+  padding-left: 1.4em;
+}
+.editor ul {
+  list-style: disc;
+}
+.editor ol {
+  list-style: decimal;
+}
+.editor ul ul {
+  list-style: circle;
+}
+.editor li::marker {
+  color: var(--muted-foreground);
+}
+.editor li + li,
+.editor li > * + * {
+  margin-top: 0.25em;
+}
+.editor ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.2em;
+}
+.editor ul[data-type="taskList"] li {
+  display: flex;
+  gap: 0.55em;
+  align-items: baseline;
+}
+.editor ul[data-type="taskList"] li > label {
+  flex: none;
+  user-select: none;
+}
+.editor ul[data-type="taskList"] li > div {
+  flex: 1;
+  min-width: 0;
+}
+.editor ul[data-type="taskList"] input {
+  accent-color: var(--link);
+  translate: 0 1px;
+}
+.editor li[data-checked="true"] > div {
+  color: var(--muted-foreground);
+  text-decoration: line-through;
+}
+.editor blockquote {
+  padding-left: 14px;
+  border-left: 2px solid var(--link);
+  color: var(--secondary-foreground);
+}
+.editor code {
+  font: 0.84em/1.5 var(--font-mono);
+  padding: 1px 4px;
+  background: var(--secondary);
+}
+.editor pre {
+  padding: 10px 12px;
+  background: var(--secondary);
+  overflow-x: auto;
+  white-space: pre;
+  font: 12.5px/1.55 var(--font-mono);
+}
+.editor pre code {
+  padding: 0;
+  background: none;
+  font: inherit;
+}
+.editor hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin-block: 1.1em;
+}
+.editor hr:global(.ProseMirror-selectednode) {
+  border-top-color: var(--link);
+}
+.editor a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.editor s {
+  color: var(--muted-foreground);
+}
 /* A table or image the editor can't show is kept as its Markdown source. */
-.editor [data-kept]{color:var(--muted-foreground)}
-.editor pre[data-kept]{white-space:pre}
-.editor :global(.ProseMirror-selectednode)[data-kept]{outline:1px solid var(--link)}
-.editor :global(.is-editor-empty):first-child::before{content:attr(data-placeholder);float:left;height:0;pointer-events:none;color:var(--muted-foreground)}
+.editor [data-kept] {
+  color: var(--muted-foreground);
+}
+.editor pre[data-kept] {
+  white-space: pre;
+}
+.editor :global(.ProseMirror-selectednode)[data-kept] {
+  outline: 1px solid var(--link);
+}
+.editor :global(.is-editor-empty):first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--muted-foreground);
+}
 /* Math is typeset in place of its TeX, like the lessons' math, and shows its TeX while the caret is in it. */
-.editor :global(.note-math-hidden){display:none}
-.editor :global(.note-math){cursor:text;overflow-wrap:normal}
-.editor :global(.note-math) :global(.katex){overflow-wrap:normal;white-space:nowrap}
-.editor :global(.note-math-display){display:block;max-width:100%;overflow-x:auto;overflow-y:hidden;text-align:center;padding:2px 0}
-.editor :global(.note-math-display) :global(.katex-display){margin:.35em 0;padding:2px 0;overflow:visible}
-.editor :global(.note-math-source){font:.84em/1.5 var(--font-mono);color:var(--secondary-foreground)}
+.editor :global(.note-math-hidden) {
+  display: none;
+}
+.editor :global(.note-math) {
+  cursor: text;
+  overflow-wrap: normal;
+}
+.editor :global(.note-math) :global(.katex) {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.editor :global(.note-math-display) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+  padding: 2px 0;
+}
+.editor :global(.note-math-display) :global(.katex-display) {
+  margin: 0.35em 0;
+  padding: 2px 0;
+  overflow: visible;
+}
+.editor :global(.note-math-source) {
+  font: 0.84em/1.5 var(--font-mono);
+  color: var(--secondary-foreground);
+}

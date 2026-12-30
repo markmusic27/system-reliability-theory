@@ -9,7 +9,8 @@ export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
   const origin = siteOrigin(request.url);
   const headers = { "Cache-Control": "private, no-store" };
-  const to = (path: string) => NextResponse.redirect(new URL(path, origin), { status: 303, headers });
+  const to = (path: string) =>
+    NextResponse.redirect(new URL(path, origin), { status: 303, headers });
   const code = new URL(request.url).searchParams.get("code");
   if (!code) return to("/login?error=oauth");
 

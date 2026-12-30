@@ -296,5 +296,7 @@
 }
 
 @media (max-width: 380px) {
-  .nav { gap: 4px }
+  .nav {
+    gap: 4px;
+  }
 }

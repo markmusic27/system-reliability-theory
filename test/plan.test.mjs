@@ -36,10 +36,8 @@ function study({ finished = [], lessonOnly = [], on = original, ...rest } = {}) 
   };
 }
 
-const layout = (result) =>
-  Object.fromEntries(result.days.map((day) => [day.date, day.chapters]));
-const dayOf = (result, chapter) =>
-  result.days.find((day) => day.chapters.includes(chapter))?.date;
+const layout = (result) => Object.fromEntries(result.days.map((day) => [day.date, day.chapters]));
+const dayOf = (result, chapter) => result.days.find((day) => day.chapters.includes(chapter))?.date;
 
 function assertEveryChapterOnce(result) {
   assert.deepEqual(result.days.flatMap((day) => day.chapters).sort(), ids);
@@ -71,7 +69,10 @@ test("the default calendar is 11 consecutive dates with five double days", () =>
   assert.equal(result.days.at(-1).date, LAST);
   assert.equal(result.days.filter((day) => day.chapters.length === 2).length, 5);
   assert.equal(result.days.filter((day) => day.chapters.length === 1).length, 6);
-  assert.deepEqual(result.days.flatMap((day) => day.chapters), ids);
+  assert.deepEqual(
+    result.days.flatMap((day) => day.chapters),
+    ids,
+  );
   assert.equal(result.extra, 0);
 });
 
@@ -111,7 +112,11 @@ test("an unsubmitted attempt leaves the quiz pending", () => {
 
 test("the best score survives a weaker or unfinished retry", () => {
   const data = study({ finished: [id(1)] });
-  data.attempts[id(1)] = [submitted(START, 10), submitted("2026-12-29", 4), { spec: {}, responses: {} }];
+  data.attempts[id(1)] = [
+    submitted(START, 10),
+    submitted("2026-12-29", 4),
+    { spec: {}, responses: {} },
+  ];
   const [chapter] = plan(catalog, data, START).chapters;
   assert.deepEqual(chapter.best, { score: 10, total: 14 });
   assert.equal(chapter.quizDone, true);
@@ -171,7 +176,11 @@ test("chapters finished today count against today's cap", () => {
   assert.deepEqual(layout(two)["2026-12-28"], range(1, 2));
   assert.deepEqual(layout(two)["2026-12-29"], range(3, 4));
 
-  const three = plan(catalog, study({ finished: range(1, 3), on: () => "2026-12-28" }), "2026-12-28");
+  const three = plan(
+    catalog,
+    study({ finished: range(1, 3), on: () => "2026-12-28" }),
+    "2026-12-28",
+  );
   assert.deepEqual(layout(three)["2026-12-28"], range(1, 3));
   assert.deepEqual(layout(three)["2026-12-29"], range(4, 5));
 });
@@ -203,7 +212,10 @@ test("catching up keeps order, a cap of two a day and never moves work earlier",
       // Only chapters counted in extra may take a day past two, on the last day.
       const placed = pending.slice(0, pending.length - result.extra);
       const overflow = pending.slice(placed.length);
-      assert.ok(overflow.every((chapter) => dayOf(result, chapter) === LAST), where);
+      assert.ok(
+        overflow.every((chapter) => dayOf(result, chapter) === LAST),
+        where,
+      );
       for (const { chapters } of result.days) {
         if (!chapters.some((chapter) => placed.includes(chapter))) continue;
         assert.ok(chapters.filter((chapter) => !overflow.includes(chapter)).length <= 2, where);

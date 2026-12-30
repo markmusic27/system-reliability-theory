@@ -29,7 +29,7 @@ test("shared files in content/ and src/ hold no private strings", () => {
 
 // The rest proves the verifier itself catches what it claims to, using a small
 // synthetic chapter that does not depend on the authored content.
-const chapter = { id: "chapter-01", nn: "01", sections: { "1.1": {}, "1.10": {} } };
+const chapter = { id: "chapter-01", nn: "01", sections: { 1.1: {}, "1.10": {} } };
 const sourceRefs = ["SRT3 §1.10", "/chapter/01#part-1"];
 
 function makeLesson() {
@@ -125,19 +125,63 @@ for (const [name, change, expected] of [
   ["a repeated section id", (lesson) => (lesson.sections[1].id = "part-1"), /duplicate section id/],
   ["an id that is not kebab-case", (lesson) => (lesson.sections[0].id = "Part_1"), /kebab-case/],
   ["an empty body", (lesson) => (lesson.sections[0].body = " "), /body is empty/],
-  ["a reference outside the chapter", (lesson) => (lesson.sections[0].refs = ["1.2"]), /ref "1\.2"/],
-  ["too many sections", (lesson) => lesson.sections.push(...makeLesson().sections, ...makeLesson().sections), /12 sections, needs 4 to 10/],
+  [
+    "a reference outside the chapter",
+    (lesson) => (lesson.sections[0].refs = ["1.2"]),
+    /ref "1\.2"/,
+  ],
+  [
+    "too many sections",
+    (lesson) => lesson.sections.push(...makeLesson().sections, ...makeLesson().sections),
+    /12 sections, needs 4 to 10/,
+  ],
   ["a dangling labAfter", (lesson) => (lesson.labAfter = "nowhere"), /labAfter/],
   ["a dangling pauseAfter", (lesson) => (lesson.pauseAfter = "nowhere"), /pauseAfter/],
-  ["practice that is not an array", (lesson) => (lesson.sections[0].practice = {}), /practice must be an array/],
-  ["a practice id that is not kebab-case", (lesson) => (lesson.sections[0].practice[0].id = "Try_1"), /practice Try_1: id must be kebab-case/],
-  ["a practice id repeated in another section", (lesson) => (lesson.sections[1].practice[0].id = "try-1"), /duplicate practice id/],
-  ["an exercise that shares a section's page id", (lesson) => (lesson.sections[1].id = "part-1-try-1"), /also a section id/],
-  ["an empty exercise prompt", (lesson) => (lesson.sections[0].practice[0].prompt = ""), /try-1: prompt is empty/],
-  ["a missing exercise solution", (lesson) => delete lesson.sections[0].practice[0].solution, /try-1: solution is empty/],
-  ["an optional flag that is not a boolean", (lesson) => (lesson.sections[0].practice[0].optional = "yes"), /try-1: optional must be true or false/],
-  ["exercises that are all optional", (lesson) => lesson.sections.forEach((section) => (section.practice[0].optional = true)), /all 4 exercises are optional/],
-  ["broken math in a solution", (lesson) => (lesson.sections[0].practice[0].solution = "$\\frac{1$"), /try-1 solution: KaTeX error/],
+  [
+    "practice that is not an array",
+    (lesson) => (lesson.sections[0].practice = {}),
+    /practice must be an array/,
+  ],
+  [
+    "a practice id that is not kebab-case",
+    (lesson) => (lesson.sections[0].practice[0].id = "Try_1"),
+    /practice Try_1: id must be kebab-case/,
+  ],
+  [
+    "a practice id repeated in another section",
+    (lesson) => (lesson.sections[1].practice[0].id = "try-1"),
+    /duplicate practice id/,
+  ],
+  [
+    "an exercise that shares a section's page id",
+    (lesson) => (lesson.sections[1].id = "part-1-try-1"),
+    /also a section id/,
+  ],
+  [
+    "an empty exercise prompt",
+    (lesson) => (lesson.sections[0].practice[0].prompt = ""),
+    /try-1: prompt is empty/,
+  ],
+  [
+    "a missing exercise solution",
+    (lesson) => delete lesson.sections[0].practice[0].solution,
+    /try-1: solution is empty/,
+  ],
+  [
+    "an optional flag that is not a boolean",
+    (lesson) => (lesson.sections[0].practice[0].optional = "yes"),
+    /try-1: optional must be true or false/,
+  ],
+  [
+    "exercises that are all optional",
+    (lesson) => lesson.sections.forEach((section) => (section.practice[0].optional = true)),
+    /all 4 exercises are optional/,
+  ],
+  [
+    "broken math in a solution",
+    (lesson) => (lesson.sections[0].practice[0].solution = "$\\frac{1$"),
+    /try-1 solution: KaTeX error/,
+  ],
 ]) {
   test(`the lesson check catches ${name}`, () => {
     assert.match(lessonReport(change).failures.join("\n"), expected);
@@ -163,7 +207,10 @@ test("optional exercises are counted beside the required ones", () => {
   lesson.sections[1].practice[0].optional = true;
   const report = createReport();
   const { exercises, optional } = checkLesson(lesson, chapter, report);
-  assert.deepEqual({ exercises, optional, failures: report.failures }, { exercises: 4, optional: 1, failures: [] });
+  assert.deepEqual(
+    { exercises, optional, failures: report.failures },
+    { exercises: 4, optional: 1, failures: [] },
+  );
 });
 
 for (const text of [
@@ -211,7 +258,11 @@ test("ordinary uses of option, choice, answer and first pass", () => {
 test("a bank may hold more than the minimum", () => {
   const { failures } = quizReport((quiz) => {
     quiz.questions.push(makeQuestion("extra", "numeric"), makeQuestion("extra-2", "single"));
-    quiz.bundles.push({ ...quiz.bundles[0], id: "c01-b4", parts: [makeQuestion("b4-a", "single"), makeQuestion("b4-b", "numeric")] });
+    quiz.bundles.push({
+      ...quiz.bundles[0],
+      id: "c01-b4",
+      parts: [makeQuestion("b4-a", "single"), makeQuestion("b4-b", "numeric")],
+    });
   });
   assert.deepEqual(failures, []);
 });
@@ -226,25 +277,61 @@ test("a short lesson is a warning, not a failure", () => {
 
 for (const [name, change, expected] of [
   ["a wrong lectureId", (quiz) => (quiz.lectureId = "chapter-02"), /lectureId/],
-  ["too few single-answer questions", (quiz) => (quiz.questions[0] = makeQuestion("q0", "numeric")), /5 single.*needs at least 6 single, 3 multiple and 6 numeric/],
+  [
+    "too few single-answer questions",
+    (quiz) => (quiz.questions[0] = makeQuestion("q0", "numeric")),
+    /5 single.*needs at least 6 single, 3 multiple and 6 numeric/,
+  ],
   ["too few numeric questions", (quiz) => quiz.questions.pop(), /5 numeric.*needs at least/],
   ["a missing bundle", (quiz) => quiz.bundles.pop(), /2 bundles/],
   ["no bundles at all", (quiz) => delete quiz.bundles, /0 bundles/],
-  ["a third bundle part", (quiz) => quiz.bundles[0].parts.push(makeQuestion("x", "single")), /3 parts/],
+  [
+    "a third bundle part",
+    (quiz) => quiz.bundles[0].parts.push(makeQuestion("x", "single")),
+    /3 parts/,
+  ],
   ["a repeated id", (quiz) => (quiz.bundles[0].parts[0].id = "c01-q0"), /duplicate id/],
   ["an unprefixed id", (quiz) => (quiz.questions[0].id = "c02-q0"), /must start with c01-/],
   ["a missing option", (quiz) => quiz.questions[0].options.pop(), /four options/],
-  ["repeated option text", (quiz) => (quiz.questions[0].options[0].text = "Option  b"), /duplicate option/],
-  ["a missing select-all key", (quiz) => delete quiz.questions[6].correctOptionIds, /at least one correct option/],
+  [
+    "repeated option text",
+    (quiz) => (quiz.questions[0].options[0].text = "Option  b"),
+    /duplicate option/,
+  ],
+  [
+    "a missing select-all key",
+    (quiz) => delete quiz.questions[6].correctOptionIds,
+    /at least one correct option/,
+  ],
   ["an invalid single key", (quiz) => (quiz.questions[0].correctOptionId = "e"), /not a valid key/],
-  ["an empty select-all key", (quiz) => (quiz.questions[6].correctOptionIds = []), /at least one correct option/],
+  [
+    "an empty select-all key",
+    (quiz) => (quiz.questions[6].correctOptionIds = []),
+    /at least one correct option/,
+  ],
   ["a missing tolerance", (quiz) => delete quiz.questions[9].tolerance, /tolerance/],
-  ["a numeric answer stored as text", (quiz) => (quiz.questions[9].correctAnswer = "2"), /correctAnswer/],
+  [
+    "a numeric answer stored as text",
+    (quiz) => (quiz.questions[9].correctAnswer = "2"),
+    /correctAnswer/,
+  ],
   ["a short explanation", (quiz) => (quiz.questions[0].explanation = "Because."), /8 characters/],
   ["an unknown difficulty", (quiz) => (quiz.questions[0].difficulty = "hard"), /difficulty "hard"/],
-  ["a made-up book section", (quiz) => (quiz.questions[0].sourceRefs = ["SRT3 §1.2", sourceRefs[1]]), /§1\.2 is not/],
-  ["a dangling lesson anchor", (quiz) => (quiz.questions[0].sourceRefs = [sourceRefs[0], "/chapter/01#gone"]), /#gone does not match/],
-  ["an extra source reference", (quiz) => (quiz.questions[0].sourceRefs = [...sourceRefs, "x"]), /must be exactly/],
+  [
+    "a made-up book section",
+    (quiz) => (quiz.questions[0].sourceRefs = ["SRT3 §1.2", sourceRefs[1]]),
+    /§1\.2 is not/,
+  ],
+  [
+    "a dangling lesson anchor",
+    (quiz) => (quiz.questions[0].sourceRefs = [sourceRefs[0], "/chapter/01#gone"]),
+    /#gone does not match/,
+  ],
+  [
+    "an extra source reference",
+    (quiz) => (quiz.questions[0].sourceRefs = [...sourceRefs, "x"]),
+    /must be exactly/,
+  ],
 ]) {
   test(`the quiz check catches ${name}`, () => {
     assert.match(quizReport(change).failures.join("\n"), expected);
@@ -323,7 +410,9 @@ test("private strings match whole names, case-sensitively, and local paths", () 
     { line: 5, word: handle },
   ]);
   assert.deepEqual(
-    findPrivateStrings(`${name}s ${name.toLowerCase()} general market\n${first} the cable, ${first}, Music`),
+    findPrivateStrings(
+      `${name}s ${name.toLowerCase()} general market\n${first} the cable, ${first}, Music`,
+    ),
     [],
   );
 });

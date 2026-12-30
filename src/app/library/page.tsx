@@ -38,12 +38,12 @@ function bookSection(ref: string) {
 
 function mentions(section: Section, entry: GlossaryEntry) {
   // Emphasis can fall inside a term, as in "minimal **cut set**".
-  const text = `${section.title} ${section.body} ${section.math ?? ""}`
-    .replace(/\*+|(?<!\w)_+|_+(?!\w)/g, "");
+  const text = `${section.title} ${section.body} ${section.math ?? ""}`.replace(
+    /\*+|(?<!\w)_+|_+(?!\w)/g,
+    "",
+  );
   const names = [entry.term.replace(/\s*\(.*\)$/, "").toLowerCase()];
-  const acronym = /^[A-Z][A-Za-z]+$/.test(entry.short)
-    ? new RegExp(`\\b${entry.short}\\b`)
-    : null;
+  const acronym = /^[A-Z][A-Za-z]+$/.test(entry.short) ? new RegExp(`\\b${entry.short}\\b`) : null;
   return names.some((name) => text.toLowerCase().includes(name)) || !!acronym?.test(text);
 }
 

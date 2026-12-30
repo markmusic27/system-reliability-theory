@@ -100,14 +100,8 @@ type QuizSessionFields = {
  */
 export type QuizSessionQuestion = QuizSessionQuestionSource & QuizSessionFields;
 
-type NumericQuestionSource = Extract<
-  QuizSessionQuestionSource,
-  { answerMode: "numeric" }
->;
-type OptionQuestionSource = Exclude<
-  QuizSessionQuestionSource,
-  { answerMode: "numeric" }
->;
+type NumericQuestionSource = Extract<QuizSessionQuestionSource, { answerMode: "numeric" }>;
+type OptionQuestionSource = Exclude<QuizSessionQuestionSource, { answerMode: "numeric" }>;
 
 export type QuizSession = {
   spec: QuizSessionSpec;
@@ -222,14 +216,10 @@ function normalizedCorrectAnswer(value: unknown): number | number[] | null {
 
 function normalizedTolerance(value: unknown) {
   if (value === undefined) return DEFAULT_NUMERIC_TOLERANCE;
-  return typeof value === "number" && Number.isFinite(value) && value >= 0
-    ? value
-    : null;
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
 }
 
-function expectedNumericAnswers(
-  answer: number | readonly number[],
-): readonly number[] {
+function expectedNumericAnswers(answer: number | readonly number[]): readonly number[] {
   return Array.isArray(answer) ? answer : [answer as number];
 }
 
@@ -262,9 +252,7 @@ export function parseNumericQuizAnswer(value: string, answerLabel?: string): num
     .replace(/\s*[\])>}]$/, "")
     .trim();
   if (!unwrapped) return null;
-  const tokens = /[,;]/.test(unwrapped)
-    ? unwrapped.split(/[,;]/)
-    : unwrapped.split(/\s+/);
+  const tokens = /[,;]/.test(unwrapped) ? unwrapped.split(/[,;]/) : unwrapped.split(/\s+/);
   if (tokens.length > MAX_NUMERIC_ANSWER_LENGTH) return null;
   const values = tokens.map(parseNumericToken);
   return values.some((entry) => entry === null) ? null : (values as number[]);
@@ -333,9 +321,7 @@ function requireValidQuestion(key: string, question: QuizSessionQuestionSource) 
     !DIFFICULTIES.includes(question.difficulty as LectureQuizDifficulty) ||
     !Array.isArray(question.sourceRefs) ||
     question.sourceRefs.length === 0 ||
-    question.sourceRefs.some(
-      (sourceRef) => typeof sourceRef !== "string" || !sourceRef.trim(),
-    )
+    question.sourceRefs.some((sourceRef) => typeof sourceRef !== "string" || !sourceRef.trim())
   ) {
     throw new Error(`Quiz question ${key} is missing valid audit metadata.`);
   }
@@ -353,9 +339,7 @@ function requireValidQuestion(key: string, question: QuizSessionQuestionSource) 
 
   const options = getQuizQuestionOptions(question);
   if (options.length !== QUIZ_OPTION_COUNT) {
-    throw new Error(
-      `Quiz question ${key} must provide exactly ${QUIZ_OPTION_COUNT} options.`,
-    );
+    throw new Error(`Quiz question ${key} must provide exactly ${QUIZ_OPTION_COUNT} options.`);
   }
   const optionIds = options.map((option) => option.id);
   if (
@@ -369,8 +353,7 @@ function requireValidQuestion(key: string, question: QuizSessionQuestionSource) 
   // A select-all may key to zero options ("none of these apply"), which the
   // released exam did once. Single-select always keys to exactly one.
   const minimumCorrectOptions = answerMode === "multiple" ? 0 : 1;
-  const maximumCorrectOptions =
-    answerMode === "multiple" ? QUIZ_OPTION_COUNT : 1;
+  const maximumCorrectOptions = answerMode === "multiple" ? QUIZ_OPTION_COUNT : 1;
   if (
     correctOptionIds.length < minimumCorrectOptions ||
     correctOptionIds.length > maximumCorrectOptions ||
@@ -387,9 +370,7 @@ function requireUniqueQuestions(banks: readonly QuizSessionBank[]) {
 
   for (const bank of banks) {
     if (!normalizedId(bank.lectureId) || lectureIds.has(bank.lectureId)) {
-      throw new Error(
-        `Quiz bank has an invalid or duplicate lecture ID: ${bank.lectureId}`,
-      );
+      throw new Error(`Quiz bank has an invalid or duplicate lecture ID: ${bank.lectureId}`);
     }
     lectureIds.add(bank.lectureId);
 
@@ -415,10 +396,7 @@ function requireUniqueQuestions(banks: readonly QuizSessionBank[]) {
       ) {
         throw new Error(`Quiz bundle ${bundleKey} is missing required fields.`);
       }
-      if (
-        bundle.parts.length < MIN_BUNDLE_PARTS ||
-        bundle.parts.length > MAX_BUNDLE_PARTS
-      ) {
+      if (bundle.parts.length < MIN_BUNDLE_PARTS || bundle.parts.length > MAX_BUNDLE_PARTS) {
         throw new Error(
           `Quiz bundle ${bundleKey} must have ${MIN_BUNDLE_PARTS}-${MAX_BUNDLE_PARTS} parts.`,
         );
@@ -438,42 +416,34 @@ function bankCandidates(
     !coveredLectureIds ||
     item.requiresLectureIds.every((lectureId) => coveredLectureIds.has(lectureId));
 
-  const atoms: SelectedQuestion[] = bank.questions
-    .filter(eligible)
-    .map((question) => ({
+  const atoms: SelectedQuestion[] = bank.questions.filter(eligible).map((question) => ({
+    lectureId: bank.lectureId,
+    origin,
+    question,
+    bundle: null,
+  }));
+
+  const bundles: SelectedQuestion[][] = (bank.bundles ?? []).filter(eligible).map((bundle) =>
+    bundle.parts.map((part, partIndex) => ({
       lectureId: bank.lectureId,
       origin,
-      question,
-      bundle: null,
-    }));
-
-  const bundles: SelectedQuestion[][] = (bank.bundles ?? [])
-    .filter(eligible)
-    .map((bundle) =>
-      bundle.parts.map((part, partIndex) => ({
-        lectureId: bank.lectureId,
-        origin,
-        question: part,
-        bundle: {
-          id: bundle.id,
-          scenario: bundle.scenario,
-          setup: bundle.setup,
-          concept: bundle.concept,
-          difficulty: bundle.difficulty,
-          partIndex,
-          partCount: bundle.parts.length,
-        },
-      })),
-    );
+      question: part,
+      bundle: {
+        id: bundle.id,
+        scenario: bundle.scenario,
+        setup: bundle.setup,
+        concept: bundle.concept,
+        difficulty: bundle.difficulty,
+        partIndex,
+        partCount: bundle.parts.length,
+      },
+    })),
+  );
 
   return { atoms, bundles };
 }
 
-function sampleQuestions(
-  questions: readonly SelectedQuestion[],
-  count: number,
-  seed: string,
-) {
+function sampleQuestions(questions: readonly SelectedQuestion[], count: number, seed: string) {
   if (questions.length < count) {
     throw new Error(
       `Quiz session needs ${count} questions but only ${questions.length} are available.`,
@@ -488,11 +458,7 @@ function desiredModeCounts(count: number) {
   return { single: count - numeric - multiple, multiple, numeric };
 }
 
-function sampleAtomsByAnswerMode(
-  atoms: readonly SelectedQuestion[],
-  count: number,
-  seed: string,
-) {
+function sampleAtomsByAnswerMode(atoms: readonly SelectedQuestion[], count: number, seed: string) {
   if (atoms.length < count) {
     throw new Error(
       `Quiz session needs ${count} questions but only ${atoms.length} are available.`,
@@ -518,15 +484,10 @@ function sampleAtomsByAnswerMode(
 
   if (selected.length < count) {
     const remaining = atoms.filter(
-      (candidate) =>
-        !selectedKeys.has(questionKey(candidate.lectureId, candidate.question.id)),
+      (candidate) => !selectedKeys.has(questionKey(candidate.lectureId, candidate.question.id)),
     );
     selected.push(
-      ...sampleQuestions(
-        remaining,
-        count - selected.length,
-        `${seed}:answer-mode:fallback`,
-      ),
+      ...sampleQuestions(remaining, count - selected.length, `${seed}:answer-mode:fallback`),
     );
   }
 
@@ -553,26 +514,18 @@ function sampleBlock(
     .filter((bundle) => bundle.length <= Math.min(maxBundleParts, count - 1));
   const chosenBundle =
     bundles.length > 0
-      ? shuffleQuizValues(bundles, `${seed}:bundle`).find(
+      ? (shuffleQuizValues(bundles, `${seed}:bundle`).find(
           (bundle) => atoms.length >= count - bundle.length,
-        ) ?? null
+        ) ?? null)
       : null;
   const bundleSize = chosenBundle?.length ?? 0;
-  const sampledAtoms = sampleAtomsByAnswerMode(
-    atoms,
-    count - bundleSize,
-    `${seed}:atoms`,
-  );
+  const sampledAtoms = sampleAtomsByAnswerMode(atoms, count - bundleSize, `${seed}:atoms`);
   if (!chosenBundle) return sampledAtoms;
 
   const insertAt = Math.floor(
     seededRandom(`${seed}:bundle-position`)() * (sampledAtoms.length + 1),
   );
-  return [
-    ...sampledAtoms.slice(0, insertAt),
-    ...chosenBundle,
-    ...sampledAtoms.slice(insertAt),
-  ];
+  return [...sampledAtoms.slice(0, insertAt), ...chosenBundle, ...sampledAtoms.slice(insertAt)];
 }
 
 const CORRECT_POSITION_COMBINATIONS: Record<number, readonly (readonly number[])[]> = {
@@ -607,11 +560,7 @@ function targetCorrectPositionCounts(
     [0, 1, 2, 3],
     `${seed}:correct-position-remainder:${kind}:${targetLectureId ?? "all"}`,
   );
-  for (
-    let index = 0;
-    index < totalCorrectOptions % QUIZ_OPTION_COUNT;
-    index += 1
-  ) {
+  for (let index = 0; index < totalCorrectOptions % QUIZ_OPTION_COUNT; index += 1) {
     targets[remainderPositions[index]] += 1;
   }
   return targets;
@@ -630,16 +579,8 @@ function assignCorrectPositions(
   const correctCounts = optionQuestions.map(
     ({ question }) => getQuizQuestionCorrectOptionIds(question).length,
   );
-  const totalCorrectOptions = correctCounts.reduce(
-    (total, count) => total + count,
-    0,
-  );
-  const targets = targetCorrectPositionCounts(
-    totalCorrectOptions,
-    seed,
-    kind,
-    targetLectureId,
-  );
+  const totalCorrectOptions = correctCounts.reduce((total, count) => total + count, 0);
+  const targets = targetCorrectPositionCounts(totalCorrectOptions, seed, kind, targetLectureId);
   const assignment: number[][] = [];
 
   function search(questionIndex: number, remaining: readonly number[]): boolean {
@@ -684,9 +625,7 @@ function arrangeOptions(
 ) {
   const key = questionKey(selected.lectureId, selected.question.id);
   const options = getQuizQuestionOptions(selected.question);
-  const correctOptionIds = new Set(
-    getQuizQuestionCorrectOptionIds(selected.question),
-  );
+  const correctOptionIds = new Set(getQuizQuestionCorrectOptionIds(selected.question));
   const correctOptions = shuffleQuizValues(
     options.filter((option) => correctOptionIds.has(option.id)),
     `${seed}:correct-options:${key}`,
@@ -727,9 +666,7 @@ function specIdentity(
     .padStart(8, "0")}`;
 }
 
-function questionReference(
-  question: QuizSessionQuestion,
-): QuizSessionQuestionReference {
+function questionReference(question: QuizSessionQuestion): QuizSessionQuestionReference {
   const shared = {
     lectureId: question.lectureId,
     questionId: question.id,
@@ -758,20 +695,13 @@ function buildSession(
   selectedQuestions: readonly SelectedQuestion[],
 ): QuizSession {
   if (selectedQuestions.length !== QUIZ_SESSION_QUESTION_COUNT) {
-    throw new Error(
-      `Quiz sessions require exactly ${QUIZ_SESSION_QUESTION_COUNT} questions.`,
-    );
+    throw new Error(`Quiz sessions require exactly ${QUIZ_SESSION_QUESTION_COUNT} questions.`);
   }
 
   const optionQuestions = selectedQuestions.filter(
     (selected) => !isNumericAnswerQuestion(selected.question),
   );
-  const correctPositions = assignCorrectPositions(
-    optionQuestions,
-    seed,
-    kind,
-    targetLectureId,
-  );
+  const correctPositions = assignCorrectPositions(optionQuestions, seed, kind, targetLectureId);
   const positionsByKey = new Map(
     optionQuestions.map((selected, index) => [
       questionKey(selected.lectureId, selected.question.id),
@@ -832,19 +762,13 @@ export function createPostLectureQuizSession({
   if (!normalizedSessionSeed) throw new Error("Quiz session seed must be non-empty.");
 
   const lectureBanks = lectureBanksOf(quizzes);
-  const currentIndex = lectureBanks.findIndex(
-    (quiz) => quiz.lectureId === lectureId,
-  );
+  const currentIndex = lectureBanks.findIndex((quiz) => quiz.lectureId === lectureId);
   if (currentIndex < 0) throw new Error(`Unknown lecture quiz: ${lectureId}`);
 
   const coveredLectureIds = new Set(
     lectureBanks.slice(0, currentIndex + 1).map((quiz) => quiz.lectureId),
   );
-  const currentPool = bankCandidates(
-    lectureBanks[currentIndex],
-    "current",
-    coveredLectureIds,
-  );
+  const currentPool = bankCandidates(lectureBanks[currentIndex], "current", coveredLectureIds);
 
   if (currentIndex === 0) {
     return buildSession(
@@ -911,26 +835,16 @@ export function createGlobalReviewQuizSession({
     "global-review",
     null,
     normalizedSessionSeed,
-    sampleBlock(
-      pools,
-      QUIZ_SESSION_QUESTION_COUNT,
-      `${normalizedSessionSeed}:global-review`,
-    ),
+    sampleBlock(pools, QUIZ_SESSION_QUESTION_COUNT, `${normalizedSessionSeed}:global-review`),
   );
 }
 
-function normalizeQuestionReference(
-  value: unknown,
-): QuizSessionQuestionReference | null {
+function normalizeQuestionReference(value: unknown): QuizSessionQuestionReference | null {
   if (!isRecord(value)) return null;
   const lectureId = normalizedId(value.lectureId);
   const questionId = normalizedId(value.questionId);
   const origin = value.origin;
-  if (
-    !lectureId ||
-    !questionId ||
-    (origin !== "current" && origin !== "review")
-  ) {
+  if (!lectureId || !questionId || (origin !== "current" && origin !== "review")) {
     return null;
   }
   const shared = { lectureId, questionId, origin: origin as QuizSessionQuestionOrigin };
@@ -958,8 +872,7 @@ function normalizeQuestionReference(
   const correctOptionIds = value.correctOptionIds.map(normalizedId);
   if (correctOptionIds.some((optionId) => optionId === null)) return null;
   const safeCorrectOptionIds = correctOptionIds as string[];
-  const maximumCorrectOptions =
-    value.answerMode === "multiple" ? QUIZ_OPTION_COUNT : 1;
+  const maximumCorrectOptions = value.answerMode === "multiple" ? QUIZ_OPTION_COUNT : 1;
   if (
     safeCorrectOptionIds.length < 1 ||
     safeCorrectOptionIds.length > maximumCorrectOptions ||
@@ -1004,15 +917,10 @@ export function normalizeQuizSessionSpec(value: unknown): QuizSessionSpec | null
   if (value.kind === "global-review") {
     if (safeQuestions.some((question) => question.origin !== "review")) return null;
   } else {
-    const currentQuestions = safeQuestions.filter(
-      (question) => question.origin === "current",
-    );
-    const reviewQuestions = safeQuestions.filter(
-      (question) => question.origin === "review",
-    );
+    const currentQuestions = safeQuestions.filter((question) => question.origin === "current");
+    const reviewQuestions = safeQuestions.filter((question) => question.origin === "review");
     const validFirstLecture =
-      currentQuestions.length === QUIZ_SESSION_QUESTION_COUNT &&
-      reviewQuestions.length === 0;
+      currentQuestions.length === QUIZ_SESSION_QUESTION_COUNT && reviewQuestions.length === 0;
     const validLaterLecture =
       currentQuestions.length === POST_LECTURE_CURRENT_QUESTION_COUNT &&
       reviewQuestions.length === POST_LECTURE_REVIEW_QUESTION_COUNT &&
@@ -1031,12 +939,7 @@ export function normalizeQuizSessionSpec(value: unknown): QuizSessionSpec | null
     }
   }
 
-  const expectedSessionId = specIdentity(
-    value.kind,
-    targetLectureId,
-    seed,
-    safeQuestions,
-  );
+  const expectedSessionId = specIdentity(value.kind, targetLectureId, seed, safeQuestions);
   if (value.sessionId !== expectedSessionId) return null;
 
   return {
@@ -1127,9 +1030,7 @@ export function materializeQuizSession(
   requireUniqueQuestions(quizzes);
   const spec = normalizeQuizSessionSpec(specValue);
   if (!spec) return null;
-  const banks = new Map(
-    quizzes.map((quiz) => [quiz.lectureId, bankEntries(quiz)] as const),
-  );
+  const banks = new Map(quizzes.map((quiz) => [quiz.lectureId, bankEntries(quiz)] as const));
   const questions: QuizSessionQuestion[] = [];
 
   for (const reference of spec.questions) {
@@ -1168,9 +1069,7 @@ export function materializeQuizSession(
       reference.optionIds.some((optionId) => !options.has(optionId)) ||
       new Set(reference.optionIds).size !== options.size ||
       reference.correctOptionIds.length !== correctOptionIds.length ||
-      reference.correctOptionIds.some(
-        (optionId) => !correctOptionIds.includes(optionId),
-      )
+      reference.correctOptionIds.some((optionId) => !correctOptionIds.includes(optionId))
     ) {
       return null;
     }
@@ -1202,11 +1101,7 @@ export function materializeQuizSession(
     spec.kind,
     spec.targetLectureId,
   );
-  if (
-    correctPositionCounts.some(
-      (count, index) => count !== expectedPositionCounts[index],
-    )
-  ) {
+  if (correctPositionCounts.some((count, index) => count !== expectedPositionCounts[index])) {
     return null;
   }
   return { spec, questions };
@@ -1266,9 +1161,7 @@ export function normalizeQuizSessionResponses(
   session: QuizSession,
 ): QuizSessionResponseMap {
   if (!isRecord(value)) return {};
-  const questions = new Map(
-    session.questions.map((question) => [question.key, question]),
-  );
+  const questions = new Map(session.questions.map((question) => [question.key, question]));
   const responses: QuizSessionResponseMap = {};
 
   for (const [rawKey, rawResponse] of Object.entries(value)) {

@@ -46,7 +46,17 @@ const PRIVATE_WORDS = new Set([
 ]);
 const PRIVATE_PATH = "/Users/";
 const TEXT_FILES = new Set([
-  ".json", ".md", ".mdx", ".ts", ".tsx", ".js", ".mjs", ".css", ".svg", ".html", ".txt",
+  ".json",
+  ".md",
+  ".mdx",
+  ".ts",
+  ".tsx",
+  ".js",
+  ".mjs",
+  ".css",
+  ".svg",
+  ".html",
+  ".txt",
 ]);
 
 // Options are shuffled for every attempt, so text may not point at one by its
@@ -58,7 +68,10 @@ const PLACE = "(?:first|second|third|fourth|last|final|top|bottom)";
 const OPTION_POINTERS = [
   new RegExp(String.raw`\b${OPTION}\s+(?:\([A-Da-d]\)|[A-D]\b)`, "gi"),
   /\b(?:option|choice)s?\s+(?:[1-4]\b(?![.,]\d|\s*%)|(?:one|two|three|four)\b)/gi,
-  new RegExp(String.raw`\bthe\s+${PLACE}(?:(?:\s*,\s*|\s+and\s+|\s*,\s*and\s+|\s+or\s+)${PLACE})*(?:\s+(?:two|three))?(?:\s+listed)?\s+${OPTION}\b`, "gi"),
+  new RegExp(
+    String.raw`\bthe\s+${PLACE}(?:(?:\s*,\s*|\s+and\s+|\s*,\s*and\s+|\s+or\s+)${PLACE})*(?:\s+(?:two|three))?(?:\s+listed)?\s+${OPTION}\b`,
+    "gi",
+  ),
   /\b(?:all|none|any|both|neither|either)\s+of\s+the\s+above\b/gi,
 ];
 
@@ -74,12 +87,10 @@ export function findOptionPointers(text) {
   );
 }
 
-const isObject = (value) =>
-  Boolean(value) && typeof value === "object" && !Array.isArray(value);
+const isObject = (value) => Boolean(value) && typeof value === "object" && !Array.isArray(value);
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const list = (value) => (Array.isArray(value) ? value : []);
-const words = (text) =>
-  text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+const words = (text) => text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 const excerpt = (text) => JSON.stringify(text.length > 60 ? `${text.slice(0, 57)}...` : text);
 
 export function catalogChapters(root = ROOT) {
@@ -164,7 +175,9 @@ export function checkMarkdown(text, where, report, { prose = false, inline = fal
       report.fail(`${where}: raw HTML ${excerpt(raw)}`);
     } else if (node.type === "text") {
       if (/(?<!\\)\$/.test(raw)) {
-        report.fail(`${where}: unbalanced $ near ${excerpt(raw.slice(Math.max(0, raw.search(/(?<!\\)\$/) - 20)))}`);
+        report.fail(
+          `${where}: unbalanced $ near ${excerpt(raw.slice(Math.max(0, raw.search(/(?<!\\)\$/) - 20)))}`,
+        );
       }
       const at = node.value.indexOf(";");
       if (prose && at >= 0) semicolons.push(node.value.slice(Math.max(0, at - 25), at + 25));
@@ -224,7 +237,8 @@ export function checkLesson(lesson, chapter, report) {
         report.fail(`${itemWhere}: optional must be true or false`);
       }
       for (const field of ["prompt", "solution"]) {
-        if (isText(item[field])) checkMarkdown(item[field], `${itemWhere} ${field}`, report, { prose: true });
+        if (isText(item[field]))
+          checkMarkdown(item[field], `${itemWhere} ${field}`, report, { prose: true });
         else report.fail(`${itemWhere}: ${field} is empty`);
       }
     });
@@ -264,7 +278,9 @@ export function checkLesson(lesson, chapter, report) {
     if (list(section.refs).length === 0) report.fail(`${where}: refs is missing or empty`);
     for (const ref of list(section.refs)) {
       if (typeof ref !== "string" || !Object.hasOwn(chapter.sections, ref)) {
-        report.fail(`${where}: ref ${JSON.stringify(ref)} is not a section of chapter ${chapter.nn}`);
+        report.fail(
+          `${where}: ref ${JSON.stringify(ref)} is not a section of chapter ${chapter.nn}`,
+        );
       }
     }
   });
@@ -302,7 +318,9 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
     ids.add(item.id);
     if (!isText(item.concept)) report.fail(`${where}: concept is empty`);
     if (!DIFFICULTIES.includes(item.difficulty)) {
-      report.fail(`${where}: difficulty ${JSON.stringify(item.difficulty)} is not one of ${DIFFICULTIES.join(", ")}`);
+      report.fail(
+        `${where}: difficulty ${JSON.stringify(item.difficulty)} is not one of ${DIFFICULTIES.join(", ")}`,
+      );
     }
 
     const refs = list(item.sourceRefs);
@@ -323,7 +341,9 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
   function checkPointers(text, where) {
     if (!isText(text)) return;
     for (const phrase of findOptionPointers(text)) {
-      report.fail(`${where}: "${phrase}" points at an option by letter or place, but options are shuffled`);
+      report.fail(
+        `${where}: "${phrase}" points at an option by letter or place, but options are shuffled`,
+      );
     }
   }
 
@@ -341,7 +361,9 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
     else report.fail(`${where}: prompt is empty`);
     const explanation = isText(question.explanation) ? question.explanation.trim() : "";
     if (explanation.length < MIN_EXPLANATION) {
-      report.fail(`${where}: explanation has ${explanation.length} characters, needs ${MIN_EXPLANATION}`);
+      report.fail(
+        `${where}: explanation has ${explanation.length} characters, needs ${MIN_EXPLANATION}`,
+      );
     }
     checkMarkdown(explanation, `${where} explanation`, report);
 
@@ -358,7 +380,9 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
       }
       // A typed "1,200" is read as two numbers, so large answers get marked wrong.
       if (answers.some((answer) => Math.abs(answer) >= 1000)) {
-        report.warn(`${where}: correctAnswer is 1000 or more, a typed thousands separator is marked wrong`);
+        report.warn(
+          `${where}: correctAnswer is 1000 or more, a typed thousands separator is marked wrong`,
+        );
       }
       if (!Number.isFinite(question.tolerance) || question.tolerance < 0) {
         report.fail(`${where}: numeric tolerance is missing or invalid`);
@@ -391,7 +415,9 @@ export function checkQuiz(quiz, chapter, sectionIds, report) {
       new Set(keys).size !== keys.length ||
       !keys.every((key) => OPTION_IDS.includes(key))
     ) {
-      report.fail(`${where}: ${mode === "multiple" ? "correctOptionIds" : "correctOptionId"} is not a valid key`);
+      report.fail(
+        `${where}: ${mode === "multiple" ? "correctOptionIds" : "correctOptionId"} is not a valid key`,
+      );
     } else if (mode === "single") {
       const correct = options.findIndex((option) => option?.id === keys[0]);
       singles.total += 1;
@@ -463,8 +489,7 @@ export function checkLab(source, report) {
   }
 }
 
-const isPrivate = (name) =>
-  PRIVATE_WORDS.has(createHash("sha256").update(name).digest("hex"));
+const isPrivate = (name) => PRIVATE_WORDS.has(createHash("sha256").update(name).digest("hex"));
 
 /**
  * Every private name or local path in `text`, as { line, word }. Words are runs
@@ -512,7 +537,13 @@ export function verifyChapter(chapter, root = ROOT) {
   else report.fail(`src/labs/${chapter.nn}.tsx is missing`);
 
   scanFiles([...filesUnder(folder), ...(hasLab ? [labFile] : [])], root, report);
-  return { nn: chapter.nn, words: checked?.words ?? null, exercises: checked?.exercises ?? 0, optional: checked?.optional ?? 0, ...report };
+  return {
+    nn: chapter.nn,
+    words: checked?.words ?? null,
+    exercises: checked?.exercises ?? 0,
+    optional: checked?.optional ?? 0,
+    ...report,
+  };
 }
 
 /** Private-string scan of everything in content/ and src/ outside the chapters. */
@@ -552,12 +583,12 @@ function main(args) {
   const results = chapters.map((chapter) => verifyChapter(chapter));
   if (!only) results.push(verifyShared(all));
 
-  const broken = ({ failures, warnings }) =>
-    failures.length > 0 || (strict && warnings.length > 0);
+  const broken = ({ failures, warnings }) => failures.length > 0 || (strict && warnings.length > 0);
   for (const result of results) {
     const { nn, words: count, exercises, optional, failures, warnings } = result;
     const name = nn === "shared" ? "shared files" : `chapter ${nn}`;
-    const size = count === null ? "" : `, ${count} words, ${exercises} exercises (${optional} optional)`;
+    const size =
+      count === null ? "" : `, ${count} words, ${exercises} exercises (${optional} optional)`;
     console.log(
       `${broken(result) ? "FAIL" : "ok  "} ${name}: ${failures.length} failures, ${warnings.length} warnings${size}`,
     );
@@ -566,7 +597,9 @@ function main(args) {
   }
 
   const failed = results.filter(broken).length;
-  console.log(failed ? `\n${failed} of ${results.length} checks failed.` : "\nContent checks passed.");
+  console.log(
+    failed ? `\n${failed} of ${results.length} checks failed.` : "\nContent checks passed.",
+  );
   return failed ? 1 : 0;
 }
 

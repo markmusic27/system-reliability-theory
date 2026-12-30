@@ -21,6 +21,7 @@ The dev server listens on [127.0.0.1:3247](http://127.0.0.1:3247).
 | `npm test` | Calendar, quiz engine and content tests. Fails while any chapter is missing or broken. |
 | `npm run verify:content` | One line per chapter, then each problem. Exits non-zero on a failure. |
 | `npm run lint`, `npm run typecheck` | ESLint and TypeScript. |
+| `npm run format` | Formats the code with Prettier. `npm run format:check` only reports. |
 
 To check one chapter, run `npm run verify:content -- --chapter 05`. Add `--strict` to treat warnings as failures.
 

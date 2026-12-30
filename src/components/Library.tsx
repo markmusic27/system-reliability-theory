@@ -78,7 +78,8 @@ function SectionNav() {
     function track() {
       frame = 0;
       const page = document.documentElement;
-      const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 8;
+      const atEnd =
+        window.scrollY > 0 && window.scrollY + window.innerHeight >= page.scrollHeight - 8;
       const passed = NAV.filter(
         ({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) < 180,
       );
@@ -154,7 +155,10 @@ function ChapterRow({
           <div data-done={(ready && chapter.quizDone) || undefined}>
             <dt>Quiz</dt>
             <dd>
-              <Link href={`${href}/quiz`} aria-label={`Chapter ${chapter.nn} quiz: ${ready ? quiz : "loading"}`}>
+              <Link
+                href={`${href}/quiz`}
+                aria-label={`Chapter ${chapter.nn} quiz: ${ready ? quiz : "loading"}`}
+              >
                 {ready ? quiz : "–"}
               </Link>
             </dd>
@@ -603,7 +607,9 @@ function Backup({ course }: { course: Course }) {
         Your progress, answers and notes are saved only in this browser. Export a file to keep a
         copy or move to another device.
       </p>
-      <p className={styles.saved}>{ready ? `Saved now: ${describe(data)}.` : "Loading saved work…"}</p>
+      <p className={styles.saved}>
+        {ready ? `Saved now: ${describe(data)}.` : "Loading saved work…"}
+      </p>
       <div className={`action-row ${styles.actions}`}>
         <button type="button" className="ui-button" disabled={!ready} onClick={exportData}>
           Export study data

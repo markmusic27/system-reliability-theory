@@ -78,7 +78,12 @@ function Account() {
 
   if (!reader) {
     return (
-      <a href="/login" className={`${styles.control} ${styles.account}`} aria-label="Sign in" title="Not signed in">
+      <a
+        href="/login"
+        className={`${styles.control} ${styles.account}`}
+        aria-label="Sign in"
+        title="Not signed in"
+      >
         <svg className={styles.icon} viewBox="0 0 16 16" aria-hidden="true">
           <circle cx="8" cy="5.25" r="3" />
           <path d="M2.25 14.25a5.75 5.75 0 0 1 11.5 0" />
@@ -94,7 +99,8 @@ function Account() {
       className={`${styles.account} ${styles.menu}`}
       onBlur={(event) => {
         // Tabbing past the last item closes it.
-        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget))
+          setOpen(false);
       }}
     >
       <button
@@ -109,7 +115,12 @@ function Account() {
         {reader.picture && !broken ? (
           // A small picture from Google's own CDN; nothing for next/image to gain.
           // eslint-disable-next-line @next/next/no-img-element
-          <img className={styles.picture} src={reader.picture} alt="" onError={() => setBroken(true)} />
+          <img
+            className={styles.picture}
+            src={reader.picture}
+            alt=""
+            onError={() => setBroken(true)}
+          />
         ) : (
           <span className={styles.picture}>{reader.name.charAt(0).toUpperCase()}</span>
         )}

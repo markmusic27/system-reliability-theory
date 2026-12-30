@@ -17,8 +17,11 @@ export async function POST(request: Request) {
   } catch {
     failed = true;
   }
-  return NextResponse.redirect(new URL(failed ? "/login?error=logout" : "/login", siteOrigin(request.url)), {
-    status: 303,
-    headers,
-  });
+  return NextResponse.redirect(
+    new URL(failed ? "/login?error=logout" : "/login", siteOrigin(request.url)),
+    {
+      status: 303,
+      headers,
+    },
+  );
 }

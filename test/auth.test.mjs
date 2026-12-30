@@ -24,9 +24,15 @@ test("an empty, missing or malformed allowlist admits no one", () => {
 test("the nav bar's name and picture come from Google, with the email to fall back on", () => {
   const email = "me@example.com";
   assert.deepEqual(
-    readerFromClaims({ email, user_metadata: { full_name: "Ada Lovelace", avatar_url: "https://img.test/a" } }),
+    readerFromClaims({
+      email,
+      user_metadata: { full_name: "Ada Lovelace", avatar_url: "https://img.test/a" },
+    }),
     { name: "Ada Lovelace", email, picture: "https://img.test/a" },
   );
   assert.deepEqual(readerFromClaims({ email }), { name: email, email, picture: null });
-  assert.equal(readerFromClaims({ email, user_metadata: { picture: "javascript:alert(1)" } }).picture, null);
+  assert.equal(
+    readerFromClaims({ email, user_metadata: { picture: "javascript:alert(1)" } }).picture,
+    null,
+  );
 });

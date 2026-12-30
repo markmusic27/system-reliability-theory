@@ -45,11 +45,11 @@ export function isGoogleClaims(
 ) {
   return Boolean(
     claims &&
-      typeof claims.sub === "string" &&
-      claims.sub &&
-      typeof claims.email === "string" &&
-      claims.email.trim() &&
-      fromGoogle(claims.app_metadata),
+    typeof claims.sub === "string" &&
+    claims.sub &&
+    typeof claims.email === "string" &&
+    claims.email.trim() &&
+    fromGoogle(claims.app_metadata),
   );
 }
 
@@ -59,7 +59,9 @@ export type Reader = { name: string; email: string; picture: string | null };
 export function readerFromClaims(claims: { email?: unknown; user_metadata?: unknown }): Reader {
   const metadata = (claims.user_metadata ?? {}) as Record<string, unknown>;
   const text = (...values: unknown[]) =>
-    values.find((value): value is string => typeof value === "string" && value.trim() !== "")?.trim();
+    values
+      .find((value): value is string => typeof value === "string" && value.trim() !== "")
+      ?.trim();
   const email = text(claims.email) ?? "";
   const picture = text(metadata.avatar_url, metadata.picture);
   return {
@@ -72,11 +74,11 @@ export function readerFromClaims(claims: { email?: unknown; user_metadata?: unkn
 export function isConfirmedGoogleUser(user: User | null | undefined) {
   return Boolean(
     user &&
-      !user.is_anonymous &&
-      user.email_confirmed_at &&
-      typeof user.email === "string" &&
-      user.email.trim() &&
-      fromGoogle(user.app_metadata) &&
-      user.identities?.some((identity) => identity.provider === "google"),
+    !user.is_anonymous &&
+    user.email_confirmed_at &&
+    typeof user.email === "string" &&
+    user.email.trim() &&
+    fromGoogle(user.app_metadata) &&
+    user.identities?.some((identity) => identity.provider === "google"),
   );
 }
