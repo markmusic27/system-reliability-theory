@@ -174,11 +174,12 @@ function ThemeToggle() {
 }
 
 /**
- * The same bar on every page. On the home page it floats over the dark cover,
- * takes the page's colors once the cover has passed, and steps aside while
- * reading down. Everywhere, the mark gives way to the course name on scroll.
+ * The same bar on every page. On the home page it floats over the dark cover
+ * and takes the page's colors once the cover has passed. There and on chapter
+ * pages it steps aside while reading down. Everywhere, the mark gives way to
+ * the course name on scroll.
  */
-function useBarScroll(home: boolean) {
+function useBarScroll(home: boolean, hides: boolean) {
   const [state, setState] = useState({ past: false, away: false, named: false });
 
   useEffect(() => {
@@ -191,7 +192,7 @@ function useBarScroll(home: boolean) {
       last = y;
       if (home) document.documentElement.toggleAttribute("data-past-cover", past);
       setState((prev) => {
-        const away = !home || y < 160 ? false : moved > 4 ? true : moved < -4 ? false : prev.away;
+        const away = !hides || y < 160 ? false : moved > 4 ? true : moved < -4 ? false : prev.away;
         return prev.past === past && prev.away === away && prev.named === named
           ? prev
           : { past, away, named };
@@ -206,7 +207,7 @@ function useBarScroll(home: boolean) {
       window.removeEventListener("resize", read);
       document.documentElement.removeAttribute("data-past-cover");
     };
-  }, [home]);
+  }, [home, hides]);
 
   return state;
 }
@@ -214,9 +215,10 @@ function useBarScroll(home: boolean) {
 export default function Header() {
   const pathname = usePathname() ?? "/";
   const home = pathname === "/";
-  const { past, away, named } = useBarScroll(home);
   // The lesson and quiz pin their own bar at 52px, directly under this one.
+  // While this one is away, that bar rises to the top by --nav-shift (globals.css).
   const compact = pathname.startsWith("/chapter/");
+  const { past, away, named } = useBarScroll(home, home || compact);
   const onQuiz = pathname === "/review" || pathname.startsWith("/review/");
   const onLibrary = pathname === "/library" || pathname.startsWith("/library/");
 
@@ -233,6 +235,7 @@ export default function Header() {
         away ? styles.away : "",
         named ? styles.named : "",
       ].join(" ")}
+      data-away={(compact && away) || undefined}
     >
       <div className={styles.rail}>
         <nav className={styles.nav} aria-label="Course">

@@ -19,15 +19,15 @@
 .empty h2{font-size:22px}
 .empty p{margin:10px 0 20px;color:var(--muted-foreground)}
 
-/* One pixel up, so its top rule sits under the header's bottom rule. */
-.bar{position:sticky;top:calc(var(--header) - 1px);z-index:20;margin:30px calc(var(--gutter)*-1) 0;padding:13px var(--gutter);background:var(--card);border-block:1px solid var(--border)}
+/* One pixel up, so its top rule sits under the header's bottom rule. It rises with the header when that steps aside. */
+.bar{position:sticky;top:calc(var(--header) - var(--nav-shift) - 1px);z-index:20;margin:30px calc(var(--gutter)*-1) 0;padding:13px var(--gutter);background:var(--card);border-block:1px solid var(--border)}
 .counts{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin-bottom:9px;font:12px/1.4 var(--font-ui);font-variant-numeric:tabular-nums;color:var(--muted-foreground)}
 .counts strong{font-weight:500;color:var(--foreground)}
 .track{height:4px;background:var(--border)}
 .track span{display:block;height:100%;background:var(--link);transition:width .2s ease}
 
 .questions{display:grid;gap:28px;margin-top:30px}
-/* The page already reserves 76px of scroll padding. This adds the bar. */
+/* The page already reserves 76px of scroll padding. This adds the bar, with the header shown, since a jump back up brings it back. */
 .question,.result{scroll-margin-top:calc(var(--header) + 2px)}
 .question{border:1px solid var(--border);background:var(--card);padding:24px}
 .question[data-skipped]{border-style:dashed;border-color:var(--border-hover);background:var(--secondary)}

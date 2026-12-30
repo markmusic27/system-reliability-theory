@@ -35,6 +35,8 @@ export default function Reader({chapter:c,lesson}:Props) {
   const [showSource,setShowSource]=useState(false)
   const toggleRef=useRef<HTMLButtonElement>(null)
   const noteRef=useRef<HTMLTextAreaElement>(null)
+  const caret=useRef<number|null>(null)
+  const caretKey='reliability.caret.'+c.id
   const restored=useRef(false)
   const held=useRef<{node:Element,top:number}|null>(null)
   const article=useRef<HTMLElement>(null)
@@ -94,7 +96,7 @@ export default function Reader({chapter:c,lesson}:Props) {
   },[notes])
   function openNotes(){holdPlace();setNotes(true)}
   // Focus would otherwise fall back to the top of the page with the sheet.
-  function closeNotes(){holdPlace();setNotes(false);toggleRef.current?.focus({preventScroll:true})}
+  function closeNotes(){if(noteRef.current)keepCaret(noteRef.current);holdPlace();setNotes(false);toggleRef.current?.focus({preventScroll:true})}
   useEffect(()=>{
     function keys(e:KeyboardEvent){
       if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey)return
@@ -105,8 +107,22 @@ export default function Reader({chapter:c,lesson}:Props) {
     document.addEventListener('keydown',keys)
     return ()=>document.removeEventListener('keydown',keys)
   })
-  useEffect(()=>{if(notes)noteRef.current?.focus({preventScroll:true})},[notes])
-  const setNoteSize=(n:number)=>setWidth(Math.max(295,Math.min(530,n)))
+  // Opening the notes returns the caret to where it was left, or to the end the first time.
+  useEffect(()=>{
+    const box=noteRef.current
+    if(!notes||!box)return
+    let at=caret.current
+    if(at===null){try{const kept=sessionStorage.getItem(caretKey);if(kept!==null)at=Number(kept)}catch{/* start from the end */}}
+    at=Math.min(at===null||Number.isNaN(at)?box.value.length:at,box.value.length)
+    box.setSelectionRange(at,at)
+    box.focus({preventScroll:true})
+  },[notes,caretKey])
+  function keepCaret(box:HTMLTextAreaElement){
+    caret.current=box.selectionStart
+    try{sessionStorage.setItem(caretKey,String(box.selectionStart))}catch{/* kept for this visit only */}
+  }
+  // The column beside it keeps at least 420px, as the stylesheet does.
+  const setNoteSize=(n:number)=>setWidth(Math.max(295,Math.min(530,window.innerWidth-420,n)))
   const toggle=()=>notes?closeNotes():openNotes()
   function finish(){
     saveRecord(c.id,{done:true,opened:true,block:'decision'},true)
@@ -150,7 +166,6 @@ export default function Reader({chapter:c,lesson}:Props) {
             <div id="prediction-prompt"><Markdown>{lesson.prediction}</Markdown></div>
             <textarea id="prediction" aria-describedby="prediction-prompt" rows={2} placeholder="What do you expect, and why?" value={rec.prediction??''} disabled={!ready}
             onChange={e=>saveRecord(c.id,{prediction:e.target.value})}/>
-            <p className="detail">Optional · saved on this device</p>
           </div>
         </section>
         {lesson.sections.map(sec=><Fragment key={sec.id}>
@@ -203,18 +218,13 @@ export default function Reader({chapter:c,lesson}:Props) {
         </details>
       </article>
     </div>
-    {notes&&<>
-      <button className={s.backdrop} aria-label="Dismiss notes" onClick={toggle}/>
-      <aside id="notes" aria-label="Private notes" className={s.sheet}>
-        <div role="separator" tabIndex={0} aria-label="Notes width" aria-valuemin={295} aria-valuemax={530} aria-valuenow={width} aria-orientation="vertical"
-          className={s.resize} onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)}
-          onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)) setNoteSize(window.innerWidth-e.clientX)}}
-          onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setNoteSize(width+(e.key==='ArrowLeft'?15:-15))}}}/>
-        <div className={s.labHead}><h2>Notes · {c.nn}</h2><button type="button" className="ui-button quiet" onClick={toggle}>Close</button></div>
-        <p className="detail">{c.topic} · stored on this device</p>
-        <textarea ref={noteRef} aria-label="Chapter notes" value={rec.note??''} onChange={e=>saveRecord(c.id,{note:e.target.value})} placeholder="Keep a question or a design idea here…" disabled={!ready}/>
-        <Link href="/library#notebook" className="ui-link">View all notes →</Link>
-      </aside>
-    </>}
+    {notes&&<aside id="notes" aria-labelledby="notes-title" className={s.sheet}>
+      <div role="separator" tabIndex={0} aria-label="Notes width" aria-valuemin={295} aria-valuemax={530} aria-valuenow={width} aria-orientation="vertical"
+        className={s.resize} onPointerDown={e=>e.currentTarget.setPointerCapture(e.pointerId)}
+        onPointerMove={e=>{if(e.currentTarget.hasPointerCapture(e.pointerId)) setNoteSize(window.innerWidth-e.clientX)}}
+        onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setNoteSize(width+(e.key==='ArrowLeft'?15:-15))}}}/>
+      <h2 id="notes-title">Chapter {Number(c.nn)} Notes</h2>
+      <textarea ref={noteRef} aria-labelledby="notes-title" value={rec.note??''} onChange={e=>{keepCaret(e.currentTarget);saveRecord(c.id,{note:e.target.value})}} onSelect={e=>keepCaret(e.currentTarget)} onBlur={e=>keepCaret(e.currentTarget)} placeholder="Keep a question or a design idea here…" disabled={!ready}/>
+    </aside>}
   </main>
 }

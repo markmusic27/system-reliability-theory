@@ -1,5 +1,6 @@
-.shell{--gutter:20px;--nav-width:215px;--page-top:106px;min-height:calc(100dvh - 52px)}
-.top{position:sticky;top:52px;z-index:26;background:var(--background);border-bottom:1px solid var(--border)}
+/* --nav-shift (globals.css) is how far the site bar has stepped aside; everything pinned under it follows. */
+.shell{--gutter:20px;--nav-width:215px;--page-top:calc(106px - var(--nav-shift));--sheet:min(var(--notes-width),100vw - 420px);min-height:calc(100dvh - 52px)}
+.top{position:sticky;top:calc(52px - var(--nav-shift));z-index:26;background:var(--background);border-bottom:1px solid var(--border)}
 .topInner{max-width:1540px;margin:auto;padding:0 var(--gutter);height:53px;display:flex;align-items:center;gap:14px}
 .back,.chapter{font:500 12px var(--font-ui);color:var(--muted-foreground);white-space:nowrap}
 .back:hover{color:var(--link)}
@@ -22,7 +23,7 @@
 .cover h1{max-width:min(100%,21em);color:#fff;font-size:clamp(30px,4.7vw,62px);font-weight:400;line-height:1.06;letter-spacing:-.04em;text-wrap:balance;mix-blend-mode:difference}
 .layout{display:grid;grid-template-columns:var(--nav-width) minmax(0,700px) var(--nav-width);gap:44px;max-width:1270px;padding:46px var(--gutter) 92px;margin:auto;justify-content:center}
 .rail{min-width:0}
-.rail nav{position:sticky;top:145px;max-height:calc(100dvh - 160px);overflow:auto;padding:4px 4px 10px}
+.rail nav{position:sticky;top:calc(145px - var(--nav-shift));max-height:calc(100dvh - 160px + var(--nav-shift));overflow:auto;padding:4px 4px 10px}
 .links{display:grid;margin-top:14px;margin-bottom:16px;border-left:1px solid var(--border)}
 .links a{display:flex;gap:10px;border-left:2px solid transparent;margin-left:-1px;align-items:baseline;padding:8px 10px;font:12.5px/1.42 var(--font-ui);color:var(--muted-foreground)}
 .links span{font:10px var(--font-mono);letter-spacing:.03em;width:15px;flex-shrink:0}
@@ -32,12 +33,14 @@
 .sourceLink{display:block;margin-top:15px;color:var(--muted-foreground);font:12px var(--font-ui)}
 .mobile{display:none}
 .article{min-width:0;grid-column:2;font-size:17px}
+/* Room for both bars, since a jump back up brings the site bar back with it. */
 .article :where(section,details,.practice){scroll-margin-top:56px}
 .decision>div:first-child,.labHead>div>div:first-child{color:var(--link)}
 .hook{font-size:1.08em;line-height:1.6;color:var(--secondary-foreground)}
 .prediction{border-left:2px solid var(--link);margin:26px 0 0;padding:0 0 0 20px}
 .prediction label{display:block;margin-bottom:6px;color:var(--link)}
-.prediction textarea{margin:12px 0 5px}
+.prediction textarea{margin:12px 0 0}
+.prediction textarea:focus,.decision textarea:focus{outline:0;border-color:var(--muted-foreground)}
 .section{margin-top:45px}
 .article h2{font-size:clamp(1.42rem,2.2vw,1.74rem);line-height:1.18;letter-spacing:-.023em;margin-bottom:16px}
 .section h2 a:hover{color:var(--link)}
@@ -75,24 +78,21 @@
 .source p{margin-bottom:15px}
 .source div{padding:5px 0}
 .source a{color:var(--link)}
-.sheet{width:var(--notes-width);max-width:100%;position:fixed;right:0;top:var(--page-top);bottom:0;display:flex;flex-direction:column;gap:14px;border-left:1px solid var(--border);padding:18px 22px 28px;background:var(--card);z-index:35;box-shadow:var(--shadow)}
-.sheet .labHead{margin:0;padding-bottom:10px}
-.sheet textarea{flex:1;border-color:transparent;background:var(--card);padding:2px;resize:none;min-height:100px}
-.sheet textarea:focus-visible{outline:0;border-color:var(--border)}
+.sheet{width:var(--sheet);position:fixed;right:0;top:var(--page-top);bottom:0;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--border);padding:14px 16px 16px 18px;background:var(--card);z-index:35}
+.sheet h2{font:600 13px/1.4 var(--font-ui);letter-spacing:0;color:var(--muted-foreground)}
+.sheet textarea{flex:1;border:0;background:none;padding:0;resize:none;min-height:100px;font-size:15px;line-height:1.6}
+.sheet textarea:focus{outline:0}
 .resize{touch-action:none;position:absolute;top:0;bottom:0;left:-4px;width:9px;cursor:ew-resize}
 .resize:hover{background:var(--border)}
-.backdrop{display:none}
-@media(min-width:1120px){
-.shell[data-notes] .rail{display:none}
-.shell[data-notes] .layout{display:block;max-width:none;margin:0 var(--notes-width) 0 0;padding-inline:max(38px,calc((100% - var(--notes-width) - 724px)/2))}
-.shell[data-notes] .mobile{display:block;margin-bottom:25px;border-block:1px solid var(--border)}
+/* With notes open the lesson moves left of the sheet, and the chapter's contents step aside. */
+.shell[data-notes] :is(.rail,.mobile){display:none}
+@media(min-width:700px){
+.shell[data-notes] :is(.cover,.layout){margin:0 var(--sheet) 0 0}
+.shell[data-notes] .layout{display:block;max-width:none;padding-inline:max(clamp(20px,4vw,38px),calc((100% - var(--sheet) - 724px)/2))}
 }
 @media(max-width:1250px){
 .layout{grid-template-columns:205px minmax(0,700px);gap:38px;justify-content:center}
 .experiment{margin-inline:-10px}
-}
-@media(max-width:1119px){
-.backdrop{display:block;position:fixed;inset:var(--page-top) 0 0 0;background:#151b1930;z-index:34}
 }
 @media(max-width:910px){
 .rail{display:none}
@@ -103,7 +103,7 @@
 @media(max-width:620px){
 .shell{--gutter:16px}
 .topInner{gap:9px}
-.topic,.toggle kbd,.resize{display:none}
+.topic,.toggle kbd{display:none}
 .article{font-size:16px}
 .hook{font-size:17px}
 .prediction{padding-left:14px}
@@ -113,6 +113,10 @@
 .debrief{margin-inline:-12px;padding:16px 12px}
 .labHead h2{font-size:20px}
 .finish{align-items:stretch;flex-direction:column}
-.sheet{width:100%}
 .mobile nav{max-height:55dvh;overflow-y:auto}
+}
+/* Too narrow for a readable column beside the sheet: the sheet takes the width, under the chapter bar. */
+@media(max-width:699px){
+.shell{--sheet:100%}
+.resize{display:none}
 }

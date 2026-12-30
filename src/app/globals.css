@@ -51,6 +51,10 @@
 *,*::before,*::after{box-sizing:border-box}
 html,body,h1,h2,h3,h4,h5,p,ul,ol,figure,blockquote,fieldset,legend,pre,dl,dd{margin:0;padding:0}
 html{background:var(--background);scroll-padding-top:76px;accent-color:var(--link)}
+/* On chapter pages the site bar steps aside while reading down. Bars pinned under it move up by this much, in step with it. */
+@property --nav-shift{syntax:"<length>";inherits:true;initial-value:0px}
+html{--nav-shift:0px;transition:--nav-shift .3s ease}
+html:has(header[data-away]:not(:focus-within)){--nav-shift:52px}
 /* Pulling down past the top of the home page shows more of the cover, not the page. */
 html:has([data-cover]):not([data-past-cover]){background:var(--cover)}
 body{color:var(--foreground);background:var(--background);font:16px/1.6 var(--font-serif-stack);min-height:100vh;font-synthesis:none;font-kerning:normal}
