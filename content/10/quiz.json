@@ -36,7 +36,7 @@
       "id": "c10-burst",
       "concept": "Defining an event",
       "difficulty": "foundation",
-      "prompt": "At 14:02 an arm's bus logs 412 errors in 9 s. A technician reseats one connector and the arm passes acceptance. Thirty operating hours later a separate connector works loose, logs 6 errors and is reseated. You are estimating how often technicians are called. How many events enter $N(t)$?",
+      "prompt": "At 2:02 PM an arm's bus logs 412 errors in 9 s. A technician reseats one connector and the arm passes acceptance. Thirty operating hours later a separate connector works loose, logs 6 errors and is reseated. You are estimating how often technicians are called. How many events enter $N(t)$?",
       "explanation": "The question is about service visits, and there were two. Counting messages would let one loose connector dominate the rate and would break the assumption that events do not pile up at one instant. Message counts could still be useful for diagnosing each fault.",
       "sourceRefs": [
         "SRT3 §10.1",

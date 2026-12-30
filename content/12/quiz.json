@@ -191,8 +191,8 @@
       "id": "c12-usable-inputs",
       "concept": "Inputs at decision time",
       "difficulty": "foundation",
-      "prompt": "Every evening at 20:00 a model decides whether to swap an arm before the night run. Select every input that is legitimate for that decision.",
-      "explanation": "The 19:30 benchmark and the hours since the last swap exist when the decision is made. The seizure fault code and the ticket diagnosis arrive only after the failure. They would make a backtest look excellent and be missing on the night you need them.",
+      "prompt": "Every evening at 8:00 PM a model decides whether to swap an arm before the night run. Select every input that is legitimate for that decision.",
+      "explanation": "The 7:30 PM benchmark and the hours since the last swap exist when the decision is made. The seizure fault code and the ticket diagnosis arrive only after the failure. They would make a backtest look excellent and be missing on the night you need them.",
       "sourceRefs": [
         "SRT3 §12.4",
         "/chapter/12#score-the-alarm"
@@ -200,7 +200,7 @@
       "options": [
         {
           "id": "a",
-          "text": "Excess current from a matched benchmark at 19:30"
+          "text": "Excess current from a matched benchmark at 7:30 PM"
         },
         {
           "id": "b",
@@ -474,7 +474,7 @@
     {
       "id": "c12-night-clock",
       "scenario": "Twelve hours from ten at night",
-      "setup": "At 22:00 an alarm rings on a joint that will seize after 12 more running hours. The rig runs all night unless someone stops it. The first qualified technician arrives at 07:00. Fitting a replacement takes 2 h, and the joint stops running when fitting begins. The swap must begin and finish before the joint would have seized.",
+      "setup": "At 10:00 PM an alarm rings on a joint that will seize after 12 more running hours. The rig runs all night unless someone stops it. The first qualified technician arrives at 7:00 AM. Fitting a replacement takes 2 h, and the joint stops running when fitting begins. The swap must begin and finish before the joint would have seized.",
       "concept": "Warning against response",
       "difficulty": "exam",
       "sourceRefs": [
@@ -486,8 +486,8 @@
           "id": "c12-morning-margin",
           "concept": "Counting the whole response",
           "difficulty": "foundation",
-          "prompt": "A tested spare is on the shelf. The technician starts at 07:00. How many hours of margin remain when the fitting is finished?",
-          "explanation": "The deadline is 10:00 and fitting ends at 09:00, leaving 1 h. The 9 h wait for a technician is part of the response. Counting only the 2 h fit would suggest a comfortable 10 h.",
+          "prompt": "A tested spare is on the shelf. The technician starts at 7:00 AM. How many hours of margin remain when the fitting is finished?",
+          "explanation": "The deadline is 10:00 AM and fitting ends at 9:00 AM, leaving 1 h. The 9 h wait for a technician is part of the response. Counting only the 2 h fit would suggest a comfortable 10 h.",
           "sourceRefs": [
             "SRT3 §12.3",
             "/chapter/12#warning-window"
@@ -518,7 +518,7 @@
             },
             {
               "id": "c",
-              "text": "Parking the rig at 23:00 until the new part is fitted"
+              "text": "Parking the rig at 11:00 PM until the new part is fitted"
             },
             {
               "id": "d",

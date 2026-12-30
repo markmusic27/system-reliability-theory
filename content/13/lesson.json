@@ -1,5 +1,5 @@
 {
-  "hook": "At 10:40 a qualified technician feeds an approved overspeed test signal to Rig 12, which has been isolated for service. The signal should make the protective stop open the contactor that supplies power to the drives, but the contactor stays closed. On the wall beside the rig, a dashboard reports 30 days of perfect uptime, and a green tile on it reads “stop success 100%”.",
+  "hook": "At 10:40 AM a qualified technician feeds an approved overspeed test signal to Rig 12, which has been isolated for service. The signal should make the protective stop open the contactor that supplies power to the drives, but the contactor stays closed. On the wall beside the rig, a dashboard reports 30 days of perfect uptime, and a green tile on it reads “stop success 100%”.",
   "prediction": "The stop last passed a test 30 days ago, so the contactor failed at some point during those 30 days. Estimate for how many of those days the stop was probably unable to act. Then estimate what happens to the average risk if the team tests every 15 days instead of every 30. Write both numbers down, because the experiment later in the lesson lets you check them.",
   "sections": [
     {

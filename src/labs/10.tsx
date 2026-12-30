@@ -189,6 +189,8 @@ const CLOCKS: Record<Clock, { name: string; unit: string; of: (s: Sample | Incid
   turns: { name: 'Wrist reversals', unit: 'wrist reversals, thousands', of: (s) => s.turns / 1000 },
 };
 const whole = (v: number) => Math.round(v).toLocaleString('en-US');
+/** A whole hour of the day, 0 to 23, as a 12-hour clock time such as "2:00 PM". */
+const hour = (h: number) => `${h % 12 || 12}:00 ${h < 12 ? 'AM' : 'PM'}`;
 const niceStep = (max: number) => {
   const raw = max / 4;
   const unit = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -289,7 +291,7 @@ function AgePlot({ path, action, who }: { path: Sample[]; action: Action; who: s
   );
 }
 
-/** Simulated CAN error messages, in minutes after 08:00. Two faults, with a verified repair between them. */
+/** Simulated CAN error messages, in minutes after 8:00 AM. Two faults, with a verified repair between them. */
 const FIRST = [0, 0.1, 0.2, 0.4, 0.5, 0.7, 1.1, 1.2, 1.3, 1.9, 2, 2.1, 2.6, 2.7, 2.8, 3.4, 3.5, 3.6, 4.3, 4.4, 4.5, 5.2, 5.3];
 const SECOND = [0, 0.1, 0.3, 0.4, 0.9, 1, 1.6, 1.7, 2.2];
 const MESSAGES = [...FIRST.map((m) => 132 + m), ...SECOND.map((m) => 400 + m)];
@@ -313,7 +315,7 @@ function BurstPlot({ gap }: { gap: number }) {
   return (
     <div ref={ref} style={{ minWidth: 0 }}>
       <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img" style={{ display: 'block' }}
-        aria-label={`23 CAN error messages from 10:12 and 9 from 14:40, with a verified repair at 10:52. This merge rule counts ${groups.length} incidents.`}>
+        aria-label={`23 CAN error messages from 10:12 AM and 9 from 2:40 PM, with a verified repair at 10:52 AM. This merge rule counts ${groups.length} incidents.`}>
         <text x={x(132)} y={14} textAnchor="middle" fill={FG} style={ui}>23 messages</text>
         <text x={x(400)} y={14} textAnchor="middle" fill={FG} style={ui}>9 messages</text>
         {MESSAGES.map((m, i) => <line key={i} x1={x(m)} x2={x(m)} y1={22} y2={48} stroke={RED} strokeWidth={1} />)}
@@ -325,8 +327,8 @@ function BurstPlot({ gap }: { gap: number }) {
         ))}
         <text x={left} y={92} fill={MUTED} style={ui}>counted as</text>
         <text x={left + 66} y={92} fill={TEAL} style={{ ...mono, fontWeight: 700 }}>{groups.length} {groups.length === 1 ? 'incident' : 'incidents'}</text>
-        {[0, 120, 240, 360, 480, 600].map((m) => (
-          <text key={m} x={x(m)} y={116} textAnchor={m === 0 ? 'start' : m === 600 ? 'end' : 'middle'} fill={MUTED} style={mono}>{String(8 + m / 60).padStart(2, '0')}:00</text>
+        {(w > 440 ? [0, 120, 240, 360, 480, 600] : [0, 300, 600]).map((m) => (
+          <text key={m} x={x(m)} y={116} textAnchor={m === 0 ? 'start' : m === 600 ? 'end' : 'middle'} fill={MUTED} style={mono}>{hour(8 + m / 60)}</text>
         ))}
       </svg>
     </div>

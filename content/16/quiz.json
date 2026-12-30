@@ -5,7 +5,7 @@
       "id": "c16-split-session",
       "concept": "Linking records",
       "difficulty": "foundation",
-      "prompt": "A 90-minute session on Rig 03 is planned for 13:00. The host restarts at 13:40 and a new file with a new ID starts at 13:46 on the same arm and task. The dashboard now shows two completed sessions. How should the audit record this?",
+      "prompt": "A 90-minute session on Rig 03 is planned for 1:00 PM. The host restarts at 1:40 PM and a new file with a new ID starts at 1:46 PM on the same arm and task. The dashboard now shows two completed sessions. How should the audit record this?",
       "explanation": "The plan, station, arm and task tie both files to one session, and the clock shows six minutes with no capture. Two sessions would inflate throughput. Discarding the first file throws away 40 minutes that may be usable. Closing the gap by relabeling timestamps hides real downtime.",
       "sourceRefs": [
         "SRT3 §16.5",
@@ -22,7 +22,7 @@
         },
         {
           "id": "c",
-          "text": "One session starting at 13:46, since the first file was cut short"
+          "text": "One session starting at 1:46 PM, since the first file was cut short"
         },
         {
           "id": "d",
@@ -511,8 +511,8 @@
   "bundles": [
     {
       "id": "c16-power-dip",
-      "scenario": "Two dark stations at 11:02",
-      "setup": "Rigs 08 and 09 stop at 11:02 and both tickets say \"motor failure.\" Rig 08 passes its reference motion at 11:10. Rig 09 needs a new camera registration and passes at 11:32. The tickets carry no measurements. A request for two motors is already open.",
+      "scenario": "Two dark stations at 11:02 AM",
+      "setup": "Rigs 08 and 09 stop at 11:02 AM and both tickets say \"motor failure.\" Rig 08 passes its reference motion at 11:10 AM. Rig 09 needs a new camera registration and passes at 11:32 AM. The tickets carry no measurements. A request for two motors is already open.",
       "concept": "Counting a shared incident",
       "difficulty": "exam",
       "sourceRefs": [

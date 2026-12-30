@@ -8,17 +8,17 @@ const SCHEDULED = 2 * SHIFT; // Rig 02 and Rig 05, one shift each
 
 type Verdict = 'own' | 'shared' | 'none';
 type Claim = { id: string; source: string; rig: 2 | 5; text: string; from: number; to: number; ids: string; right: Verdict; why: string };
-// Minutes after 10:00 for the zoomed clock. The rejection sits at 14:00.
+// Minutes after 10:00 AM for the zoomed clock. The rejection sits at 2:00 PM.
 const CLAIMS: Claim[] = [
   { id: 'T-1', source: 'Ticket', rig: 2, text: 'MOTOR DEAD', from: 14, to: 26, ids: 'Rig 02 · arm A-14 · lot K · route A', right: 'shared', why: 'Rig 02 stopped when its power strip sagged.' },
   { id: 'T-2', source: 'Ticket', rig: 5, text: 'MOTOR DEAD', from: 14, to: 26, ids: 'Rig 05 · arm A-22 · lot M · route A', right: 'shared', why: 'Rig 05 stopped on the same sag. Its lost minutes are real and separate from Rig 02’s.' },
   { id: 'H-1', source: 'Host alert', rig: 2, text: 'Arm feedback stopped', from: 14, to: 26, ids: 'Rig 02 · arm A-14 · auto-filed', right: 'shared', why: 'A second record of T-1. It adds no event and no minutes.' },
   { id: 'P-1', source: 'Purchase request', rig: 5, text: 'Two replacement motors', from: 26, to: 26, ids: 'cites T-1 and T-2 · no motor serials', right: 'none', why: 'A request repeats a belief. It is not a failure record.' },
-  { id: 'Q-1', source: 'Episode QC', rig: 5, text: '30 min rejected, duplicate labels', from: 240, to: 270, ids: 'Rig 05 · 14:00–14:30 · labels', right: 'none', why: 'The rig was ready and recording. Reject the data, and keep the station’s uptime.' },
+  { id: 'Q-1', source: 'Episode QC', rig: 5, text: '30 min rejected, duplicate labels', from: 240, to: 270, ids: 'Rig 05 · 2:00–2:30 PM · labels', right: 'none', why: 'The rig was ready and recording. Reject the data, and keep the station’s uptime.' },
 ];
 const EVIDENCE = [
-  { key: 'power', name: 'Power log', text: '10:14:07, the bus voltage sags on both rigs. They share one power strip.' },
-  { key: 'calibration', name: 'Calibration log', text: '10:26, the same two arms pass the reference motion with the motors they already had.' },
+  { key: 'power', name: 'Power log', text: '10:14:07 AM, the bus voltage sags on both rigs. They share one power strip.' },
+  { key: 'calibration', name: 'Calibration log', text: '10:26 AM, the same two arms pass the reference motion with the motors they already had.' },
   { key: 'swap', name: 'Install and swap log', text: 'A-14 has sat on Rig 02 since day 3 and A-22 on Rig 05 since day 11. Nothing was exchanged today.' },
 ] as const;
 
@@ -42,7 +42,12 @@ const num = (v: unknown, fallback: number, lo: number, hi: number) =>
 const pct = (v: number, d = 1) => `${(100 * v).toFixed(d)}%`;
 const mins = (v: number) => (Math.abs(v - Math.round(v)) < 1e-9 ? String(Math.round(v)) : v.toFixed(1));
 const two = (n: number) => String(n).padStart(2, '0');
-const clock = (m: number) => `${two(10 + Math.floor(m / 60))}:${two(m % 60)}`;
+/** Minutes after 10:00 AM, as a 12-hour clock time such as "10:14 AM". */
+const clock = (m: number) => {
+  const mins = Math.round(m);
+  const hour = 10 + Math.floor(mins / 60);
+  return `${hour % 12 || 12}:${two(mins % 60)} ${hour < 12 ? 'AM' : 'PM'}`;
+};
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 function union(spans: [number, number][]) {
@@ -151,12 +156,12 @@ function AuditTimeline({ verdicts, power }: { verdicts: Record<string, Verdict>;
   return (
     <div ref={ref} style={box}>
       <svg width="100%" height={h} viewBox={`0 0 ${w} ${h}`} role="img"
-        aria-label={`Records on one clock. ${rows.map((c) => `${c.id}, rig ${two(c.rig)}, ${clock(c.from)} to ${clock(c.to)}, treated as ${verdicts[c.id] === 'own' ? 'its own failure' : verdicts[c.id] === 'shared' ? 'the shared power fault' : 'not an outage'}`).join('. ')}.${power ? ' The shared power strip sags at 10:14:07.' : ''}`}>
+        aria-label={`Records on one clock. ${rows.map((c) => `${c.id}, rig ${two(c.rig)}, ${clock(c.from)} to ${clock(c.to)}, treated as ${verdicts[c.id] === 'own' ? 'its own failure' : verdicts[c.id] === 'shared' ? 'the shared power fault' : 'not an outage'}`).join('. ')}.${power ? ' The shared power strip sags at 10:14:07 AM.' : ''}`}>
         <text x={left} y={13} fill={FG} style={ui}>Power strip feeding both rigs</text>
         <rect x={x(10)} y={22} width={x(30) - x(10)} height={12} fill={TEAL} fillOpacity={power ? 0.4 : 0.08} stroke={power ? undefined : MUTED} strokeDasharray="3 3" />
         {power ? <>
           <path d={`M${x(14)},22l7,12h-14z`} fill={RED} />
-          <text x={x(14) + 12} y={51} fill={RED} style={{ ...mono, fontWeight: 700 }}>10:14:07 sag</text>
+          <text x={x(14) + 12} y={51} fill={RED} style={{ ...mono, fontWeight: 700 }}>10:14:07 AM sag</text>
           <line x1={x(14.1)} x2={x(14.1)} y1={34} y2={h - 30} stroke={RED} strokeDasharray="4 3" />
         </> : <text x={x(10) + 6} y={32} fill={MUTED} style={mono}>log not opened</text>}
         {placed.map((p) => {
@@ -180,7 +185,7 @@ type Join = 'files' | 'boot' | 'session';
 const JOINS: { key: Join; name: string; sessions: string; recorded: string; gap: string; note: string }[] = [
   { key: 'files', name: 'Count files', sessions: '2', recorded: '56 min', gap: 'not seen', note: 'Two files look like two good sessions. The restart made a worse hour look busier.' },
   { key: 'boot', name: 'Align by boot clock', sessions: '1', recorded: '36 min', gap: 'not seen', note: 'The host clock restarted at zero, so the files land on top of each other. Twenty recorded minutes vanish under the second file.' },
-  { key: 'session', name: 'Station, arm, session, wall time', sessions: '1', recorded: '56 min', gap: '4 min', note: 'One planned session, two files and a four-minute hole from 13:20 to 13:24.' },
+  { key: 'session', name: 'Station, arm, session, wall time', sessions: '1', recorded: '56 min', gap: '4 min', note: 'One planned session, two files and a four-minute hole from 1:20 to 1:24 PM.' },
 ];
 function SessionFigure({ join }: { join: Join }) {
   const [ref, w] = useWidth();
@@ -189,7 +194,7 @@ function SessionFigure({ join }: { join: Join }) {
   return (
     <div ref={ref} style={box}>
       <svg width="100%" height={118} viewBox={`0 0 ${w} 118`} role="img"
-        aria-label={join === 'boot' ? 'Both files start at zero on the boot clock and overlap.' : 'File A covers 13:00 to 13:20 and file B covers 13:24 to 14:00.'}>
+        aria-label={join === 'boot' ? 'Both files start at zero on the boot clock and overlap.' : 'File A covers 1:00 to 1:20 PM and file B covers 1:24 to 2:00 PM.'}>
         <text x={4} y={13} fill={FG} style={ui}>Rig 04, planned session S-31</text>
         <rect x={x(0)} y={22} width={x(20) - x(0)} height={24} fill={TEAL} fillOpacity={0.45} stroke={TEAL} />
         <text x={x(0) + 6} y={38} fill={FG} style={mono}>A · 20 min</text>
@@ -200,7 +205,7 @@ function SessionFigure({ join }: { join: Join }) {
           <text x={x(22)} y={62} textAnchor="middle" fill={RED} style={{ ...mono, fontWeight: 700 }}>4 min restart</text>
         </>}
         <line x1={x(0)} x2={x(60)} y1={88} y2={88} stroke={LINE} />
-        {[0, 20, 40, 60].map((m) => <text key={m} x={x(m)} y={106} textAnchor={m === 0 ? 'start' : m === 60 ? 'end' : 'middle'} fill={MUTED} style={mono}>{join === 'boot' ? `${m} min` : m === 60 ? '14:00' : `13:${two(m)}`}</text>)}
+        {[0, 20, 40, 60].map((m) => <text key={m} x={x(m)} y={106} textAnchor={m === 0 ? 'start' : m === 60 ? 'end' : 'middle'} fill={MUTED} style={mono}>{join === 'boot' ? `${m} min` : m === 60 ? '2:00 PM' : `1:${two(m)} PM`}</text>)}
       </svg>
     </div>
   );

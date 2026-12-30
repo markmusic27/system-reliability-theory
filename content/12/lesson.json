@@ -1,5 +1,5 @@
 {
-  "hook": "At 14:10 an amber alarm rings on Rig 4, because the shoulder motor is drawing more current than its twin draws on the same motion. The last time this alarm rang, the joint seized 12 hours later, in the middle of a night run. A matching motor can be ordered, but it is a day away by courier. One spare arm sits in the cabinet, and the shift lead wants to know whether to touch anything.",
+  "hook": "At 2:10 PM an amber alarm rings on Rig 4, because the shoulder motor is drawing more current than its twin draws on the same motion. The last time this alarm rang, the joint seized 12 hours later, in the middle of a night run. A matching motor can be ordered, but it is a day away by courier. One spare arm sits in the cabinet, and the shift lead wants to know whether to touch anything.",
   "prediction": "Suppose the joint really will seize 12 running hours after the alarm. You could order the motor, which takes 24 hours to arrive, fit the spare arm, which takes 2 hours, or check the joint again at the next shift. Before reading on, decide which of these could still prevent the outage, and work out how much earlier the alarm would have to ring for the order to work.",
   "sections": [
     {

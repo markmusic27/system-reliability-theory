@@ -1,5 +1,5 @@
 {
-  "hook": "At 16:40 a pallet of twelve Revision C motors from the supplier Quay arrives at the dock. The test sheet that comes with it reports ten missions, of which eight were successful and two ended in a motor stop. The floor lead has six stations to fill by Saturday and has already opened the first box. As the engineer who signs the release, you can approve the lot, hold it, or ask for one more test before deciding.",
+  "hook": "At 4:40 PM a pallet of twelve Revision C motors from the supplier Quay arrives at the dock. The test sheet that comes with it reports ten missions, of which eight were successful and two ended in a motor stop. The floor lead has six stations to fill by Saturday and has already opened the first box. As the engineer who signs the release, you can approve the lot, hold it, or ask for one more test before deciding.",
   "prediction": "Quay's motors passed eight of ten comparable missions. Suppose that before this test you regarded every value of the mission success chance between 0 and 1 as equally plausible, which is called a flat prior. Before calculating anything, write down two guesses. The first is the number of failures you expect in the next ten missions, and the second is the probability that all ten pass.",
   "sections": [
     {
